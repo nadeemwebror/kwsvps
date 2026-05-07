@@ -14,6 +14,7 @@ const values = [
   { icon: Award, title: "Innovation", desc: "Embracing new ideas and creative approaches to learning and growth." },
 ];
 
+
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
