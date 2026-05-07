@@ -21,6 +21,11 @@ export const metadata: Metadata = {
   description:
     "Khaitan World School - A premier CBSE affiliated school in Ghaziabad nurturing minds and shaping futures for over 25 years. Admissions open for 2025-26.",
   keywords: "CBSE school, Ghaziabad, best school, Khaitan World School, admissions, education",
+  icons: {
+    icon: [{ url: "/kw_fevicon.jpeg", type: "image/jpeg" }],
+    shortcut: "/kw_fevicon.jpeg",
+    apple: "/kw_fevicon.jpeg",
+  },
 };
 
 export default function RootLayout({
