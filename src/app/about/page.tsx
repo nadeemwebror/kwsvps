@@ -8,6 +8,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { CAMPUS_IMAGE, PRINCIPAL_IMAGE } from "@/lib/constants";
 
 const values = [
+  
   { icon: BookOpen, title: "Excellence", desc: "Pursuing the highest standards in academics and character development." },
   { icon: Heart, title: "Compassion", desc: "Fostering empathy, kindness and care for every member of our community." },
   { icon: Users, title: "Integrity", desc: "Building a foundation of honesty, respect and ethical responsibility." },

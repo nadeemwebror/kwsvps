@@ -1,23 +1,27 @@
 import Hero from "@/components/sections/Hero";
-import AwardsBar from "@/components/sections/AwardsBar";
-import Approach from "@/components/sections/Approach";
 import Stats from "@/components/sections/Stats";
-import Commitments from "@/components/sections/Commitments";
+import LearningPrograms from "@/components/sections/LearningPrograms";
+import StudentsSpotlight from "@/components/sections/StudentsSpotlight";
+import Happenings from "@/components/sections/Happenings";
+import AwardsBar from "@/components/sections/AwardsBar";
 import CampusTour from "@/components/sections/CampusTour";
+import SafetySecurity from "@/components/sections/SafetySecurity";
 import Testimonials from "@/components/sections/Testimonials";
-import BlogPreview from "@/components/sections/BlogPreview";
+import FAQs from "@/components/sections/FAQs";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <AwardsBar />
-      <Approach />
       <Stats />
-      <Commitments />
+      <LearningPrograms />
+      <StudentsSpotlight />
+      <Happenings />
+      <AwardsBar />
       <CampusTour />
+      <SafetySecurity />
       <Testimonials />
-      <BlogPreview />
+      <FAQs />
     </>
   );
 }
