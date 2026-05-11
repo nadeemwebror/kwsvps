@@ -5,6 +5,7 @@ import Link from "next/link";
 import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
 
 export default function Hero() {
+  
   return (
     <>
       {/* ── Full-width hero video ─────────────────────────── */}

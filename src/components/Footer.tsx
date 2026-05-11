@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail, ArrowRight, Globe } from "lucide-react";
-import { SCHOOL_NAME, SCHOOL_ADDRESS, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS } from "@/lib/constants";
+import { SCHOOL_NAME, SOCIAL_LINKS } from "@/lib/constants";
 
-/* Simple SVG brand icons since lucide doesn't include brand logos */
+/* Simple SVG brand icons */
 const FacebookIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
 );
@@ -18,105 +17,99 @@ const YoutubeIcon = () => (
 const LinkedinIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
 );
+const XIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+);
 
-const aboutLinks = [
-  { label: "Who We Are", href: "/about#who-we-are" },
-  { label: "Chairman's Message", href: "/about#chairman" },
-  { label: "Director's Message", href: "/about#director" },
-  { label: "Our Purpose", href: "/about#purpose" },
-  { label: "Our Community", href: "/about#community" },
+/* ── Footer link columns matching KPS structure ── */
+
+const learningLinks = [
+  { label: "Wings of Learning", href: "/academics#wings-of-learning" },
+  { label: "Special Education Program", href: "/academics#special-education" },
+  { label: "Sports & Physical Education", href: "/academics#sports" },
+  { label: "Visual Arts", href: "/academics#visual-arts" },
+  { label: "Smart Classrooms", href: "/academics#smart-classrooms" },
+];
+
+const admissionsLinks = [
+  { label: "Admissions Guidelines", href: "/admissions#guidelines" },
+  { label: "Fee Structure", href: "/admissions#fees" },
+  { label: "Contact Admissions", href: "/contact" },
+  { label: "Admissions FAQs", href: "/admissions#faqs" },
+  { label: "Application Process", href: "/admissions#process" },
+  { label: "Apply Now", href: "/admissions#enquiry" },
+  { label: "Enquiry Form", href: "/admissions#enquiry" },
+];
+
+const lifeAtKwsLinks = [
+  { label: "Gallery", href: "/gallery" },
+  { label: "Blog", href: "/blog" },
+  { label: "Events", href: "/gallery" },
+  { label: "Awards & Accolades", href: "/#awards" },
+  { label: "Testimonials", href: "/#testimonials" },
 ];
 
 const quickLinks = [
-  { label: "Admissions", href: "/admissions" },
-  { label: "Fee Structure", href: "/admissions#fees" },
-  { label: "Academics", href: "/academics" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Blog", href: "/blog" },
-  { label: "Career", href: "/contact#career" },
+  { label: "Start Your Journey", href: "/admissions" },
+  { label: "Contact Us", href: "/contact" },
+  { label: "FAQs", href: "/admissions#faqs" },
+  { label: "Parent Zone", href: "#", external: true },
+  { label: "Statutory Compliances", href: "#" },
+  { label: "Blogs", href: "/blog" },
+  { label: "Newsletters", href: "#" },
 ];
 
 const socialIcons = [
-  { Icon: FacebookIcon, href: SOCIAL_LINKS.facebook, label: "Facebook" },
   { Icon: InstagramIcon, href: SOCIAL_LINKS.instagram, label: "Instagram" },
   { Icon: YoutubeIcon, href: SOCIAL_LINKS.youtube, label: "YouTube" },
+  { Icon: FacebookIcon, href: SOCIAL_LINKS.facebook, label: "Facebook" },
   { Icon: LinkedinIcon, href: SOCIAL_LINKS.linkedin, label: "LinkedIn" },
+  { Icon: XIcon, href: "#", label: "X" },
 ];
+
+/* Chevron arrow matching KPS footer style */
+const Chevron = () => (
+  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 mt-1 opacity-60">
+    <polyline points="9 18 15 12 9 6" />
+  </svg>
+);
 
 export default function Footer() {
   return (
-    <footer className="bg-charcoal text-white">
-      {/* CTA Bar */}
-      <div className="bg-maroon">
-        <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h3 className="font-serif text-2xl md:text-3xl font-bold">
-              Begin Your Child&apos;s Journey Today
-            </h3>
-            <p className="text-white/80 mt-1">Admissions are open for 2025-26. Limited seats available.</p>
-          </div>
-          <div className="flex gap-3">
-            <Link
-              href="/admissions"
-              className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-6 py-3 rounded-full hover:bg-cream transition-all hover:-translate-y-0.5 shadow-lg"
-            >
-              Apply Now <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 border-2 border-white text-white font-semibold px-6 py-3 rounded-full hover:bg-white hover:text-maroon transition-all"
-            >
-              Enquire
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center mb-6">
-              <Image
-                src="/newlogo.gif"
-                alt={`${SCHOOL_NAME} logo`}
-                width={180}
-                height={72}
-                unoptimized
-                className="h-20 w-auto object-contain"
-              />
-            </div>
-            <p className="text-white/60 text-sm leading-relaxed mb-6">
-              Nurturing minds and shaping futures for over 25 years. A premier CBSE school in Ghaziabad committed to holistic education excellence.
-            </p>
-            <div className="flex gap-3">
-              {socialIcons.map(({ Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-maroon transition-colors"
-                  aria-label={label}
-                >
-                  <Icon />
-                </a>
-              ))}
-            </div>
+    <footer
+      className="text-white"
+      style={{
+        background: "linear-gradient(135deg, #1B4D3E 0%, #2D6A4F 50%, #1B4D3E 100%)",
+      }}
+    >
+      {/* Main footer — 5 columns matching KPS layout */}
+      <div className="max-w-7xl mx-auto px-6 py-14">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10">
+          {/* Logo column */}
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
+            <Image
+              src="/newlogo.gif"
+              alt={`${SCHOOL_NAME} logo`}
+              width={160}
+              height={64}
+              unoptimized
+              className="h-16 w-auto object-contain mb-4 brightness-0 invert"
+            />
           </div>
 
-          {/* About */}
+          {/* Learning */}
           <div>
-            <h4 className="font-semibold text-sm tracking-wider uppercase mb-6 text-gold">About</h4>
-            <ul className="space-y-3">
-              {aboutLinks.map((link) => (
+            <h4 className="font-serif italic text-lg font-bold mb-5">
+              Learning
+            </h4>
+            <ul className="space-y-2.5">
+              {learningLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-white/60 hover:text-white transition-colors text-sm flex items-center gap-2"
+                    className="text-white/75 hover:text-white transition-colors text-sm flex items-start gap-2"
                   >
-                    <ArrowRight size={12} className="text-maroon-light" />
+                    <Chevron />
                     {link.label}
                   </Link>
                 </li>
@@ -124,61 +117,99 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Quick Links */}
+          {/* Admissions */}
           <div>
-            <h4 className="font-semibold text-sm tracking-wider uppercase mb-6 text-gold">Quick Links</h4>
-            <ul className="space-y-3">
+            <h4 className="font-serif italic text-lg font-bold mb-5">
+              Admissions
+            </h4>
+            <ul className="space-y-2.5">
+              {admissionsLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-white/75 hover:text-white transition-colors text-sm flex items-start gap-2"
+                  >
+                    <Chevron />
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Life @KWS */}
+          <div>
+            <h4 className="font-serif italic text-lg font-bold mb-5">
+              Life @KWS
+            </h4>
+            <ul className="space-y-2.5">
+              {lifeAtKwsLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-white/75 hover:text-white transition-colors text-sm flex items-start gap-2"
+                  >
+                    <Chevron />
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Quick Links — includes Parent Zone */}
+          <div>
+            <h4 className="font-serif italic text-lg font-bold mb-5">
+              Quick Links
+            </h4>
+            <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-white/60 hover:text-white transition-colors text-sm flex items-center gap-2"
-                  >
-                    <ArrowRight size={12} className="text-maroon-light" />
-                    {link.label}
-                  </Link>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/75 hover:text-white transition-colors text-sm flex items-start gap-2"
+                    >
+                      <Chevron />
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-white/75 hover:text-white transition-colors text-sm flex items-start gap-2"
+                    >
+                      <Chevron />
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="font-semibold text-sm tracking-wider uppercase mb-6 text-gold">Contact Us</h4>
-            <ul className="space-y-4">
-              <li className="flex gap-3 text-sm">
-                <MapPin size={18} className="text-maroon-light mt-0.5 shrink-0" />
-                <span className="text-white/60">{SCHOOL_ADDRESS}</span>
-              </li>
-              {SCHOOL_PHONE.map((phone) => (
-                <li key={phone} className="flex gap-3 text-sm">
-                  <Phone size={16} className="text-maroon-light mt-0.5 shrink-0" />
-                  <a href={`tel:${phone}`} className="text-white/60 hover:text-white transition-colors">
-                    {phone}
-                  </a>
-                </li>
-              ))}
-              <li className="flex gap-3 text-sm">
-                <Mail size={16} className="text-maroon-light mt-0.5 shrink-0" />
-                <a href={`mailto:${SCHOOL_EMAIL}`} className="text-white/60 hover:text-white transition-colors">
-                  {SCHOOL_EMAIL}
-                </a>
-              </li>
             </ul>
           </div>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white/40 text-sm">
-            &copy; {new Date().getFullYear()} {SCHOOL_NAME}. All rights reserved.
+      {/* Bottom bar — copyright + socials */}
+      <div className="border-t border-white/15">
+        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-white/50 text-sm">
+            Copyright {new Date().getFullYear()} &copy; {SCHOOL_NAME} &ndash; All Rights Reserved
           </p>
-          <div className="flex gap-6 text-sm text-white/40">
-            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Terms of Use</Link>
-            <Link href="#" className="hover:text-white transition-colors">Statutory Compliances</Link>
+          <div className="flex gap-3">
+            {socialIcons.map(({ Icon, href, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/30 transition-colors"
+                aria-label={label}
+              >
+                <Icon />
+              </a>
+            ))}
           </div>
         </div>
       </div>

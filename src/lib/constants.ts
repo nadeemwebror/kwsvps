@@ -28,6 +28,7 @@ export const EXTRA_NAV_LINKS = [
   { label: "Who We Are", href: "/about#who-we-are" },
   { label: "Chairman's Message", href: "/about#chairman" },
   { label: "Core Values", href: "/about#core-values" },
+  { label: "Parent Zone", href: "#", external: true },
 ];
 
 export const STATS = [
