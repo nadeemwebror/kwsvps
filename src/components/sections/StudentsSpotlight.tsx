@@ -3,35 +3,60 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import SectionHeading from "../ui/SectionHeading";
 
 const tabs = ["Class XII Achievers", "Class X", "IIT-JEE", "NEET"];
 
-const studentsByTab = {
+const tabDescriptions: Record<string, string> = {
+  "Class XII Achievers":
+    "Our Class XII students have consistently excelled in CBSE Board Examinations, achieving outstanding results year after year.",
+  "Class X":
+    "Our Class X students have demonstrated exceptional academic performance, with many securing top positions in the CBSE Board Examinations.",
+  "IIT-JEE":
+    "Our students have made us proud by clearing one of the toughest engineering entrance exams in the country.",
+  NEET:
+    "Our aspiring medical professionals have shown remarkable dedication, clearing NEET with flying colors.",
+};
+
+const studentsByTab: Record<string, { name: string; percentage: number; initials: string }[]> = {
   "Class XII Achievers": [
     { name: "Aditya Singh", percentage: 96.2, initials: "AS" },
     { name: "Priya Sharma", percentage: 95.8, initials: "PS" },
     { name: "Rohan Malhotra", percentage: 94.5, initials: "RM" },
     { name: "Zara Khan", percentage: 93.9, initials: "ZK" },
+    { name: "Nisha Verma", percentage: 93.4, initials: "NV" },
+    { name: "Karan Joshi", percentage: 92.8, initials: "KJ" },
   ],
   "Class X": [
     { name: "Nikita Desai", percentage: 98.4, initials: "ND" },
     { name: "Arjun Patel", percentage: 97.6, initials: "AP" },
     { name: "Maya Gupta", percentage: 96.8, initials: "MG" },
     { name: "Kabir Nair", percentage: 95.3, initials: "KN" },
+    { name: "Sanya Reddy", percentage: 94.9, initials: "SR" },
+    { name: "Vivaan Das", percentage: 94.1, initials: "VD" },
   ],
   "IIT-JEE": [
     { name: "Vedant Kumar", percentage: 99.2, initials: "VK" },
     { name: "Shreya Iyer", percentage: 98.9, initials: "SI" },
     { name: "Akshat Verma", percentage: 98.1, initials: "AV" },
     { name: "Diya Chakraborty", percentage: 97.5, initials: "DC" },
+    { name: "Rahul Pandey", percentage: 97.0, initials: "RP" },
+    { name: "Ishita Saxena", percentage: 96.4, initials: "IS" },
   ],
   NEET: [
     { name: "Ananya Singh", percentage: 99.5, initials: "AS" },
     { name: "Rohit Deshmukh", percentage: 98.7, initials: "RD" },
     { name: "Pooja Joshi", percentage: 98.2, initials: "PJ" },
     { name: "Siddharth Roy", percentage: 97.8, initials: "SR" },
+    { name: "Meera Bhat", percentage: 97.2, initials: "MB" },
+    { name: "Aman Tiwari", percentage: 96.5, initials: "AT" },
   ],
+};
+
+const glanceStats: Record<string, { passRate: string; distinctions: string; selections: string }> = {
+  "Class XII Achievers": { passRate: "98%", distinctions: "25+", selections: "150+" },
+  "Class X": { passRate: "100%", distinctions: "40+", selections: "200+" },
+  "IIT-JEE": { passRate: "95%", distinctions: "15+", selections: "30+" },
+  NEET: { passRate: "96%", distinctions: "18+", selections: "35+" },
 };
 
 export default function StudentsSpotlight() {
@@ -39,7 +64,10 @@ export default function StudentsSpotlight() {
   const [carouselIndex, setCarouselIndex] = useState(0);
 
   const currentTab = tabs[activeTab];
-  const students = studentsByTab[currentTab as keyof typeof studentsByTab];
+  const students = studentsByTab[currentTab];
+  const stats = glanceStats[currentTab];
+
+  // Show 3 student cards + 1 result-at-a-glance card = 4 visible
   const visibleStudents = students.slice(carouselIndex, carouselIndex + 3);
 
   const handlePrev = () => {
@@ -47,22 +75,30 @@ export default function StudentsSpotlight() {
   };
 
   const handleNext = () => {
-    setCarouselIndex((prev) =>
-      prev + 3 >= students.length ? 0 : prev + 1
-    );
+    setCarouselIndex((prev) => (prev + 3 >= students.length ? 0 : prev + 1));
   };
 
   return (
-    <section className="py-24 bg-cream">
+    <section className="py-24 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6">
-        <SectionHeading
-          title="Students"
-          highlight="Spotlight"
-          description="Celebrating the academic achievements of our exceptional students across all streams and exams."
-        />
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6, ease: "easeOut" as const }}
+          className="text-center mb-6"
+        >
+          <h2 className="font-serif text-4xl md:text-5xl font-bold text-maroon italic">
+            Students Spotlight
+          </h2>
+          <p className="text-warm-gray text-lg mt-4 max-w-2xl mx-auto">
+            Celebrating the academic achievements of our exceptional students across all streams and exams.
+          </p>
+        </motion.div>
 
         {/* Tabs */}
-        <div className="flex flex-wrap justify-center gap-8 mb-16 border-b border-gray-200 pb-6">
+        <div className="flex flex-wrap justify-center gap-8 mb-4 border-b border-gray-200 pb-0">
           {tabs.map((tab, idx) => (
             <button
               key={tab}
@@ -70,30 +106,35 @@ export default function StudentsSpotlight() {
                 setActiveTab(idx);
                 setCarouselIndex(0);
               }}
-              className="relative font-serif text-lg font-semibold transition-colors duration-300 pb-2"
+              className="relative font-serif text-lg font-semibold transition-colors duration-300 pb-4"
             >
-              <span className={activeTab === idx ? "text-maroon" : "text-warm-gray hover:text-charcoal"}>
+              <span
+                className={
+                  activeTab === idx
+                    ? "text-maroon"
+                    : "text-warm-gray hover:text-charcoal"
+                }
+              >
                 {tab}
               </span>
-              {/* Underline indicator */}
-              <AnimatePresence>
-                {activeTab === idx && (
-                  <motion.div
-                    layoutId="underline"
-                    className="absolute bottom-0 left-0 right-0 h-1 bg-maroon rounded-full"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                )}
-              </AnimatePresence>
+              {activeTab === idx && (
+                <motion.div
+                  layoutId="spotlight-underline"
+                  className="absolute bottom-0 left-0 right-0 h-[3px] bg-maroon"
+                  transition={{ duration: 0.3, ease: "easeOut" as const }}
+                />
+              )}
             </button>
           ))}
         </div>
 
+        {/* Tab description */}
+        <p className="text-center text-warm-gray text-sm mb-10 max-w-2xl mx-auto">
+          {tabDescriptions[currentTab]}
+        </p>
+
         {/* Carousel */}
-        <div className="flex items-center justify-between gap-6 mb-12">
+        <div className="flex items-center gap-4">
           <button
             onClick={handlePrev}
             className="p-3 rounded-full bg-maroon text-white hover:bg-maroon-dark transition-colors duration-300 flex-shrink-0"
@@ -105,43 +146,63 @@ export default function StudentsSpotlight() {
           <div className="flex-1">
             <AnimatePresence mode="wait">
               <motion.div
-                key={activeTab}
+                key={`${activeTab}-${carouselIndex}`}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
-                transition={{ duration: 0.3 }}
-                className="grid grid-cols-1 md:grid-cols-3 gap-6"
+                transition={{ duration: 0.3, ease: "easeOut" as const }}
+                className="grid grid-cols-1 md:grid-cols-4 gap-5"
               >
+                {/* Student cards */}
                 {visibleStudents.map((student) => (
-                  <motion.div
+                  <div
                     key={student.name}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4 }}
-                    className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300"
+                    className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 text-center"
                   >
-                    {/* Placeholder Avatar */}
-                    <div className="h-40 bg-gradient-to-br from-maroon to-maroon-light flex items-center justify-center">
-                      <div className="w-24 h-24 rounded-full bg-gold/20 flex items-center justify-center border-4 border-gold/40">
-                        <span className="font-serif text-4xl font-bold text-gold">
+                    {/* Placeholder photo */}
+                    <div className="h-44 bg-gradient-to-br from-maroon/80 to-maroon-light/60 flex items-center justify-center">
+                      <div className="w-24 h-24 rounded-full bg-white/20 flex items-center justify-center border-4 border-white/30">
+                        <span className="font-serif text-3xl font-bold text-white">
                           {student.initials}
                         </span>
                       </div>
                     </div>
-
-                    {/* Student Info */}
-                    <div className="p-6 text-center">
-                      <h3 className="font-serif text-lg font-bold text-charcoal mb-2">
+                    <div className="p-4">
+                      <h3 className="font-serif text-base font-bold text-charcoal">
                         {student.name}
                       </h3>
-                      <div className="inline-block bg-maroon/10 rounded-full px-4 py-2">
-                        <p className="font-serif text-2xl font-bold text-maroon">
-                          {student.percentage}%
-                        </p>
-                      </div>
+                      <p className="text-maroon font-bold text-xl mt-1">
+                        {student.percentage}%
+                      </p>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
+
+                {/* Result at a Glance card */}
+                <div className="bg-gradient-to-br from-navy to-navy-light rounded-xl p-6 text-white flex flex-col justify-center shadow-sm">
+                  <h3 className="font-serif text-xl font-bold mb-2 italic">
+                    Result at a Glance
+                  </h3>
+                  <p className="text-white/70 text-sm mb-4">
+                    {currentTab} Summary
+                  </p>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-white/70 text-sm">Pass Rate</span>
+                      <span className="text-gold font-bold text-lg">{stats.passRate}</span>
+                    </div>
+                    <div className="h-px bg-white/10" />
+                    <div className="flex justify-between items-center">
+                      <span className="text-white/70 text-sm">Distinctions</span>
+                      <span className="text-gold font-bold text-lg">{stats.distinctions}</span>
+                    </div>
+                    <div className="h-px bg-white/10" />
+                    <div className="flex justify-between items-center">
+                      <span className="text-white/70 text-sm">Selections</span>
+                      <span className="text-gold font-bold text-lg">{stats.selections}</span>
+                    </div>
+                  </div>
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -154,34 +215,6 @@ export default function StudentsSpotlight() {
             <ChevronRight size={24} />
           </button>
         </div>
-
-        {/* Result at a Glance Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-30px" }}
-          transition={{ duration: 0.5 }}
-          className="bg-gradient-to-r from-navy to-navy-light rounded-2xl p-8 text-white text-center shadow-lg"
-        >
-          <h3 className="font-serif text-2xl font-bold mb-4">Result at a Glance</h3>
-          <p className="text-xl mb-6 opacity-90">
-            {currentTab} Success Rate
-          </p>
-          <div className="grid grid-cols-3 gap-4">
-            <div>
-              <p className="text-3xl font-bold text-gold">98%</p>
-              <p className="text-sm opacity-75">Pass Rate</p>
-            </div>
-            <div>
-              <p className="text-3xl font-bold text-gold">25+</p>
-              <p className="text-sm opacity-75">Distinctions</p>
-            </div>
-            <div>
-              <p className="text-3xl font-bold text-gold">150+</p>
-              <p className="text-sm opacity-75">Selections</p>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

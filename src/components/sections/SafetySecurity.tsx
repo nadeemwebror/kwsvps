@@ -10,33 +10,27 @@ export default function SafetySecurity() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="text-center"
         >
           {/* Heading */}
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-charcoal mb-8">
-            Safety and <span className="text-maroon italic">Security</span>
+          <h2 className="font-serif text-4xl md:text-5xl font-bold text-maroon/80 italic mb-10">
+            Safety and Security
           </h2>
 
-          {/* Content */}
-          <div className="bg-cream rounded-2xl p-8 md:p-12 shadow-sm">
-            <p className="text-lg leading-relaxed text-warm-gray mb-6">
-              At Khaitan World School, the safety and security of our students is our highest priority. We maintain a secure and nurturing environment through comprehensive safety protocols and continuous vigilance.
-            </p>
-
-            <p className="text-lg leading-relaxed text-warm-gray mb-6">
-              Our state-of-the-art campus is equipped with a 24/7 CCTV surveillance system that covers all areas, ensuring constant monitoring and swift response to any concerns. All entry and exit points are meticulously controlled with secure access systems, and our trained security personnel maintain a vigilant presence throughout the campus.
-            </p>
-
-            <p className="text-lg leading-relaxed text-warm-gray mb-6">
-              Regular evacuation drills, fire safety training, and disaster management protocols are conducted to ensure our students and staff are well-prepared for any emergency situation. We follow strict health and hygiene standards, with regular sanitization of classrooms and common areas.
-            </p>
-
-            <p className="text-lg leading-relaxed text-warm-gray">
-              Our counseling and welfare team is always available to support the emotional and psychological well-being of our students, creating a safe space where they can express their concerns and seek guidance whenever needed.
-            </p>
-          </div>
+          {/* Single paragraph, plain on white */}
+          <p className="text-lg leading-relaxed text-warm-gray max-w-3xl mx-auto">
+            At Khaitan World School, the safety and security of our students is our highest priority.
+            Our state-of-the-art campus features 24/7 CCTV surveillance, secure access-controlled
+            entry points, trained security personnel, and comprehensive emergency protocols including
+            regular evacuation drills and fire safety training. We maintain strict health and hygiene
+            standards with regular sanitization, and our dedicated counseling team ensures the
+            emotional well-being of every student in a safe, nurturing environment.
+          </p>
         </motion.div>
+
+        {/* Spacer for potential video area below */}
+        <div className="h-16" />
       </div>
     </section>
   );

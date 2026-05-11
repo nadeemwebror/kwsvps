@@ -1,93 +1,381 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FileText, Users, ClipboardCheck, GraduationCap, Phone, Mail, ArrowRight, CheckCircle } from "lucide-react";
-import PageHero from "@/components/ui/PageHero";
-import SectionHeading from "@/components/ui/SectionHeading";
-import Button from "@/components/ui/Button";
-
-const steps = [
-  { icon: FileText, title: "Fill Enquiry Form", desc: "Submit an online enquiry form or visit our admissions office to get started." },
-  { icon: Users, title: "Campus Visit", desc: "Schedule a campus tour to experience our world-class facilities firsthand." },
-  { icon: ClipboardCheck, title: "Registration", desc: "Complete the registration form and submit required documents." },
-  { icon: GraduationCap, title: "Admission Confirmed", desc: "Receive your admission confirmation and join the KWS family!" },
-];
-
-const feeHighlights = [
-  "Transparent fee structure with no hidden charges",
-  "Convenient installment payment options available",
-  "Sibling discount programs for families",
-  "Scholarship opportunities for meritorious students",
-  "All-inclusive fees covering books, uniforms, and activities",
-];
+import {
+  FileText,
+  Users,
+  ClipboardCheck,
+  GraduationCap,
+  Phone,
+  Mail,
+  MapPin,
+  ChevronDown,
+  BookOpen,
+  Calendar,
+  ArrowRight,
+} from "lucide-react";
+import { useState } from "react";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
-  transition: { duration: 0.6 },
+  transition: { duration: 0.6, ease: "easeOut" as const },
 };
+
+const staggerChild = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.5, ease: "easeOut" as const },
+};
+
+const sectionNavLinks = [
+  { label: "Quick Links", href: "#quick-links" },
+  { label: "Admissions Guidelines", href: "#guidelines" },
+  { label: "Process", href: "#process" },
+  { label: "Fee Structure", href: "#fees" },
+  { label: "Schedule Visit", href: "#visit" },
+  { label: "FAQs", href: "#faqs" },
+];
+
+const processSteps = [
+  {
+    icon: FileText,
+    step: "01",
+    title: "Submit Enquiry",
+    desc: "Fill the online enquiry form or visit our admissions office. Our team will get in touch within 24 hours.",
+  },
+  {
+    icon: Users,
+    step: "02",
+    title: "Campus Visit & Interaction",
+    desc: "Schedule a campus tour, meet our faculty, and experience the KWS environment first-hand.",
+  },
+  {
+    icon: ClipboardCheck,
+    step: "03",
+    title: "Document Submission",
+    desc: "Complete the registration form and submit all required documents for verification.",
+  },
+  {
+    icon: GraduationCap,
+    step: "04",
+    title: "Admission Confirmed",
+    desc: "Receive your admission confirmation letter and officially join the KWS family!",
+  },
+];
+
+const feeRows = [
+  { grade: "Nursery - KG", fee: "Contact for details" },
+  { grade: "Class I - V", fee: "Contact for details" },
+  { grade: "Class VI - VIII", fee: "Contact for details" },
+  { grade: "Class IX - X", fee: "Contact for details" },
+  { grade: "Class XI - XII", fee: "Contact for details" },
+];
+
+const faqs = [
+  {
+    q: "What is the admission age criteria?",
+    a: "For Nursery, the child should be 3+ years of age as on 31st March of the academic year. For LKG, the child should be 4+ years, and for UKG, 5+ years. Age criteria for higher classes follow CBSE norms.",
+  },
+  {
+    q: "What documents are required for admission?",
+    a: "Birth certificate, Aadhaar card of the child, passport-size photographs, previous school transfer certificate (if applicable), report card of the last class attended, and address proof of parents.",
+  },
+  {
+    q: "Is there a sibling discount available?",
+    a: "Yes, we offer a sibling concession for families enrolling more than one child at KWS. Please contact the admissions office for specific details.",
+  },
+  {
+    q: "Can I visit the campus before applying?",
+    a: "Absolutely! We encourage all prospective families to schedule a campus visit. You can book a tour through the Schedule a Visit section on this page or call our admissions office directly.",
+  },
+  {
+    q: "What is the medium of instruction?",
+    a: "The medium of instruction at KWS is English. We follow the CBSE curriculum and provide a strong foundation in Hindi as well.",
+  },
+];
+
+function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.08, duration: 0.5, ease: "easeOut" as const }}
+      className="border border-gray-200 rounded-2xl overflow-hidden"
+    >
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-cream/50 transition-colors"
+      >
+        <span className="font-semibold text-charcoal pr-4">{q}</span>
+        <ChevronDown
+          size={20}
+          className={`text-maroon shrink-0 transition-transform duration-300 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+      <div
+        className={`overflow-hidden transition-all duration-300 ${
+          open ? "max-h-60 pb-5" : "max-h-0"
+        }`}
+      >
+        <p className="px-6 text-warm-gray leading-relaxed">{a}</p>
+      </div>
+    </motion.div>
+  );
+}
 
 export default function AdmissionsPage() {
   return (
     <>
-      <PageHero
-        title="Admissions"
-        highlight="2025-26"
-        subtitle="Begin your child's journey at one of Ghaziabad's finest CBSE schools. Limited seats available."
-        breadcrumb="Admissions"
-      />
+      {/* ── Hero Image ── */}
+      <div
+        className="relative w-full h-[85vh] bg-cover bg-center"
+        style={{
+          backgroundImage:
+            "url('https://khaitanworld.com/wp-content/uploads/2022/04/ParentWalk-in.jpg')",
+        }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/40" />
+      </div>
 
-      {/* Admissions Open Banner */}
-      <section className="bg-gold/10 border-b border-gold/20">
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-            <p className="font-semibold text-charcoal">
-              Admissions are now open for classes Nursery to XII for the academic year 2025-26
+      {/* ── Title Section ── */}
+      <section className="bg-white py-16">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="font-serif italic text-maroon text-4xl md:text-5xl lg:text-6xl mb-6"
+          >
+            Admissions
+          </motion.h1>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" as const }}
+          >
+            <span className="inline-block bg-maroon/10 text-maroon font-semibold text-sm px-4 py-1.5 rounded-full mb-4">
+              Admissions Open 2026-27
+            </span>
+            <p className="text-warm-gray text-lg leading-relaxed max-w-3xl">
+              Begin your child&apos;s journey at Khaitan World School — one of
+              Ghaziabad&apos;s finest CBSE schools offering a holistic learning
+              experience. We welcome families who value academic excellence,
+              character building, and global exposure. Limited seats available
+              for the upcoming session.
             </p>
-          </div>
-          <Button href="#enquiry" size="sm">
-            Apply Now <ArrowRight size={14} className="ml-1" />
-          </Button>
+          </motion.div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="py-24 bg-white">
+      {/* ── Section Nav Bar (Sticky) ── */}
+      <nav
+        className="sticky top-0 z-40"
+        style={{
+          background: "linear-gradient(90deg, #8B1A1A 0%, #1B2A4A 100%)",
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-6 flex items-center gap-1 overflow-x-auto scrollbar-hide">
+          {sectionNavLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="whitespace-nowrap text-white/80 hover:text-white text-sm font-medium px-4 py-4 transition-colors hover:bg-white/10 rounded"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      {/* ── Quick Links (3 Cards) ── */}
+      <section id="quick-links" className="py-20 bg-gray-100">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeading
-            subtitle="Simple & Transparent"
-            title="Admission"
-            highlight="Process"
-            description="Our streamlined admission process ensures a smooth experience for parents and students alike."
-          />
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Card 1 — I'm curious */}
+            <motion.div
+              {...staggerChild}
+              transition={{ duration: 0.5, delay: 0, ease: "easeOut" as const }}
+              className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow"
+            >
+              <h3 className="font-serif italic text-maroon text-2xl mb-6">
+                I&apos;m curious
+              </h3>
+              <div className="flex flex-col gap-3">
+                <a
+                  href="#guidelines"
+                  className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                >
+                  Admissions Guidelines
+                </a>
+                <a
+                  href="#fees"
+                  className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                >
+                  Fee Structure
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Card 2 — I want to connect */}
+            <motion.div
+              {...staggerChild}
+              transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" as const }}
+              className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow"
+            >
+              <h3 className="font-serif italic text-maroon text-2xl mb-6">
+                I want to connect
+              </h3>
+              <div className="flex flex-col gap-3">
+                <a
+                  href="#enquiry"
+                  className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                >
+                  Contact Admissions
+                </a>
+                <a
+                  href="/about#leadership"
+                  className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                >
+                  Meet the Team
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Card 3 — I'm ready to apply */}
+            <motion.div
+              {...staggerChild}
+              transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" as const }}
+              className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-shadow"
+            >
+              <h3 className="font-serif italic text-maroon text-2xl mb-6">
+                I&apos;m ready to apply
+              </h3>
+              <div className="flex flex-col gap-3">
+                <a
+                  href="#process"
+                  className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                >
+                  Application Process
+                </a>
+                <a
+                  href="#enquiry"
+                  className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                >
+                  Apply Now
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Admissions Guidelines ── */}
+      <section id="guidelines" className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <motion.h2
+            {...fadeUp}
+            className="font-serif italic text-maroon text-3xl md:text-4xl mb-8"
+          >
+            Admissions Guidelines
+          </motion.h2>
+          <motion.div
+            {...fadeUp}
+            className="text-warm-gray leading-relaxed text-left space-y-4"
+          >
+            <p>
+              Khaitan World School follows a transparent and merit-based
+              admission process. We seek students who are eager to learn and
+              families who share our vision of holistic education. Admissions
+              are open for classes Nursery through XII, subject to seat
+              availability.
+            </p>
+            <div className="bg-cream rounded-2xl p-6 mt-6">
+              <h3 className="font-semibold text-charcoal text-lg mb-4">
+                Eligibility &amp; Documents Required
+              </h3>
+              <ul className="space-y-2 text-warm-gray">
+                <li className="flex items-start gap-2">
+                  <BookOpen size={16} className="text-maroon mt-1 shrink-0" />
+                  Age-appropriate class placement as per CBSE guidelines
+                </li>
+                <li className="flex items-start gap-2">
+                  <BookOpen size={16} className="text-maroon mt-1 shrink-0" />
+                  Birth certificate (original &amp; photocopy)
+                </li>
+                <li className="flex items-start gap-2">
+                  <BookOpen size={16} className="text-maroon mt-1 shrink-0" />
+                  Aadhaar card of the child and parents
+                </li>
+                <li className="flex items-start gap-2">
+                  <BookOpen size={16} className="text-maroon mt-1 shrink-0" />
+                  Passport-size photographs (4 nos.)
+                </li>
+                <li className="flex items-start gap-2">
+                  <BookOpen size={16} className="text-maroon mt-1 shrink-0" />
+                  Transfer Certificate &amp; Report Card from previous school
+                </li>
+                <li className="flex items-start gap-2">
+                  <BookOpen size={16} className="text-maroon mt-1 shrink-0" />
+                  Address proof (Aadhaar / Utility bill)
+                </li>
+              </ul>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Admission Process ── */}
+      <section id="process" className="py-20 bg-cream">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.h2
+            {...fadeUp}
+            className="font-serif italic text-maroon text-3xl md:text-4xl text-center mb-14"
+          >
+            Admission Process
+          </motion.h2>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {steps.map((step, i) => (
+            {processSteps.map((step, i) => (
               <motion.div
                 key={step.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.5 }}
-                className="relative text-center group"
+                transition={{
+                  delay: i * 0.15,
+                  duration: 0.5,
+                  ease: "easeOut" as const,
+                }}
+                className="relative bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-lg transition-shadow group"
               >
-                {/* Step number */}
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-8 bg-maroon text-white rounded-full flex items-center justify-center text-sm font-bold z-10">
-                  {i + 1}
+                {/* Step number badge */}
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 w-10 h-10 bg-maroon text-white rounded-full flex items-center justify-center text-sm font-bold shadow-md">
+                  {step.step}
                 </div>
 
-                <div className="pt-8 pb-8 px-6 bg-cream rounded-2xl hover:bg-maroon/5 transition-colors h-full">
-                  <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-5 shadow-sm group-hover:shadow-md transition-shadow">
+                <div className="pt-4">
+                  <div className="w-16 h-16 bg-cream rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-maroon/10 transition-colors">
                     <step.icon size={28} className="text-maroon" />
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-charcoal mb-2">{step.title}</h3>
-                  <p className="text-warm-gray text-sm leading-relaxed">{step.desc}</p>
+                  <h3 className="font-serif text-lg font-bold text-charcoal mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-warm-gray text-sm leading-relaxed">
+                    {step.desc}
+                  </p>
                 </div>
 
-                {/* Connector line */}
-                {i < steps.length - 1 && (
+                {/* Connector */}
+                {i < processSteps.length - 1 && (
                   <div className="hidden lg:block absolute top-1/2 -right-4 w-8 border-t-2 border-dashed border-maroon/30" />
                 )}
               </motion.div>
@@ -96,88 +384,131 @@ export default function AdmissionsPage() {
         </div>
       </section>
 
-      {/* Fee Structure */}
-      <section id="fees" className="py-24 bg-cream">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div {...fadeUp}>
-              <SectionHeading
-                subtitle="Investment in Future"
-                title="Fee"
-                highlight="Structure"
-                description="We believe quality education should be accessible. Our fee structure is designed to be transparent and fair."
-                align="left"
-              />
-              <div className="space-y-3 mt-8">
-                {feeHighlights.map((item, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1 }}
-                    className="flex items-start gap-3"
-                  >
-                    <CheckCircle size={18} className="text-maroon mt-0.5 shrink-0" />
-                    <p className="text-charcoal text-sm">{item}</p>
-                  </motion.div>
-                ))}
-              </div>
-              <div className="mt-8">
-                <Button href="/contact" variant="outline">
-                  Download Fee Brochure
-                </Button>
-              </div>
-            </motion.div>
+      {/* ── Fee Structure ── */}
+      <section id="fees" className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-6">
+          <motion.h2
+            {...fadeUp}
+            className="font-serif italic text-maroon text-3xl md:text-4xl text-center mb-4"
+          >
+            Fee Structure
+          </motion.h2>
+          <motion.p
+            {...fadeUp}
+            className="text-warm-gray text-center mb-12 max-w-2xl mx-auto"
+          >
+            We believe quality education should be accessible. Our fee
+            structure is designed to be transparent and fair.
+          </motion.p>
 
-            {/* Fee Table */}
-            <motion.div {...fadeUp} className="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100">
-              <div className="bg-maroon text-white p-6">
-                <h3 className="font-serif text-xl font-bold">Fee Overview 2025-26</h3>
-                <p className="text-white/70 text-sm mt-1">Annual fee structure (approx.)</p>
-              </div>
-              <div className="divide-y divide-gray-100">
-                {[
-                  { grade: "Nursery - KG", fee: "Contact for details" },
-                  { grade: "Class I - V", fee: "Contact for details" },
-                  { grade: "Class VI - VIII", fee: "Contact for details" },
-                  { grade: "Class IX - X", fee: "Contact for details" },
-                  { grade: "Class XI - XII", fee: "Contact for details" },
-                ].map((row) => (
-                  <div key={row.grade} className="flex justify-between items-center px-6 py-4 hover:bg-cream/50 transition-colors">
-                    <span className="font-medium text-charcoal">{row.grade}</span>
-                    <span className="text-maroon font-semibold text-sm">{row.fee}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="p-6 bg-cream/30">
-                <p className="text-warm-gray text-xs text-center">
-                  * Fees are subject to revision. Contact admissions office for exact figures.
-                </p>
-              </div>
-            </motion.div>
-          </div>
+          <motion.div
+            {...fadeUp}
+            className="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100"
+          >
+            <div className="bg-maroon text-white p-6">
+              <h3 className="font-serif text-xl font-bold">
+                Fee Overview 2026-27
+              </h3>
+              <p className="text-white/70 text-sm mt-1">
+                Annual fee structure (approx.)
+              </p>
+            </div>
+            <div className="divide-y divide-gray-100">
+              {feeRows.map((row) => (
+                <div
+                  key={row.grade}
+                  className="flex justify-between items-center px-6 py-4 hover:bg-cream/50 transition-colors"
+                >
+                  <span className="font-medium text-charcoal">
+                    {row.grade}
+                  </span>
+                  <span className="text-maroon font-semibold text-sm">
+                    {row.fee}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="p-6 bg-cream/30 text-center">
+              <p className="text-warm-gray text-xs">
+                * Fees are subject to revision. Contact admissions office for
+                exact figures.
+              </p>
+              <a
+                href="#enquiry"
+                className="inline-block mt-3 bg-maroon text-white rounded-full px-6 py-2.5 text-sm font-medium hover:bg-maroon/90 transition-colors"
+              >
+                Request Fee Details
+              </a>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Enquiry Form */}
-      <section id="enquiry" className="py-24 bg-white">
+      {/* ── Schedule a Visit ── */}
+      <section id="visit" className="py-20 bg-maroon">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+          >
+            <Calendar size={48} className="text-gold mx-auto mb-6" />
+            <h2 className="font-serif italic text-white text-3xl md:text-4xl mb-4">
+              Schedule a Visit
+            </h2>
+            <p className="text-white/80 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+              Experience the KWS campus, meet our educators, and see our
+              world-class facilities first-hand. We welcome walk-ins and
+              scheduled visits on all working days.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a
+                href="#enquiry"
+                className="inline-flex items-center justify-center gap-2 bg-white text-maroon rounded-full px-8 py-3.5 font-semibold hover:bg-cream transition-colors"
+              >
+                <MapPin size={18} />
+                Book a Campus Tour
+              </a>
+              <a
+                href="tel:+919289121401"
+                className="inline-flex items-center justify-center gap-2 border-2 border-white text-white rounded-full px-8 py-3.5 font-semibold hover:bg-white/10 transition-colors"
+              >
+                <Phone size={18} />
+                Call: +91-9289121401
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Enquiry Form ── */}
+      <section id="enquiry" className="py-20 bg-cream">
         <div className="max-w-4xl mx-auto px-6">
-          <SectionHeading
-            subtitle="Get in Touch"
-            title="Admission"
-            highlight="Enquiry"
-            description="Fill out the form below and our admissions team will get back to you within 24 hours."
-          />
+          <motion.h2
+            {...fadeUp}
+            className="font-serif italic text-maroon text-3xl md:text-4xl text-center mb-4"
+          >
+            Admission Enquiry
+          </motion.h2>
+          <motion.p
+            {...fadeUp}
+            className="text-warm-gray text-center mb-12 max-w-2xl mx-auto"
+          >
+            Fill out the form below and our admissions team will get back to
+            you within 24 hours.
+          </motion.p>
 
           <motion.form
             {...fadeUp}
-            className="bg-cream rounded-3xl p-8 md:p-12 shadow-sm"
+            className="bg-white rounded-3xl p-8 md:p-12 shadow-sm"
             onSubmit={(e) => e.preventDefault()}
           >
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-2">Parent&apos;s Name *</label>
+                <label className="block text-sm font-medium text-charcoal mb-2">
+                  Parent&apos;s Name *
+                </label>
                 <input
                   type="text"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white"
@@ -185,7 +516,9 @@ export default function AdmissionsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-2">Email Address *</label>
+                <label className="block text-sm font-medium text-charcoal mb-2">
+                  Email Address *
+                </label>
                 <input
                   type="email"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white"
@@ -193,7 +526,9 @@ export default function AdmissionsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-2">Phone Number *</label>
+                <label className="block text-sm font-medium text-charcoal mb-2">
+                  Phone Number *
+                </label>
                 <input
                   type="tel"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white"
@@ -201,7 +536,9 @@ export default function AdmissionsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-2">Child&apos;s Name *</label>
+                <label className="block text-sm font-medium text-charcoal mb-2">
+                  Child&apos;s Name *
+                </label>
                 <input
                   type="text"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white"
@@ -209,7 +546,9 @@ export default function AdmissionsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-2">Class Applying For *</label>
+                <label className="block text-sm font-medium text-charcoal mb-2">
+                  Class Applying For *
+                </label>
                 <select className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white">
                   <option>Select Class</option>
                   <option>Nursery</option>
@@ -222,7 +561,9 @@ export default function AdmissionsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-charcoal mb-2">Date of Birth</label>
+                <label className="block text-sm font-medium text-charcoal mb-2">
+                  Date of Birth
+                </label>
                 <input
                   type="date"
                   className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white"
@@ -230,7 +571,9 @@ export default function AdmissionsPage() {
               </div>
             </div>
             <div className="mt-6">
-              <label className="block text-sm font-medium text-charcoal mb-2">Message (Optional)</label>
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Message (Optional)
+              </label>
               <textarea
                 rows={4}
                 className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white resize-none"
@@ -238,15 +581,16 @@ export default function AdmissionsPage() {
               />
             </div>
             <div className="mt-8 text-center">
-              <Button size="lg">
-                Submit Enquiry <ArrowRight size={18} className="ml-1" />
-              </Button>
+              <button className="inline-flex items-center gap-2 bg-maroon text-white rounded-full px-10 py-4 font-semibold text-lg hover:bg-maroon/90 transition-colors shadow-md hover:shadow-lg">
+                Submit Enquiry
+                <ArrowRight size={18} />
+              </button>
             </div>
           </motion.form>
 
           {/* Contact shortcuts */}
           <div className="grid md:grid-cols-2 gap-6 mt-12">
-            <div className="flex items-center gap-4 bg-cream rounded-2xl p-6">
+            <div className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm">
               <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
                 <Phone size={20} className="text-maroon" />
               </div>
@@ -255,15 +599,35 @@ export default function AdmissionsPage() {
                 <p className="font-semibold text-charcoal">+91-9289121401</p>
               </div>
             </div>
-            <div className="flex items-center gap-4 bg-cream rounded-2xl p-6">
+            <div className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm">
               <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
                 <Mail size={20} className="text-maroon" />
               </div>
               <div>
                 <p className="text-sm text-warm-gray">Email Us</p>
-                <p className="font-semibold text-charcoal">admission@khaitanworld.com</p>
+                <p className="font-semibold text-charcoal">
+                  admission@khaitanworld.com
+                </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FAQs ── */}
+      <section id="faqs" className="py-20 bg-white">
+        <div className="max-w-4xl mx-auto px-6">
+          <motion.h2
+            {...fadeUp}
+            className="font-serif italic text-maroon text-3xl md:text-4xl text-center mb-12"
+          >
+            Frequently Asked Questions
+          </motion.h2>
+
+          <div className="space-y-4">
+            {faqs.map((faq, i) => (
+              <FAQItem key={i} q={faq.q} a={faq.a} index={i} />
+            ))}
           </div>
         </div>
       </section>

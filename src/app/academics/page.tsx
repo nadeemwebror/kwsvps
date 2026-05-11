@@ -1,51 +1,82 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  BookOpen, FlaskConical, Laptop, Music, Trophy, Brain,
-  Microscope, Globe, Calculator, Palette, Dumbbell, Code
-} from "lucide-react";
-import PageHero from "@/components/ui/PageHero";
-import SectionHeading from "@/components/ui/SectionHeading";
+import Image from "next/image";
+import { GALLERY_ITEMS } from "@/lib/constants";
 
-const curriculum = [
-  { icon: BookOpen, title: "Primary (I-V)", desc: "Foundation years focused on literacy, numeracy, and curiosity-driven learning through play and exploration." },
-  { icon: Brain, title: "Middle (VI-VIII)", desc: "Building critical thinking, subject depth, and interdisciplinary connections through project-based learning." },
-  { icon: FlaskConical, title: "Secondary (IX-X)", desc: "CBSE board preparation with strong conceptual understanding, practicals, and exam readiness." },
-  { icon: Laptop, title: "Senior Secondary (XI-XII)", desc: "Specialized streams — Science, Commerce, Humanities — with career counseling and competitive exam prep." },
+const IMG = "https://khaitanworld.com/wp-content/uploads";
+
+const sectionNavItems = [
+  { label: "Wings of Learning", href: "#wings-of-learning" },
+  { label: "Visual Arts", href: "#visual-arts" },
+  { label: "Performing Arts", href: "#performing-arts" },
+  { label: "Sports", href: "#sports" },
+  { label: "Digital Literacy", href: "#digital-literacy" },
+  { label: "Special Education", href: "#special-education" },
+  { label: "Smart Classrooms", href: "#smart-classrooms" },
 ];
 
-const facilities = [
-  { icon: Microscope, label: "Science Labs" },
-  { icon: Laptop, label: "Computer Labs" },
-  { icon: Globe, label: "Smart Classrooms" },
-  { icon: BookOpen, label: "Library" },
-  { icon: Music, label: "Music Room" },
-  { icon: Palette, label: "Art Studio" },
-  { icon: Dumbbell, label: "Sports Complex" },
-  { icon: Code, label: "Robotics Lab" },
-  { icon: Calculator, label: "Math Lab" },
-  { icon: Trophy, label: "Auditorium" },
-  { icon: FlaskConical, label: "Chemistry Lab" },
-  { icon: Brain, label: "Counseling Center" },
+const wingsCards = [
+  { label: "Foundation School", image: GALLERY_ITEMS[0].image },
+  { label: "Preparatory School", image: GALLERY_ITEMS[4].image },
+  { label: "Middle School", image: GALLERY_ITEMS[2].image },
+  { label: "Senior School", image: GALLERY_ITEMS[5].image },
 ];
 
-const methodologies = [
+const programSections = [
   {
-    title: "Experiential Learning",
-    desc: "Students learn through hands-on projects, field trips, and real-world problem solving that make concepts come alive.",
+    id: "visual-arts",
+    title: "Visual Arts",
+    tagline: "Where Imagination Takes Shape",
+    description:
+      "Our Visual Arts program nurtures creativity through painting, sculpture, ceramics, and digital art. Students explore diverse mediums and techniques, developing their artistic voice while building critical thinking and problem-solving skills that transcend the canvas.",
+    image: `${IMG}/2022/08/creativeup1.jpg`,
+    reversed: false,
   },
   {
-    title: "Technology-Enhanced",
-    desc: "Smart classrooms, digital resources, and coding curriculum prepare students for the digital age from day one.",
+    id: "performing-arts",
+    title: "Performing Arts",
+    tagline: "The Stage is Set for Brilliance",
+    description:
+      "From classical dance to contemporary theatre, our Performing Arts program gives students the confidence to express themselves. With dedicated studios, expert instructors, and regular performances, every child discovers the joy of creative expression.",
+    image: `${IMG}/2022/10/inaugurationceremony6.jpg`,
+    reversed: true,
   },
   {
-    title: "Personalized Approach",
-    desc: "Small class sizes and differentiated instruction ensure every child receives attention aligned with their learning style.",
+    id: "sports",
+    title: "Sports & Physical Education",
+    tagline: "Building Champions On and Off the Field",
+    description:
+      "Our comprehensive sports program includes cricket, football, basketball, swimming, athletics, and yoga. Professional coaches, modern facilities, and inter-school competitions ensure every student develops physical fitness, teamwork, and sportsmanship.",
+    image: `${IMG}/2023/09/sports_new.jpg`,
+    reversed: false,
   },
   {
-    title: "Assessment for Growth",
-    desc: "Continuous, formative assessment provides meaningful feedback that drives improvement rather than just grades.",
+    id: "digital-literacy",
+    title: "Digital Literacy & Innovation",
+    tagline: "Preparing Minds for a Digital Future",
+    description:
+      "Students engage with coding, robotics, AI fundamentals, and digital design from an early age. Our innovation labs and maker spaces encourage experimentation, computational thinking, and the development of future-ready technology skills.",
+    image: `${IMG}/2022/08/technolgyup1.jpg`,
+    reversed: true,
+  },
+  {
+    id: "special-education",
+    title: "Special Education Program",
+    tagline: "Every Learner, Every Ability, Every Day",
+    description:
+      "Our inclusive education program provides individualized support for students with diverse learning needs. Trained special educators, resource rooms, and adaptive curricula ensure that every child has the opportunity to learn, grow, and thrive alongside their peers.",
+    image: `${IMG}/2022/08/emotionalup1.jpg`,
+    reversed: false,
+  },
+  {
+    id: "smart-classrooms",
+    title: "Smart Classrooms",
+    tagline: "Where Technology Meets Pedagogy",
+    description:
+      "Equipped with interactive boards, digital projectors, and high-speed connectivity, our smart classrooms transform traditional teaching into immersive learning experiences. Teachers leverage multimedia content, virtual labs, and collaborative tools to make every lesson engaging.",
+    image: `${IMG}/2022/08/acadamicup1.jpg`,
+    reversed: true,
   },
 ];
 
@@ -53,118 +84,179 @@ const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
-  transition: { duration: 0.6 },
+  transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
 export default function AcademicsPage() {
   return (
     <>
-      <PageHero
-        title="Our"
-        highlight="Academics"
-        subtitle="A rigorous, dynamic CBSE curriculum designed to develop curious minds, critical thinkers, and future-ready learners."
-        breadcrumb="Academics"
+      {/* Hero Image — full-width, no text overlay */}
+      <div
+        className="w-full h-[85vh] bg-cover bg-center"
+        style={{
+          backgroundImage: `url('${IMG}/2022/05/student-_led-_conference1-1.jpg')`,
+        }}
       />
 
-      {/* Curriculum */}
-      <section id="curriculum" className="py-24 bg-white">
+      {/* Title Section */}
+      <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeading
-            subtitle="CBSE Curriculum"
-            title="Academic"
-            highlight="Programs"
-            description="Our curriculum is designed to build strong foundations, encourage exploration, and prepare students for academic and life success."
-          />
+          <motion.h1
+            {...fadeUp}
+            className="font-serif italic text-4xl md:text-5xl text-maroon mb-6"
+          >
+            Academics
+          </motion.h1>
+          <motion.p
+            {...fadeUp}
+            transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" as const }}
+            className="text-warm-gray text-lg md:text-xl leading-relaxed max-w-3xl"
+          >
+            At Khaitan World School, our academic philosophy goes beyond
+            textbooks. We offer a rigorous CBSE curriculum enriched with
+            creative arts, sports, technology, and life skills — nurturing
+            well-rounded individuals ready to lead in an ever-changing world.
+          </motion.p>
+        </div>
+      </section>
+
+      {/* Sticky Section Nav Bar */}
+      <nav
+        className="sticky top-0 z-40 py-3 overflow-x-auto"
+        style={{
+          background: "linear-gradient(90deg, #8B1A1A 0%, #1B2A4A 100%)",
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-6 flex gap-6 whitespace-nowrap">
+          {sectionNavItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-white/80 hover:text-white text-sm font-medium transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      {/* Wings of Learning */}
+      <section id="wings-of-learning" className="py-20 bg-cream">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <motion.h2
+            {...fadeUp}
+            className="font-serif italic text-3xl md:text-4xl text-maroon mb-4"
+          >
+            Wings of Learning
+          </motion.h2>
+          <motion.p
+            {...fadeUp}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
+            className="text-warm-gray text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-12"
+          >
+            Our academic journey is thoughtfully structured across four stages,
+            each designed to nurture age-appropriate skills, curiosity, and
+            confidence in every learner.
+          </motion.p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {curriculum.map((item, i) => (
+            {wingsCards.map((card, i) => (
               <motion.div
-                key={item.title}
+                key={card.label}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="bg-cream rounded-2xl p-8 hover:shadow-lg transition-all duration-500 border border-transparent hover:border-maroon/10 group"
+                transition={{
+                  delay: i * 0.1,
+                  duration: 0.5,
+                  ease: "easeOut" as const,
+                }}
+                className="relative rounded-2xl overflow-hidden group cursor-pointer h-72"
               >
-                <div className="w-14 h-14 bg-maroon/10 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-maroon transition-colors">
-                  <item.icon size={24} className="text-maroon group-hover:text-white transition-colors" />
+                <Image
+                  src={card.image}
+                  alt={card.label}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-5">
+                  <h3 className="font-serif italic text-white text-lg">
+                    {card.label}
+                  </h3>
                 </div>
-                <h3 className="font-serif text-lg font-bold text-charcoal mb-2">{item.title}</h3>
-                <p className="text-warm-gray text-sm leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Teaching Methodology */}
-      <section id="methodology" className="py-24 bg-cream">
-        <div className="max-w-7xl mx-auto px-6">
-          <SectionHeading
-            subtitle="How We Teach"
-            title="Teaching"
-            highlight="Methodology"
-            description="We employ innovative, student-centered teaching practices that go beyond textbooks."
-          />
+      {/* Program Sections — alternating layout */}
+      {programSections.map((section, i) => (
+        <section
+          key={section.id}
+          id={section.id}
+          className={`py-20 ${i % 2 === 0 ? "bg-white" : "bg-cream"}`}
+        >
+          <div className="max-w-7xl mx-auto px-6">
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: "easeOut" as const }}
+              className={`flex flex-col ${
+                section.reversed ? "lg:flex-row-reverse" : "lg:flex-row"
+              } gap-10 lg:gap-16 items-center`}
+            >
+              {/* Image */}
+              <div className="w-full lg:w-1/2 relative rounded-2xl overflow-hidden h-80 lg:h-96">
+                <Image
+                  src={section.image}
+                  alt={section.title}
+                  fill
+                  className="object-cover"
+                />
+              </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {methodologies.map((m, i) => (
-              <motion.div
-                key={m.title}
-                {...fadeUp}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100"
-              >
-                <div className="w-10 h-10 bg-maroon rounded-xl flex items-center justify-center text-white font-bold text-lg mb-4">
-                  {i + 1}
-                </div>
-                <h3 className="font-serif text-xl font-bold text-charcoal mb-3">{m.title}</h3>
-                <p className="text-warm-gray leading-relaxed text-sm">{m.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Facilities */}
-      <section id="facilities" className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <SectionHeading
-            subtitle="World-Class Infrastructure"
-            title="Our"
-            highlight="Facilities"
-            description="State-of-the-art facilities that create the perfect environment for holistic learning."
-          />
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {facilities.map((f, i) => (
-              <motion.div
-                key={f.label}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.05, duration: 0.4 }}
-                className="bg-cream rounded-2xl p-6 text-center hover:bg-maroon group transition-all duration-500 cursor-pointer"
-              >
-                <f.icon size={28} className="mx-auto text-maroon group-hover:text-white transition-colors" />
-                <p className="mt-3 text-sm font-semibold text-charcoal group-hover:text-white transition-colors">
-                  {f.label}
+              {/* Text */}
+              <div className="w-full lg:w-1/2">
+                <h2 className="font-serif italic text-3xl md:text-4xl text-maroon mb-3">
+                  {section.title}
+                </h2>
+                <p className="font-bold text-charcoal text-lg mb-4">
+                  {section.tagline}
                 </p>
-              </motion.div>
-            ))}
+                <p className="text-warm-gray leading-relaxed mb-6">
+                  {section.description}
+                </p>
+                <a
+                  href={`#${section.id}`}
+                  className="inline-block border-2 border-maroon text-maroon rounded-full px-6 py-2 font-medium hover:bg-maroon hover:text-white transition-all duration-300"
+                >
+                  View &rarr;
+                </a>
+              </div>
+            </motion.div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
 
       {/* CTA */}
-      <section className="py-20 bg-gradient-to-r from-maroon to-maroon-dark text-white text-center">
+      <section className="py-20 bg-gradient-to-r from-maroon to-navy text-white text-center">
         <div className="max-w-3xl mx-auto px-6">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold mb-4">
+          <motion.h2
+            {...fadeUp}
+            className="font-serif text-3xl md:text-4xl font-bold mb-4"
+          >
             Ready to Give Your Child the Best Education?
-          </h2>
-          <p className="text-white/80 mb-8 text-lg">
+          </motion.h2>
+          <motion.p
+            {...fadeUp}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
+            className="text-white/80 mb-8 text-lg"
+          >
             Schedule a campus visit and see our facilities firsthand.
-          </p>
+          </motion.p>
           <div className="flex justify-center gap-4 flex-wrap">
             <a
               href="/admissions"

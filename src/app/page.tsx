@@ -17,8 +17,8 @@ export default function Home() {
       <LearningPrograms />
       <StudentsSpotlight />
       <Happenings />
-      <AwardsBar />
       <CampusTour />
+      <AwardsBar />
       <SafetySecurity />
       <Testimonials />
       <FAQs />

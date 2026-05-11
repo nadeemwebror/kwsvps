@@ -9,33 +9,25 @@ export const SCHOOL_AFFILIATION = "CBSE Affiliated";
 const IMG = "https://khaitanworld.com/wp-content/uploads";
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  {
-    label: "About Us",
-    href: "/about",
-    children: [
-      { label: "Who We Are", href: "/about#who-we-are" },
-      { label: "Chairman's Message", href: "/about#chairman" },
-      { label: "Director's Message", href: "/about#director" },
-      { label: "Our Purpose", href: "/about#purpose" },
-    ],
-  },
-  {
-    label: "Academics",
-    href: "/academics",
-    children: [
-      { label: "Curriculum", href: "/academics#curriculum" },
-      { label: "Teaching Methodology", href: "/academics#methodology" },
-      { label: "Facilities", href: "/academics#facilities" },
-    ],
-  },
-  {
-    label: "Admissions",
-    href: "/admissions",
-  },
+  { label: "Admissions", href: "/admissions" },
+  { label: "Mission and Values", href: "/about" },
+  { label: "Learning", href: "/academics" },
+  { label: "Life @KWS", href: "/gallery" },
+];
+
+export const EXTRA_NAV_LINKS = [
   { label: "Gallery", href: "/gallery" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+  { label: "Admissions Guidelines", href: "/admissions#guidelines" },
+  { label: "Fee Structure", href: "/admissions#fees" },
+  { label: "Application Process", href: "/admissions#process" },
+  { label: "Wings of Learning", href: "/academics#wings-of-learning" },
+  { label: "Visual Arts", href: "/academics#visual-arts" },
+  { label: "Sports", href: "/academics#sports" },
+  { label: "Who We Are", href: "/about#who-we-are" },
+  { label: "Chairman's Message", href: "/about#chairman" },
+  { label: "Core Values", href: "/about#core-values" },
 ];
 
 export const STATS = [

@@ -8,7 +8,6 @@ import { TESTIMONIALS } from "@/lib/constants";
 
 const TABS = ["Parents", "Teachers", "Students"] as const;
 
-/* ── testimonial data by tab ─────────────────────────────── */
 const testimonialsByTab: Record<
   (typeof TABS)[number],
   { name: string; role: string; text: string; image: string }[]
@@ -58,61 +57,58 @@ const testimonialsByTab: Record<
 
 export default function Testimonials() {
   const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>("Parents");
-  const [page, setPage] = useState(0);
+  const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   const items = testimonialsByTab[activeTab];
-  const perPage = 3;
-  const totalPages = Math.ceil(items.length / perPage);
-  const visible = items.slice(page * perPage, page * perPage + perPage);
+  const current = items[index];
 
   const switchTab = (tab: (typeof TABS)[number]) => {
     setActiveTab(tab);
-    setPage(0);
+    setIndex(0);
   };
 
   const next = useCallback(
-    () => setPage((p) => (p + 1) % totalPages),
-    [totalPages],
+    () => setIndex((i) => (i + 1) % items.length),
+    [items.length],
   );
-  const prev = () => setPage((p) => (p - 1 + totalPages) % totalPages);
+  const prev = () => setIndex((i) => (i - 1 + items.length) % items.length);
 
   useEffect(() => {
-    if (isPaused || totalPages <= 1) return;
-    const id = setInterval(next, 7000);
+    if (isPaused || items.length <= 1) return;
+    const id = setInterval(next, 6000);
     return () => clearInterval(id);
-  }, [next, isPaused, totalPages]);
+  }, [next, isPaused, items.length]);
+
+  const getInitials = (name: string) =>
+    name
+      .replace(/^(Ms\.|Mr\.|Mrs\.|Dr\.)\s*/i, "")
+      .split(" ")
+      .map((w) => w[0])
+      .join("")
+      .substring(0, 2);
 
   return (
-    <section
-      className="py-24 relative overflow-hidden"
-      style={{
-        background: "linear-gradient(135deg, #8B1A1A 0%, #5a1010 40%, #1B2A4A 100%)",
-      }}
-    >
-      {/* Subtle decorative circles */}
-      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-white/5 -translate-y-1/2 translate-x-1/3" />
-      <div className="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-white/5 translate-y-1/2 -translate-x-1/3" />
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* ── Heading ──────────────────────────────────── */}
+    <section className="py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="text-center mb-12"
         >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-white italic mb-4">
+          <h2 className="font-serif text-4xl md:text-5xl font-bold text-maroon italic mb-4">
             Voices of Trust
           </h2>
-          <p className="text-white/70 text-lg max-w-2xl mx-auto">
+          <p className="text-warm-gray text-lg max-w-2xl mx-auto">
             Real voices. Real stories. Hear from the families who have entrusted
             their children&apos;s education to Khaitan World School.
           </p>
         </motion.div>
 
-        {/* ── Tab pills ───────────────────────────────── */}
+        {/* Tab pills */}
         <div className="flex justify-center gap-3 mb-14">
           {TABS.map((tab) => (
             <button
@@ -120,8 +116,8 @@ export default function Testimonials() {
               onClick={() => switchTab(tab)}
               className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
                 activeTab === tab
-                  ? "bg-white text-maroon shadow-lg"
-                  : "border-2 border-white/40 text-white hover:border-white/70"
+                  ? "bg-maroon text-white shadow-md"
+                  : "border-2 border-maroon text-maroon hover:bg-maroon/5"
               }`}
             >
               {tab}
@@ -129,95 +125,90 @@ export default function Testimonials() {
           ))}
         </div>
 
-        {/* ── Testimonial cards grid ─────────────────── */}
+        {/* Single testimonial: photo left, text right */}
         <div
           className="relative"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* Left arrow */}
-          {totalPages > 1 && (
+          <div className="flex items-center gap-4">
+            {/* Left arrow */}
             <button
               onClick={prev}
               aria-label="Previous"
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 z-20 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-colors text-white"
+              className="p-3 rounded-full bg-maroon/10 text-maroon hover:bg-maroon hover:text-white transition-colors duration-300 flex-shrink-0"
             >
               <ChevronLeft size={20} />
             </button>
-          )}
 
-          {/* Right arrow */}
-          {totalPages > 1 && (
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${activeTab}-${index}`}
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -30 }}
+                transition={{ duration: 0.4, ease: "easeOut" as const }}
+                className="flex-1 flex flex-col md:flex-row items-center gap-10 px-4 md:px-8"
+              >
+                {/* Circular photo */}
+                <div className="flex-shrink-0">
+                  {current.image ? (
+                    <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden relative ring-4 ring-maroon/20">
+                      <Image
+                        src={current.image}
+                        alt={current.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-maroon/20 to-maroon/10 flex items-center justify-center ring-4 ring-maroon/20">
+                      <span className="font-serif text-4xl font-bold text-maroon">
+                        {getInitials(current.name)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Text + name/role */}
+                <div className="flex-1 text-center md:text-left">
+                  <span className="font-serif text-5xl text-maroon/30 leading-none select-none">
+                    &ldquo;
+                  </span>
+                  <p className="text-charcoal text-lg leading-relaxed -mt-4 mb-6">
+                    {current.text}
+                  </p>
+                  <h4 className="font-serif text-lg font-bold text-charcoal">
+                    {current.name}
+                  </h4>
+                  <p className="text-warm-gray text-sm">{current.role}</p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Right arrow */}
             <button
               onClick={next}
               aria-label="Next"
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 z-20 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-colors text-white"
+              className="p-3 rounded-full bg-maroon/10 text-maroon hover:bg-maroon hover:text-white transition-colors duration-300 flex-shrink-0"
             >
               <ChevronRight size={20} />
             </button>
-          )}
+          </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${activeTab}-${page}`}
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -40 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              className="grid md:grid-cols-3 gap-8 md:gap-10 px-6 md:px-8"
-            >
-              {visible.map((t, i) => (
-                <motion.div
-                  key={t.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.1, duration: 0.4 }}
-                  className="flex flex-col"
-                >
-                  {/* Quote mark */}
-                  <span className="font-serif text-5xl text-gold/60 leading-none mb-4 select-none">
-                    &ldquo;
-                  </span>
-
-                  {/* Testimonial text */}
-                  <p className="text-white/85 leading-relaxed text-[15px] flex-1 mb-8">
-                    {t.text}
-                  </p>
-
-                  {/* Author */}
-                  <div className="flex items-center gap-4 mt-auto">
-                    {t.image ? (
-                      <div className="w-14 h-14 rounded-full overflow-hidden relative ring-2 ring-white/20 ring-offset-2 ring-offset-transparent shrink-0">
-                        <Image
-                          src={t.image}
-                          alt={t.name}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    ) : (
-                      <div className="w-14 h-14 rounded-full bg-white/15 flex items-center justify-center ring-2 ring-white/20 ring-offset-2 ring-offset-transparent shrink-0">
-                        <span className="text-white font-serif text-lg font-bold">
-                          {t.name
-                            .replace(/^(Ms\.|Mr\.|Mrs\.|Dr\.)\s*/i, "")
-                            .split(" ")
-                            .map((w) => w[0])
-                            .join("")
-                            .substring(0, 2)}
-                        </span>
-                      </div>
-                    )}
-                    <div>
-                      <p className="font-semibold text-white text-sm">
-                        {t.name}
-                      </p>
-                      <p className="text-white/50 text-xs">{t.role}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </AnimatePresence>
+          {/* Dot indicators */}
+          <div className="flex justify-center gap-2 mt-8">
+            {items.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setIndex(i)}
+                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                  i === index ? "bg-maroon w-6" : "bg-maroon/20"
+                }`}
+                aria-label={`Go to testimonial ${i + 1}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>
