@@ -76,140 +76,150 @@ const Chevron = () => (
 
 export default function Footer() {
   return (
-    <footer
-      className="text-white"
-      style={{
-        background: "linear-gradient(135deg, #1B4D3E 0%, #2D6A4F 50%, #1B4D3E 100%)",
-      }}
-    >
-      {/* Main footer — 5 columns matching KPS layout */}
-      <div className="max-w-7xl mx-auto px-6 py-14">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10">
-          {/* Logo column */}
-          <div className="col-span-2 md:col-span-3 lg:col-span-1">
-            <Image
-              src="/newlogo.gif"
-              alt={`${SCHOOL_NAME} logo`}
-              width={160}
-              height={64}
-              unoptimized
-              className="h-16 w-auto object-contain mb-4 brightness-0 invert"
-            />
-          </div>
+    <footer className="relative text-white">
+      {/* Background campus image */}
+      <div className="absolute inset-0">
+        <Image
+          src="https://khaitanworld.com/wp-content/uploads/2022/05/student-_led-_conference1-1.jpg"
+          alt="Khaitan World School campus"
+          fill
+          className="object-cover"
+        />
+        {/* Dark navy overlay */}
+        <div className="absolute inset-0 bg-navy/85" />
+      </div>
 
-          {/* Learning */}
-          <div>
-            <h4 className="font-serif italic text-lg font-bold mb-5">
-              Learning
-            </h4>
-            <ul className="space-y-2.5">
-              {learningLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-white/75 hover:text-white transition-colors text-sm flex items-start gap-2"
-                  >
-                    <Chevron />
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+      {/* Content — sits above the background */}
+      <div className="relative z-10">
+        {/* Centered logo */}
+        <div className="flex justify-center pt-14 pb-10">
+          <Image
+            src="/newlogo.gif"
+            alt={`${SCHOOL_NAME} logo`}
+            width={180}
+            height={72}
+            unoptimized
+            className="h-20 w-auto object-contain brightness-0 invert"
+          />
+        </div>
 
-          {/* Admissions */}
-          <div>
-            <h4 className="font-serif italic text-lg font-bold mb-5">
-              Admissions
-            </h4>
-            <ul className="space-y-2.5">
-              {admissionsLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-white/75 hover:text-white transition-colors text-sm flex items-start gap-2"
-                  >
-                    <Chevron />
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Life @KWS */}
-          <div>
-            <h4 className="font-serif italic text-lg font-bold mb-5">
-              Life @KWS
-            </h4>
-            <ul className="space-y-2.5">
-              {lifeAtKwsLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-white/75 hover:text-white transition-colors text-sm flex items-start gap-2"
-                  >
-                    <Chevron />
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Quick Links — includes Parent Zone */}
-          <div>
-            <h4 className="font-serif italic text-lg font-bold mb-5">
-              Quick Links
-            </h4>
-            <ul className="space-y-2.5">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  {link.external ? (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white/75 hover:text-white transition-colors text-sm flex items-start gap-2"
-                    >
-                      <Chevron />
-                      {link.label}
-                    </a>
-                  ) : (
+        {/* 4-column link grid */}
+        <div className="max-w-7xl mx-auto px-6 pb-14">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
+            {/* Learning */}
+            <div>
+              <h4 className="text-sm font-bold tracking-widest uppercase mb-6">
+                Learning
+              </h4>
+              <ul className="space-y-3">
+                {learningLinks.map((link) => (
+                  <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-white/75 hover:text-white transition-colors text-sm flex items-start gap-2"
+                      className="text-white/70 hover:text-white transition-colors text-sm flex items-start gap-2"
                     >
                       <Chevron />
                       {link.label}
                     </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Admissions */}
+            <div>
+              <h4 className="text-sm font-bold tracking-widest uppercase mb-6">
+                Admissions
+              </h4>
+              <ul className="space-y-3">
+                {admissionsLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-white/70 hover:text-white transition-colors text-sm flex items-start gap-2"
+                    >
+                      <Chevron />
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Life @KWS */}
+            <div>
+              <h4 className="text-sm font-bold tracking-widest uppercase mb-6">
+                Life @KWS
+              </h4>
+              <ul className="space-y-3">
+                {lifeAtKwsLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-white/70 hover:text-white transition-colors text-sm flex items-start gap-2"
+                    >
+                      <Chevron />
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h4 className="text-sm font-bold tracking-widest uppercase mb-6">
+                Quick Links
+              </h4>
+              <ul className="space-y-3">
+                {quickLinks.map((link) => (
+                  <li key={link.label}>
+                    {link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-white/70 hover:text-white transition-colors text-sm flex items-start gap-2"
+                      >
+                        <Chevron />
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className="text-white/70 hover:text-white transition-colors text-sm flex items-start gap-2"
+                      >
+                        <Chevron />
+                        {link.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom bar — copyright + socials */}
-      <div className="border-t border-white/15">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white/50 text-sm">
-            Copyright {new Date().getFullYear()} &copy; {SCHOOL_NAME} &ndash; All Rights Reserved
-          </p>
-          <div className="flex gap-3">
-            {socialIcons.map(({ Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/30 transition-colors"
-                aria-label={label}
-              >
-                <Icon />
-              </a>
-            ))}
+        {/* Bottom bar — copyright + socials */}
+        <div className="border-t border-white/15">
+          <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-white/50 text-sm">
+              Copyright {new Date().getFullYear()} &copy; {SCHOOL_NAME} &ndash; All Rights Reserved
+            </p>
+            <div className="flex gap-3">
+              {socialIcons.map(({ Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center hover:bg-white/30 transition-colors"
+                  aria-label={label}
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>

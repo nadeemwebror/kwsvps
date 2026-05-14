@@ -7,6 +7,7 @@ import AwardsBar from "@/components/sections/AwardsBar";
 import CampusTour from "@/components/sections/CampusTour";
 import SafetySecurity from "@/components/sections/SafetySecurity";
 import Testimonials from "@/components/sections/Testimonials";
+import AdmissionCTA from "@/components/sections/AdmissionCTA";
 import FAQs from "@/components/sections/FAQs";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <Hero />
       <Stats />
       <LearningPrograms />
+      <AdmissionCTA />
       <StudentsSpotlight />
       <Happenings />
       <CampusTour />

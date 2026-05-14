@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { NAV_LINKS, EXTRA_NAV_LINKS, SCHOOL_NAME, SCHOOL_PHONE, SOCIAL_LINKS } from "@/lib/constants";
 
 export default function Navbar() {
@@ -28,7 +28,7 @@ export default function Navbar() {
       <div
         className="w-full h-1"
         style={{
-          background: "linear-gradient(90deg, #8B1A1A 0%, #1B2A4A 50%, #8B1A1A 100%)",
+          background: "linear-gradient(90deg, #C92429 0%, #1B2A4A 50%, #C92429 100%)",
         }}
       />
 
@@ -125,14 +125,7 @@ export default function Navbar() {
                 </a>
               </div>
 
-              {/* Enquiry badge — desktop only, like KPS has their showcase school badge */}
-              <Link
-                href="/admissions#enquiry"
-                className="hidden lg:flex items-center gap-2 border-2 border-maroon text-maroon rounded-full px-4 py-2 text-xs font-bold hover:bg-maroon hover:text-white transition-colors"
-              >
-                <Phone size={14} />
-                Enquiry Form
-              </Link>
+              {/* Apply Now badge removed — now using global sticky top buttons */}
             </div>
           </div>
         </div>

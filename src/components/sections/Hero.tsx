@@ -32,7 +32,7 @@ export default function Hero() {
       <div
         className="w-full py-3 overflow-hidden"
         style={{
-          background: "linear-gradient(90deg, #8B1A1A 0%, #1B2A4A 100%)",
+          background: "linear-gradient(90deg, #C92429 0%, #1B2A4A 100%)",
         }}
       >
         <div className="flex animate-marquee whitespace-nowrap">
@@ -40,9 +40,7 @@ export default function Hero() {
           {[0, 1].map((i) => (
             <div key={i} className="flex items-center gap-2 mr-16 shrink-0">
               <span className="text-white text-sm md:text-base">
-                📢 Admissions Open 2026-27 | Experience Excellence at Khaitan
-                World School — CBSE Affiliated, Ghaziabad&apos;s #1 Innovators |
-                Limited Seats Only –{" "}
+                📢 Admissions Open 2026-27 | Limited Seats Only –{" "}
               </span>
               <Link
                 href="/admissions"
