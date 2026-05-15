@@ -91,33 +91,24 @@ const fadeUp = {
 export default function AcademicsPage() {
   return (
     <>
-      {/* Hero Image — full-width, no text overlay */}
-      <div
-        className="w-full h-[85vh] bg-cover bg-center"
-        style={{
-          backgroundImage: `url('${IMG}/2022/05/student-_led-_conference1-1.jpg')`,
-        }}
-      />
-
-      {/* Title Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* Hero with Title Overlay */}
+      <section className="relative w-full h-[85vh] flex items-end">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url('${IMG}/2022/05/student-_led-_conference1-1.jpg')`,
+          }}
+        />
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.h1
-            {...fadeUp}
-            className="font-serif italic text-4xl md:text-5xl text-maroon mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            Academics
+            ACADEMICS
           </motion.h1>
-          <motion.p
-            {...fadeUp}
-            transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" as const }}
-            className="text-warm-gray text-lg md:text-xl leading-relaxed max-w-3xl"
-          >
-            At Khaitan World School, our academic philosophy goes beyond
-            textbooks. We offer a rigorous CBSE curriculum enriched with
-            creative arts, sports, technology, and life skills — nurturing
-            well-rounded individuals ready to lead in an ever-changing world.
-          </motion.p>
         </div>
       </section>
 

@@ -99,7 +99,7 @@ export default function Footer() {
             width={180}
             height={72}
             unoptimized
-            className="h-20 w-auto object-contain brightness-0 invert"
+            className="h-20 w-auto object-contain drop-shadow-[0_0_12px_rgba(255,255,255,0.4)]"
           />
         </div>
 

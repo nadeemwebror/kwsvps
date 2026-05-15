@@ -49,33 +49,30 @@ const fadeUp = {
 export default function ContactPage() {
   return (
     <>
-      {/* Hero Image — full-width, no overlay text */}
-      <div
-        className="w-full h-[85vh] bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "url('https://khaitanworld.com/wp-content/uploads/2022/11/infa.jpg')",
-        }}
-      />
-
-      {/* Title Section */}
-      <section className="bg-white py-16">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* Hero with Title Overlay */}
+      <section className="relative w-full h-[85vh] flex items-end">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://khaitanworld.com/wp-content/uploads/2022/11/infa.jpg')",
+          }}
+        />
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="font-serif italic text-maroon text-4xl md:text-5xl mb-4"
+            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            Contact Us
+            CONTACT US
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-            className="text-warm-gray text-lg max-w-2xl"
+            className="text-white/90 text-lg max-w-2xl mt-4"
           >
             We&apos;d love to hear from you. Reach out to us for admissions,
             queries, or to schedule a campus visit.

@@ -1,7 +1,6 @@
 import Hero from "@/components/sections/Hero";
 import Stats from "@/components/sections/Stats";
 import LearningPrograms from "@/components/sections/LearningPrograms";
-import StudentsSpotlight from "@/components/sections/StudentsSpotlight";
 import Happenings from "@/components/sections/Happenings";
 import AwardsBar from "@/components/sections/AwardsBar";
 import CampusTour from "@/components/sections/CampusTour";
@@ -17,7 +16,6 @@ export default function Home() {
       <Stats />
       <LearningPrograms />
       <AdmissionCTA />
-      <StudentsSpotlight />
       <Happenings />
       <CampusTour />
       <AwardsBar />

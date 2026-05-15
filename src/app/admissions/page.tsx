@@ -134,39 +134,34 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
 export default function AdmissionsPage() {
   return (
     <>
-      {/* ── Hero Image ── */}
-      <div
-        className="relative w-full h-[85vh] bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "url('https://khaitanworld.com/wp-content/uploads/2022/04/ParentWalk-in.jpg')",
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/40" />
-      </div>
-
-      {/* ── Title Section ── */}
-      <section className="bg-white py-16">
-        <div className="max-w-7xl mx-auto px-6">
+      {/* ── Hero with Title Overlay ── */}
+      <section className="relative w-full h-[85vh] flex items-end">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://khaitanworld.com/wp-content/uploads/2022/04/ParentWalk-in.jpg')",
+          }}
+        />
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="font-serif italic text-maroon text-4xl md:text-5xl lg:text-6xl mb-6"
+            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            Admissions
+            ADMISSIONS
           </motion.h1>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" as const }}
           >
-            <span className="inline-block bg-maroon/10 text-maroon font-semibold text-sm px-4 py-1.5 rounded-full mb-4">
+            <span className="inline-block bg-white/20 text-white font-semibold text-sm px-4 py-1.5 rounded-full mt-4 mb-4">
               Admissions Open 2026-27
             </span>
-            <p className="text-warm-gray text-lg leading-relaxed max-w-3xl">
+            <p className="text-white/90 text-lg leading-relaxed max-w-3xl">
               Begin your child&apos;s journey at Khaitan World School — one of
               Ghaziabad&apos;s finest CBSE schools offering a holistic learning
               experience. We welcome families who value academic excellence,

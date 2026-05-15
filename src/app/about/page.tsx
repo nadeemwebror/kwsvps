@@ -68,33 +68,25 @@ export default function AboutPage() {
   return (
     <>
       {/* ============================================================ */}
-      {/*  1. HERO IMAGE — full-width, no overlay, no text             */}
+      {/*  1. HERO WITH TITLE OVERLAY                                  */}
       {/* ============================================================ */}
-      <div
-        className="w-full h-[85vh] bg-cover bg-center"
-        style={{ backgroundImage: `url(${CAMPUS_IMAGE})` }}
-        role="img"
-        aria-label="Khaitan World School Campus"
-      />
-
-      {/* ============================================================ */}
-      {/*  2. TITLE SECTION                                            */}
-      {/* ============================================================ */}
-      <section className="bg-white py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="relative w-full h-[85vh] flex items-end">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${CAMPUS_IMAGE})` }}
+          role="img"
+          aria-label="Khaitan World School Campus"
+        />
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.h1
-            {...fadeUp}
-            className="font-serif italic text-[#C92429] text-4xl md:text-5xl font-bold"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            About Us
+            ABOUT US
           </motion.h1>
-          <motion.p
-            {...fadeUp}
-            className="mt-4 max-w-3xl text-[#6B6B6B] text-lg leading-relaxed"
-          >
-            Discover the story, values, and vision that make Khaitan World
-            School a beacon of educational excellence in Ghaziabad and beyond.
-          </motion.p>
         </div>
       </section>
 
