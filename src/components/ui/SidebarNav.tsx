@@ -40,7 +40,7 @@ export default function SidebarNav({ title, links, ctaLabel, ctaHref }: SidebarN
   }, [links]);
 
   return (
-    <div className="bg-maroon rounded-2xl p-8 text-white sticky top-24">
+    <div className="bg-maroon rounded-2xl p-8 text-white sticky top-28">
       <h3 className="font-serif text-2xl md:text-3xl font-bold mb-8">
         {title}
       </h3>

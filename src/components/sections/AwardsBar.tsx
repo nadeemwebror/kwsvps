@@ -70,7 +70,7 @@ export default function AwardsBar() {
 
         {/* View All button */}
         <div className="text-center">
-          <button className="px-8 py-3 border-2 border-maroon text-maroon font-serif font-semibold rounded-lg hover:bg-maroon hover:text-white transition-colors duration-300">
+          <button className="px-8 py-3 border-2 border-maroon text-maroon font-serif font-semibold rounded-lg hover:bg-navy hover:text-white transition-colors duration-300">
             View All
           </button>
         </div>

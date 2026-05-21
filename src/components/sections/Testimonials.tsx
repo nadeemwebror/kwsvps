@@ -99,8 +99,8 @@ export default function Testimonials() {
           transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="text-center mb-12"
         >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-maroon italic mb-4">
-            Voices of Trust
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight mb-4">
+            Voices of <span className="text-maroon">Trust</span>
           </h2>
           <p className="text-warm-gray text-lg max-w-2xl mx-auto">
             Real voices. Real stories. Hear from the families who have entrusted
@@ -117,7 +117,7 @@ export default function Testimonials() {
               className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
                 activeTab === tab
                   ? "bg-maroon text-white shadow-md"
-                  : "border-2 border-maroon text-maroon hover:bg-maroon/5"
+                  : "border-2 border-maroon text-maroon hover:bg-navy/5"
               }`}
             >
               {tab}
@@ -136,7 +136,7 @@ export default function Testimonials() {
             <button
               onClick={prev}
               aria-label="Previous"
-              className="p-3 rounded-full bg-maroon/10 text-maroon hover:bg-maroon hover:text-white transition-colors duration-300 flex-shrink-0"
+              className="p-3 rounded-full bg-maroon/10 text-maroon hover:bg-navy hover:text-white transition-colors duration-300 flex-shrink-0"
             >
               <ChevronLeft size={20} />
             </button>
@@ -175,7 +175,7 @@ export default function Testimonials() {
                   <span className="font-serif text-5xl text-maroon/30 leading-none select-none">
                     &ldquo;
                   </span>
-                  <p className="text-charcoal text-lg leading-relaxed -mt-4 mb-6">
+                  <p className="font-cursive text-charcoal text-xl md:text-2xl leading-relaxed -mt-4 mb-6">
                     {current.text}
                   </p>
                   <h4 className="font-serif text-lg font-bold text-charcoal">
@@ -190,7 +190,7 @@ export default function Testimonials() {
             <button
               onClick={next}
               aria-label="Next"
-              className="p-3 rounded-full bg-maroon/10 text-maroon hover:bg-maroon hover:text-white transition-colors duration-300 flex-shrink-0"
+              className="p-3 rounded-full bg-maroon/10 text-maroon hover:bg-navy hover:text-white transition-colors duration-300 flex-shrink-0"
             >
               <ChevronRight size={20} />
             </button>

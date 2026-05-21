@@ -84,7 +84,7 @@ function HappeningsCard({ emoji, title, items, showViewAll = false }: Happenings
 
       {/* View All button */}
       {showViewAll && (
-        <button className="mt-6 px-6 py-2 border-2 border-maroon text-maroon font-serif font-semibold text-sm rounded-lg hover:bg-maroon hover:text-white transition-colors duration-300">
+        <button className="mt-6 px-6 py-2 border-2 border-maroon text-maroon font-serif font-semibold text-sm rounded-lg hover:bg-navy hover:text-white transition-colors duration-300">
           View All
         </button>
       )}
@@ -104,8 +104,8 @@ export default function Happenings() {
           transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="text-center mb-16"
         >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-maroon italic">
-            Happenings
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
+            Events &amp; <span className="text-maroon">Achievements</span>
           </h2>
           <p className="text-warm-gray text-lg mt-4 max-w-2xl mx-auto">
             A snapshot of the vibrant life at Khaitan World School.
@@ -131,8 +131,8 @@ export default function Happenings() {
             showViewAll
           />
           <HappeningsCard
-            emoji="⚽"
-            title="Sports"
+            emoji="🏅"
+            title="Student Achievements"
             items={sports}
             showViewAll
           />

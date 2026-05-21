@@ -42,19 +42,19 @@ export default function AdmissionCTA() {
         >
           <Link
             href="/contact"
-            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 hover:bg-maroon-dark transition-colors"
+            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 hover:bg-navy transition-colors"
           >
             Inquire
           </Link>
           <Link
             href="/admissions#enquiry"
-            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 border-x border-white/30 hover:bg-maroon-dark transition-colors"
+            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 border-x border-white/30 hover:bg-navy transition-colors"
           >
-            Apply Now
+            Register Now
           </Link>
           <Link
             href="/contact#find-us"
-            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 hover:bg-maroon-dark transition-colors"
+            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 hover:bg-navy transition-colors"
           >
             Tour
           </Link>

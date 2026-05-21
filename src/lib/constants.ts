@@ -35,7 +35,7 @@ export const STATS = [
   { value: 25, suffix: "+", label: "Years of Excellence" },
   { value: 15, suffix: ":1", label: "Student Teacher Ratio" },
   { value: 3000, suffix: "+", label: "Happy Students" },
-  { value: 30, suffix: "+", label: "Sports & Activities" },
+  { value: 14, suffix: "+", label: "Sports & Activities" },
 ];
 
 export const COMMITMENTS = [
@@ -156,7 +156,8 @@ export const HERO_VIDEO_MOBILE = `${IMG}/2025/08/kwsmobilenew.mov`;
 
 export const SOCIAL_LINKS = {
   facebook: "https://facebook.com/khaitanworldschool",
+  twitter: "https://x.com/khaitanworld",
   instagram: "https://instagram.com/khaitanworldschool",
-  youtube: "https://youtube.com/khaitanworldschool",
   linkedin: "https://linkedin.com/company/khaitanworldschool",
+  youtube: "https://youtube.com/khaitanworldschool",
 };

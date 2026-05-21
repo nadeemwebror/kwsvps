@@ -102,7 +102,7 @@ export default function GalleryPage() {
                       duration: 0.4,
                       ease: "easeOut" as const,
                     }}
-                    className="break-inside-avoid rounded-xl overflow-hidden group cursor-pointer relative"
+                    className="break-inside-avoid rounded-xl overflow-hidden group cursor-pointer relative img-hover-pop"
                   >
                     <div
                       className={`w-full relative ${
@@ -121,16 +121,14 @@ export default function GalleryPage() {
                       />
                     </div>
 
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
-                      <div>
-                        <span className="text-gold text-xs font-semibold tracking-widest uppercase">
-                          {item.category}
-                        </span>
-                        <p className="text-white font-serif text-lg mt-1">
-                          {item.title}
-                        </p>
-                      </div>
+                    {/* Title overlay — bottom center with drop shadow */}
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-4 py-4 text-center">
+                      <span className="text-gold text-xs font-semibold tracking-widest uppercase">
+                        {item.category}
+                      </span>
+                      <p className="text-white font-heading text-base font-semibold mt-1 drop-shadow-lg">
+                        {item.title}
+                      </p>
                     </div>
                   </motion.div>
                 ))}
@@ -138,7 +136,7 @@ export default function GalleryPage() {
 
               {/* ── Load More Button ── */}
               <div className="flex justify-center mt-14">
-                <button className="px-8 py-3 border-2 border-maroon text-maroon font-medium rounded-full hover:bg-maroon hover:text-white transition-colors duration-300">
+                <button className="px-8 py-3 border-2 border-maroon text-maroon font-medium rounded-full hover:bg-navy hover:text-white transition-colors duration-300">
                   View All Photos
                 </button>
               </div>

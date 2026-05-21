@@ -48,8 +48,8 @@ export default function LearningPrograms() {
           transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="text-center mb-16"
         >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-maroon italic">
-            Our Learning Programs
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
+            Our Learning <span className="text-maroon">Programs</span>
           </h2>
         </motion.div>
 
@@ -66,19 +66,19 @@ export default function LearningPrograms() {
             return (
               <motion.div key={program} variants={itemVariants}>
                 <Link href="/academics">
-                  <div className="group rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+                  <div className="group relative rounded-xl overflow-hidden img-hover-pop cursor-pointer">
                     {/* Image area */}
                     <div
-                      className="h-48 bg-cover bg-center"
+                      className="h-52 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
                       style={{
                         backgroundImage: img
                           ? `url(${img})`
                           : "linear-gradient(135deg, #6B6B6B 0%, #2D2D2D 100%)",
                       }}
                     />
-                    {/* Dark label bar */}
-                    <div className="bg-charcoal px-5 py-4">
-                      <h3 className="font-serif text-lg font-semibold text-white italic">
+                    {/* Title overlay — bottom center with drop shadow */}
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-5 py-5 text-center">
+                      <h3 className="font-heading text-lg font-semibold text-white drop-shadow-lg">
                         {program}
                       </h3>
                     </div>

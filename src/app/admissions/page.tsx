@@ -181,7 +181,7 @@ export default function AdmissionsPage() {
               <SidebarNav
                 title="Admissions"
                 links={sectionNavLinks}
-                ctaLabel="Apply Now"
+                ctaLabel="Register Now"
                 ctaHref="/admissions#enquiry"
               />
             </div>
@@ -203,13 +203,13 @@ export default function AdmissionsPage() {
                     <div className="flex flex-col gap-3">
                       <a
                         href="#guidelines"
-                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-navy transition-colors text-sm"
                       >
                         Admissions Guidelines
                       </a>
                       <a
                         href="#fees"
-                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-navy transition-colors text-sm"
                       >
                         Fee Structure
                       </a>
@@ -228,13 +228,13 @@ export default function AdmissionsPage() {
                     <div className="flex flex-col gap-3">
                       <a
                         href="#enquiry"
-                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-navy transition-colors text-sm"
                       >
                         Contact Admissions
                       </a>
                       <a
                         href="/about#leadership"
-                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-navy transition-colors text-sm"
                       >
                         Meet the Team
                       </a>
@@ -253,15 +253,15 @@ export default function AdmissionsPage() {
                     <div className="flex flex-col gap-3">
                       <a
                         href="#process"
-                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-navy transition-colors text-sm"
                       >
                         Application Process
                       </a>
                       <a
                         href="#enquiry"
-                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon/90 transition-colors text-sm"
+                        className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-navy transition-colors text-sm"
                       >
-                        Apply Now
+                        Register Now
                       </a>
                     </div>
                   </motion.div>
@@ -352,7 +352,7 @@ export default function AdmissionsPage() {
                       </div>
 
                       <div className="pt-4">
-                        <div className="w-16 h-16 bg-cream rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-maroon/10 transition-colors">
+                        <div className="w-16 h-16 bg-cream rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-navy/10 transition-colors">
                           <step.icon size={28} className="text-maroon" />
                         </div>
                         <h3 className="font-serif text-lg font-bold text-charcoal mb-2">
@@ -417,7 +417,7 @@ export default function AdmissionsPage() {
                     </p>
                     <a
                       href="#enquiry"
-                      className="inline-block mt-3 bg-maroon text-white rounded-full px-6 py-2.5 text-sm font-medium hover:bg-maroon/90 transition-colors"
+                      className="inline-block mt-3 bg-maroon text-white rounded-full px-6 py-2.5 text-sm font-medium hover:bg-navy transition-colors"
                     >
                       Request Fee Details
                     </a>
@@ -561,7 +561,7 @@ export default function AdmissionsPage() {
                     />
                   </div>
                   <div className="mt-8 text-center">
-                    <button className="inline-flex items-center gap-2 bg-maroon text-white rounded-full px-10 py-4 font-semibold text-lg hover:bg-maroon/90 transition-colors shadow-md hover:shadow-lg">
+                    <button className="inline-flex items-center gap-2 bg-maroon text-white rounded-full px-10 py-4 font-semibold text-lg hover:bg-navy transition-colors shadow-md hover:shadow-lg">
                       Submit Enquiry
                       <ArrowRight size={18} />
                     </button>

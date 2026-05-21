@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { motion, useInView } from "framer-motion";
-import { Building2, Users, GraduationCap, Trophy, Puzzle } from "lucide-react";
+import { Building2, Users, GraduationCap, Trophy, Puzzle, ChevronLeft, ChevronRight } from "lucide-react";
 import { STATS } from "@/lib/constants";
 
-// Enhanced STATS with 5th item
+/* ── Stats data with curved label text ── */
 const enhancedStats = [
-  ...STATS,
-  { value: 20, suffix: "+", label: "Clubs" },
+  { ...STATS[0], curvedText: "YEARS OF EXCELLENCE" },
+  { ...STATS[1], curvedText: "STUDENT TEACHER RATIO" },
+  { ...STATS[2], curvedText: "HAPPY STUDENTS" },
+  { ...STATS[3], curvedText: "SPORTS & ACTIVITIES" },
+  { value: 20, suffix: "+", label: "Clubs", curvedText: "CLUBS & SOCIETIES" },
 ];
 
 const iconMap = [Building2, Users, GraduationCap, Trophy, Puzzle];
@@ -24,16 +27,16 @@ const containerVariants = {
   },
 };
 
-const itemVariants = (index: number) => ({
-  hidden: { opacity: 0, y: 40 },
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
-    y: index % 2 === 0 ? -12 : 12,
+    y: 0,
     transition: { duration: 0.6, ease: "easeOut" as const },
   },
-});
+};
 
-/* ── Inline animated counter (inherits parent text colour) ── */
+/* ── Animated counter ── */
 function InlineCounter({
   value,
   suffix = "",
@@ -72,10 +75,117 @@ function InlineCounter({
   );
 }
 
+/* ── Badge circle with curved text on TOP half ── */
+function StatBadge({
+  stat,
+  icon: Icon,
+  index,
+}: {
+  stat: (typeof enhancedStats)[number];
+  icon: typeof Building2;
+  index: number;
+}) {
+  const size = 190;
+  const center = size / 2;
+  const outerR = 88;
+  const textR = 72;
+  const innerR = 60;
+  const pathId = `curve-top-${index}`;
+
+  return (
+    <div className="relative flex items-center justify-center hover:-translate-y-1 transition-transform duration-300 shrink-0">
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="block">
+        {/* Outer circle — red/maroon */}
+        <circle
+          cx={center}
+          cy={center}
+          r={outerR}
+          fill="none"
+          stroke="#C92429"
+          strokeWidth="2.5"
+        />
+
+        {/* Inner circle — gray */}
+        <circle
+          cx={center}
+          cy={center}
+          r={innerR}
+          fill="none"
+          stroke="#D1D5DB"
+          strokeWidth="1.5"
+        />
+
+        {/* Top-arc path for curved text — goes from left to right across the top */}
+        <defs>
+          <path
+            id={pathId}
+            d={`M ${center - textR},${center} A ${textR},${textR} 0 0,1 ${center + textR},${center}`}
+            fill="none"
+          />
+        </defs>
+
+        {/* Curved label on top arc */}
+        <text
+          fill="#C92429"
+          fontSize="10.5"
+          fontWeight="600"
+          letterSpacing="3"
+          fontFamily="var(--font-josefin), sans-serif"
+        >
+          <textPath
+            href={`#${pathId}`}
+            startOffset="50%"
+            textAnchor="middle"
+          >
+            {`•  ${stat.curvedText}  •`}
+          </textPath>
+        </text>
+      </svg>
+
+      {/* Center content — icon + number */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center pt-3">
+        <Icon size={24} strokeWidth={1.3} className="text-maroon mb-1" />
+        <div className="font-heading text-[28px] md:text-[30px] font-bold text-navy tracking-tight leading-none">
+          <InlineCounter value={stat.value} suffix={stat.suffix} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Stats() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const checkScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 10);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
+  }, []);
+
+  useEffect(() => {
+    checkScroll();
+    const el = scrollRef.current;
+    if (!el) return;
+    el.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll);
+    return () => {
+      el.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, [checkScroll]);
+
+  const scroll = (dir: "left" | "right") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir === "left" ? -240 : 240, behavior: "smooth" });
+  };
+
   return (
     <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-[1400px] mx-auto px-12 md:px-20 lg:px-24">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -84,52 +194,55 @@ export default function Stats() {
           transition={{ duration: 0.6 }}
           className="text-center mb-20"
         >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-charcoal mb-4">
-            Strengths at a <span className="text-maroon italic">Glance</span>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
+            Strengths at a <span className="text-maroon">Glance</span>
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-maroon to-gold mx-auto" />
         </motion.div>
 
-        {/* Staggered Stats Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8 items-center lg:px-4"
-        >
-          {enhancedStats.map((stat, index) => {
-            const Icon = iconMap[index] || GraduationCap;
-            const isMaroon = index % 2 === 0;
+        {/* Stats Row with scroll arrows */}
+        <div className="relative">
+          {/* Left arrow */}
+          {canScrollLeft && (
+            <button
+              onClick={() => scroll("left")}
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 border border-maroon/30 bg-white flex items-center justify-center text-maroon hover:bg-maroon hover:text-white transition-colors shadow-sm"
+              aria-label="Scroll left"
+            >
+              <ChevronLeft size={20} />
+            </button>
+          )}
 
-            return (
-              <motion.div
-                key={stat.label}
-                variants={itemVariants(index)}
-                className={`${
-                  isMaroon ? "bg-maroon" : "bg-navy"
-                } text-white rounded-2xl p-6 md:p-8 text-center shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1`}
-              >
-                {/* Icon */}
-                <div className="flex justify-center mb-5">
-                  <div className="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center">
-                    <Icon size={28} strokeWidth={1.5} />
-                  </div>
-                </div>
+          {/* Right arrow */}
+          {canScrollRight && (
+            <button
+              onClick={() => scroll("right")}
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 border border-maroon/30 bg-white flex items-center justify-center text-maroon hover:bg-maroon hover:text-white transition-colors shadow-sm"
+              aria-label="Scroll right"
+            >
+              <ChevronRight size={20} />
+            </button>
+          )}
 
-                {/* Number */}
-                <div className="font-serif text-4xl md:text-5xl font-bold italic mb-3 tracking-tight">
-                  <InlineCounter value={stat.value} suffix={stat.suffix} />
-                </div>
-
-                {/* Label */}
-                <p className="text-sm md:text-base font-medium text-white/85 leading-snug">
-                  {stat.label}
-                </p>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+          {/* Scrollable row */}
+          <motion.div
+            ref={scrollRef}
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            className="flex gap-6 lg:gap-8 xl:gap-12 overflow-x-auto scrollbar-hide px-16 md:px-20 lg:px-10 justify-start lg:justify-center"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            {enhancedStats.map((stat, index) => {
+              const Icon = iconMap[index] || GraduationCap;
+              return (
+                <motion.div key={stat.label} variants={itemVariants}>
+                  <StatBadge stat={stat} icon={Icon} index={index} />
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -68,7 +68,7 @@ export default function BlogPreview() {
         <div className="text-center mt-12">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 border-2 border-maroon text-maroon font-semibold px-8 py-3 rounded-full hover:bg-maroon hover:text-white transition-all"
+            className="inline-flex items-center gap-2 border-2 border-maroon text-maroon font-semibold px-8 py-3 rounded-full hover:bg-navy hover:text-white transition-all"
           >
             View All Articles <ArrowRight size={16} />
           </Link>

@@ -209,7 +209,7 @@ export default function ContactPage() {
                   <div className="text-center pt-2">
                     <button
                       type="submit"
-                      className="bg-maroon text-white font-semibold px-8 py-3 rounded-full hover:bg-maroon-dark transition-colors inline-flex items-center gap-2"
+                      className="bg-maroon text-white font-semibold px-8 py-3 rounded-full hover:bg-navy transition-colors inline-flex items-center gap-2"
                     >
                       Send Message <ArrowRight size={18} />
                     </button>

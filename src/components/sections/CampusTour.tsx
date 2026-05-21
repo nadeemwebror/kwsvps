@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
+import { Calendar } from "lucide-react";
 
 export default function CampusTour() {
   return (
@@ -15,8 +17,8 @@ export default function CampusTour() {
           transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="text-center mb-12"
         >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-maroon italic">
-            Infra &ndash; The Third Teacher
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
+            Infra &ndash; The Third <span className="text-maroon">Teacher</span>
           </h2>
         </motion.div>
 
@@ -26,7 +28,7 @@ export default function CampusTour() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="rounded-2xl overflow-hidden shadow-lg"
+          className="rounded-2xl overflow-hidden shadow-lg mb-16"
         >
           <video
             src={HERO_VIDEO_DESKTOP}
@@ -36,6 +38,31 @@ export default function CampusTour() {
             playsInline
             className="w-full aspect-video object-cover"
           />
+        </motion.div>
+
+        {/* Schedule a Visit — Calendly CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" as const }}
+          className="bg-cream rounded-2xl p-10 md:p-14 text-center"
+        >
+          <Calendar size={40} className="text-maroon mx-auto mb-4" />
+          <h3 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-3">
+            Join Us for a Tour
+          </h3>
+          <p className="text-warm-gray text-lg max-w-2xl mx-auto mb-8">
+            Tours are available daily by appointment during the school year.
+            Come experience our campus and see what makes KWS special.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 bg-maroon text-white text-sm font-bold tracking-widest uppercase px-10 py-4 rounded hover:bg-navy transition-colors"
+          >
+            <Calendar size={18} />
+            Schedule a Visit
+          </Link>
         </motion.div>
       </div>
     </section>

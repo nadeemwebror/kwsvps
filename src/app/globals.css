@@ -17,6 +17,8 @@
   --color-foreground: #1a1a1a;
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-playfair), Georgia, serif;
+  --font-heading: var(--font-josefin), var(--font-geist-sans), sans-serif;
+  --font-cursive: var(--font-caveat), cursive;
   --animate-marquee: marquee 25s linear infinite;
 }
 
@@ -55,6 +57,24 @@ body {
 /* Utility classes */
 .font-serif {
   font-family: var(--font-playfair), Georgia, serif;
+}
+
+.font-heading {
+  font-family: var(--font-josefin), var(--font-geist-sans), sans-serif;
+}
+
+.font-cursive {
+  font-family: var(--font-caveat), cursive;
+}
+
+/* Image hover pop-out effect */
+.img-hover-pop {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.img-hover-pop:hover {
+  transform: scale(1.03) translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
 }
 
 /* Gradient text */

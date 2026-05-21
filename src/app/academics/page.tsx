@@ -18,10 +18,26 @@ const sectionNavItems = [
 ];
 
 const wingsCards = [
-  { label: "Foundation School", image: GALLERY_ITEMS[0].image },
-  { label: "Preparatory School", image: GALLERY_ITEMS[4].image },
-  { label: "Middle School", image: GALLERY_ITEMS[2].image },
-  { label: "Senior School", image: GALLERY_ITEMS[5].image },
+  {
+    label: "Foundation School",
+    image: GALLERY_ITEMS[0].image,
+    description: "Ages 3–5 | Nursery to UKG — A warm, playful environment where young learners build foundational skills through exploration, creativity, and guided discovery.",
+  },
+  {
+    label: "Preparatory School",
+    image: GALLERY_ITEMS[4].image,
+    description: "Classes I–V — Building strong academic roots through an engaging, hands-on curriculum that nurtures curiosity and a love for learning.",
+  },
+  {
+    label: "Middle School",
+    image: GALLERY_ITEMS[2].image,
+    description: "Classes VI–VIII — Encouraging independent thinking, collaborative learning, and the development of critical skills for the future.",
+  },
+  {
+    label: "Senior School",
+    image: GALLERY_ITEMS[5].image,
+    description: "Classes IX–XII — Rigorous academics, career guidance, and holistic development preparing students for board exams and beyond.",
+  },
 ];
 
 const programSections = [
@@ -148,7 +164,7 @@ export default function AcademicsPage() {
                   </motion.p>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-6">
+                <div className="space-y-10">
                   {wingsCards.map((card, i) => (
                     <motion.div
                       key={card.label}
@@ -160,19 +176,33 @@ export default function AcademicsPage() {
                         duration: 0.5,
                         ease: "easeOut" as const,
                       }}
-                      className="relative rounded-2xl overflow-hidden group cursor-pointer h-72"
+                      className={`flex flex-col ${
+                        i % 2 !== 0 ? "md:flex-row-reverse" : "md:flex-row"
+                      } gap-8 items-center`}
                     >
-                      <Image
-                        src={card.image}
-                        alt={card.label}
-                        fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                      <div className="absolute bottom-0 left-0 right-0 p-5">
-                        <h3 className="font-serif italic text-white text-lg">
+                      {/* Image */}
+                      <div className="w-full md:w-1/2 relative rounded-2xl overflow-hidden h-64 img-hover-pop group">
+                        <Image
+                          src={card.image}
+                          alt={card.label}
+                          fill
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 p-5 text-center">
+                          <h3 className="font-heading text-white text-lg font-semibold drop-shadow-lg">
+                            {card.label}
+                          </h3>
+                        </div>
+                      </div>
+                      {/* Text */}
+                      <div className="w-full md:w-1/2">
+                        <h3 className="font-heading text-2xl font-bold text-charcoal mb-3">
                           {card.label}
                         </h3>
+                        <p className="text-warm-gray leading-relaxed">
+                          {card.description}
+                        </p>
                       </div>
                     </motion.div>
                   ))}
@@ -218,7 +248,7 @@ export default function AcademicsPage() {
                       </p>
                       <a
                         href={`#${section.id}`}
-                        className="inline-block border-2 border-maroon text-maroon rounded-full px-6 py-2 font-medium hover:bg-maroon hover:text-white transition-all duration-300"
+                        className="inline-block border-2 border-maroon text-maroon rounded-full px-6 py-2 font-medium hover:bg-navy hover:text-white transition-all duration-300"
                       >
                         View &rarr;
                       </a>
@@ -247,7 +277,7 @@ export default function AcademicsPage() {
                     href="/admissions"
                     className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-8 py-4 rounded-full hover:bg-cream transition-all shadow-lg"
                   >
-                    Apply Now
+                    Register Now
                   </a>
                   <a
                     href="/contact"

@@ -55,8 +55,8 @@ export default function FAQs() {
           transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="text-center mb-16"
         >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-maroon italic">
-            FAQ&apos;s
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
+            <span className="text-maroon">FAQ&apos;s</span>
           </h2>
         </motion.div>
 
