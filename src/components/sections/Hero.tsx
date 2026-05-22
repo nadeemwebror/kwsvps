@@ -64,13 +64,13 @@ export default function Hero() {
         >
           <Link
             href="/about"
-            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-8 md:px-10 py-4 hover:bg-navy transition-colors"
+            className="bg-maroon text-white text-[13px] font-bold tracking-[0.18em] uppercase px-10 md:px-12 py-4 hover:bg-maroon-dark transition-colors"
           >
             Discover More
           </Link>
           <Link
             href="/admissions"
-            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-8 md:px-10 py-4 hover:bg-navy transition-colors"
+            className="bg-maroon text-white text-[13px] font-bold tracking-[0.18em] uppercase px-10 md:px-12 py-4 hover:bg-maroon-dark transition-colors"
           >
             Admission
           </Link>

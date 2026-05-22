@@ -119,7 +119,7 @@ export default function AboutPage() {
                   </motion.div>
 
                   <motion.div {...fadeUp}>
-                    <h2 className="font-serif italic text-[#C92429] text-3xl md:text-4xl font-bold mb-6">
+                    <h2 className="font-serif italic text-[#BE2727] text-3xl md:text-4xl font-bold mb-6">
                       Who We Are
                     </h2>
                     <div className="space-y-4 text-[#6B6B6B] leading-relaxed">
@@ -147,7 +147,7 @@ export default function AboutPage() {
               <div id="vision-mission" className="pb-20 bg-[#FDF8F0] rounded-2xl p-8">
                 <motion.h2
                   {...fadeUp}
-                  className="font-serif italic text-[#C92429] text-3xl md:text-4xl font-bold text-center mb-14"
+                  className="font-serif italic text-[#BE2727] text-3xl md:text-4xl font-bold text-center mb-14"
                 >
                   Vision &amp; Mission
                 </motion.h2>
@@ -158,8 +158,8 @@ export default function AboutPage() {
                     {...stagger(0)}
                     className="bg-white rounded-2xl p-10 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
                   >
-                    <div className="w-14 h-14 bg-[#C92429]/10 rounded-xl flex items-center justify-center mb-6">
-                      <Eye size={26} className="text-[#C92429]" />
+                    <div className="w-14 h-14 bg-[#BE2727]/10 rounded-xl flex items-center justify-center mb-6">
+                      <Eye size={26} className="text-[#BE2727]" />
                     </div>
                     <h3 className="font-serif text-2xl font-bold text-[#2D2D2D] mb-4">
                       Our Vision
@@ -207,10 +207,10 @@ export default function AboutPage() {
                   </motion.div>
 
                   <motion.div {...fadeUp} className="md:col-span-3">
-                    <h2 className="font-serif italic text-[#C92429] text-3xl md:text-4xl font-bold mb-6">
+                    <h2 className="font-serif italic text-[#BE2727] text-3xl md:text-4xl font-bold mb-6">
                       Chairman&apos;s Message
                     </h2>
-                    <blockquote className="text-lg text-[#2D2D2D] leading-relaxed italic border-l-4 border-[#C92429] pl-6 mb-6">
+                    <blockquote className="text-lg text-[#2D2D2D] leading-relaxed italic border-l-4 border-[#BE2727] pl-6 mb-6">
                       &ldquo;Education is not just about imparting knowledge; it is
                       about shaping character, igniting curiosity, and building a
                       foundation for lifelong learning. At Khaitan World School, we are
@@ -232,7 +232,7 @@ export default function AboutPage() {
               <div id="director" className="pb-20 bg-[#FDF8F0] rounded-2xl p-8">
                 <div className="grid md:grid-cols-5 gap-14 items-center">
                   <motion.div {...fadeUp} className="md:col-span-3 order-2 md:order-1">
-                    <h2 className="font-serif italic text-[#C92429] text-3xl md:text-4xl font-bold mb-6">
+                    <h2 className="font-serif italic text-[#BE2727] text-3xl md:text-4xl font-bold mb-6">
                       Director&apos;s Message
                     </h2>
                     <blockquote className="text-lg text-[#2D2D2D] leading-relaxed italic border-l-4 border-[#C9A84C] pl-6 mb-6">
@@ -266,7 +266,7 @@ export default function AboutPage() {
               <div id="core-values" className="py-20">
                 <motion.h2
                   {...fadeUp}
-                  className="font-serif italic text-[#C92429] text-3xl md:text-4xl font-bold text-center mb-4"
+                  className="font-serif italic text-[#BE2727] text-3xl md:text-4xl font-bold text-center mb-4"
                 >
                   Our Core Values
                 </motion.h2>
@@ -282,11 +282,11 @@ export default function AboutPage() {
                     <motion.div
                       key={v.title}
                       {...stagger(i * 0.1)}
-                      className="text-center p-8 rounded-2xl bg-[#FDF8F0] hover:bg-[#C92429] group transition-all duration-500"
+                      className="text-center p-8 rounded-2xl bg-[#FDF8F0] hover:bg-[#BE2727] group transition-all duration-500"
                     >
                       <v.icon
                         size={32}
-                        className="mx-auto text-[#C92429] group-hover:text-white transition-colors"
+                        className="mx-auto text-[#BE2727] group-hover:text-white transition-colors"
                       />
                       <h4 className="font-serif text-xl font-bold mt-4 mb-2 text-[#2D2D2D] group-hover:text-white transition-colors">
                         {v.title}

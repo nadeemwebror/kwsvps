@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-maroon: #C92429;
-  --color-maroon-dark: #A51D22;
-  --color-maroon-light: #E03338;
+  --color-maroon: #BE2727;
+  --color-maroon-dark: #9E2020;
+  --color-maroon-light: #D43333;
   --color-gold: #C9A84C;
   --color-gold-light: #E8D48B;
   --color-cream: #FDF8F0;

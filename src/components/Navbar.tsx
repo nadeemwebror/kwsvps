@@ -143,7 +143,7 @@ function MenuLink({ label, href, hasArrow, onClose }: { label: string; href: str
     <Link
       href={href}
       onClick={onClose}
-      className="flex items-center justify-between py-2.5 border-b border-white/15 text-white/80 hover:text-white text-[15px] font-normal transition-colors group"
+      className="flex items-center justify-between py-3.5 border-b border-white/30 text-white/80 hover:text-white text-[15px] font-normal transition-colors group"
     >
       <span>{label}</span>
       {hasArrow && (
@@ -293,9 +293,28 @@ export default function Navbar() {
 
           {/* Right */}
           <div className="flex items-center gap-1 md:gap-3">
+            {/* Latest News icon with pulse effect */}
+            <Link
+              href="/news"
+              className="relative w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors group"
+              aria-label="Latest News"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2" />
+                <line x1="10" y1="7" x2="18" y2="7" />
+                <line x1="10" y1="11" x2="18" y2="11" />
+                <line x1="10" y1="15" x2="14" y2="15" />
+              </svg>
+              {/* Pulsing dot */}
+              <span className="absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-maroon opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-maroon" />
+              </span>
+            </Link>
+
             <Link
               href="/admissions#enquiry"
-              className="hidden md:inline-block bg-maroon text-white text-[13px] font-bold tracking-[0.15em] uppercase px-6 py-2.5 hover:bg-maroon-dark transition-colors"
+              className="hidden md:inline-block bg-maroon text-white text-[13px] font-bold tracking-[0.15em] uppercase px-6 py-2.5 border-2 border-maroon hover:bg-transparent hover:border-maroon hover:text-white transition-all duration-300"
             >
               Register Now
             </Link>
@@ -394,10 +413,29 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-              className="hidden lg:flex fixed inset-0 z-[80]"
+              className="hidden lg:block fixed inset-0 z-[80] overflow-y-auto"
             >
+              <div className="flex min-h-full">
+              {/* LEFT SIDEBAR STRIP — MENU icon like Brentwood */}
+              <button
+                onClick={closeMenu}
+                className="w-[52px] shrink-0 bg-navy flex flex-col items-center py-8 cursor-pointer border-none outline-none"
+                aria-label="Close menu"
+              >
+                <div className="flex-1" />
+                <div className="flex flex-col items-center gap-2.5 text-white/90 hover:text-white transition-colors">
+                  <div className="w-[22px] flex flex-col gap-[5px]">
+                    <span className="block h-[2px] w-full bg-current" />
+                    <span className="block h-[2px] w-full bg-current" />
+                    <span className="block h-[2px] w-full bg-current" />
+                  </div>
+                  <span className="text-[9px] font-bold tracking-[0.2em] uppercase">Menu</span>
+                </div>
+                <div className="flex-1" />
+              </button>
+
               {/* LEFT PANEL */}
-              <div className="relative w-[55%] h-full overflow-y-auto">
+              <div className="relative w-[55%]">
                 {/* Background image with dark overlay */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -410,7 +448,7 @@ export default function Navbar() {
                 {/* Content over image */}
                 <div className="relative z-10 h-full flex flex-col">
                   {/* Logo */}
-                  <div className="px-10 pt-8 pb-6">
+                  <div className="px-10 pt-16 pb-8">
                     <Link href="/" onClick={closeMenu}>
                       <Image
                         src="/kws_logo.png"
@@ -423,7 +461,7 @@ export default function Navbar() {
                   </div>
 
                   {/* 3 Menu columns */}
-                  <div className="flex-1 px-10 pb-8">
+                  <div className="flex-1 px-10 pb-16">
                     <div className="grid grid-cols-3 gap-x-10 gap-y-8">
                       {leftSections.map((section) => (
                         <MenuColumn key={section.title} title={section.title} links={section.links} onClose={closeMenu} />
@@ -431,38 +469,53 @@ export default function Navbar() {
                     </div>
                   </div>
 
-                  {/* Featured card */}
-                  <div className="px-10 pb-8">
-                    <Link
-                      href={featuredCards[featuredIndex].href}
-                      onClick={closeMenu}
-                      className="flex items-end gap-5 group"
-                    >
-                      <div className="w-64 h-40 overflow-hidden shrink-0">
+                  {/* Featured card slideshow — Brentwood style */}
+                  <div className="px-10 pb-10">
+                    <div className="max-w-lg">
+                      {/* Card image */}
+                      <div className="w-[65%] aspect-[4/3] overflow-hidden mb-6">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={featuredCards[featuredIndex].image}
                           alt={featuredCards[featuredIndex].title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover"
                         />
                       </div>
-                      <div>
-                        <h4 className="text-lg font-bold uppercase tracking-wide text-white mb-1">
-                          {featuredCards[featuredIndex].title}
-                        </h4>
-                        <p className="text-white/50 text-sm leading-relaxed">
-                          {featuredCards[featuredIndex].description}
-                        </p>
+
+                      {/* Title */}
+                      <h4 className="text-[28px] md:text-[34px] font-bold uppercase tracking-wide text-white mb-4 font-heading leading-tight">
+                        {featuredCards[featuredIndex].title}
+                      </h4>
+
+                      {/* Description */}
+                      <p className="text-white/60 text-[15px] leading-relaxed mb-6 max-w-md">
+                        {featuredCards[featuredIndex].description}
+                      </p>
+
+                      {/* Dot indicators */}
+                      <div className="flex gap-3">
+                        {featuredCards.map((_, i) => (
+                          <button
+                            key={i}
+                            onClick={() => setFeaturedIndex(i)}
+                            className={`w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${
+                              i === featuredIndex
+                                ? "bg-white border-white"
+                                : "bg-transparent border-white/40 hover:border-white/70"
+                            }`}
+                            aria-label={`Show featured ${i + 1}`}
+                          />
+                        ))}
                       </div>
-                    </Link>
+                    </div>
                   </div>
                 </div>
               </div>
 
               {/* RIGHT PANEL */}
-              <div className="relative w-[45%] h-full bg-navy overflow-y-auto flex flex-col">
+              <div className="relative w-[45%] bg-navy flex flex-col">
                 {/* Close button */}
-                <div className="flex justify-end px-8 pt-8">
+                <div className="flex justify-end px-8 pt-16">
                   <button
                     onClick={closeMenu}
                     className="w-10 h-10 border border-white/30 flex items-center justify-center hover:bg-white/10 transition-colors"
@@ -532,6 +585,7 @@ export default function Navbar() {
                   </Link>
                 </div>
               </div>
+              </div>{/* close flex min-h-full wrapper */}
             </motion.div>
 
             {/* ─── MOBILE MENU (<lg) — Full-screen accordion ─── */}
@@ -608,31 +662,29 @@ export default function Navbar() {
                 })}
               </div>
 
-              {/* Featured card */}
-              <div className="px-5 pt-12 pb-8">
-                <div className="max-w-md">
-                  <Link href={featuredCards[featuredIndex].href} onClick={closeMenu} className="block group">
-                    <div className="relative overflow-hidden aspect-[4/3] mb-4">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={featuredCards[featuredIndex].image}
-                        alt={featuredCards[featuredIndex].title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                    <h3 className="text-lg font-bold mb-2 uppercase tracking-wide">
-                      {featuredCards[featuredIndex].title}
-                    </h3>
-                    <p className="text-white/60 text-sm leading-relaxed mb-4">
-                      {featuredCards[featuredIndex].description}
-                    </p>
-                  </Link>
+              {/* Featured card slideshow */}
+              <div className="px-5 pt-10 pb-8">
+                <div className="max-w-sm">
+                  <div className="w-[80%] aspect-[4/3] overflow-hidden mb-5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={featuredCards[featuredIndex].image}
+                      alt={featuredCards[featuredIndex].title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <h3 className="text-[22px] font-bold mb-3 uppercase tracking-wide font-heading">
+                    {featuredCards[featuredIndex].title}
+                  </h3>
+                  <p className="text-white/60 text-[14px] leading-relaxed mb-5">
+                    {featuredCards[featuredIndex].description}
+                  </p>
                   <div className="flex gap-2.5">
                     {featuredCards.map((_, i) => (
                       <button
                         key={i}
                         onClick={() => setFeaturedIndex(i)}
-                        className={`w-3 h-3 rounded-full border transition-all duration-300 ${
+                        className={`w-3 h-3 rounded-full border-2 transition-all duration-300 ${
                           i === featuredIndex ? "bg-white border-white" : "bg-transparent border-white/40 hover:border-white/70"
                         }`}
                         aria-label={`Show featured ${i + 1}`}

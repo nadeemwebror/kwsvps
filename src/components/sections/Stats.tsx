@@ -101,7 +101,7 @@ function StatBadge({
           cy={center}
           r={outerR}
           fill="none"
-          stroke="#C92429"
+          stroke="#BE2727"
           strokeWidth="2.5"
         />
 
@@ -126,7 +126,7 @@ function StatBadge({
 
         {/* Curved label on top arc */}
         <text
-          fill="#C92429"
+          fill="#BE2727"
           fontSize="10.5"
           fontWeight="600"
           letterSpacing="3"
