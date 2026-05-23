@@ -87,7 +87,7 @@ export default function GalleryPage() {
 
             {/* Content */}
             <div className="flex-1 min-w-0">
-              <h2 className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight text-center mb-12">
+              <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-12">
                 {active === "All" ? "All Moments" : active}
               </h2>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -298,17 +298,11 @@ const searchIndex: {
 /* ══════════════════════════════════════════════════════════
    SEARCH PAGE COMPONENT
    ══════════════════════════════════════════════════════════ */
-export default function SearchPage() {
+function SearchContent() {
   const searchParams = useSearchParams();
-  const initialQuery = searchParams.get("q") || "";
-  const [query, setQuery] = useState(initialQuery);
-  const [inputValue, setInputValue] = useState(initialQuery);
-
-  useEffect(() => {
-    const q = searchParams.get("q") || "";
-    setQuery(q);
-    setInputValue(q);
-  }, [searchParams]);
+  const queryParam = searchParams.get("q") || "";
+  const [query, setQuery] = useState(queryParam);
+  const [inputValue, setInputValue] = useState(queryParam);
 
   const results = useMemo(() => {
     if (!query.trim()) return [];
@@ -365,9 +359,9 @@ export default function SearchPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" as const }}
-            className="text-white font-heading text-4xl md:text-5xl font-bold tracking-tight mb-8"
+            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight mb-8"
           >
-            Search
+            SEARCH
           </motion.h1>
 
           <form onSubmit={handleSearch} className="relative">
@@ -487,5 +481,13 @@ export default function SearchPage() {
         </div>
       </section>
     </>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense>
+      <SearchContent />
+    </Suspense>
   );
 }

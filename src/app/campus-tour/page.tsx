@@ -91,7 +91,7 @@ export default function CampusTourPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight font-heading"
+            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
             CAMPUS TOUR
           </motion.h1>
