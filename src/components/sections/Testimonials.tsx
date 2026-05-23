@@ -89,7 +89,7 @@ export default function Testimonials() {
       .substring(0, 2);
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-cream">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <motion.div
@@ -116,8 +116,8 @@ export default function Testimonials() {
               onClick={() => switchTab(tab)}
               className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
                 activeTab === tab
-                  ? "bg-maroon text-white shadow-md"
-                  : "border-2 border-maroon text-maroon hover:bg-navy/5"
+                  ? "bg-navy text-white shadow-md"
+                  : "border-2 border-navy text-navy hover:bg-navy/5"
               }`}
             >
               {tab}
@@ -125,63 +125,79 @@ export default function Testimonials() {
           ))}
         </div>
 
-        {/* Single testimonial: photo left, text right */}
+        {/* Testimonial card */}
         <div
           className="relative"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-6">
             {/* Left arrow */}
             <button
               onClick={prev}
               aria-label="Previous"
-              className="p-3 rounded-full bg-maroon/10 text-maroon hover:bg-navy hover:text-white transition-colors duration-300 flex-shrink-0"
+              className="p-4 rounded-full bg-navy text-white hover:bg-maroon transition-colors duration-300 flex-shrink-0 shadow-md"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={22} />
             </button>
 
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${activeTab}-${index}`}
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -30 }}
-                transition={{ duration: 0.4, ease: "easeOut" as const }}
-                className="flex-1 flex flex-col md:flex-row items-center gap-10 px-4 md:px-8"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, ease: "easeOut" as const }}
+                className="flex-1"
               >
-                {/* Circular photo */}
-                <div className="flex-shrink-0">
-                  {current.image ? (
-                    <div className="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden relative ring-4 ring-maroon/20">
-                      <Image
-                        src={current.image}
-                        alt={current.name}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  ) : (
-                    <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-maroon/20 to-maroon/10 flex items-center justify-center ring-4 ring-maroon/20">
-                      <span className="font-serif text-4xl font-bold text-maroon">
-                        {getInitials(current.name)}
-                      </span>
-                    </div>
-                  )}
-                </div>
+                {/* Background card */}
+                <div className="bg-white rounded-2xl shadow-lg px-8 md:px-14 py-10 md:py-14 flex flex-col md:flex-row items-center gap-10 md:gap-14 overflow-hidden">
+                  {/* Circular photo — slides in from left */}
+                  <motion.div
+                    key={`img-${activeTab}-${index}`}
+                    initial={{ opacity: 0, x: -60 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" as const }}
+                    className="flex-shrink-0"
+                  >
+                    {current.image ? (
+                      <div className="w-40 h-40 md:w-52 md:h-52 rounded-full overflow-hidden relative ring-[5px] ring-navy/30 shadow-lg">
+                        <Image
+                          src={current.image}
+                          alt={current.name}
+                          fill
+                          className="object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-40 h-40 md:w-52 md:h-52 rounded-full bg-gradient-to-br from-navy/15 to-navy/5 flex items-center justify-center ring-[5px] ring-navy/30 shadow-lg">
+                        <span className="font-serif text-5xl md:text-6xl font-bold text-navy">
+                          {getInitials(current.name)}
+                        </span>
+                      </div>
+                    )}
+                  </motion.div>
 
-                {/* Text + name/role */}
-                <div className="flex-1 text-center md:text-left">
-                  <span className="font-serif text-5xl text-maroon/30 leading-none select-none">
-                    &ldquo;
-                  </span>
-                  <p className="font-cursive text-charcoal text-xl md:text-2xl leading-relaxed -mt-4 mb-6">
-                    {current.text}
-                  </p>
-                  <h4 className="font-serif text-lg font-bold text-charcoal">
-                    {current.name}
-                  </h4>
-                  <p className="text-warm-gray text-sm">{current.role}</p>
+                  {/* Text + name/role — slides in from right */}
+                  <motion.div
+                    key={`txt-${activeTab}-${index}`}
+                    initial={{ opacity: 0, x: 60 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" as const }}
+                    className="flex-1 text-center md:text-left"
+                  >
+                    <span className="font-serif text-6xl text-maroon/25 leading-none select-none block">
+                      &ldquo;
+                    </span>
+                    <p className="font-cursive text-charcoal text-[24px] md:text-[30px] leading-relaxed -mt-4 mb-8">
+                      {current.text}
+                    </p>
+                    <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mb-4 mx-auto md:mx-0" />
+                    <h4 className="font-heading text-xl font-bold text-navy">
+                      {current.name}
+                    </h4>
+                    <p className="text-warm-gray text-[16px] mt-1">{current.role}</p>
+                  </motion.div>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -190,20 +206,20 @@ export default function Testimonials() {
             <button
               onClick={next}
               aria-label="Next"
-              className="p-3 rounded-full bg-maroon/10 text-maroon hover:bg-navy hover:text-white transition-colors duration-300 flex-shrink-0"
+              className="p-4 rounded-full bg-navy text-white hover:bg-maroon transition-colors duration-300 flex-shrink-0 shadow-md"
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={22} />
             </button>
           </div>
 
           {/* Dot indicators */}
-          <div className="flex justify-center gap-2 mt-8">
+          <div className="flex justify-center gap-2.5 mt-10">
             {items.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setIndex(i)}
-                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                  i === index ? "bg-maroon w-6" : "bg-maroon/20"
+                className={`h-3 rounded-full transition-all duration-300 ${
+                  i === index ? "bg-navy w-8" : "bg-navy/20 w-3"
                 }`}
                 aria-label={`Go to testimonial ${i + 1}`}
               />

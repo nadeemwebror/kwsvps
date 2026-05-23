@@ -119,10 +119,10 @@ export default function AboutPage() {
                   </motion.div>
 
                   <motion.div {...fadeUp}>
-                    <h2 className="font-serif italic text-[#BE2727] text-3xl md:text-4xl font-bold mb-6">
-                      Who We Are
+                    <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-6">
+                      Who We <span className="text-maroon">Are</span>
                     </h2>
-                    <div className="space-y-4 text-[#6B6B6B] leading-relaxed">
+                    <div className="space-y-4 text-warm-gray leading-relaxed">
                       <p>
                         Founded over 25 years ago, Khaitan World School has grown from
                         a vision of holistic education into one of Ghaziabad&apos;s most
@@ -144,12 +144,12 @@ export default function AboutPage() {
               </div>
 
               {/* VISION & MISSION */}
-              <div id="vision-mission" className="pb-20 bg-[#FDF8F0] rounded-2xl p-8">
+              <div id="vision-mission" className="pb-20 bg-cream rounded-2xl p-8">
                 <motion.h2
                   {...fadeUp}
-                  className="font-serif italic text-[#BE2727] text-3xl md:text-4xl font-bold text-center mb-14"
+                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-14"
                 >
-                  Vision &amp; Mission
+                  Vision &amp; <span className="text-maroon">Mission</span>
                 </motion.h2>
 
                 <div className="grid md:grid-cols-2 gap-8">
@@ -158,13 +158,13 @@ export default function AboutPage() {
                     {...stagger(0)}
                     className="bg-white rounded-2xl p-10 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
                   >
-                    <div className="w-14 h-14 bg-[#BE2727]/10 rounded-xl flex items-center justify-center mb-6">
-                      <Eye size={26} className="text-[#BE2727]" />
+                    <div className="w-14 h-14 bg-maroon/10 rounded-xl flex items-center justify-center mb-6">
+                      <Eye size={26} className="text-maroon" />
                     </div>
-                    <h3 className="font-serif text-2xl font-bold text-[#2D2D2D] mb-4">
+                    <h3 className="font-serif text-2xl font-bold text-charcoal mb-4">
                       Our Vision
                     </h3>
-                    <p className="text-[#6B6B6B] leading-relaxed">
+                    <p className="text-warm-gray leading-relaxed">
                       To be a globally recognized institution that develops
                       compassionate, innovative, and socially responsible leaders who
                       contribute meaningfully to the world.
@@ -176,13 +176,13 @@ export default function AboutPage() {
                     {...stagger(0.15)}
                     className="bg-white rounded-2xl p-10 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
                   >
-                    <div className="w-14 h-14 bg-[#C9A84C]/10 rounded-xl flex items-center justify-center mb-6">
-                      <Target size={26} className="text-[#C9A84C]" />
+                    <div className="w-14 h-14 bg-gold/10 rounded-xl flex items-center justify-center mb-6">
+                      <Target size={26} className="text-gold" />
                     </div>
-                    <h3 className="font-serif text-2xl font-bold text-[#2D2D2D] mb-4">
+                    <h3 className="font-serif text-2xl font-bold text-charcoal mb-4">
                       Our Mission
                     </h3>
-                    <p className="text-[#6B6B6B] leading-relaxed">
+                    <p className="text-warm-gray leading-relaxed">
                       To provide a nurturing and dynamic learning environment that
                       empowers every child to achieve academic excellence, develop
                       strong values, and realize their full potential through holistic
@@ -207,17 +207,17 @@ export default function AboutPage() {
                   </motion.div>
 
                   <motion.div {...fadeUp} className="md:col-span-3">
-                    <h2 className="font-serif italic text-[#BE2727] text-3xl md:text-4xl font-bold mb-6">
-                      Chairman&apos;s Message
+                    <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-6">
+                      Chairman&apos;s <span className="text-maroon">Message</span>
                     </h2>
-                    <blockquote className="text-lg text-[#2D2D2D] leading-relaxed italic border-l-4 border-[#BE2727] pl-6 mb-6">
+                    <blockquote className="text-lg text-charcoal leading-relaxed italic border-l-4 border-maroon pl-6 mb-6">
                       &ldquo;Education is not just about imparting knowledge; it is
                       about shaping character, igniting curiosity, and building a
                       foundation for lifelong learning. At Khaitan World School, we are
                       committed to nurturing young minds who will lead with integrity
                       and compassion.&rdquo;
                     </blockquote>
-                    <p className="text-[#6B6B6B] leading-relaxed">
+                    <p className="text-warm-gray leading-relaxed">
                       Under visionary leadership, KWS has grown into a premier
                       institution that balances tradition with innovation. Our
                       chairman&apos;s dedication to educational excellence has been the
@@ -229,19 +229,19 @@ export default function AboutPage() {
               </div>
 
               {/* DIRECTOR'S MESSAGE */}
-              <div id="director" className="pb-20 bg-[#FDF8F0] rounded-2xl p-8">
+              <div id="director" className="pb-20 bg-cream rounded-2xl p-8">
                 <div className="grid md:grid-cols-5 gap-14 items-center">
                   <motion.div {...fadeUp} className="md:col-span-3 order-2 md:order-1">
-                    <h2 className="font-serif italic text-[#BE2727] text-3xl md:text-4xl font-bold mb-6">
-                      Director&apos;s Message
+                    <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-6">
+                      Director&apos;s <span className="text-maroon">Message</span>
                     </h2>
-                    <blockquote className="text-lg text-[#2D2D2D] leading-relaxed italic border-l-4 border-[#C9A84C] pl-6 mb-6">
+                    <blockquote className="text-lg text-charcoal leading-relaxed italic border-l-4 border-gold pl-6 mb-6">
                       &ldquo;Every child who walks through our gates carries within
                       them a universe of potential. Our role as educators is to provide
                       the environment, the tools, and the inspiration for them to
                       discover and express their unique brilliance.&rdquo;
                     </blockquote>
-                    <p className="text-[#6B6B6B] leading-relaxed">
+                    <p className="text-warm-gray leading-relaxed">
                       With a deep commitment to student-centered learning, our
                       director leads the academic vision of KWS, ensuring that every
                       child receives personalized attention and opportunities to excel
@@ -266,13 +266,13 @@ export default function AboutPage() {
               <div id="core-values" className="py-20">
                 <motion.h2
                   {...fadeUp}
-                  className="font-serif italic text-[#BE2727] text-3xl md:text-4xl font-bold text-center mb-4"
+                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-4"
                 >
-                  Our Core Values
+                  Our Core <span className="text-maroon">Values</span>
                 </motion.h2>
                 <motion.p
                   {...fadeUp}
-                  className="text-[#6B6B6B] text-center max-w-2xl mx-auto mb-14"
+                  className="text-warm-gray text-center max-w-2xl mx-auto mb-14"
                 >
                   These principles guide everything we do at Khaitan World School.
                 </motion.p>
@@ -282,16 +282,16 @@ export default function AboutPage() {
                     <motion.div
                       key={v.title}
                       {...stagger(i * 0.1)}
-                      className="text-center p-8 rounded-2xl bg-[#FDF8F0] hover:bg-[#BE2727] group transition-all duration-500"
+                      className="text-center p-8 rounded-2xl bg-cream hover:bg-maroon group transition-all duration-500"
                     >
                       <v.icon
                         size={32}
-                        className="mx-auto text-[#BE2727] group-hover:text-white transition-colors"
+                        className="mx-auto text-maroon group-hover:text-white transition-colors"
                       />
-                      <h4 className="font-serif text-xl font-bold mt-4 mb-2 text-[#2D2D2D] group-hover:text-white transition-colors">
+                      <h4 className="font-serif text-xl font-bold mt-4 mb-2 text-charcoal group-hover:text-white transition-colors">
                         {v.title}
                       </h4>
-                      <p className="text-[#6B6B6B] text-sm group-hover:text-white/80 transition-colors">
+                      <p className="text-warm-gray text-sm group-hover:text-white/80 transition-colors">
                         {v.desc}
                       </p>
                     </motion.div>

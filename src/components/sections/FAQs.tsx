@@ -56,7 +56,7 @@ export default function FAQs() {
           className="text-center mb-16"
         >
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
-            <span className="text-maroon">FAQ&apos;s</span>
+            Frequently Asked <span className="text-maroon">Questions</span>
           </h2>
         </motion.div>
 

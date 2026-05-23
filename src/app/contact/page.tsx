@@ -135,9 +135,9 @@ export default function ContactPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, ease: "easeOut" as const }}
-                  className="font-serif italic text-maroon text-3xl md:text-4xl text-center mb-12"
+                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-12"
                 >
-                  Send a Message
+                  Send a <span className="text-maroon">Message</span>
                 </motion.h2>
 
                 <motion.form
@@ -224,9 +224,9 @@ export default function ContactPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, ease: "easeOut" as const }}
-                  className="font-serif italic text-maroon text-3xl md:text-4xl text-center mb-12"
+                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-12"
                 >
-                  Find Us
+                  Find <span className="text-maroon">Us</span>
                 </motion.h2>
 
                 <motion.div

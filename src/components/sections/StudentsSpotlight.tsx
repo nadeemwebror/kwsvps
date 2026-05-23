@@ -89,8 +89,8 @@ export default function StudentsSpotlight() {
           transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="text-center mb-6"
         >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-maroon italic">
-            Students Spotlight
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
+            Students <span className="text-maroon">Spotlight</span>
           </h2>
           <p className="text-warm-gray text-lg mt-4 max-w-2xl mx-auto">
             Celebrating the academic achievements of our exceptional students across all streams and exams.
@@ -157,7 +157,7 @@ export default function StudentsSpotlight() {
                 {visibleStudents.map((student) => (
                   <div
                     key={student.name}
-                    className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 text-center"
+                    className="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 text-center"
                   >
                     {/* Placeholder photo */}
                     <div className="h-44 bg-gradient-to-br from-maroon/80 to-maroon-light/60 flex items-center justify-center">
@@ -179,7 +179,7 @@ export default function StudentsSpotlight() {
                 ))}
 
                 {/* Result at a Glance card */}
-                <div className="bg-gradient-to-br from-navy to-navy-light rounded-xl p-6 text-white flex flex-col justify-center shadow-sm">
+                <div className="bg-gradient-to-br from-navy to-navy-light rounded-xl p-6 text-white flex flex-col justify-center shadow-md">
                   <h3 className="font-serif text-xl font-bold mb-2 italic">
                     Result at a Glance
                   </h3>

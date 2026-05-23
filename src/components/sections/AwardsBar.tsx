@@ -38,8 +38,8 @@ export default function AwardsBar() {
           transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="text-center mb-16"
         >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-maroon italic">
-            Awards and Accolades
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
+            Awards and <span className="text-maroon">Accolades</span>
           </h2>
           <p className="text-warm-gray text-lg mt-4 max-w-2xl mx-auto">
             Discover our latest achievements and the recognitions that celebrate our commitment to excellence in education.
@@ -58,7 +58,7 @@ export default function AwardsBar() {
             <motion.div
               key={item.title}
               variants={itemVariants}
-              className="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 aspect-[4/3]"
+              className="rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 aspect-[4/3]"
             >
               <div
                 className="w-full h-full bg-cover bg-center"

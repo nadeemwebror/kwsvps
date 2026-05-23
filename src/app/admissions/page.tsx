@@ -273,9 +273,9 @@ export default function AdmissionsPage() {
                 <div className="max-w-4xl text-center">
                   <motion.h2
                     {...fadeUp}
-                    className="font-serif italic text-maroon text-3xl md:text-4xl mb-8"
+                    className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-8"
                   >
-                    Admissions Guidelines
+                    Admissions <span className="text-maroon">Guidelines</span>
                   </motion.h2>
                   <motion.div
                     {...fadeUp}
@@ -327,9 +327,9 @@ export default function AdmissionsPage() {
               <div id="process" className="pb-20 bg-cream rounded-2xl p-8">
                 <motion.h2
                   {...fadeUp}
-                  className="font-serif italic text-maroon text-3xl md:text-4xl text-center mb-14"
+                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-14"
                 >
-                  Admission Process
+                  Admission <span className="text-maroon">Process</span>
                 </motion.h2>
 
                 <div className="grid sm:grid-cols-2 gap-8">
@@ -371,9 +371,9 @@ export default function AdmissionsPage() {
               <div id="fees" className="py-20">
                 <motion.h2
                   {...fadeUp}
-                  className="font-serif italic text-maroon text-3xl md:text-4xl text-center mb-4"
+                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-4"
                 >
-                  Fee Structure
+                  Fee <span className="text-maroon">Structure</span>
                 </motion.h2>
                 <motion.p
                   {...fadeUp}
@@ -435,8 +435,8 @@ export default function AdmissionsPage() {
                     transition={{ duration: 0.6, ease: "easeOut" as const }}
                   >
                     <Calendar size={48} className="text-gold mx-auto mb-6" />
-                    <h2 className="font-serif italic text-white text-3xl md:text-4xl mb-4">
-                      Schedule a Visit
+                    <h2 className="font-heading text-white text-3xl md:text-4xl font-bold tracking-tight mb-4">
+                      Schedule a <span className="text-gold">Visit</span>
                     </h2>
                     <p className="text-white/80 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
                       Experience the KWS campus, meet our educators, and see our
@@ -467,9 +467,9 @@ export default function AdmissionsPage() {
               <div id="enquiry" className="pb-20">
                 <motion.h2
                   {...fadeUp}
-                  className="font-serif italic text-maroon text-3xl md:text-4xl text-center mb-4"
+                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-4"
                 >
-                  Admission Enquiry
+                  Admission <span className="text-maroon">Enquiry</span>
                 </motion.h2>
                 <motion.p
                   {...fadeUp}
@@ -597,9 +597,9 @@ export default function AdmissionsPage() {
               <div id="faqs">
                 <motion.h2
                   {...fadeUp}
-                  className="font-serif italic text-maroon text-3xl md:text-4xl text-center mb-12"
+                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-12"
                 >
-                  Frequently Asked Questions
+                  Frequently Asked <span className="text-maroon">Questions</span>
                 </motion.h2>
 
                 <div className="space-y-4">

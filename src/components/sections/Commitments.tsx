@@ -36,7 +36,7 @@ export default function Commitments() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100 hover:border-maroon/20 hover:-translate-y-1"
+                className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100 hover:border-maroon/20 hover:-translate-y-1"
               >
                 {/* Image */}
                 <div className="h-48 relative overflow-hidden">

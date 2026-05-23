@@ -149,9 +149,9 @@ export default function AcademicsPage() {
                 <div className="text-center">
                   <motion.h2
                     {...fadeUp}
-                    className="font-serif italic text-3xl md:text-4xl text-maroon mb-4"
+                    className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4"
                   >
-                    Wings of Learning
+                    Wings of <span className="text-maroon">Learning</span>
                   </motion.h2>
                   <motion.p
                     {...fadeUp}
@@ -226,18 +226,18 @@ export default function AcademicsPage() {
                     } gap-10 items-center`}
                   >
                     {/* Image */}
-                    <div className="w-full md:w-1/2 relative rounded-2xl overflow-hidden h-80">
+                    <div className="w-full md:w-1/2 relative rounded-2xl overflow-hidden h-80 img-hover-pop group shadow-lg">
                       <Image
                         src={section.image}
                         alt={section.title}
                         fill
-                        className="object-cover"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
 
                     {/* Text */}
                     <div className="w-full md:w-1/2">
-                      <h2 className="font-serif italic text-3xl md:text-4xl text-maroon mb-3">
+                      <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-3">
                         {section.title}
                       </h2>
                       <p className="font-bold text-charcoal text-lg mb-4">

@@ -54,7 +54,7 @@ function HappeningsCard({ emoji, title, items, showViewAll = false }: Happenings
   return (
     <motion.div
       variants={itemVariants}
-      className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
+      className="bg-white rounded-xl p-8 shadow-md border border-gray-100 hover:shadow-lg transition-shadow duration-300"
     >
       {/* Emoji icon */}
       <div className="text-4xl mb-4">{emoji}</div>

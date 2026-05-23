@@ -40,7 +40,7 @@ const rightSections = [
   {
     title: "ADMISSION",
     links: [
-      { label: "Campus Tours", href: "/contact" },
+      { label: "Campus Tours", href: "/campus-tour" },
       { label: "Enquiry", href: "/admissions#enquiry" },
       { label: "Admissions Guidelines", href: "/admissions#guidelines" },
       { label: "Fee Structure", href: "/admissions#fees" },
@@ -143,7 +143,7 @@ function MenuLink({ label, href, hasArrow, onClose }: { label: string; href: str
     <Link
       href={href}
       onClick={onClose}
-      className="flex items-center justify-between py-3.5 border-b border-white/30 text-white/80 hover:text-white text-[15px] font-normal transition-colors group"
+      className="flex items-center justify-between py-[14px] border-b border-white/20 text-white text-[16px] font-normal transition-transform duration-200 hover:translate-x-1.5 group"
     >
       <span>{label}</span>
       {hasArrow && (
@@ -161,7 +161,7 @@ function MenuLink({ label, href, hasArrow, onClose }: { label: string; href: str
 function MenuColumn({ title, links, onClose }: { title: string; links: { label: string; href: string; hasArrow?: boolean }[]; onClose: () => void }) {
   return (
     <div>
-      <h3 className="text-[18px] md:text-[20px] font-bold tracking-[0.05em] uppercase text-white mb-4 font-heading">
+      <h3 className="text-[24px] md:text-[28px] font-extrabold tracking-[0.06em] uppercase text-white mb-5 font-heading">
         {title}
       </h3>
       <div>
@@ -202,6 +202,15 @@ export default function Navbar() {
     }
     return () => { document.body.style.overflow = ""; };
   }, [isOpen, searchOpen]);
+
+  /* Auto-rotate featured cards when menu is open */
+  useEffect(() => {
+    if (!isOpen) return;
+    const id = setInterval(() => {
+      setFeaturedIndex((i) => (i + 1) % featuredCards.length);
+    }, 4000);
+    return () => clearInterval(id);
+  }, [isOpen]);
 
   const toggleSection = (title: string) => {
     setExpandedSection(expandedSection === title ? null : title);
@@ -294,7 +303,7 @@ export default function Navbar() {
           {/* Right */}
           <div className="flex items-center gap-1 md:gap-3">
             {/* Latest News icon with pulse effect */}
-            <Link
+            {/* <Link
               href="/news"
               className="relative w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors group"
               aria-label="Latest News"
@@ -305,12 +314,11 @@ export default function Navbar() {
                 <line x1="10" y1="11" x2="18" y2="11" />
                 <line x1="10" y1="15" x2="14" y2="15" />
               </svg>
-              {/* Pulsing dot */}
               <span className="absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-maroon opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-maroon" />
               </span>
-            </Link>
+            </Link> */}
 
             <Link
               href="/admissions#enquiry"
@@ -448,7 +456,7 @@ export default function Navbar() {
                 {/* Content over image */}
                 <div className="relative z-10 h-full flex flex-col">
                   {/* Logo */}
-                  <div className="px-10 pt-16 pb-8">
+                  <div className="px-10 pt-12 pb-20">
                     <Link href="/" onClick={closeMenu}>
                       <Image
                         src="/kws_logo.png"
@@ -461,8 +469,8 @@ export default function Navbar() {
                   </div>
 
                   {/* 3 Menu columns */}
-                  <div className="flex-1 px-10 pb-16">
-                    <div className="grid grid-cols-3 gap-x-10 gap-y-8">
+                  <div className="flex-1 px-10 pb-12">
+                    <div className="grid grid-cols-3 gap-x-14 gap-y-8">
                       {leftSections.map((section) => (
                         <MenuColumn key={section.title} title={section.title} links={section.links} onClose={closeMenu} />
                       ))}
@@ -483,7 +491,7 @@ export default function Navbar() {
                       </div>
 
                       {/* Title */}
-                      <h4 className="text-[28px] md:text-[34px] font-bold uppercase tracking-wide text-white mb-4 font-heading leading-tight">
+                      <h4 className="text-[24px] md:text-[28px] font-extrabold uppercase tracking-[0.06em] text-white mb-4 font-heading leading-tight">
                         {featuredCards[featuredIndex].title}
                       </h4>
 
@@ -512,34 +520,31 @@ export default function Navbar() {
                 </div>
               </div>
 
-              {/* RIGHT PANEL */}
-              <div className="relative w-[45%] bg-navy flex flex-col">
+              {/* RIGHT PANEL — separated by subtle left border */}
+              <div className="relative w-[45%] bg-navy flex flex-col border-l border-white/10">
                 {/* Close button */}
-                <div className="flex justify-end px-8 pt-16">
+                <div className="flex justify-end px-10 pt-8">
                   <button
                     onClick={closeMenu}
-                    className="w-10 h-10 border border-white/30 flex items-center justify-center hover:bg-white/10 transition-colors"
+                    className="w-9 h-9 border border-white/30 flex items-center justify-center hover:bg-white/10 transition-colors"
                     aria-label="Close menu"
                   >
                     <span className="text-white text-sm font-light">✕</span>
                   </button>
                 </div>
 
-                {/* 2 Menu columns */}
-                <div className="flex-1 px-8 pt-6 pb-8">
-                  <div className="grid grid-cols-2 gap-x-10 gap-y-8">
+                {/* 2 Menu columns + Follow Us — pt matches left panel logo+gap so titles align */}
+                <div className="px-10 pt-[108px] pb-6">
+                  <div className="grid grid-cols-2 gap-x-14 gap-y-8">
                     {rightSections.map((section) => (
                       <MenuColumn key={section.title} title={section.title} links={section.links} onClose={closeMenu} />
                     ))}
                   </div>
-                </div>
 
-                {/* Bottom section */}
-                <div className="px-8 pb-8 mt-auto">
-                  {/* Follow Us + social icons row */}
-                  <div className="flex items-center gap-3 mb-8">
-                    <span className="text-[12px] font-bold tracking-[0.15em] uppercase text-white/70 mr-2">
-                      Follow Us
+                  {/* Career Opportunities / Follow Us + social icons — inline like Brentwood */}
+                  <div className="flex items-center gap-3 mt-12">
+                    <span className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-white/80 mr-1">
+                      Career Opportunities
                     </span>
                     {socialIcons.map(({ Icon, href, label }) => (
                       <a
@@ -547,17 +552,20 @@ export default function Navbar() {
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white/60 hover:text-white hover:border-white transition-all duration-300"
+                        className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white/60 hover:text-white hover:border-white transition-all duration-300"
                         aria-label={label}
                       >
                         <Icon />
                       </a>
                     ))}
                   </div>
+                </div>
 
+                {/* Bottom section — Search + Register */}
+                <div className="px-10 pt-10 pb-10">
                   {/* Search bar — inline like Brentwood */}
-                  <form onSubmit={handleSearch} className="flex items-center gap-4 mb-8">
-                    <span className="text-[18px] font-bold tracking-[0.05em] uppercase text-white shrink-0">
+                  <form onSubmit={handleSearch} className="flex items-center gap-5 mb-8">
+                    <span className="text-[20px] font-extrabold tracking-[0.06em] uppercase text-white shrink-0 font-heading">
                       Search
                     </span>
                     <div className="flex-1 relative">
@@ -575,14 +583,16 @@ export default function Navbar() {
                     </div>
                   </form>
 
-                  {/* Register Now CTA — full width red button */}
-                  <Link
-                    href="/admissions#enquiry"
-                    onClick={closeMenu}
-                    className="block w-full bg-maroon text-white text-center text-[13px] font-bold tracking-[0.2em] uppercase py-4 hover:bg-maroon-dark transition-colors"
-                  >
-                    Register Now
-                  </Link>
+                  {/* Register Now CTA — outlined like Brentwood's APPLY NOW */}
+                  <div className="flex justify-end">
+                    <Link
+                      href="/admissions#enquiry"
+                      onClick={closeMenu}
+                      className="inline-block bg-maroon border-2 border-maroon text-white text-center text-[12px] font-bold tracking-[0.2em] uppercase px-10 py-3 hover:bg-transparent hover:border-maroon transition-colors"
+                    >
+                      Register Now
+                    </Link>
+                  </div>
                 </div>
               </div>
               </div>{/* close flex min-h-full wrapper */}

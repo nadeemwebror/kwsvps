@@ -2,19 +2,76 @@
 
 import { useEffect, useState, useRef, useCallback } from "react";
 import { motion, useInView } from "framer-motion";
-import { Building2, Users, GraduationCap, Trophy, Puzzle, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { STATS } from "@/lib/constants";
 
-/* ── Stats data with curved label text ── */
+/* ── Stats data with curved label text (top + bottom arcs) ── */
 const enhancedStats = [
-  { ...STATS[0], curvedText: "YEARS OF EXCELLENCE" },
-  { ...STATS[1], curvedText: "STUDENT TEACHER RATIO" },
-  { ...STATS[2], curvedText: "HAPPY STUDENTS" },
-  { ...STATS[3], curvedText: "SPORTS & ACTIVITIES" },
-  { value: 20, suffix: "+", label: "Clubs", curvedText: "CLUBS & SOCIETIES" },
+  { ...STATS[0], topText: "YEARS OF", bottomText: "EXCELLENCE" },
+  { ...STATS[1], topText: "STUDENT", bottomText: "TEACHER RATIO" },
+  { ...STATS[2], topText: "HAPPY", bottomText: "STUDENTS" },
+  { ...STATS[3], topText: "SPORTS &", bottomText: "ACTIVITIES" },
+  { value: 20, suffix: "+", label: "Clubs", topText: "CLUBS &", bottomText: "SOCIETIES" },
 ];
 
-const iconMap = [Building2, Users, GraduationCap, Trophy, Puzzle];
+/* ── Decorative SVG icon paths ── */
+const statIcons: React.FC<{ className?: string }>[] = [
+  // Laurel wreath — Years of Excellence
+  ({ className }) => (
+    <svg viewBox="0 0 40 40" fill="none" className={className} width="36" height="36">
+      <path d="M20 6c-2 3-6 5-9 8-2 2-3 5-2 8 1 2 3 4 5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none"/>
+      <path d="M14 27c-1-1-2-3-1-5s3-4 5-5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
+      <path d="M11 22c0-2 1-4 3-5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
+      <path d="M20 6c2 3 6 5 9 8 2 2 3 5 2 8-1 2-3 4-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none"/>
+      <path d="M26 27c1-1 2-3 1-5s-3-4-5-5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
+      <path d="M29 22c0-2-1-4-3-5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
+      <circle cx="20" cy="5" r="1.5" fill="currentColor"/>
+      <path d="M17 30l3 4 3-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+    </svg>
+  ),
+  // Classroom/people — Student-Teacher Ratio
+  ({ className }) => (
+    <svg viewBox="0 0 40 40" fill="none" className={className} width="36" height="36">
+      <circle cx="20" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" fill="none"/>
+      <path d="M12 28c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none"/>
+      <circle cx="10" cy="16" r="2.5" stroke="currentColor" strokeWidth="1.3" fill="none"/>
+      <path d="M4 28c0-3.3 2.7-6 6-6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
+      <circle cx="30" cy="16" r="2.5" stroke="currentColor" strokeWidth="1.3" fill="none"/>
+      <path d="M36 28c0-3.3-2.7-6-6-6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" fill="none"/>
+    </svg>
+  ),
+  // Graduation cap — Happy Students
+  ({ className }) => (
+    <svg viewBox="0 0 40 40" fill="none" className={className} width="36" height="36">
+      <path d="M20 8L4 16l16 8 16-8L20 8z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" fill="none"/>
+      <path d="M10 20v8c0 2 4.5 4 10 4s10-2 10-4v-8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none"/>
+      <line x1="36" y1="16" x2="36" y2="28" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+      <circle cx="36" cy="29" r="1.2" fill="currentColor"/>
+    </svg>
+  ),
+  // Trophy — Sports & Activities
+  ({ className }) => (
+    <svg viewBox="0 0 40 40" fill="none" className={className} width="36" height="36">
+      <path d="M13 6h14v10c0 3.9-3.1 7-7 7s-7-3.1-7-7V6z" stroke="currentColor" strokeWidth="1.8" fill="none"/>
+      <path d="M13 10H8c0 4 2 7 5 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+      <path d="M27 10h5c0 4-2 7-5 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+      <line x1="20" y1="23" x2="20" y2="28" stroke="currentColor" strokeWidth="1.8"/>
+      <path d="M14 28h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
+      <path d="M12 31h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+      <path d="M18 3l2 3 2-3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+    </svg>
+  ),
+  // Puzzle piece — Clubs & Societies
+  ({ className }) => (
+    <svg viewBox="0 0 40 40" fill="none" className={className} width="36" height="36">
+      <path d="M17 8h6v4a3 3 0 110 6v4h-6v-4a3 3 0 110-6V8z" stroke="currentColor" strokeWidth="1.8" fill="none"/>
+      <path d="M23 14h4a3 3 0 110 6h-4" stroke="currentColor" strokeWidth="1.8" fill="none"/>
+      <path d="M17 14h-4a3 3 0 100 6h4" stroke="currentColor" strokeWidth="1.8" fill="none"/>
+      <path d="M17 28v4a3 3 0 100 0" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+      <path d="M23 28v4a3 3 0 110 0" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+    </svg>
+  ),
+];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -75,77 +132,91 @@ function InlineCounter({
   );
 }
 
-/* ── Badge circle with curved text on TOP half ── */
+/* ── Badge circle with curved text on TOP + BOTTOM arcs ── */
 function StatBadge({
   stat,
-  icon: Icon,
+  IconComponent,
   index,
 }: {
   stat: (typeof enhancedStats)[number];
-  icon: typeof Building2;
+  IconComponent: React.FC<{ className?: string }>;
   index: number;
 }) {
-  const size = 190;
-  const center = size / 2;
-  const outerR = 88;
-  const textR = 72;
-  const innerR = 60;
-  const pathId = `curve-top-${index}`;
+  /* SVG is wider than tall circle to avoid bottom-text clipping */
+  const w = 230;
+  const h = 250; /* extra 20px at bottom for curved text */
+  const cx = w / 2;
+  const cy = 115; /* circle center shifted up slightly */
+  const outerR = 105;
+  const textR = 88;
+  const innerR = 68;
+  const topPathId = `curve-top-${index}`;
+  const bottomPathId = `curve-bottom-${index}`;
 
   return (
-    <div className="relative flex items-center justify-center hover:-translate-y-1 transition-transform duration-300 shrink-0">
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="block">
-        {/* Outer circle — red/maroon */}
-        <circle
-          cx={center}
-          cy={center}
-          r={outerR}
-          fill="none"
-          stroke="#BE2727"
-          strokeWidth="2.5"
-        />
+    <div className="relative flex items-center justify-center hover:-translate-y-2 transition-transform duration-300 shrink-0">
+      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="block">
+        {/* Outer circle — maroon */}
+        <circle cx={cx} cy={cy} r={outerR} fill="none" stroke="#BE2727" strokeWidth="2.5" />
 
-        {/* Inner circle — gray */}
-        <circle
-          cx={center}
-          cy={center}
-          r={innerR}
-          fill="none"
-          stroke="#D1D5DB"
-          strokeWidth="1.5"
-        />
+        {/* Second decorative circle */}
+        <circle cx={cx} cy={cy} r={outerR - 5} fill="none" stroke="#BE2727" strokeWidth="0.5" opacity="0.3" />
 
-        {/* Top-arc path for curved text — goes from left to right across the top */}
+        {/* Inner circle — subtle gray */}
+        <circle cx={cx} cy={cy} r={innerR} fill="none" stroke="#D1D5DB" strokeWidth="1.5" />
+
         <defs>
+          {/* Top arc — left to right across the top */}
           <path
-            id={pathId}
-            d={`M ${center - textR},${center} A ${textR},${textR} 0 0,1 ${center + textR},${center}`}
+            id={topPathId}
+            d={`M ${cx - textR},${cy} A ${textR},${textR} 0 0,1 ${cx + textR},${cy}`}
+            fill="none"
+          />
+          {/* Bottom arc — left to right through the bottom (sweep=0 so text is upright) */}
+          <path
+            id={bottomPathId}
+            d={`M ${cx - textR},${cy} A ${textR},${textR} 0 0,0 ${cx + textR},${cy}`}
             fill="none"
           />
         </defs>
 
-        {/* Curved label on top arc */}
+        {/* Top curved text */}
         <text
-          fill="#BE2727"
-          fontSize="10.5"
-          fontWeight="600"
+          fill="#002856"
+          fontSize="13"
+          fontWeight="800"
           letterSpacing="3"
           fontFamily="var(--font-josefin), sans-serif"
         >
-          <textPath
-            href={`#${pathId}`}
-            startOffset="50%"
-            textAnchor="middle"
-          >
-            {`•  ${stat.curvedText}  •`}
+          <textPath href={`#${topPathId}`} startOffset="50%" textAnchor="middle">
+            {`★  ${stat.topText}  ★`}
           </textPath>
         </text>
+
+        {/* Bottom curved text */}
+        <text
+          fill="#002856"
+          fontSize="13"
+          fontWeight="800"
+          letterSpacing="3"
+          fontFamily="var(--font-josefin), sans-serif"
+        >
+          <textPath href={`#${bottomPathId}`} startOffset="50%" textAnchor="middle">
+            {`★  ${stat.bottomText}  ★`}
+          </textPath>
+        </text>
+
+        {/* Small decorative dots at 3 and 9 o'clock */}
+        <circle cx={cx - textR} cy={cy} r="2.5" fill="#BE2727" />
+        <circle cx={cx + textR} cy={cy} r="2.5" fill="#BE2727" />
       </svg>
 
       {/* Center content — icon + number */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center pt-3">
-        <Icon size={24} strokeWidth={1.3} className="text-maroon mb-1" />
-        <div className="font-heading text-[28px] md:text-[30px] font-bold text-navy tracking-tight leading-none">
+      <div className="absolute left-0 right-0 flex flex-col items-center" style={{ top: `${cy - 42}px` }}>
+        <div className="text-maroon mb-1">
+          <IconComponent className="text-maroon" />
+        </div>
+        <div className="font-heading text-[34px] md:text-[38px] font-bold text-navy tracking-tight leading-none">
           <InlineCounter value={stat.value} suffix={stat.suffix} />
         </div>
       </div>
@@ -185,7 +256,7 @@ export default function Stats() {
 
   return (
     <section className="py-24 bg-white">
-      <div className="max-w-[1400px] mx-auto px-12 md:px-20 lg:px-24">
+      <div className="max-w-[1500px] mx-auto px-4 md:px-8 lg:px-12">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -230,14 +301,14 @@ export default function Stats() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            className="flex gap-6 lg:gap-8 xl:gap-12 overflow-x-auto scrollbar-hide px-16 md:px-20 lg:px-10 justify-start lg:justify-center"
+            className="flex gap-2 md:gap-4 lg:gap-6 xl:gap-8 overflow-x-auto scrollbar-hide justify-center"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {enhancedStats.map((stat, index) => {
-              const Icon = iconMap[index] || GraduationCap;
+              const IconComp = statIcons[index] || statIcons[2];
               return (
                 <motion.div key={stat.label} variants={itemVariants}>
-                  <StatBadge stat={stat} icon={Icon} index={index} />
+                  <StatBadge stat={stat} IconComponent={IconComp} index={index} />
                 </motion.div>
               );
             })}

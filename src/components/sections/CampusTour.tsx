@@ -57,7 +57,7 @@ export default function CampusTour() {
             Come experience our campus and see what makes KWS special.
           </p>
           <Link
-            href="/contact"
+            href="/campus-tour"
             className="inline-flex items-center gap-2 bg-maroon text-white text-sm font-bold tracking-widest uppercase px-10 py-4 rounded hover:bg-navy transition-colors"
           >
             <Calendar size={18} />

@@ -66,7 +66,7 @@ export default function LearningPrograms() {
             return (
               <motion.div key={program} variants={itemVariants}>
                 <Link href="/academics">
-                  <div className="group relative rounded-xl overflow-hidden img-hover-pop cursor-pointer">
+                  <div className="group relative rounded-xl overflow-hidden img-hover-pop cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300">
                     {/* Image area */}
                     <div
                       className="h-52 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
