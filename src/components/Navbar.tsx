@@ -299,7 +299,6 @@ export default function Navbar() {
               />
             </Link>
           </div>
-
           {/* Right */}
           <div className="flex items-center gap-1 md:gap-3">
             {/* Latest News icon with pulse effect */}
