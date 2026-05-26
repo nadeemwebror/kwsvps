@@ -436,14 +436,12 @@ export default function Navbar() {
               transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
               className="hidden lg:block fixed inset-0 z-[80] overflow-y-auto"
             >
-              <div className="flex min-h-full">
-              {/* LEFT SIDEBAR STRIP — MENU icon like Brentwood */}
+              {/* LEFT SIDEBAR STRIP — fixed, vertically centered */}
               <button
                 onClick={closeMenu}
-                className="w-[52px] shrink-0 bg-navy flex flex-col items-center py-8 cursor-pointer border-none outline-none"
+                className="fixed left-0 top-0 w-[52px] h-full z-[90] bg-navy flex flex-col items-center justify-center cursor-pointer border-none outline-none"
                 aria-label="Close menu"
               >
-                <div className="flex-1" />
                 <div className="flex flex-col items-center gap-2.5 text-white/90 hover:text-white transition-colors">
                   <div className="w-[22px] flex flex-col gap-[5px]">
                     <span className="block h-[2px] w-full bg-current" />
@@ -452,9 +450,9 @@ export default function Navbar() {
                   </div>
                   <span className="text-[9px] font-bold tracking-[0.2em] uppercase">Menu</span>
                 </div>
-                <div className="flex-1" />
               </button>
 
+              <div className="flex min-h-full ml-[52px]">
               {/* LEFT PANEL */}
               <div className="relative w-[55%]">
                 {/* Background image with dark overlay */}
@@ -577,13 +575,10 @@ export default function Navbar() {
                       </a>
                     ))}
                   </div>
-                </div>
 
-                {/* Bottom section — Search + Register */}
-                <div className="px-10 pt-10 pb-10">
-                  {/* Search bar — aligned with Career Opportunities */}
-                  <form onSubmit={handleSearch} className="flex items-center justify-end gap-5 mb-8">
-                    <span className="text-[20px] font-extrabold tracking-[0.06em] uppercase text-white shrink-0 font-heading">
+                  {/* Search bar — vertically aligned with Career Opportunities */}
+                  <form onSubmit={handleSearch} className="flex items-center gap-3 mt-8 max-w-xs ml-auto">
+                    <span className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-white/80 shrink-0">
                       Search
                     </span>
                     <div className="flex-1 relative">
@@ -601,8 +596,8 @@ export default function Navbar() {
                     </div>
                   </form>
 
-                  {/* Register Now CTA — outlined like Brentwood's APPLY NOW */}
-                  <div className="flex justify-end">
+                  {/* Register Now CTA */}
+                  <div className="flex justify-end mt-8">
                     <Link
                       href="/admissions#enquiry"
                       onClick={closeMenu}

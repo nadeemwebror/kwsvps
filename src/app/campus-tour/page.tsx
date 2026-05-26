@@ -59,14 +59,16 @@ const fadeUp = {
 export default function CampusTourPage() {
   return (
     <>
-      {/* ══════ HERO — Full-width video with overlay ══════ */}
+      {/* ══════ HERO — Full-width image with overlay ══════ */}
       <section className="relative w-full h-[85vh] flex items-end overflow-hidden">
-        <iframe
-          src="https://www.youtube.com/embed/5IrjLq04KFM?autoplay=1&mute=1&loop=1&playlist=5IrjLq04KFM&controls=0&showinfo=0"
-          title="Khaitan World School Campus Tour"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          className="absolute inset-0 w-full h-full"
-          style={{ border: 0, pointerEvents: "none" }}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url(https://khaitanworld.com/wp-content/uploads/2022/11/infa.jpg)",
+          }}
+          role="img"
+          aria-label="Khaitan World School Campus"
         />
         <div
           className="absolute inset-0"
@@ -101,6 +103,38 @@ export default function CampusTourPage() {
             Step inside our world-class campus. See where curiosity meets
             opportunity and every space is designed to inspire.
           </motion.p>
+        </div>
+      </section>
+
+      {/* ══════ VIRTUAL TOUR — Video walkthrough ══════ */}
+      <section className="py-20 bg-cream">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div {...fadeUp} className="text-center mb-12">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
+              Virtual <span className="text-maroon">Walkthrough</span>
+            </h2>
+            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
+              Can&apos;t visit in person? Take a virtual tour of our campus from
+              wherever you are.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="rounded-2xl overflow-hidden shadow-xl"
+          >
+            <iframe
+              src="https://www.youtube.com/embed/5IrjLq04KFM"
+              title="Khaitan World School Campus Tour"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="w-full aspect-video"
+              style={{ border: 0 }}
+            />
+          </motion.div>
         </div>
       </section>
 
@@ -151,38 +185,6 @@ export default function CampusTourPage() {
               </div>
             </motion.div>
           </div>
-        </div>
-      </section>
-
-      {/* ══════ VIRTUAL TOUR — Video walkthrough ══════ */}
-      <section className="py-20 bg-cream">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-12">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Virtual <span className="text-maroon">Walkthrough</span>
-            </h2>
-            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              Can&apos;t visit in person? Take a virtual tour of our campus from
-              wherever you are.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="rounded-2xl overflow-hidden shadow-xl"
-          >
-            <iframe
-              src="https://www.youtube.com/embed/5IrjLq04KFM"
-              title="Khaitan World School Campus Tour"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="w-full aspect-video"
-              style={{ border: 0 }}
-            />
-          </motion.div>
         </div>
       </section>
 
