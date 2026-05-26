@@ -58,7 +58,7 @@ const rightSections = [
       { label: "Admissions Guidelines", href: "/admissions#guidelines" },
       { label: "Fee Structure", href: "/admissions#fees" },
       { label: "Application Process", href: "/admissions#process" },
-      { label: "FAQs", href: "/admissions#faqs" },
+      { label: "FAQs", href: "/about/faqs" },
     ],
   },
   {
