@@ -30,8 +30,21 @@ const leftSections = [
   {
     title: "SPIRIT",
     links: [
-      { label: "SEWA", href: "/about#core-values" },
+      { label: "SEWA", href: "/about/our-commitment" },
       { label: "Student Support", href: "/academics#special-education" },
+    ],
+  },
+  {
+    title: "ABOUT",
+    links: [
+      { label: "Who We Are", href: "/about/who-we-are" },
+      { label: "Chairman's Message", href: "/about/chairman-message" },
+      { label: "Directors' Message", href: "/about/directors-message" },
+      { label: "Our Advisors", href: "/about/advisors" },
+      { label: "Our Purpose", href: "/about/our-purpose" },
+      { label: "Our Commitment", href: "/about/our-commitment" },
+      { label: "Our Spaces", href: "/about/our-spaces" },
+      { label: "Compliances", href: "/about/statutory-compliances" },
     ],
   },
 ];
@@ -198,6 +211,7 @@ export default function Navbar() {
     if (isOpen || searchOpen) {
       document.body.style.overflow = "hidden";
     } else {
+      
       document.body.style.overflow = "";
     }
     return () => { document.body.style.overflow = ""; };
@@ -469,7 +483,7 @@ export default function Navbar() {
 
                   {/* 3 Menu columns */}
                   <div className="flex-1 px-10 pb-12">
-                    <div className="grid grid-cols-3 gap-x-14 gap-y-8">
+                    <div className="grid grid-cols-4 gap-x-10 gap-y-8">
                       {leftSections.map((section) => (
                         <MenuColumn key={section.title} title={section.title} links={section.links} onClose={closeMenu} />
                       ))}
@@ -540,11 +554,16 @@ export default function Navbar() {
                     ))}
                   </div>
 
-                  {/* Career Opportunities / Follow Us + social icons — inline like Brentwood */}
-                  <div className="flex items-center gap-3 mt-12">
-                    <span className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-white/80 mr-1">
+                  {/* Career Opportunities + social icons */}
+                  <div className="flex items-center justify-end gap-3 mt-12">
+                    <a
+                      href="https://khaitanworld.com/career/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-white/80 hover:text-white transition-colors mr-1"
+                    >
                       Career Opportunities
-                    </span>
+                    </a>
                     {socialIcons.map(({ Icon, href, label }) => (
                       <a
                         key={label}
@@ -562,8 +581,8 @@ export default function Navbar() {
 
                 {/* Bottom section — Search + Register */}
                 <div className="px-10 pt-10 pb-10">
-                  {/* Search bar — inline like Brentwood */}
-                  <form onSubmit={handleSearch} className="flex items-center gap-5 mb-8">
+                  {/* Search bar — aligned with Career Opportunities */}
+                  <form onSubmit={handleSearch} className="flex items-center justify-end gap-5 mb-8">
                     <span className="text-[20px] font-extrabold tracking-[0.06em] uppercase text-white shrink-0 font-heading">
                       Search
                     </span>

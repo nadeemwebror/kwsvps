@@ -105,19 +105,19 @@ export default function Footer() {
               <div className="space-y-6">
                 <div>
                   <p className="text-white/60 text-base">Who We Are</p>
-                  <Link href="/about#who-we-are" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/about/who-we-are" className="text-white text-base font-bold hover:text-white/80 transition-colors">
                     Our Story
                   </Link>
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Vision &amp; Mission</p>
-                  <Link href="/about#vision-mission" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/about/our-purpose" className="text-white text-base font-bold hover:text-white/80 transition-colors">
                     Learn More
                   </Link>
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Chairman&apos;s Message</p>
-                  <Link href="/about#chairman" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/about/chairman-message" className="text-white text-base font-bold hover:text-white/80 transition-colors">
                     Read Message
                   </Link>
                 </div>

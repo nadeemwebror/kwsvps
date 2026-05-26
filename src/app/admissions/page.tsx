@@ -446,14 +446,14 @@ export default function AdmissionsPage() {
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                       <a
                         href="#enquiry"
-                        className="inline-flex items-center justify-center gap-2 bg-white text-maroon rounded-full px-8 py-3.5 font-semibold hover:bg-cream transition-colors"
+                        className="inline-flex items-center justify-center gap-2 bg-white text-maroon rounded-full px-8 py-3.5 font-semibold hover:bg-cream transition-all shadow-lg"
                       >
                         <MapPin size={18} />
                         Book a Campus Tour
                       </a>
                       <a
                         href="tel:+919289121401"
-                        className="inline-flex items-center justify-center gap-2 border-2 border-white text-white rounded-full px-8 py-3.5 font-semibold hover:bg-white/10 transition-colors"
+                        className="inline-flex items-center justify-center gap-2 bg-navy text-white rounded-full px-8 py-3.5 font-semibold hover:bg-white hover:text-navy transition-all shadow-lg"
                       >
                         <Phone size={18} />
                         Call: +91-9289121401

@@ -198,7 +198,8 @@ export default function AcademicsPage() {
                       {/* Text */}
                       <div className="w-full md:w-1/2">
                         <h3 className="font-heading text-2xl font-bold text-charcoal mb-3">
-                          {card.label}
+                          {card.label.split(" ").slice(0, -1).join(" ")}{" "}
+                          <span className="text-maroon">{card.label.split(" ").at(-1)}</span>
                         </h3>
                         <p className="text-warm-gray leading-relaxed">
                           {card.description}
@@ -281,9 +282,9 @@ export default function AcademicsPage() {
                   </a>
                   <a
                     href="/contact"
-                    className="inline-flex items-center gap-2 border-2 border-white text-white font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-maroon transition-all"
+                    className="inline-flex items-center gap-2 bg-navy text-white font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-navy transition-all shadow-lg"
                   >
-                    Schedule Visit
+                    Schedule a Visit
                   </a>
                 </div>
               </div>

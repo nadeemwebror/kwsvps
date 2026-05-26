@@ -41,45 +41,89 @@ const searchIndex: {
   {
     title: "Who We Are",
     description:
-      "Khaitan World School is a leading CBSE school in Ghaziabad offering holistic education from pre-primary to senior secondary.",
+      "The Khaitan family's legacy — schools across India including KPS Ghaziabad, BDM International, The Khaitan School Noida, and Sunny Prep.",
     keywords:
-      "about who we are khaitan world school cbse ghaziabad holistic education history",
-    href: "/about#who-we-are",
-    category: "About",
-  },
-  {
-    title: "Vision & Mission",
-    description:
-      "Our vision is to nurture global citizens who are compassionate, innovative, and committed to excellence.",
-    keywords:
-      "vision mission values global citizens compassionate innovative excellence",
-    href: "/about#vision-mission",
+      "about who we are khaitan world school kps bdm family legacy schools india",
+    href: "/about/who-we-are",
     category: "About",
   },
   {
     title: "Chairman's Message",
     description:
-      "A message from our Chairman on the school's commitment to providing world-class education.",
-    keywords: "chairman message leadership commitment education",
-    href: "/about#chairman",
+      "A message from Chairman Anirudh Khaitan on building holistic education and emotionally resilient children.",
+    keywords: "chairman message anirudh khaitan leadership commitment education founder",
+    href: "/about/chairman-message",
     category: "About",
   },
   {
-    title: "Director's Message",
+    title: "Directors' Message",
     description:
-      "Insights from the Director on our pedagogical approach and the future of learning at KWS.",
+      "Insights from Asheesh Kumar Sharma and Mamta Kapoor on character building and 21st-century education.",
     keywords:
-      "director message principal pedagogy approach future learning",
-    href: "/about#director",
+      "director message asheesh mamta pedagogy character building curriculum future",
+    href: "/about/directors-message",
     category: "About",
   },
   {
-    title: "Core Values",
+    title: "Our Advisors",
     description:
-      "Excellence, compassion, integrity, innovation, respect, and service — the pillars of our school community.",
+      "Embellished advisory board including Kapil Dev, Ira Trivedi, and Manit Jain guiding our pursuit of excellence.",
+    keywords: "advisors advisory board kapil dev ira trivedi manit jain",
+    href: "/about/advisors",
+    category: "About",
+  },
+  {
+    title: "Our Purpose",
+    description:
+      "Our vision to nurture resilient, responsible learners and our mission to provide quality learning in a caring environment.",
     keywords:
-      "core values excellence compassion integrity innovation respect service sewa",
-    href: "/about#core-values",
+      "vision mission purpose values global citizens compassionate innovative excellence",
+    href: "/about/our-purpose",
+    category: "About",
+  },
+  {
+    title: "Our Commitment",
+    description:
+      "Six pillars of excellence — academic excellence, emotional resilience, technology, physical wellness, creative expression, citizen leaders.",
+    keywords:
+      "commitment pillars academic excellence emotional resilience technology innovation wellness creative citizen leaders",
+    href: "/about/our-commitment",
+    category: "About",
+  },
+  {
+    title: "Our Community",
+    description:
+      "Meet the passionate educators and leadership team shaping the future at KWS.",
+    keywords:
+      "community team faculty teachers leadership educators staff",
+    href: "/about/our-community",
+    category: "About",
+  },
+  {
+    title: "Our Spaces",
+    description:
+      "World-class facilities — learning studios, creative arts studio, music studio, dance studio, multi-purpose hall, and more.",
+    keywords:
+      "spaces facilities infrastructure building classroom studio library hall",
+    href: "/about/our-spaces",
+    category: "About",
+  },
+  {
+    title: "Statutory Compliances",
+    description:
+      "Mandatory public disclosure as per CBSE requirements — affiliation, NOC, campus details, and documents.",
+    keywords:
+      "statutory compliances cbse affiliation noc disclosure documents mandatory",
+    href: "/about/statutory-compliances",
+    category: "About",
+  },
+  {
+    title: "FAQs — About",
+    description:
+      "Frequently asked questions about our school, curriculum, timings, transport, and more.",
+    keywords:
+      "faq frequently asked questions about school curriculum timings transport",
+    href: "/about/faqs",
     category: "About",
   },
 

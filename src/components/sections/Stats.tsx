@@ -180,13 +180,14 @@ function StatBadge({
           />
         </defs>
 
-        {/* Top curved text */}
+        {/* Top curved text — dy pushes text inward away from outer ring */}
         <text
           fill="#002856"
-          fontSize="13"
+          fontSize="15"
           fontWeight="800"
           letterSpacing="3"
           fontFamily="var(--font-josefin), sans-serif"
+          dy="12"
         >
           <textPath href={`#${topPathId}`} startOffset="50%" textAnchor="middle">
             {`★  ${stat.topText}  ★`}
@@ -196,7 +197,7 @@ function StatBadge({
         {/* Bottom curved text */}
         <text
           fill="#002856"
-          fontSize="13"
+          fontSize="15"
           fontWeight="800"
           letterSpacing="3"
           fontFamily="var(--font-josefin), sans-serif"
@@ -211,9 +212,12 @@ function StatBadge({
         <circle cx={cx + textR} cy={cy} r="2.5" fill="#BE2727" />
       </svg>
 
-      {/* Center content — icon + number */}
-      <div className="absolute left-0 right-0 flex flex-col items-center" style={{ top: `${cy - 42}px` }}>
-        <div className="text-maroon mb-1">
+      {/* Center content — icon + number, vertically centered in circle */}
+      <div
+        className="absolute left-0 right-0 flex flex-col items-center justify-center -translate-y-1/2"
+        style={{ top: `${cy + 12}px` }}
+      >
+        <div className="text-maroon mb-1.5">
           <IconComponent className="text-maroon" />
         </div>
         <div className="font-heading text-[34px] md:text-[38px] font-bold text-navy tracking-tight leading-none">

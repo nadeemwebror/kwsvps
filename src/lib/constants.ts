@@ -10,7 +10,7 @@ const IMG = "https://khaitanworld.com/wp-content/uploads";
 
 export const NAV_LINKS = [
   { label: "Admissions", href: "/admissions" },
-  { label: "Mission and Values", href: "/about" },
+  { label: "Mission and Values", href: "/about/who-we-are" },
   { label: "Learning", href: "/academics" },
   { label: "Life @KWS", href: "/gallery" },
 ];
@@ -18,6 +18,7 @@ export const NAV_LINKS = [
 export const EXTRA_NAV_LINKS = [
   { label: "Gallery", href: "/gallery" },
   { label: "Blog", href: "/blog" },
+  
   { label: "Contact", href: "/contact" },
   { label: "Admissions Guidelines", href: "/admissions#guidelines" },
   { label: "Fee Structure", href: "/admissions#fees" },
@@ -25,9 +26,9 @@ export const EXTRA_NAV_LINKS = [
   { label: "Wings of Learning", href: "/academics#wings-of-learning" },
   { label: "Visual Arts", href: "/academics#visual-arts" },
   { label: "Sports", href: "/academics#sports" },
-  { label: "Who We Are", href: "/about#who-we-are" },
-  { label: "Chairman's Message", href: "/about#chairman" },
-  { label: "Core Values", href: "/about#core-values" },
+  { label: "Who We Are", href: "/about/who-we-are" },
+  { label: "Chairman's Message", href: "/about/chairman-message" },
+  { label: "Core Values", href: "/about/our-purpose" },
   { label: "Parent Zone", href: "#", external: true },
 ];
 

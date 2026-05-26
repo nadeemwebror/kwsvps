@@ -81,7 +81,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.5 }}
-          className="mt-12"
+          className="mt-6"
         >
           <motion.div
             animate={{ y: [0, 10, 0] }}
@@ -89,15 +89,15 @@ export default function Hero() {
             className="text-white"
           >
             <svg
-              width="48"
-              height="78"
-              viewBox="0 0 48 78"
+              width="54"
+              height="90"
+              viewBox="0 0 54 90"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2.5"
+              strokeWidth="3"
             >
-              <line x1="24" y1="0" x2="24" y2="66" />
-              <polyline points="12 56 24 68 36 56" />
+              <line x1="27" y1="0" x2="27" y2="76" />
+              <polyline points="13 64 27 78 41 64" />
             </svg>
           </motion.div>
         </motion.div>

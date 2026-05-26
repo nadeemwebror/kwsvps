@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
 import { Calendar } from "lucide-react";
 
 export default function CampusTour() {
@@ -30,13 +29,12 @@ export default function CampusTour() {
           transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="rounded-2xl overflow-hidden shadow-lg mb-16"
         >
-          <video
-            src={HERO_VIDEO_DESKTOP}
-            autoPlay
-            muted
-            loop
-            playsInline
-            className="w-full aspect-video object-cover"
+          <iframe
+            src="https://www.youtube.com/embed/5IrjLq04KFM"
+            title="Khaitan World School Campus Tour"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="w-full aspect-video"
           />
         </motion.div>
 

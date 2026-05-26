@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, Clock, Phone, ChevronRight } from "lucide-react";
-import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
 
 /* ── Facility data ── */
 const facilities = [
@@ -62,15 +61,13 @@ export default function CampusTourPage() {
     <>
       {/* ══════ HERO — Full-width video with overlay ══════ */}
       <section className="relative w-full h-[85vh] flex items-end overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-        >
-          <source src={HERO_VIDEO_DESKTOP} type="video/mp4" />
-        </video>
+        <iframe
+          src="https://www.youtube.com/embed/5IrjLq04KFM?autoplay=1&mute=1&loop=1&playlist=5IrjLq04KFM&controls=0&showinfo=0"
+          title="Khaitan World School Campus Tour"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          className="absolute inset-0 w-full h-full"
+          style={{ border: 0, pointerEvents: "none" }}
+        />
         <div
           className="absolute inset-0"
           style={{
@@ -177,12 +174,13 @@ export default function CampusTourPage() {
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="rounded-2xl overflow-hidden shadow-xl"
           >
-            <video
-              src={HERO_VIDEO_DESKTOP}
-              controls
-              playsInline
-              poster="https://khaitanworld.com/wp-content/uploads/2022/07/bhoomi_poojan.jpg"
-              className="w-full aspect-video object-cover"
+            <iframe
+              src="https://www.youtube.com/embed/5IrjLq04KFM"
+              title="Khaitan World School Campus Tour"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="w-full aspect-video"
+              style={{ border: 0 }}
             />
           </motion.div>
         </div>
