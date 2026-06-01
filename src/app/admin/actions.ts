@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { PostStatus, PostType } from "@prisma/client";
 import readingTime from "reading-time";
 import slugify from "slugify";
-import DOMPurify from "isomorphic-dompurify";
+import sanitizeHtml from "sanitize-html";
 import { z } from "zod";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -54,6 +54,29 @@ function stripHtml(html: string): string {
   return html.replace(/<[^>]*>/g, " ");
 }
 
+/**
+ * Server-side sanitization allow-list. Matches the output of the TipTap editor
+ * (StarterKit + Link + Image): headings, basic marks, lists, blockquotes,
+ * code, links, and images. Anything outside this set is stripped.
+ */
+const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
+  allowedTags: [
+    "p", "br", "hr",
+    "h1", "h2", "h3", "h4",
+    "strong", "b", "em", "i", "s", "del", "u",
+    "ul", "ol", "li",
+    "blockquote", "pre", "code",
+    "a", "img",
+  ],
+  allowedAttributes: {
+    a: ["href", "rel", "target"],
+    img: ["src", "alt", "title"],
+  },
+  allowedSchemes: ["http", "https", "mailto", "tel"],
+  // Images are uploaded to Azure and referenced by absolute https URLs.
+  allowedSchemesByTag: { img: ["http", "https"] },
+};
+
 function revalidatePublic() {
   revalidateTag(POSTS_TAG, "max");
   revalidatePath("/");
@@ -66,7 +89,7 @@ function buildData(
   authorId: string,
   existingPublishedAt: Date | null,
 ) {
-  const sanitized = DOMPurify.sanitize(input.content);
+  const sanitized = sanitizeHtml(input.content, SANITIZE_OPTIONS);
   const minutes = Math.max(1, Math.ceil(readingTime(stripHtml(sanitized)).minutes));
 
   // Set publishedAt the first time a post becomes PUBLISHED, honoring a manual override.
