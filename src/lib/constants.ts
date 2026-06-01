@@ -17,8 +17,8 @@ export const NAV_LINKS = [
 
 export const EXTRA_NAV_LINKS = [
   { label: "Gallery", href: "/gallery" },
-  { label: "Blog", href: "/blog" },
-  
+  { label: "News", href: "/news" },
+
   { label: "Contact", href: "/contact" },
   { label: "Admissions Guidelines", href: "/admissions#guidelines" },
   { label: "Fee Structure", href: "/admissions#fees" },
@@ -102,36 +102,6 @@ export const TESTIMONIALS = [
     role: "Parent of Grade 10 Student",
     text: "Our son has been at KWS for 8 years and the journey has been exceptional. The school's emphasis on innovation and technology, combined with strong values education, has prepared him well for the future.",
     image: `${IMG}/2024/11/vijay.jpg`,
-  },
-];
-
-export const BLOGS = [
-  {
-    title: "How I Went From Lazy Student to a Success: The Ultimate Guide",
-    excerpt: "Do you feel like you are stuck in 'mental gridlock'? Discover science-backed strategies to transform your study habits.",
-    date: "April 2025",
-    readTime: "8 min read",
-    category: "Student Tips",
-    image: `${IMG}/2026/01/How-I-went-from-lazy-student-to-a-success.png`,
-    slug: "#",
-  },
-  {
-    title: "Can I Score 95+ Above in 10th Boards?",
-    excerpt: "Your ultimate guide to success in CBSE board exams. Proven strategies from our top-performing students.",
-    date: "March 2025",
-    readTime: "6 min read",
-    category: "Academics",
-    image: `${IMG}/2026/01/CAN-I-SCORE-95-ABOVE-IN-10TH-BOARDS.png`,
-    slug: "#",
-  },
-  {
-    title: "How Much Screen Time is Too Much for Kids?",
-    excerpt: "What's the magic number? Understanding the challenge of managing your child's screen time in the digital age.",
-    date: "February 2025",
-    readTime: "5 min read",
-    category: "Parenting",
-    image: `${IMG}/2025/12/How-much-screen-time-is-too-much-for-kids.png`,
-    slug: "#",
   },
 ];
 

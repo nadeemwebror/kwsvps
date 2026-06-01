@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Playfair_Display, Josefin_Sans, Caveat } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { SITE_URL } from "@/lib/site";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +28,11 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "Khaitan World School | Premier School in Ghaziabad",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Khaitan World School | Premier School in Ghaziabad",
+    template: "%s | Khaitan World School",
+  },
   description:
     "Khaitan World School - A premier CBSE affiliated school in Ghaziabad nurturing minds and shaping futures for over 25 years. Admissions open for 2025-26.",
   keywords: "CBSE school, Ghaziabad, best school, Khaitan World School, admissions, education",
@@ -37,6 +40,15 @@ export const metadata: Metadata = {
     icon: [{ url: "/kw_fevicon.jpeg", type: "image/jpeg" }],
     shortcut: "/kw_fevicon.jpeg",
     apple: "/kw_fevicon.jpeg",
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Khaitan World School",
+    locale: "en_IN",
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
@@ -47,11 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geist.variable} ${playfair.variable} ${josefin.variable} ${caveat.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col lg:pr-[52px]">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-      </body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

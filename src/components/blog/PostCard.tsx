@@ -1,0 +1,107 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowRight, Calendar, Clock } from "lucide-react";
+import type { CardPost } from "@/lib/posts";
+
+export function PostCard({ post, index = 0 }: { post: CardPost; index?: number }) {
+  const href = `${post.basePath}/${post.slug}`;
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.5 }}
+      className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100"
+    >
+      <Link href={href}>
+        <div className="h-48 relative overflow-hidden">
+          <Image
+            src={post.coverImage}
+            alt={post.title}
+            fill
+            className="object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div className="absolute top-4 left-4">
+            <span className="bg-maroon text-white text-xs font-semibold px-3 py-1 rounded-full">
+              {post.category}
+            </span>
+          </div>
+        </div>
+      </Link>
+
+      <div className="p-6">
+        <div className="flex items-center gap-3 text-xs text-warm-gray mb-3">
+          {post.date && (
+            <span className="flex items-center gap-1">
+              <Calendar size={12} /> {post.date}
+            </span>
+          )}
+          <span className="flex items-center gap-1">
+            <Clock size={12} /> {post.readTime}
+          </span>
+        </div>
+        <h3 className="font-serif text-lg font-bold text-charcoal mb-3 group-hover:text-maroon transition-colors line-clamp-2">
+          <Link href={href}>{post.title}</Link>
+        </h3>
+        <p className="text-warm-gray text-sm leading-relaxed line-clamp-3 mb-4">
+          {post.excerpt}
+        </p>
+        <Link
+          href={href}
+          className="inline-flex items-center gap-1 text-maroon font-semibold text-sm hover:gap-2 transition-all"
+        >
+          Read More <ArrowRight size={14} />
+        </Link>
+      </div>
+    </motion.article>
+  );
+}
+
+export function FeaturedPost({ post }: { post: CardPost }) {
+  const href = `${post.basePath}/${post.slug}`;
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="grid md:grid-cols-2 gap-0 bg-cream rounded-3xl overflow-hidden mb-16 group"
+    >
+      <Link href={href} className="h-64 md:h-auto relative overflow-hidden block">
+        <Image
+          src={post.coverImage}
+          alt={post.title}
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-700"
+        />
+      </Link>
+      <div className="p-8 md:p-12 flex flex-col justify-center">
+        <span className="text-maroon text-xs font-semibold tracking-wider uppercase">
+          {post.category}
+        </span>
+        <h2 className="font-serif text-2xl md:text-3xl font-bold text-charcoal mt-3 mb-4 group-hover:text-maroon transition-colors">
+          <Link href={href}>{post.title}</Link>
+        </h2>
+        <p className="text-warm-gray leading-relaxed mb-6">{post.excerpt}</p>
+        <div className="flex items-center gap-4 text-sm text-warm-gray mb-6">
+          {post.date && (
+            <span className="flex items-center gap-1">
+              <Calendar size={14} /> {post.date}
+            </span>
+          )}
+          <span className="flex items-center gap-1">
+            <Clock size={14} /> {post.readTime}
+          </span>
+        </div>
+        <Link
+          href={href}
+          className="inline-flex items-center gap-2 text-maroon font-semibold hover:gap-3 transition-all"
+        >
+          Read Full Article <ArrowRight size={16} />
+        </Link>
+      </div>
+    </motion.article>
+  );
+}

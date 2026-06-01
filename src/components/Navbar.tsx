@@ -45,6 +45,7 @@ const leftSections = [
       { label: "Our Commitment", href: "/about/our-commitment" },
       { label: "Our Spaces", href: "/about/our-spaces" },
       { label: "Compliances", href: "/about/statutory-compliances" },
+      { label: "News", href: "/news" },
     ],
   },
 ];

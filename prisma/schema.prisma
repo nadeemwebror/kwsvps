@@ -1,0 +1,75 @@
+// Prisma schema for the KWS custom CMS (News & Blog).
+// Provider: Azure PostgreSQL. Connection string via DATABASE_URL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PostType {
+  NEWS
+  BLOG
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum Role {
+  EDITOR
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String?
+  role         Role     @default(EDITOR)
+  posts        Post[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Category {
+  id    String @id @default(cuid())
+  name  String @unique
+  slug  String @unique
+  posts Post[]
+}
+
+model Post {
+  id                 String     @id @default(cuid())
+  title              String
+  slug               String     @unique
+  type               PostType   @default(BLOG)
+  status             PostStatus @default(DRAFT)
+  excerpt            String?
+  content            String     @default("") // sanitized HTML from the Tiptap editor
+  coverImage         String? // Azure blob URL
+  readingTimeMinutes Int        @default(1)
+  tags               String[]   @default([])
+
+  // SEO
+  metaTitle       String?
+  metaDescription String?
+  ogImage         String?
+
+  publishedAt DateTime?
+  authorId    String?
+  author      User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  categoryId  String?
+  category    Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([type, status, publishedAt])
+  @@index([categoryId])
+  @@index([slug])
+}
