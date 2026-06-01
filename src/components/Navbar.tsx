@@ -578,8 +578,8 @@ export default function Navbar() {
                   </div>
 
                   {/* Search bar — vertically aligned with Career Opportunities */}
-                  <form onSubmit={handleSearch} className="flex items-center gap-3 mt-8 max-w-xs ml-auto">
-                    <span className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-white/80 shrink-0">
+                  <form onSubmit={handleSearch} className="flex items-center gap-4 mt-8 max-w-lg ml-auto">
+                    <span className="text-[12px] font-extrabold tracking-[0.18em] uppercase text-white/80 shrink-0">
                       Search
                     </span>
                     <div className="flex-1 relative">
@@ -588,11 +588,11 @@ export default function Navbar() {
                         value={menuSearchQuery}
                         onChange={(e) => setMenuSearchQuery(e.target.value)}
                         placeholder="Keyword"
-                        className="w-full bg-transparent text-white text-sm placeholder-white/30 pb-2 pr-8 outline-none"
-                        style={{ borderBottom: "1px solid rgba(255,255,255,0.3)" }}
+                        className="w-full bg-transparent text-white text-lg placeholder-white/30 pb-3 pr-10 outline-none"
+                        style={{ borderBottom: "1px solid rgba(255,255,255,0.4)" }}
                       />
-                      <button type="submit" className="absolute right-0 bottom-2 text-white/50 hover:text-white transition-colors">
-                        <SearchIcon size={16} />
+                      <button type="submit" className="absolute right-0 bottom-2.5 text-white/50 hover:text-white transition-colors">
+                        <SearchIcon size={20} />
                       </button>
                     </div>
                   </form>
