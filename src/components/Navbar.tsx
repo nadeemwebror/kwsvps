@@ -286,11 +286,11 @@ export default function Navbar() {
         className={`fixed left-0 right-0 lg:right-[52px] z-50 transition-all duration-500 ${
           scrolled ? "top-0 bg-navy shadow-md" : "top-4 md:top-6"
         }`}
-        style={{ height: scrolled ? 65 : 85 }}
+        style={{ height: scrolled ? 80 : 110 }}
       >
         <div className="h-full px-6 md:px-12 lg:px-20 flex items-center justify-between">
           {/* Left — Logos */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-0">
             <Image
               src="/microsoft_logo.png"
               alt="Microsoft Showcase School"
@@ -301,15 +301,15 @@ export default function Navbar() {
                 scrolled ? "h-10 md:h-12" : "h-14 md:h-16"
               }`}
             />
-            <Link href="/" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            <Link href="/" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="-ml-4">
               <Image
-                src="/kws_logo.png"
+                src="/kw_logo.png"
                 alt={`${SCHOOL_NAME} logo`}
-                width={200}
-                height={80}
+                width={457}
+                height={120}
                 priority
-                className={`object-contain brightness-0 invert transition-all duration-500 ${
-                  scrolled ? "h-8 md:h-10" : "h-12 md:h-14"
+                className={`object-contain transition-all duration-500 ${
+                  scrolled ? "h-10 md:h-12" : "h-14 md:h-16"
                 }`}
               />
             </Link>
@@ -471,7 +471,7 @@ export default function Navbar() {
                   <div className="px-10 pt-12 pb-20">
                     <Link href="/" onClick={closeMenu}>
                       <Image
-                        src="/kws_logo.png"
+                        src="/kw_logo.png"
                         alt={`${SCHOOL_NAME} logo`}
                         width={200}
                         height={70}
@@ -624,7 +624,7 @@ export default function Navbar() {
               <div className="px-5 flex items-center justify-between" style={{ height: 85 }}>
                 <Link href="/" onClick={closeMenu}>
                   <Image
-                    src="/kws_logo.png"
+                    src="/kw_logo.png"
                     alt={`${SCHOOL_NAME} logo`}
                     width={160}
                     height={55}

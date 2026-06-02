@@ -53,7 +53,7 @@ export default function Footer() {
         {/* Centered logo — generous top spacing like Brentwood */}
         <div className="flex flex-col items-center pt-24 pb-20">
           <Image
-            src="/kws_logo.png"
+            src="/kw_logo.png"
             alt={`${SCHOOL_NAME} logo`}
             width={300}
             height={100}
