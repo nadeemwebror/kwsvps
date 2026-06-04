@@ -24,13 +24,13 @@ export default function Button({
 
   const variants = {
     primary:
-      "bg-maroon text-white hover:bg-navy shadow-lg hover:shadow-xl hover:-translate-y-0.5",
+      "bg-maroon text-white hover:bg-maroon-dark shadow-lg hover:shadow-xl hover:-translate-y-0.5",
     secondary:
       "bg-gold text-white hover:bg-gold-light hover:text-charcoal shadow-lg hover:shadow-xl hover:-translate-y-0.5",
     outline:
-      "border-2 border-maroon text-maroon hover:bg-navy hover:text-white",
+      "border-2 border-maroon text-maroon hover:bg-maroon-dark hover:text-white",
     ghost:
-      "text-maroon hover:bg-navy/10",
+      "text-maroon hover:bg-maroon/10",
   };
 
   const sizes = {

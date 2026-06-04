@@ -23,7 +23,7 @@ export default function StickyApplyButton() {
     >
       <Link
         href="/admissions#enquiry"
-        className="bg-maroon text-white text-xs font-bold tracking-widest uppercase px-6 py-3 shadow-lg hover:bg-navy hover:shadow-xl transition-all duration-300 animate-register-glow"
+        className="bg-maroon text-white text-xs font-bold tracking-widest uppercase px-6 py-3 shadow-lg hover:bg-maroon-dark hover:shadow-xl transition-all duration-300 animate-register-glow"
       >
         Register Now
       </Link>

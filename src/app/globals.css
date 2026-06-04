@@ -2,15 +2,13 @@
 @plugin "@tailwindcss/typography";
 
 @theme inline {
-  --color-maroon: #BE2727;
-  --color-maroon-dark: #9E2020;
-  --color-maroon-light: #D43333;
+  --color-maroon: #BF1D26;
+  --color-maroon-dark: #9D181F;
+  --color-maroon-light: #CB464D;
   --color-gold: #C9A84C;
   --color-gold-light: #E8D48B;
   --color-cream: #FDF8F0;
   --color-cream-dark: #F5EBD9;
-  --color-navy: #002856;
-  --color-navy-light: #1B3A6B;
   --color-charcoal: #2D2D2D;
   --color-warm-gray: #6B6B6B;
   --color-light-gray: #F7F7F7;
@@ -35,10 +33,10 @@
 /* Register Now button pulse glow */
 @keyframes register-glow {
   0%, 100% {
-    box-shadow: 0 4px 14px rgba(190, 39, 39, 0.3);
+    box-shadow: 0 4px 14px rgba(191, 29, 38, 0.3);
   }
   50% {
-    box-shadow: 0 4px 24px rgba(190, 39, 39, 0.6), 0 0 40px rgba(190, 39, 39, 0.2);
+    box-shadow: 0 4px 24px rgba(191, 29, 38, 0.6), 0 0 40px rgba(191, 29, 38, 0.2);
   }
 }
 .animate-register-glow {
@@ -46,7 +44,7 @@
 }
 .animate-register-glow:hover {
   animation: none;
-  box-shadow: 0 6px 28px rgba(0, 40, 86, 0.5);
+  box-shadow: 0 6px 28px rgba(157, 24, 31, 0.5);
 }
 
 /* Custom scrollbar */

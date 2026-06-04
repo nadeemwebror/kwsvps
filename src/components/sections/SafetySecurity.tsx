@@ -32,10 +32,10 @@ export default function SafetySecurity() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" as const }}
-          className="relative rounded-2xl overflow-hidden bg-navy/5 aspect-video flex items-center justify-center shadow-lg"
+          className="relative rounded-2xl overflow-hidden bg-maroon/5 aspect-video flex items-center justify-center shadow-lg"
         >
           {/* Placeholder background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-navy/10 to-maroon/10" />
+          <div className="absolute inset-0 bg-gradient-to-br from-maroon/10 to-maroon/10" />
 
           {/* Play button overlay */}
           <div className="relative z-10 flex flex-col items-center gap-4">

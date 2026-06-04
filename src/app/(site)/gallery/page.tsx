@@ -136,7 +136,7 @@ export default function GalleryPage() {
 
               {/* ── Load More Button ── */}
               <div className="flex justify-center mt-14">
-                <button className="px-8 py-3 border-2 border-maroon text-maroon font-medium rounded-full hover:bg-navy hover:text-white transition-colors duration-300">
+                <button className="px-8 py-3 border-2 border-maroon text-maroon font-medium rounded-full hover:bg-maroon-dark hover:text-white transition-colors duration-300">
                   View All Photos
                 </button>
               </div>

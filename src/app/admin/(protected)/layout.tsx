@@ -24,7 +24,7 @@ export default async function ProtectedAdminLayout({
 
   return (
     <div className="min-h-screen bg-light-gray">
-      <header className="bg-navy text-white">
+      <header className="bg-maroon text-white">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2 font-serif text-lg font-bold">
             <FileText size={20} /> KWS CMS

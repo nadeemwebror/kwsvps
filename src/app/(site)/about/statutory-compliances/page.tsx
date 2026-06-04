@@ -416,7 +416,7 @@ export default function StatutoryCompliancesPage() {
               >
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-navy text-white">
+                    <tr className="bg-maroon text-white">
                       <th className="px-4 py-4 font-semibold text-xs uppercase tracking-wider w-10 text-center">
                         #
                       </th>

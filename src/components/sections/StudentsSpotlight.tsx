@@ -137,7 +137,7 @@ export default function StudentsSpotlight() {
         <div className="flex items-center gap-4">
           <button
             onClick={handlePrev}
-            className="p-3 rounded-full bg-maroon text-white hover:bg-navy transition-colors duration-300 flex-shrink-0"
+            className="p-3 rounded-full bg-maroon text-white hover:bg-maroon-dark transition-colors duration-300 flex-shrink-0"
             aria-label="Previous students"
           >
             <ChevronLeft size={24} />
@@ -179,7 +179,7 @@ export default function StudentsSpotlight() {
                 ))}
 
                 {/* Result at a Glance card */}
-                <div className="bg-gradient-to-br from-navy to-navy-light rounded-xl p-6 text-white flex flex-col justify-center shadow-md">
+                <div className="bg-gradient-to-br from-maroon to-maroon-light rounded-xl p-6 text-white flex flex-col justify-center shadow-md">
                   <h3 className="font-serif text-xl font-bold mb-2 italic">
                     Result at a Glance
                   </h3>
@@ -209,7 +209,7 @@ export default function StudentsSpotlight() {
 
           <button
             onClick={handleNext}
-            className="p-3 rounded-full bg-maroon text-white hover:bg-navy transition-colors duration-300 flex-shrink-0"
+            className="p-3 rounded-full bg-maroon text-white hover:bg-maroon-dark transition-colors duration-300 flex-shrink-0"
             aria-label="Next students"
           >
             <ChevronRight size={24} />

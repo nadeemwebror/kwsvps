@@ -3,6 +3,7 @@ export const aboutSidebarLinks = [
   { label: "Chairman's Message", href: "/about/chairman-message" },
   { label: "Directors' Message", href: "/about/directors-message" },
   { label: "Our Advisors", href: "/about/advisors" },
+  { label: "Leadership", href: "/about/leadership" },
   { label: "Our Purpose", href: "/about/our-purpose" },
   { label: "Our Values", href: "/about/our-values" },
   { label: "Our Commitment", href: "/about/our-commitment" },

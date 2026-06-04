@@ -9,7 +9,7 @@ import { SCHOOL_NAME, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS } from "@/lib/con
 /* ═══════════════════════════════════════════════════════
    MENU DATA — Brentwood-style columns
    Left panel: first 3 sections (over background image)
-   Right panel: last 2 sections (navy bg)
+   Right panel: last 2 sections (maroon bg)
    ═══════════════════════════════════════════════════════ */
 const leftSections = [
   {
@@ -246,9 +246,9 @@ export default function Navbar() {
   return (
     <>
       {/* ══════════════════════════════════════════════════
-          DESKTOP RIGHT SIDEBAR — solid navy, search + hamburger + MENU
+          DESKTOP RIGHT SIDEBAR — solid maroon, search + hamburger + MENU
           ══════════════════════════════════════════════════ */}
-      <div className="hidden lg:flex fixed top-0 right-0 h-full w-[52px] z-[60] flex-col items-center bg-navy">
+      <div className="hidden lg:flex fixed top-0 right-0 h-full w-[52px] z-[60] flex-col items-center bg-maroon">
         {/* Search icon — top */}
         <button
           onClick={() => { setSearchOpen(!searchOpen); setIsOpen(false); }}
@@ -284,7 +284,7 @@ export default function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         className={`fixed left-0 right-0 lg:right-[52px] z-50 transition-all duration-500 ${
-          scrolled ? "top-0 bg-navy shadow-md" : "top-4 md:top-6"
+          scrolled ? "top-0 bg-maroon shadow-md" : "top-4 md:top-6"
         }`}
         style={{ height: scrolled ? 80 : 110 }}
       >
@@ -413,8 +413,8 @@ export default function Navbar() {
 
       {/* ══════════════════════════════════════════════════════════════
           MENU DRAWER — Brentwood style
-          Desktop: two-panel split (image left + navy right)
-          Mobile: full-screen navy accordion
+          Desktop: two-panel split (image left + maroon right)
+          Mobile: full-screen maroon accordion
           ══════════════════════════════════════════════════════════════ */}
       <AnimatePresence>
         {isOpen && (
@@ -440,7 +440,7 @@ export default function Navbar() {
               {/* LEFT SIDEBAR STRIP — fixed, vertically centered */}
               <button
                 onClick={closeMenu}
-                className="fixed left-0 top-0 w-[52px] h-full z-[90] bg-navy flex flex-col items-center justify-center cursor-pointer border-none outline-none"
+                className="fixed left-0 top-0 w-[52px] h-full z-[90] bg-maroon flex flex-col items-center justify-center cursor-pointer border-none outline-none"
                 aria-label="Close menu"
               >
                 <div className="flex flex-col items-center gap-2.5 text-white/90 hover:text-white transition-colors">
@@ -463,7 +463,7 @@ export default function Navbar() {
                   alt=""
                   className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-navy/85" />
+                <div className="absolute inset-0 bg-maroon/85" />
 
                 {/* Content over image */}
                 <div className="relative z-10 h-full flex flex-col">
@@ -533,7 +533,7 @@ export default function Navbar() {
               </div>
 
               {/* RIGHT PANEL — separated by subtle left border */}
-              <div className="relative w-[45%] bg-navy flex flex-col border-l border-white/10">
+              <div className="relative w-[45%] bg-maroon flex flex-col border-l border-white/10">
                 {/* Close button */}
                 <div className="flex justify-end px-10 pt-8">
                   <button
@@ -618,7 +618,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.4, ease: "easeOut" as const }}
-              className="fixed inset-0 z-[80] bg-navy text-white overflow-y-auto lg:hidden"
+              className="fixed inset-0 z-[80] bg-maroon text-white overflow-y-auto lg:hidden"
             >
               {/* Header — logo + close */}
               <div className="px-5 flex items-center justify-between" style={{ height: 85 }}>

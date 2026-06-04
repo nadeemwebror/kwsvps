@@ -157,10 +157,10 @@ function StatBadge({
     <div className="relative flex items-center justify-center hover:-translate-y-2 transition-transform duration-300 shrink-0">
       <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="block">
         {/* Outer circle — maroon */}
-        <circle cx={cx} cy={cy} r={outerR} fill="none" stroke="#BE2727" strokeWidth="2.5" />
+        <circle cx={cx} cy={cy} r={outerR} fill="none" stroke="#BF1D26" strokeWidth="2.5" />
 
         {/* Second decorative circle */}
-        <circle cx={cx} cy={cy} r={outerR - 5} fill="none" stroke="#BE2727" strokeWidth="0.5" opacity="0.3" />
+        <circle cx={cx} cy={cy} r={outerR - 5} fill="none" stroke="#BF1D26" strokeWidth="0.5" opacity="0.3" />
 
         {/* Inner circle — subtle gray */}
         <circle cx={cx} cy={cy} r={innerR} fill="none" stroke="#D1D5DB" strokeWidth="1.5" />
@@ -208,8 +208,8 @@ function StatBadge({
         </text>
 
         {/* Small decorative dots at 3 and 9 o'clock */}
-        <circle cx={cx - textR} cy={cy} r="2.5" fill="#BE2727" />
-        <circle cx={cx + textR} cy={cy} r="2.5" fill="#BE2727" />
+        <circle cx={cx - textR} cy={cy} r="2.5" fill="#BF1D26" />
+        <circle cx={cx + textR} cy={cy} r="2.5" fill="#BF1D26" />
       </svg>
 
       {/* Center content — icon + number, vertically centered in circle */}
@@ -220,7 +220,7 @@ function StatBadge({
         <div className="text-maroon mb-1.5">
           <IconComponent className="text-maroon" />
         </div>
-        <div className="font-heading text-[34px] md:text-[38px] font-bold text-navy tracking-tight leading-none">
+        <div className="font-heading text-[34px] md:text-[38px] font-bold text-maroon tracking-tight leading-none">
           <InlineCounter value={stat.value} suffix={stat.suffix} />
         </div>
       </div>

@@ -96,7 +96,7 @@ export default async function AdminDashboard({
                             href={`${base}/${post.slug}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-warm-gray hover:text-navy"
+                            className="text-warm-gray hover:text-maroon"
                             title="View"
                           >
                             <ExternalLink size={16} />

@@ -11,7 +11,7 @@ interface PageHeroProps {
 
 export default function PageHero({ title, highlight, subtitle, breadcrumb }: PageHeroProps) {
   return (
-    <section className="relative bg-gradient-to-br from-maroon via-maroon-dark to-navy py-20 md:py-28 overflow-hidden">
+    <section className="relative bg-gradient-to-br from-maroon via-maroon-dark to-maroon-dark py-20 md:py-28 overflow-hidden">
       {/* Decorative elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gold rounded-full blur-3xl" />

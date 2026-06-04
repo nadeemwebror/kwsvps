@@ -69,7 +69,7 @@ export default function SidebarNav({ title, links, ctaLabel, ctaHref }: SidebarN
       {ctaLabel && ctaHref && (
         <Link
           href={ctaHref}
-          className="mt-8 block text-center bg-navy text-white text-sm font-bold tracking-widest uppercase px-6 py-3.5 rounded hover:bg-navy-light transition-colors"
+          className="mt-8 block text-center bg-maroon text-white text-sm font-bold tracking-widest uppercase px-6 py-3.5 rounded hover:bg-maroon-light transition-colors"
         >
           {ctaLabel}
         </Link>

@@ -116,8 +116,8 @@ export default function Testimonials() {
               onClick={() => switchTab(tab)}
               className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
                 activeTab === tab
-                  ? "bg-navy text-white shadow-md"
-                  : "border-2 border-navy text-navy hover:bg-navy/5"
+                  ? "bg-maroon text-white shadow-md"
+                  : "border-2 border-maroon text-maroon hover:bg-maroon/5"
               }`}
             >
               {tab}
@@ -136,7 +136,7 @@ export default function Testimonials() {
             <button
               onClick={prev}
               aria-label="Previous"
-              className="p-4 rounded-full bg-navy text-white hover:bg-maroon transition-colors duration-300 flex-shrink-0 shadow-md"
+              className="p-4 rounded-full bg-maroon text-white hover:bg-maroon-dark transition-colors duration-300 flex-shrink-0 shadow-md"
             >
               <ChevronLeft size={22} />
             </button>
@@ -161,7 +161,7 @@ export default function Testimonials() {
                     className="flex-shrink-0"
                   >
                     {current.image ? (
-                      <div className="w-40 h-40 md:w-52 md:h-52 rounded-full overflow-hidden relative ring-[5px] ring-navy/30 shadow-lg">
+                      <div className="w-40 h-40 md:w-52 md:h-52 rounded-full overflow-hidden relative ring-[5px] ring-maroon/30 shadow-lg">
                         <Image
                           src={current.image}
                           alt={current.name}
@@ -170,8 +170,8 @@ export default function Testimonials() {
                         />
                       </div>
                     ) : (
-                      <div className="w-40 h-40 md:w-52 md:h-52 rounded-full bg-gradient-to-br from-navy/15 to-navy/5 flex items-center justify-center ring-[5px] ring-navy/30 shadow-lg">
-                        <span className="font-serif text-5xl md:text-6xl font-bold text-navy">
+                      <div className="w-40 h-40 md:w-52 md:h-52 rounded-full bg-gradient-to-br from-maroon/15 to-maroon/5 flex items-center justify-center ring-[5px] ring-maroon/30 shadow-lg">
+                        <span className="font-serif text-5xl md:text-6xl font-bold text-maroon">
                           {getInitials(current.name)}
                         </span>
                       </div>
@@ -193,7 +193,7 @@ export default function Testimonials() {
                       {current.text}
                     </p>
                     <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mb-4 mx-auto md:mx-0" />
-                    <h4 className="font-heading text-xl font-bold text-navy">
+                    <h4 className="font-heading text-xl font-bold text-maroon">
                       {current.name}
                     </h4>
                     <p className="text-warm-gray text-[16px] mt-1">{current.role}</p>
@@ -206,7 +206,7 @@ export default function Testimonials() {
             <button
               onClick={next}
               aria-label="Next"
-              className="p-4 rounded-full bg-navy text-white hover:bg-maroon transition-colors duration-300 flex-shrink-0 shadow-md"
+              className="p-4 rounded-full bg-maroon text-white hover:bg-maroon-dark transition-colors duration-300 flex-shrink-0 shadow-md"
             >
               <ChevronRight size={22} />
             </button>
@@ -219,7 +219,7 @@ export default function Testimonials() {
                 key={i}
                 onClick={() => setIndex(i)}
                 className={`h-3 rounded-full transition-all duration-300 ${
-                  i === index ? "bg-navy w-8" : "bg-navy/20 w-3"
+                  i === index ? "bg-maroon w-8" : "bg-maroon/20 w-3"
                 }`}
                 aria-label={`Go to testimonial ${i + 1}`}
               />

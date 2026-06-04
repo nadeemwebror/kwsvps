@@ -56,7 +56,7 @@ export default function CampusTour() {
           </p>
           <Link
             href="/campus-tour"
-            className="inline-flex items-center gap-2 bg-maroon text-white text-sm font-bold tracking-widest uppercase px-10 py-4 rounded hover:bg-navy transition-colors"
+            className="inline-flex items-center gap-2 bg-maroon text-white text-sm font-bold tracking-widest uppercase px-10 py-4 rounded hover:bg-maroon-dark transition-colors"
           >
             <Calendar size={18} />
             Schedule a Visit

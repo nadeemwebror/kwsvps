@@ -45,7 +45,7 @@ export default function Footer() {
           className="fixed inset-0 w-full h-full object-cover"
           style={{ zIndex: -1 }}
         />
-        <div className="absolute inset-0 bg-navy/90" />
+        <div className="absolute inset-0 bg-maroon/90" />
       </div>
 
       {/* Content */}

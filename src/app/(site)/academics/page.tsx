@@ -249,7 +249,7 @@ export default function AcademicsPage() {
                       </p>
                       <a
                         href={`#${section.id}`}
-                        className="inline-block border-2 border-maroon text-maroon rounded-full px-6 py-2 font-medium hover:bg-navy hover:text-white transition-all duration-300"
+                        className="inline-block border-2 border-maroon text-maroon rounded-full px-6 py-2 font-medium hover:bg-maroon-dark hover:text-white transition-all duration-300"
                       >
                         View &rarr;
                       </a>
@@ -259,7 +259,7 @@ export default function AcademicsPage() {
               ))}
 
               {/* CTA */}
-              <div className="py-20 bg-gradient-to-r from-maroon to-navy text-white text-center rounded-2xl px-8">
+              <div className="py-20 bg-gradient-to-r from-maroon to-maroon-dark text-white text-center rounded-2xl px-8">
                 <motion.h2
                   {...fadeUp}
                   className="font-serif text-3xl md:text-4xl font-bold mb-4"
@@ -282,7 +282,7 @@ export default function AcademicsPage() {
                   </a>
                   <a
                     href="/contact"
-                    className="inline-flex items-center gap-2 bg-navy text-white font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-navy transition-all shadow-lg"
+                    className="inline-flex items-center gap-2 bg-maroon text-white font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-maroon transition-all shadow-lg"
                   >
                     Schedule a Visit
                   </a>

@@ -16,7 +16,7 @@ export default function AdmissionCTA() {
       <div className="max-w-4xl mx-auto px-6 text-center">
         <motion.p
           {...fadeUp}
-          className="text-navy text-sm font-bold tracking-[0.25em] uppercase mb-6"
+          className="text-maroon text-sm font-bold tracking-[0.25em] uppercase mb-6"
         >
           Admissions
         </motion.p>
@@ -42,19 +42,19 @@ export default function AdmissionCTA() {
         >
           <Link
             href="/contact"
-            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 hover:bg-navy transition-colors"
+            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 hover:bg-maroon-dark transition-colors"
           >
             Inquire
           </Link>
           <Link
             href="/admissions#enquiry"
-            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 border-x border-white/30 hover:bg-navy transition-colors"
+            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 border-x border-white/30 hover:bg-maroon-dark transition-colors"
           >
             Register Now
           </Link>
           <Link
             href="/contact#find-us"
-            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 hover:bg-navy transition-colors"
+            className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 hover:bg-maroon-dark transition-colors"
           >
             Tour
           </Link>

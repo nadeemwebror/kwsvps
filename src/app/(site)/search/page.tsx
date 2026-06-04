@@ -396,8 +396,8 @@ function SearchContent() {
 
   return (
     <>
-      {/* Hero — dark navy search bar */}
-      <section className="bg-navy pt-40 pb-16">
+      {/* Hero — dark maroon search bar */}
+      <section className="bg-maroon pt-40 pb-16">
         <div className="max-w-4xl mx-auto px-6">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -468,7 +468,7 @@ function SearchContent() {
                     <Link
                       key={page}
                       href={`/${page.toLowerCase().replace(" ", "-")}`}
-                      className="border-2 border-navy text-navy text-sm font-bold tracking-wider uppercase px-6 py-3 hover:bg-navy hover:text-white transition-colors"
+                      className="border-2 border-maroon text-maroon text-sm font-bold tracking-wider uppercase px-6 py-3 hover:bg-maroon-dark hover:text-white transition-colors"
                     >
                       {page}
                     </Link>

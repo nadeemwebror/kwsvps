@@ -46,7 +46,7 @@ export default function PostDetail({
       />
 
       {/* Header */}
-      <header className="bg-gradient-to-br from-maroon to-navy text-white pt-32 pb-16">
+      <header className="bg-gradient-to-br from-maroon to-maroon-dark text-white pt-32 pb-16">
         <div className="max-w-3xl mx-auto px-6">
           <nav className="flex items-center gap-2 text-sm text-white/70 mb-6">
             <Link href="/" className="hover:text-white">Home</Link>
@@ -54,7 +54,7 @@ export default function PostDetail({
             <Link href={basePath} className="hover:text-white">{sectionLabel}</Link>
           </nav>
           {post.category && (
-            <span className="inline-block bg-gold text-navy text-xs font-semibold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">
+            <span className="inline-block bg-gold text-maroon text-xs font-semibold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">
               {post.category.name}
             </span>
           )}

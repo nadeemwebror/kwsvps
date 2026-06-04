@@ -84,7 +84,7 @@ function HappeningsCard({ emoji, title, items, showViewAll = false }: Happenings
 
       {/* View All button */}
       {showViewAll && (
-        <button className="mt-6 px-6 py-2 border-2 border-maroon text-maroon font-serif font-semibold text-sm rounded-lg hover:bg-navy hover:text-white transition-colors duration-300">
+        <button className="mt-6 px-6 py-2 border-2 border-maroon text-maroon font-serif font-semibold text-sm rounded-lg hover:bg-maroon-dark hover:text-white transition-colors duration-300">
           View All
         </button>
       )}

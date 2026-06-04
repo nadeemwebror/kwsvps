@@ -160,7 +160,7 @@ export default function CampusTourPage() {
               </p>
               <Link
                 href="#schedule"
-                className="inline-flex items-center gap-2 bg-maroon text-white text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-navy transition-colors"
+                className="inline-flex items-center gap-2 bg-maroon text-white text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-maroon-dark transition-colors"
               >
                 <Calendar size={18} />
                 Schedule Your Visit
@@ -245,7 +245,7 @@ export default function CampusTourPage() {
       </section>
 
       {/* ══════ WHAT TO EXPECT — Tour highlights ══════ */}
-      <section className="py-20 bg-navy text-white">
+      <section className="py-20 bg-maroon text-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row items-start gap-14">
             <motion.div {...fadeUp} className="flex-1">
@@ -318,8 +318,8 @@ export default function CampusTourPage() {
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-full bg-navy/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Clock size={20} className="text-navy" />
+                  <div className="w-11 h-11 rounded-full bg-maroon/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Clock size={20} className="text-maroon" />
                   </div>
                   <div>
                     <h4 className="font-heading text-lg font-bold text-charcoal">
@@ -335,8 +335,8 @@ export default function CampusTourPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-full bg-navy/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Calendar size={20} className="text-navy" />
+                  <div className="w-11 h-11 rounded-full bg-maroon/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Calendar size={20} className="text-maroon" />
                   </div>
                   <div>
                     <h4 className="font-heading text-lg font-bold text-charcoal">
@@ -349,8 +349,8 @@ export default function CampusTourPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-full bg-navy/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <MapPin size={20} className="text-navy" />
+                  <div className="w-11 h-11 rounded-full bg-maroon/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <MapPin size={20} className="text-maroon" />
                   </div>
                   <div>
                     <h4 className="font-heading text-lg font-bold text-charcoal">
@@ -366,8 +366,8 @@ export default function CampusTourPage() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-full bg-navy/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Phone size={20} className="text-navy" />
+                  <div className="w-11 h-11 rounded-full bg-maroon/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Phone size={20} className="text-maroon" />
                   </div>
                   <div>
                     <h4 className="font-heading text-lg font-bold text-charcoal">
@@ -383,14 +383,14 @@ export default function CampusTourPage() {
               <div className="mt-10 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 bg-maroon text-white text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-navy transition-colors"
+                  className="inline-flex items-center gap-2 bg-maroon text-white text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-maroon-dark transition-colors"
                 >
                   <Calendar size={18} />
                   Book a Tour
                 </Link>
                 <a
                   href="tel:+919289121401"
-                  className="inline-flex items-center gap-2 border-2 border-navy text-navy text-sm font-bold tracking-widest uppercase px-8 py-4 hover:bg-navy hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 border-2 border-maroon text-maroon text-sm font-bold tracking-widest uppercase px-8 py-4 hover:bg-maroon-dark hover:text-white transition-colors"
                 >
                   <Phone size={18} />
                   Call Us
