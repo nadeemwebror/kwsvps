@@ -24,6 +24,10 @@ const fadeUp = {
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
+/* Shared styling for every enquiry-form input / select */
+const FIELD_CLS =
+  "w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white";
+
 const staggerChild = {
   initial: { opacity: 0, y: 20 },
   whileInView: { opacity: 1, y: 0 },
@@ -484,82 +488,216 @@ export default function AdmissionsPage() {
                   className="bg-cream rounded-3xl p-8 md:p-12 shadow-sm"
                   onSubmit={(e) => e.preventDefault()}
                 >
+                  {/* Student Information */}
+                  <h3 className="font-heading text-charcoal text-xl font-bold mb-1">
+                    Student Information
+                  </h3>
+                  <div className="h-px w-12 bg-gold mb-6" />
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-sm font-medium text-charcoal mb-2">
-                        Parent&apos;s Name *
+                        Academic Year *
+                      </label>
+                      <select className={FIELD_CLS} defaultValue="">
+                        <option value="" disabled>
+                          Select Academic Year
+                        </option>
+                        <option>2026-27</option>
+                        <option>2027-28</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Select Class *
+                      </label>
+                      <select className={FIELD_CLS} defaultValue="">
+                        <option value="" disabled>
+                          Select Class
+                        </option>
+                        <option>Nursery</option>
+                        <option>LKG</option>
+                        <option>UKG</option>
+                        <option>Class I</option>
+                        <option>Class II</option>
+                        <option>Class III</option>
+                        <option>Class IV</option>
+                        <option>Class V</option>
+                        <option>Class VI</option>
+                        <option>Class VII</option>
+                        <option>Class VIII</option>
+                        <option>Class IX</option>
+                        <option>Class X</option>
+                        <option>Class XI</option>
+                        <option>Class XII</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Student First Name *
                       </label>
                       <input
                         type="text"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white"
-                        placeholder="Enter your full name"
+                        className={FIELD_CLS}
+                        placeholder="First name"
                       />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-charcoal mb-2">
-                        Email Address *
+                        Student Last Name *
                       </label>
                       <input
-                        type="email"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white"
-                        placeholder="your@email.com"
+                        type="text"
+                        className={FIELD_CLS}
+                        placeholder="Last name"
                       />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-charcoal mb-2">
-                        Phone Number *
+                        Date of Birth *
+                      </label>
+                      <input type="date" className={FIELD_CLS} />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Gender *
+                      </label>
+                      <select className={FIELD_CLS} defaultValue="">
+                        <option value="" disabled>
+                          Select Gender
+                        </option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Primary Mobile Number *
                       </label>
                       <input
                         type="tel"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white"
+                        className={FIELD_CLS}
                         placeholder="+91 XXXXX XXXXX"
                       />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-charcoal mb-2">
-                        Child&apos;s Name *
+                        Primary Email ID *
+                      </label>
+                      <input
+                        type="email"
+                        className={FIELD_CLS}
+                        placeholder="your@email.com"
+                      />
+                    </div>
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Address
                       </label>
                       <input
                         type="text"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white"
-                        placeholder="Child's full name"
+                        className={FIELD_CLS}
+                        placeholder="House no., street, locality"
                       />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-charcoal mb-2">
-                        Class Applying For *
+                        City
                       </label>
-                      <select className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white">
-                        <option>Select Class</option>
-                        <option>Nursery</option>
-                        <option>LKG</option>
-                        <option>UKG</option>
-                        <option>Class I - V</option>
-                        <option>Class VI - VIII</option>
-                        <option>Class IX - X</option>
-                        <option>Class XI - XII</option>
-                      </select>
+                      <input type="text" className={FIELD_CLS} placeholder="City" />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-charcoal mb-2">
-                        Date of Birth
+                        PIN Code
                       </label>
                       <input
-                        type="date"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white"
+                        type="text"
+                        inputMode="numeric"
+                        className={FIELD_CLS}
+                        placeholder="PIN code"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Country
+                      </label>
+                      <input
+                        type="text"
+                        className={FIELD_CLS}
+                        placeholder="Country"
+                        defaultValue="India"
                       />
                     </div>
                   </div>
-                  <div className="mt-6">
-                    <label className="block text-sm font-medium text-charcoal mb-2">
-                      Message (Optional)
-                    </label>
-                    <textarea
-                      rows={4}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white resize-none"
-                      placeholder="Any specific queries or information..."
-                    />
+
+                  {/* Parent Information */}
+                  <h3 className="font-heading text-charcoal text-xl font-bold mt-10 mb-1">
+                    Parent Information
+                  </h3>
+                  <div className="h-px w-12 bg-gold mb-6" />
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Father&apos;s Name *
+                      </label>
+                      <input
+                        type="text"
+                        className={FIELD_CLS}
+                        placeholder="Father's full name"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Father&apos;s Mobile Number *
+                      </label>
+                      <input
+                        type="tel"
+                        className={FIELD_CLS}
+                        placeholder="+91 XXXXX XXXXX"
+                      />
+                    </div>
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Father&apos;s Email ID
+                      </label>
+                      <input
+                        type="email"
+                        className={FIELD_CLS}
+                        placeholder="father@email.com"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Mother&apos;s Name *
+                      </label>
+                      <input
+                        type="text"
+                        className={FIELD_CLS}
+                        placeholder="Mother's full name"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Mother&apos;s Mobile Number *
+                      </label>
+                      <input
+                        type="tel"
+                        className={FIELD_CLS}
+                        placeholder="+91 XXXXX XXXXX"
+                      />
+                    </div>
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-medium text-charcoal mb-2">
+                        Mother&apos;s Email ID
+                      </label>
+                      <input
+                        type="email"
+                        className={FIELD_CLS}
+                        placeholder="mother@email.com"
+                      />
+                    </div>
                   </div>
+
                   <div className="mt-8 text-center">
                     <button className="inline-flex items-center gap-2 bg-maroon text-white rounded-full px-10 py-4 font-semibold text-lg hover:bg-maroon-dark transition-colors shadow-md hover:shadow-lg">
                       Submit Enquiry

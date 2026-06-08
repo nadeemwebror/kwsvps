@@ -58,6 +58,16 @@ const people: Person[] = [
     image: "/images/leadership/anshu-sharma.jpg",
   },
   {
+    name: "Monika Sharma",
+    role: "Associate Director – Technology & Innovation",
+    image: "/images/leadership/monika_sharma.jpeg",
+    bio: [
+      "With a profound experience spanning over 25 years in the education and operations management sectors, Monika Sharma is the Head of Technology at Khaitan Education Centre. Her expertise lies in weaving technology into the educational fabric, markedly enhancing learning experiences at KEC.",
+      "Monika is an alumnus of IMT Ghaziabad, holding a Master's in Business Administration, complemented by her advanced studies in Computer Applications and System Designing. With a profound background in Psychology from Delhi University, she has also amassed rich corporate experience with giants like Vodafone, Standard Chartered, and GE.",
+      "Her unique mix of technical, business, and psychological expertise empowers her to lead innovative educational technology initiatives at KEC, blending her corporate acumen with a passion for transformative learning.",
+    ],
+  },
+  {
     name: "Kavita Guglani",
     role: "Head of School",
     image: "/images/leadership/kavita-guglani.jpg",
@@ -290,21 +300,23 @@ function PersonModal({
               </svg>
             </button>
 
-            <div className="grid sm:grid-cols-[minmax(0,300px)_1fr]">
+            <div className="grid sm:grid-cols-[minmax(0,260px)_1fr]">
               {/* Portrait */}
-              <div className="relative flex items-center justify-center bg-gradient-to-br from-maroon to-maroon-dark sm:rounded-l-2xl overflow-hidden aspect-[4/3] sm:aspect-auto sm:min-h-full">
-                <span className="absolute inset-0 flex items-center justify-center font-serif text-6xl text-white/30 select-none">
-                  {initials(person.name)}
-                </span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={person.image}
-                  alt={person.name}
-                  onError={(e) => {
-                    e.currentTarget.style.opacity = "0";
-                  }}
-                  className="relative w-full h-full object-cover object-top"
-                />
+              <div className="flex items-center sm:items-start justify-center bg-gradient-to-br from-maroon to-maroon-dark sm:rounded-l-2xl p-6 sm:p-8">
+                <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-xl overflow-hidden shrink-0 shadow-lg ring-1 ring-white/20">
+                  <span className="absolute inset-0 flex items-center justify-center font-serif text-5xl text-white/40 select-none">
+                    {initials(person.name)}
+                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={person.image}
+                    alt={person.name}
+                    onError={(e) => {
+                      e.currentTarget.style.opacity = "0";
+                    }}
+                    className="relative w-full h-full object-cover object-top"
+                  />
+                </div>
               </div>
 
               {/* Text */}
