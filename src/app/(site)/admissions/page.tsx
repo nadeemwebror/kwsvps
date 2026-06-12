@@ -540,9 +540,9 @@ export default function AdmissionsPage() {
                   className="bg-cream rounded-3xl p-8 md:p-12 shadow-sm"
                   onSubmit={handleEnquirySubmit}
                 >
-                  {/* Student Information */}
+                  {/* Enquiry Details */}
                   <h3 className="font-heading text-charcoal text-xl font-bold mb-1">
-                    Student Information
+                    Enquiry Details
                   </h3>
                   <div className="h-px w-12 bg-gold mb-6" />
                   <div className="grid md:grid-cols-2 gap-6">
@@ -670,55 +670,6 @@ export default function AdmissionsPage() {
                         placeholder="your@email.com"
                       />
                     </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-sm font-medium text-charcoal mb-2">
-                        Address
-                      </label>
-                      <input
-                        type="text"
-                        className={FIELD_CLS}
-                        placeholder="House no., street, locality"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-charcoal mb-2">
-                        City
-                      </label>
-                      <input type="text" className={FIELD_CLS} placeholder="City" />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-charcoal mb-2">
-                        PIN Code
-                      </label>
-                      <input
-                        type="text"
-                        name="pinCode"
-                        inputMode="numeric"
-                        pattern="\d{6}"
-                        title="6-digit PIN code"
-                        className={FIELD_CLS}
-                        placeholder="PIN code"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-charcoal mb-2">
-                        Country
-                      </label>
-                      <input
-                        type="text"
-                        className={FIELD_CLS}
-                        placeholder="Country"
-                        defaultValue="India"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Parent Information */}
-                  <h3 className="font-heading text-charcoal text-xl font-bold mt-10 mb-1">
-                    Parent Information
-                  </h3>
-                  <div className="h-px w-12 bg-gold mb-6" />
-                  <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <label className="block text-sm font-medium text-charcoal mb-2">
                         Father&apos;s Name *
@@ -733,52 +684,17 @@ export default function AdmissionsPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-charcoal mb-2">
-                        Father&apos;s Mobile Number *
-                      </label>
-                      <input
-                        type="tel"
-                        className={FIELD_CLS}
-                        placeholder="+91 XXXXX XXXXX"
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-sm font-medium text-charcoal mb-2">
-                        Father&apos;s Email ID
-                      </label>
-                      <input
-                        type="email"
-                        className={FIELD_CLS}
-                        placeholder="father@email.com"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-charcoal mb-2">
-                        Mother&apos;s Name *
+                        PIN Code *
                       </label>
                       <input
                         type="text"
+                        name="pinCode"
+                        required
+                        inputMode="numeric"
+                        pattern="\d{6}"
+                        title="6-digit PIN code"
                         className={FIELD_CLS}
-                        placeholder="Mother's full name"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-charcoal mb-2">
-                        Mother&apos;s Mobile Number *
-                      </label>
-                      <input
-                        type="tel"
-                        className={FIELD_CLS}
-                        placeholder="+91 XXXXX XXXXX"
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <label className="block text-sm font-medium text-charcoal mb-2">
-                        Mother&apos;s Email ID
-                      </label>
-                      <input
-                        type="email"
-                        className={FIELD_CLS}
-                        placeholder="mother@email.com"
+                        placeholder="PIN code"
                       />
                     </div>
                   </div>
