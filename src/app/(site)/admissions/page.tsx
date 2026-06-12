@@ -136,6 +136,58 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
 }
 
 export default function AdmissionsPage() {
+  const [formStatus, setFormStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
+  const [formError, setFormError] = useState("");
+
+  async function handleEnquirySubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const utm = new URLSearchParams(window.location.search);
+
+    setFormStatus("submitting");
+    setFormError("");
+
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          academicYear: fd.get("academicYear"),
+          selectClass: fd.get("selectClass"),
+          firstName: fd.get("firstName"),
+          lastName: fd.get("lastName"),
+          dateOfBirth: fd.get("dateOfBirth"),
+          gender: fd.get("gender"),
+          phone: fd.get("phone"),
+          email: fd.get("email"),
+          fatherName: fd.get("fatherName"),
+          pinCode: fd.get("pinCode") || "",
+          adCampaignName: utm.get("utm_ad_campaign") ?? "",
+          campaignsName: utm.get("utm_campaign") ?? "",
+          adsetName: utm.get("utm_adset") ?? "",
+          campaignSourceName: utm.get("utm_source") ?? "",
+          adName: utm.get("utm_ad") ?? "",
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        throw new Error(data?.error || "Submission failed");
+      }
+      setFormStatus("success");
+      form.reset();
+    } catch (err) {
+      setFormStatus("error");
+      setFormError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.",
+      );
+    }
+  }
+
   return (
     <>
       {/* ── Hero with Title Overlay ── */}
@@ -486,7 +538,7 @@ export default function AdmissionsPage() {
                 <motion.form
                   {...fadeUp}
                   className="bg-cream rounded-3xl p-8 md:p-12 shadow-sm"
-                  onSubmit={(e) => e.preventDefault()}
+                  onSubmit={handleEnquirySubmit}
                 >
                   {/* Student Information */}
                   <h3 className="font-heading text-charcoal text-xl font-bold mb-1">
@@ -498,7 +550,12 @@ export default function AdmissionsPage() {
                       <label className="block text-sm font-medium text-charcoal mb-2">
                         Academic Year *
                       </label>
-                      <select className={FIELD_CLS} defaultValue="">
+                      <select
+                        name="academicYear"
+                        required
+                        className={FIELD_CLS}
+                        defaultValue=""
+                      >
                         <option value="" disabled>
                           Select Academic Year
                         </option>
@@ -510,7 +567,12 @@ export default function AdmissionsPage() {
                       <label className="block text-sm font-medium text-charcoal mb-2">
                         Select Class *
                       </label>
-                      <select className={FIELD_CLS} defaultValue="">
+                      <select
+                        name="selectClass"
+                        required
+                        className={FIELD_CLS}
+                        defaultValue=""
+                      >
                         <option value="" disabled>
                           Select Class
                         </option>
@@ -537,6 +599,8 @@ export default function AdmissionsPage() {
                       </label>
                       <input
                         type="text"
+                        name="firstName"
+                        required
                         className={FIELD_CLS}
                         placeholder="First name"
                       />
@@ -547,6 +611,8 @@ export default function AdmissionsPage() {
                       </label>
                       <input
                         type="text"
+                        name="lastName"
+                        required
                         className={FIELD_CLS}
                         placeholder="Last name"
                       />
@@ -555,13 +621,23 @@ export default function AdmissionsPage() {
                       <label className="block text-sm font-medium text-charcoal mb-2">
                         Date of Birth *
                       </label>
-                      <input type="date" className={FIELD_CLS} />
+                      <input
+                        type="date"
+                        name="dateOfBirth"
+                        required
+                        className={FIELD_CLS}
+                      />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-charcoal mb-2">
                         Gender *
                       </label>
-                      <select className={FIELD_CLS} defaultValue="">
+                      <select
+                        name="gender"
+                        required
+                        className={FIELD_CLS}
+                        defaultValue=""
+                      >
                         <option value="" disabled>
                           Select Gender
                         </option>
@@ -576,6 +652,8 @@ export default function AdmissionsPage() {
                       </label>
                       <input
                         type="tel"
+                        name="phone"
+                        required
                         className={FIELD_CLS}
                         placeholder="+91 XXXXX XXXXX"
                       />
@@ -586,6 +664,8 @@ export default function AdmissionsPage() {
                       </label>
                       <input
                         type="email"
+                        name="email"
+                        required
                         className={FIELD_CLS}
                         placeholder="your@email.com"
                       />
@@ -612,7 +692,10 @@ export default function AdmissionsPage() {
                       </label>
                       <input
                         type="text"
+                        name="pinCode"
                         inputMode="numeric"
+                        pattern="\d{6}"
+                        title="6-digit PIN code"
                         className={FIELD_CLS}
                         placeholder="PIN code"
                       />
@@ -642,6 +725,8 @@ export default function AdmissionsPage() {
                       </label>
                       <input
                         type="text"
+                        name="fatherName"
+                        required
                         className={FIELD_CLS}
                         placeholder="Father's full name"
                       />
@@ -699,10 +784,29 @@ export default function AdmissionsPage() {
                   </div>
 
                   <div className="mt-8 text-center">
-                    <button className="inline-flex items-center gap-2 bg-maroon text-white rounded-full px-10 py-4 font-semibold text-lg hover:bg-maroon-dark transition-colors shadow-md hover:shadow-lg">
-                      Submit Enquiry
-                      <ArrowRight size={18} />
-                    </button>
+                    {formStatus === "success" && (
+                      <p className="mb-4 bg-green-50 text-green-800 border border-green-200 rounded-xl px-6 py-3 inline-block">
+                        Thank you! Your enquiry has been submitted. Our
+                        admissions team will contact you within 24 hours.
+                      </p>
+                    )}
+                    {formStatus === "error" && (
+                      <p className="mb-4 bg-red-50 text-red-800 border border-red-200 rounded-xl px-6 py-3 inline-block">
+                        {formError}
+                      </p>
+                    )}
+                    <div>
+                      <button
+                        type="submit"
+                        disabled={formStatus === "submitting"}
+                        className="inline-flex items-center gap-2 bg-maroon text-white rounded-full px-10 py-4 font-semibold text-lg hover:bg-maroon-dark transition-colors shadow-md hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
+                      >
+                        {formStatus === "submitting"
+                          ? "Submitting..."
+                          : "Submit Enquiry"}
+                        <ArrowRight size={18} />
+                      </button>
+                    </div>
                   </div>
                 </motion.form>
 
