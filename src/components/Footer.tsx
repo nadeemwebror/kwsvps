@@ -191,7 +191,7 @@ export default function Footer() {
                   </Link>
                 </div>
                 <Link
-                  href="/admissions#enquiry"
+                  href="/admissions/enquiry"
                   className="inline-block text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-4"
                 >
                   REGISTER NOW

@@ -47,7 +47,7 @@ export default function AdmissionCTA() {
             Inquire
           </Link>
           <Link
-            href="/admissions#enquiry"
+            href="/admissions/enquiry"
             className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 border-x border-white/30 hover:bg-maroon-dark transition-colors"
           >
             Register Now

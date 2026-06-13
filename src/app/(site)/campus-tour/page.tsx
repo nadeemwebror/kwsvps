@@ -434,7 +434,7 @@ export default function CampusTourPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
-                href="/admissions#enquiry"
+                href="/admissions/enquiry"
                 className="bg-white text-maroon text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-cream transition-colors"
               >
                 Register Now

@@ -56,7 +56,7 @@ const rightSections = [
     title: "ADMISSION",
     links: [
       { label: "Campus Tours", href: "/campus-tour" },
-      { label: "Enquiry", href: "/admissions#enquiry" },
+      { label: "Enquiry", href: "/admissions/enquiry" },
       { label: "Admissions Guidelines", href: "/admissions#guidelines" },
       { label: "Fee Structure", href: "/admissions#fees" },
       { label: "Application Process", href: "/admissions#process" },
@@ -336,7 +336,7 @@ export default function Navbar() {
             </Link> */}
 
             <Link
-              href="/admissions#enquiry"
+              href="/admissions/enquiry"
               className="hidden md:inline-block bg-maroon text-white text-[13px] font-bold tracking-[0.15em] uppercase px-6 py-2.5 border-2 border-maroon hover:bg-transparent hover:border-maroon hover:text-white transition-all duration-300"
             >
               Register Now
@@ -601,7 +601,7 @@ export default function Navbar() {
                   {/* Register Now CTA */}
                   <div className="flex justify-end mt-8">
                     <Link
-                      href="/admissions#enquiry"
+                      href="/admissions/enquiry"
                       onClick={closeMenu}
                       className="inline-block bg-maroon border-2 border-maroon text-white text-center text-[12px] font-bold tracking-[0.2em] uppercase px-10 py-3 hover:bg-transparent hover:border-maroon transition-colors"
                     >
@@ -737,7 +737,7 @@ export default function Navbar() {
                   ))}
                 </div>
                 <Link
-                  href="/admissions#enquiry"
+                  href="/admissions/enquiry"
                   onClick={closeMenu}
                   className="block w-full bg-maroon text-white text-center text-[13px] font-bold tracking-[0.2em] uppercase py-4 hover:bg-maroon-dark transition-colors"
                 >
