@@ -337,7 +337,11 @@ export default function Navbar() {
 
             <Link
               href="/admissions/enquiry"
-              className="hidden md:inline-block bg-maroon text-white text-[13px] font-bold tracking-[0.15em] uppercase px-6 py-2.5 border-2 border-maroon hover:bg-transparent hover:border-maroon hover:text-white transition-all duration-300"
+              className={`hidden md:inline-block text-white text-[13px] font-bold tracking-[0.15em] uppercase px-6 py-2.5 border-2 transition-all duration-300 ${
+                scrolled
+                  ? "bg-taupe border-taupe hover:bg-transparent hover:border-taupe"
+                  : "bg-maroon border-maroon hover:bg-transparent hover:border-maroon"
+              }`}
             >
               Register Now
             </Link>
@@ -603,7 +607,7 @@ export default function Navbar() {
                     <Link
                       href="/admissions/enquiry"
                       onClick={closeMenu}
-                      className="inline-block bg-maroon border-2 border-maroon text-white text-center text-[12px] font-bold tracking-[0.2em] uppercase px-10 py-3 hover:bg-transparent hover:border-maroon transition-colors"
+                      className="inline-block bg-taupe border-2 border-taupe text-white text-center text-[12px] font-bold tracking-[0.2em] uppercase px-10 py-3 hover:bg-transparent hover:border-taupe transition-colors"
                     >
                       Register Now
                     </Link>
@@ -739,7 +743,7 @@ export default function Navbar() {
                 <Link
                   href="/admissions/enquiry"
                   onClick={closeMenu}
-                  className="block w-full bg-maroon text-white text-center text-[13px] font-bold tracking-[0.2em] uppercase py-4 hover:bg-maroon-dark transition-colors"
+                  className="block w-full bg-taupe text-white text-center text-[13px] font-bold tracking-[0.2em] uppercase py-4 hover:bg-taupe-dark transition-colors"
                 >
                   Register Now
                 </Link>

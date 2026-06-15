@@ -70,6 +70,38 @@ export default function AdmissionEnquiryPage() {
   }
 
   return (
+    <>
+      {/* ── Hero with Title Overlay — gives the transparent navbar a dark backdrop ── */}
+      <section className="relative w-full h-[70vh] min-h-[460px] flex items-end">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://khaitanworld.com/wp-content/uploads/2022/04/ParentWalk-in.jpg')",
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/30" />
+        <div className="relative z-10 max-w-4xl mx-auto px-6 pb-16 w-full">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="text-white font-bold text-4xl md:text-6xl lg:text-7xl tracking-tight"
+          >
+            ADMISSION ENQUIRY
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
+            className="text-white/90 text-lg max-w-2xl mt-4"
+          >
+            Fill out the form below and our admissions team will get back to you
+            within 24 hours.
+          </motion.p>
+        </div>
+      </section>
+
     <section className="bg-white py-16 md:py-24">
       <div className="max-w-4xl mx-auto px-6">
         <Link
@@ -79,20 +111,6 @@ export default function AdmissionEnquiryPage() {
           <ArrowLeft size={16} />
           Back to Admissions
         </Link>
-
-        <motion.h1
-          {...fadeUp}
-          className="font-heading text-charcoal text-3xl md:text-5xl font-bold tracking-tight text-center mb-4"
-        >
-          Admission <span className="text-maroon">Enquiry</span>
-        </motion.h1>
-        <motion.p
-          {...fadeUp}
-          className="text-warm-gray text-center mb-12 max-w-2xl mx-auto"
-        >
-          Fill out the form below and our admissions team will get back to you
-          within 24 hours.
-        </motion.p>
 
         <motion.form
           {...fadeUp}
@@ -303,5 +321,6 @@ export default function AdmissionEnquiryPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }
