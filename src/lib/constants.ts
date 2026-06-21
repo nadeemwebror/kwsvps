@@ -5,8 +5,9 @@ export const SCHOOL_PHONE = ["+91-9289121401", "+91-9289121402"];
 export const SCHOOL_EMAIL = "admission@khaitanworld.com";
 export const SCHOOL_AFFILIATION = "CBSE Affiliated";
 
-// Base URL for images from the current live site
-const IMG = "https://khaitanworld.com/wp-content/uploads";
+// External admission registration form
+export const REGISTRATION_URL =
+  "https://forms.edunexttechnologies.com/forms/Khaitan/Registration-new/";
 
 export const NAV_LINKS = [
   { label: "Admissions", href: "/admissions" },
@@ -44,44 +45,44 @@ export const COMMITMENTS = [
     title: "Academic Excellence",
     description: "Rigorous CBSE curriculum enhanced with innovative teaching methodologies that inspire critical thinking.",
     icon: "GraduationCap",
-    image: `${IMG}/2022/08/acadamicup1.jpg`,
+    image: `/assets/acadamicup1.jpg`,
   },
   {
     title: "Citizen Leaders",
     description: "Developing responsible global citizens through community service, leadership programs and values education.",
     icon: "Users",
-    image: `${IMG}/2022/08/cityzenup1.jpg`,
+    image: `/assets/cityzenup1.jpg`,
   },
   {
     title: "Creative Expression",
     description: "Nurturing artistic talents through visual arts, performing arts, music, and creative writing programs.",
     icon: "Palette",
-    image: `${IMG}/2022/08/creativeup1.jpg`,
+    image: `/assets/creativeup1.jpg`,
   },
   {
     title: "Physical Wellness",
     description: "State-of-the-art sports facilities and wellness programs for holistic physical development.",
     icon: "Heart",
-    image: `${IMG}/2022/08/physicsup1.jpg`,
+    image: `/assets/physicsup1.jpg`,
   },
   {
     title: "Technology & Innovation",
     description: "Future-ready learning with smart classrooms, robotics labs, and cutting-edge STEM programs.",
     icon: "Cpu",
-    image: `${IMG}/2022/08/technolgyup1.jpg`,
+    image: `/assets/technolgyup1.jpg`,
   },
   {
     title: "Emotional Resilience",
     description: "Comprehensive counseling and mindfulness programs building strong, emotionally intelligent individuals.",
     icon: "Shield",
-    image: `${IMG}/2022/08/emotionalup1.jpg`,
+    image: `/assets/emotionalup1.jpg`,
   },
 ];
 
 export const AWARDS = [
-  { name: "Times School Survey", detail: "#1 in Innovators Category", logo: `${IMG}/2024/11/tss.png` },
-  { name: "Education World", detail: "#6 in Learning Assessment & Outcomes", logo: `${IMG}/2024/11/kwsaward2.png` },
-  { name: "LiFE Recognition", detail: "Recycling Champion", logo: `${IMG}/2024/11/kwwsnewawrd.jpg` },
+  { name: "Times School Survey", detail: "#1 in Innovators Category", logo: `/assets/tss.png` },
+  { name: "Education World", detail: "#6 in Learning Assessment & Outcomes", logo: `/assets/kwsaward2.png` },
+  { name: "LiFE Recognition", detail: "Recycling Champion", logo: `/assets/kwwsnewawrd.jpg` },
 ];
 
 export const TESTIMONIALS = [
@@ -89,41 +90,41 @@ export const TESTIMONIALS = [
     name: "Ms. Kiran",
     role: "Parent of Grade 8 Student",
     text: "Khaitan World School has been a transformative experience for my child. The teachers are deeply invested in each student's growth, and the holistic approach to education is truly remarkable.",
-    image: `${IMG}/2024/11/kirannew.jpg`,
+    image: `/assets/kirannew.jpg`,
   },
   {
     name: "Ms. Narita Arora",
     role: "Parent of Grade 5 Student",
     text: "What sets KWS apart is their genuine commitment to every child. The blend of academic rigor with creative expression and sports has helped my daughter discover talents she never knew she had.",
-    image: `${IMG}/2024/11/narita.jpg`,
+    image: `/assets/narita.jpg`,
   },
   {
     name: "Mr. Vijay Mohan",
     role: "Parent of Grade 10 Student",
     text: "Our son has been at KWS for 8 years and the journey has been exceptional. The school's emphasis on innovation and technology, combined with strong values education, has prepared him well for the future.",
-    image: `${IMG}/2024/11/vijay.jpg`,
+    image: `/assets/vijay.jpg`,
   },
 ];
 
 export const GALLERY_ITEMS = [
-  { category: "Campus", title: "Campus Aerial View", image: `${IMG}/2022/07/bhoomi_poojan.jpg`, aspect: "landscape" },
-  { category: "Events", title: "Christmas Celebration", image: `${IMG}/2022/10/christmas1.jpg`, aspect: "square" },
-  { category: "Campus", title: "Infrastructure", image: `${IMG}/2022/11/infa.jpg`, aspect: "landscape" },
-  { category: "Events", title: "Parent Walk-In Day", image: `${IMG}/2022/04/ParentWalk-in.jpg`, aspect: "portrait" },
-  { category: "Academics", title: "Student Led Conference", image: `${IMG}/2022/05/student-_led-_conference1-1.jpg`, aspect: "landscape" },
-  { category: "Sports", title: "Sports Day", image: `${IMG}/2022/11/sports_gallery1.jpg`, aspect: "square" },
-  { category: "Events", title: "Inauguration Ceremony", image: `${IMG}/2022/10/inaugurationceremony6.jpg`, aspect: "portrait" },
-  { category: "Events", title: "Open Day", image: `${IMG}/2022/10/openday7.jpg`, aspect: "landscape" },
-  { category: "Campus", title: "Infrastructure", image: `${IMG}/2022/11/infa2.jpg`, aspect: "square" },
-  { category: "Events", title: "Teacher Induction", image: `${IMG}/2022/10/teacherinduction5.jpg`, aspect: "landscape" },
-  { category: "Academics", title: "Orientation", image: `${IMG}/2022/05/orientationthumb-min.png`, aspect: "portrait" },
-  { category: "Sports", title: "Sports Activities", image: `${IMG}/2023/09/sports_new.jpg`, aspect: "square" },
+  { category: "Campus", title: "Campus Aerial View", image: `/assets/bhoomi_poojan.jpg`, aspect: "landscape" },
+  { category: "Events", title: "Christmas Celebration", image: `/assets/christmas1.jpg`, aspect: "square" },
+  { category: "Campus", title: "Infrastructure", image: `/assets/infa.jpg`, aspect: "landscape" },
+  { category: "Events", title: "Parent Walk-In Day", image: `/assets/ParentWalk-in.jpg`, aspect: "portrait" },
+  { category: "Academics", title: "Student Led Conference", image: `/assets/student-_led-_conference1-1.jpg`, aspect: "landscape" },
+  { category: "Sports", title: "Sports Day", image: `/assets/sports_gallery1.jpg`, aspect: "square" },
+  { category: "Events", title: "Inauguration Ceremony", image: `/assets/inaugurationceremony6.jpg`, aspect: "portrait" },
+  { category: "Events", title: "Open Day", image: `/assets/openday7.jpg`, aspect: "landscape" },
+  { category: "Campus", title: "Infrastructure", image: `/assets/infa2.jpg`, aspect: "square" },
+  { category: "Events", title: "Teacher Induction", image: `/assets/teacherinduction5.jpg`, aspect: "landscape" },
+  { category: "Academics", title: "Orientation", image: `/assets/orientationthumb-min.png`, aspect: "portrait" },
+  { category: "Sports", title: "Sports Activities", image: `/assets/sports_new.jpg`, aspect: "square" },
 ];
 
-export const CAMPUS_IMAGE = `${IMG}/2022/07/bhoomi_poojan.jpg`;
-export const PRINCIPAL_IMAGE = `${IMG}/2022/08/priyali.jpg`;
-export const HERO_VIDEO_DESKTOP = `${IMG}/2025/08/kwsdesktopnew.mov`;
-export const HERO_VIDEO_MOBILE = `${IMG}/2025/08/kwsmobilenew.mov`;
+export const CAMPUS_IMAGE = `/assets/bhoomi_poojan.jpg`;
+export const PRINCIPAL_IMAGE = `/assets/priyali.jpg`;
+export const HERO_VIDEO_DESKTOP = `/assets/kwsdesktopnew.mov`;
+export const HERO_VIDEO_MOBILE = `/assets/kwsmobilenew.mov`;
 
 export const SOCIAL_LINKS = {
   facebook: "https://facebook.com/khaitanworldschool",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { SCHOOL_NAME, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS } from "@/lib/constants";
+import { SCHOOL_NAME, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS, REGISTRATION_URL } from "@/lib/constants";
 
 /* Simple SVG brand icons — outline style to match Brentwood */
 const FacebookIcon = () => (
@@ -40,7 +40,7 @@ export default function Footer() {
       <div className="absolute inset-0 top-1 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="https://khaitanworld.com/wp-content/uploads/2022/05/student-_led-_conference1-1.jpg"
+          src="/assets/student-_led-_conference1-1.jpg"
           alt=""
           className="fixed inset-0 w-full h-full object-cover"
           style={{ zIndex: -1 }}
@@ -190,12 +190,14 @@ export default function Footer() {
                     Fee Structure
                   </Link>
                 </div>
-                <Link
-                  href="/admissions/enquiry"
+                <a
+                  href={REGISTRATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-block text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-4"
                 >
                   REGISTER NOW
-                </Link>
+                </a>
               </div>
             </div>
           </div>

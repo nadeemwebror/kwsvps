@@ -49,7 +49,7 @@ export default function ContactPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('https://khaitanworld.com/wp-content/uploads/2022/11/infa.jpg')",
+              "url('/assets/infa.jpg')",
           }}
         />
         <div className="absolute inset-0 bg-black/30" />

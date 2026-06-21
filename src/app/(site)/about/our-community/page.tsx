@@ -12,21 +12,21 @@ const leadership = [
     name: "Anirudh Khaitan",
     role: "Chairman",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2024/10/ourteam4.jpg",
+      "/assets/ourteam4.jpg",
     bio: "An educationist and entrepreneur committed to building institutions that prepare young people for a rapidly changing world.",
   },
   {
     name: "Mamta Kapoor",
     role: "Executive Director Academic",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2024/10/mamta_gallery.jpg",
+      "/assets/mamta_gallery.jpg",
     bio: "Over twenty years of experience in national and international settings, passionate about curriculum design.",
   },
   {
     name: "Asheesh Kumar Sharma",
     role: "Founding CEO",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2024/10/asheesh.jpg",
+      "/assets/asheesh.jpg",
     bio: "Specialist in branding, launching and establishing schools with 18+ years in senior leadership.",
   },
 ];
@@ -36,37 +36,37 @@ const faculty = [
     name: "Anshu Sharma",
     role: "Vice Principal",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2024/10/anshusharma.jpg",
+      "/assets/anshusharma.jpg",
   },
   {
     name: "Priyali Goel",
     role: "Head of School Junior",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2024/10/priyali2.jpg",
+      "/assets/priyali2.jpg",
   },
   {
     name: "Akshat Tewari",
     role: "Director of Curriculum",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2024/10/kwsaksh.jpg",
+      "/assets/kwsaksh.jpg",
   },
   {
     name: "Peggy Sood",
     role: "Literacy Coach",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2024/10/ourteam2.jpg",
+      "/assets/ourteam2.jpg",
   },
   {
     name: "Rashmi Tyagi",
     role: "Academic Coordinator",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2024/10/rashmityagi.jpg",
+      "/assets/rashmityagi.jpg",
   },
   {
     name: "Aashima Srivastava",
     role: "Academic Coordinator",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2024/10/aashima_new.jpg",
+      "/assets/aashima_new.jpg",
   },
 ];
 
@@ -101,7 +101,7 @@ export default function OurCommunityPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2024/12/directorup.jpg)",
+              "url(/assets/directorup.jpg)",
           }}
           role="img"
           aria-label="Our Community — Khaitan World School"

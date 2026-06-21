@@ -11,42 +11,42 @@ const spaces = [
   {
     name: "School Building",
     desc: "A smart learning environment blending traditional and modern architecture.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/09/1630050447_01.jpg",
+    image: "/assets/1630050447_01.jpg",
   },
   {
     name: "Learning Studios",
     desc: "Physical space as the third teacher, carefully designed for academic mastery.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/09/learning_studios.jpg",
+    image: "/assets/learning_studios.jpg",
   },
   {
     name: "Corridors & Central Atrium",
     desc: "Wide, spacious corridors with meaningful learning resources.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/09/technology_thumbnail.jpg",
+    image: "/assets/technology_thumbnail.jpg",
   },
   {
     name: "Creative Arts Studio",
     desc: "Aesthetically designed space with materials for exploring art in different mediums.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/09/library-1-1.jpg",
+    image: "/assets/library-1-1.jpg",
   },
   {
     name: "Multi-purpose Hall",
     desc: "A collaborative open space for dynamic learning and activities.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/09/1630050562_underbg4.jpg",
+    image: "/assets/1630050562_underbg4.jpg",
   },
   {
     name: "Music Studio",
     desc: "Equipped with interactive whiteboard, sound system, and a variety of instruments.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/09/amphitheatre.jpg",
+    image: "/assets/amphitheatre.jpg",
   },
   {
     name: "Dance Studio",
     desc: "Spacious, well-lit room with mirror wall for different dance techniques.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/09/dance.jpg",
+    image: "/assets/dance.jpg",
   },
   {
     name: "School Infirmary",
     desc: "Fully equipped 2-bed infirmary with experienced nurse and hospital tie-up.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/10/school_infirmary2.png",
+    image: "/assets/school_infirmary2.png",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function OurSpacesPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2024/12/kwsschoolup.jpg)",
+              "url(/assets/kwsschoolup.jpg)",
           }}
           role="img"
           aria-label="Our Spaces — Khaitan World School"

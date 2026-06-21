@@ -160,7 +160,7 @@ function StatBadge({
         <circle cx={cx} cy={cy} r={outerR} fill="none" stroke="#BF1D26" strokeWidth="2.5" />
 
         {/* Second decorative circle */}
-        <circle cx={cx} cy={cy} r={outerR - 5} fill="none" stroke="#BF1D26" strokeWidth="0.5" opacity="0.3" />
+        <circle cx={cx} cy={cy} r={outerR - 5} fill="none" stroke="#D1D5DB" strokeWidth="2.5" opacity="1" />
 
         {/* Inner circle — subtle gray */}
         <circle cx={cx} cy={cy} r={innerR} fill="none" stroke="#D1D5DB" strokeWidth="1.5" />

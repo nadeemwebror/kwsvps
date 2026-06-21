@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
+import { REGISTRATION_URL } from "@/lib/constants";
 
 export default function StickyApplyButton() {
   const [scrolled, setScrolled] = useState(false);
@@ -21,12 +21,14 @@ export default function StickyApplyButton() {
         scrolled ? "top-3" : "top-8 md:top-10"
       }`}
     >
-      <Link
-        href="/admissions/enquiry"
+      <a
+        href={REGISTRATION_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className="bg-maroon text-white text-xs font-bold tracking-widest uppercase px-6 py-3 shadow-lg hover:bg-maroon-dark hover:shadow-xl transition-all duration-300 animate-register-glow"
       >
         Register Now
-      </Link>
+      </a>
     </div>
   );
 }

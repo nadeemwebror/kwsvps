@@ -17,6 +17,7 @@ import {
 import { useState } from "react";
 import Link from "next/link";
 import SidebarNav from "@/components/ui/SidebarNav";
+import { REGISTRATION_URL } from "@/lib/constants";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -141,7 +142,7 @@ export default function AdmissionsPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('https://khaitanworld.com/wp-content/uploads/2022/04/ParentWalk-in.jpg')",
+              "url('/assets/ParentWalk-in.jpg')",
           }}
         />
         <div className="absolute inset-0 bg-black/30" />
@@ -183,7 +184,7 @@ export default function AdmissionsPage() {
                 title="Admissions"
                 links={sectionNavLinks}
                 ctaLabel="Register Now"
-                ctaHref="/admissions/enquiry"
+                ctaHref={REGISTRATION_URL}
               />
             </div>
 
@@ -259,7 +260,9 @@ export default function AdmissionsPage() {
                         Application Process
                       </a>
                       <a
-                        href="#enquiry"
+                        href={REGISTRATION_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon-dark transition-colors text-sm"
                       >
                         Register Now

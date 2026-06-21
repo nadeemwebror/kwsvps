@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { SCHOOL_NAME, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS } from "@/lib/constants";
+import { SCHOOL_NAME, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS, REGISTRATION_URL } from "@/lib/constants";
 
 /* ═══════════════════════════════════════════════════════
    MENU DATA — Brentwood-style columns
@@ -83,19 +83,19 @@ const featuredCards = [
   {
     title: "Virtual Campus Tour",
     description: "Experience our world-class facilities from anywhere.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/10/openday7.jpg",
+    image: "/assets/openday7.jpg",
     href: "/gallery",
   },
   {
     title: "Admissions Open",
     description: "Begin your child's journey at KWS. Limited seats available.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/04/ParentWalk-in.jpg",
+    image: "/assets/ParentWalk-in.jpg",
     href: "/admissions",
   },
   {
     title: "Academic Excellence",
     description: "Discover our holistic approach to education.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/08/acadamicup1.jpg",
+    image: "/assets/acadamicup1.jpg",
     href: "/academics",
   },
 ];
@@ -335,8 +335,10 @@ export default function Navbar() {
               </span>
             </Link> */}
 
-            <Link
-              href="/admissions/enquiry"
+            <a
+              href={REGISTRATION_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className={`hidden md:inline-block text-white text-[13px] font-bold tracking-[0.15em] uppercase px-6 py-2.5 border-2 transition-all duration-300 ${
                 scrolled
                   ? "bg-taupe border-taupe hover:bg-transparent hover:border-taupe"
@@ -344,7 +346,7 @@ export default function Navbar() {
               }`}
             >
               Register Now
-            </Link>
+            </a>
 
             {/* Mobile-only search + hamburger */}
             <button
@@ -464,7 +466,7 @@ export default function Navbar() {
                 {/* Background image with dark overlay */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://khaitanworld.com/wp-content/uploads/2022/05/student-_led-_conference1-1.jpg"
+                  src="/assets/student-_led-_conference1-1.jpg"
                   alt=""
                   className="absolute inset-0 w-full h-full object-cover"
                 />
@@ -604,13 +606,15 @@ export default function Navbar() {
 
                   {/* Register Now CTA */}
                   <div className="flex justify-end mt-8">
-                    <Link
-                      href="/admissions/enquiry"
+                    <a
+                      href={REGISTRATION_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       onClick={closeMenu}
                       className="inline-block bg-taupe border-2 border-taupe text-white text-center text-[12px] font-bold tracking-[0.2em] uppercase px-10 py-3 hover:bg-transparent hover:border-taupe transition-colors"
                     >
                       Register Now
-                    </Link>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -740,13 +744,15 @@ export default function Navbar() {
                     </a>
                   ))}
                 </div>
-                <Link
-                  href="/admissions/enquiry"
+                <a
+                  href={REGISTRATION_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={closeMenu}
                   className="block w-full bg-taupe text-white text-center text-[13px] font-bold tracking-[0.2em] uppercase py-4 hover:bg-taupe-dark transition-colors"
                 >
                   Register Now
-                </Link>
+                </a>
                 <div className="flex flex-wrap gap-6 mt-5 text-sm text-white/40">
                   <a href={`tel:${SCHOOL_PHONE[0]}`} className="hover:text-white transition-colors">{SCHOOL_PHONE[0]}</a>
                   <a href={`mailto:${SCHOOL_EMAIL}`} className="hover:text-white transition-colors">{SCHOOL_EMAIL}</a>

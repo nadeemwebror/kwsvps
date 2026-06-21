@@ -41,7 +41,7 @@ export default function OurPurposePage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2024/12/prupose.jpg)",
+              "url(/assets/prupose.jpg)",
           }}
           role="img"
           aria-label="Our Purpose — Khaitan World School"
@@ -84,7 +84,7 @@ export default function OurPurposePage() {
                   <div className="rounded-2xl overflow-hidden shadow-md">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="https://khaitanworld.com/wp-content/uploads/2022/11/our_vision1.jpg"
+                      src="/assets/our_vision1.jpg"
                       alt="Our Vision"
                       className="w-full h-80 object-cover"
                     />
@@ -111,7 +111,7 @@ export default function OurPurposePage() {
                   <div className="rounded-2xl overflow-hidden shadow-md">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="https://khaitanworld.com/wp-content/uploads/2024/11/emoinner1.jpg"
+                      src="/assets/emoinner1.jpg"
                       alt="Our Mission"
                       className="w-full h-80 object-cover"
                     />

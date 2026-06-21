@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { aboutSidebarLinks } from "@/lib/about-nav";
+import { REGISTRATION_URL } from "@/lib/constants";
 
 export default function AboutSidebar() {
   const pathname = usePathname();
@@ -37,12 +38,14 @@ export default function AboutSidebar() {
           );
         })}
       </ul>
-      <Link
-        href="/admissions/enquiry"
+      <a
+        href={REGISTRATION_URL}
+        target="_blank"
+        rel="noopener noreferrer"
         className="mt-8 block text-center bg-maroon text-white text-sm font-bold tracking-widest uppercase px-6 py-3.5 rounded hover:bg-maroon-light transition-colors"
       >
         Register Now
-      </Link>
+      </a>
 
       {/* Campus Tour Video */}
       <div className="mt-6">
@@ -65,7 +68,7 @@ export default function AboutSidebar() {
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://img.youtube.com/vi/5IrjLq04KFM/hqdefault.jpg"
+                src="/assets/hqdefault.jpg"
                 alt="Campus Tour Video"
                 className="w-full h-full object-cover"
               />

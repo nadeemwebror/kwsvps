@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { REGISTRATION_URL } from "@/lib/constants";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, Clock, Phone, ChevronRight } from "lucide-react";
 
@@ -10,32 +11,32 @@ const facilities = [
   {
     title: "Smart Classrooms",
     desc: "Digitally enabled classrooms with interactive boards, high-speed connectivity, and modern learning tools that bring every lesson to life.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/11/infa.jpg",
+    image: "/assets/infa.jpg",
   },
   {
     title: "Science & Innovation Labs",
     desc: "State-of-the-art Physics, Chemistry, Biology, and Robotics labs encouraging hands-on experimentation and discovery.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/11/infa2.jpg",
+    image: "/assets/infa2.jpg",
   },
   {
     title: "Sports Complex",
     desc: "Olympic-standard facilities including swimming pool, indoor courts, cricket nets, football ground, and a fully equipped gymnasium.",
-    image: "https://khaitanworld.com/wp-content/uploads/2023/09/sports_new.jpg",
+    image: "/assets/sports_new.jpg",
   },
   {
     title: "Performing Arts Centre",
     desc: "A 500-seat auditorium with professional acoustics, lighting, and backstage facilities for drama, music, and dance performances.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/10/inaugurationceremony6.jpg",
+    image: "/assets/inaugurationceremony6.jpg",
   },
   {
     title: "Library & Media Centre",
     desc: "An expansive library housing thousands of books, digital resources, quiet reading zones, and collaborative learning spaces.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/05/student-_led-_conference1-1.jpg",
+    image: "/assets/student-_led-_conference1-1.jpg",
   },
   {
     title: "Early Years Wing",
     desc: "Purpose-built spaces for pre-primary and primary learners with age-appropriate furnishings, play areas, and sensory rooms.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/10/openday7.jpg",
+    image: "/assets/openday7.jpg",
   },
 ];
 
@@ -65,7 +66,7 @@ export default function CampusTourPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2022/11/infa.jpg)",
+              "url(/assets/infa.jpg)",
           }}
           role="img"
           aria-label="Khaitan World School Campus"
@@ -177,7 +178,7 @@ export default function CampusTourPage() {
             >
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden img-hover-pop shadow-lg">
                 <Image
-                  src="https://khaitanworld.com/wp-content/uploads/2022/11/infa.jpg"
+                  src="/assets/infa.jpg"
                   alt="KWS Campus"
                   fill
                   className="object-cover"
@@ -279,7 +280,7 @@ export default function CampusTourPage() {
             >
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
                 <Image
-                  src="https://khaitanworld.com/wp-content/uploads/2022/04/ParentWalk-in.jpg"
+                  src="/assets/ParentWalk-in.jpg"
                   alt="Parent Walk-in Day"
                   fill
                   className="object-cover"
@@ -433,12 +434,14 @@ export default function CampusTourPage() {
               admissions or get in touch with us today.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Link
-                href="/admissions/enquiry"
+              <a
+                href={REGISTRATION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="bg-white text-maroon text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-cream transition-colors"
               >
                 Register Now
-              </Link>
+              </a>
               <Link
                 href="/contact"
                 className="border-2 border-white text-white text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-white hover:text-maroon transition-colors"

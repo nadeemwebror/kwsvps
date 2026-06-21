@@ -166,7 +166,7 @@ export default function FAQsPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2024/12/kwsschoolup.jpg)",
+              "url(/assets/kwsschoolup.jpg)",
           }}
           role="img"
           aria-label="FAQs — Khaitan World School"

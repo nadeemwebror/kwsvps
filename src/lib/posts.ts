@@ -27,7 +27,7 @@ export interface CardPost {
 }
 
 const FALLBACK_IMAGE =
-  "https://khaitanworld.com/wp-content/uploads/2026/01/How-I-went-from-lazy-student-to-a-success.png";
+  "/assets/How-I-went-from-lazy-student-to-a-success.png";
 
 /**
  * Coerce a value that *should* be a Date but may arrive as an ISO string,

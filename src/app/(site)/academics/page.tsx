@@ -2,10 +2,8 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { GALLERY_ITEMS } from "@/lib/constants";
+import { GALLERY_ITEMS, REGISTRATION_URL } from "@/lib/constants";
 import SidebarNav from "@/components/ui/SidebarNav";
-
-const IMG = "https://khaitanworld.com/wp-content/uploads";
 
 const sectionNavItems = [
   { label: "Wings of Learning", href: "#wings-of-learning" },
@@ -47,7 +45,7 @@ const programSections = [
     tagline: "Where Imagination Takes Shape",
     description:
       "Our Visual Arts program nurtures creativity through painting, sculpture, ceramics, and digital art. Students explore diverse mediums and techniques, developing their artistic voice while building critical thinking and problem-solving skills that transcend the canvas.",
-    image: `${IMG}/2022/08/creativeup1.jpg`,
+    image: `/assets/creativeup1.jpg`,
     reversed: false,
   },
   {
@@ -56,7 +54,7 @@ const programSections = [
     tagline: "The Stage is Set for Brilliance",
     description:
       "From classical dance to contemporary theatre, our Performing Arts program gives students the confidence to express themselves. With dedicated studios, expert instructors, and regular performances, every child discovers the joy of creative expression.",
-    image: `${IMG}/2022/10/inaugurationceremony6.jpg`,
+    image: `/assets/inaugurationceremony6.jpg`,
     reversed: true,
   },
   {
@@ -65,7 +63,7 @@ const programSections = [
     tagline: "Building Champions On and Off the Field",
     description:
       "Our comprehensive sports program includes cricket, football, basketball, swimming, athletics, and yoga. Professional coaches, modern facilities, and inter-school competitions ensure every student develops physical fitness, teamwork, and sportsmanship.",
-    image: `${IMG}/2023/09/sports_new.jpg`,
+    image: `/assets/sports_new.jpg`,
     reversed: false,
   },
   {
@@ -74,7 +72,7 @@ const programSections = [
     tagline: "Preparing Minds for a Digital Future",
     description:
       "Students engage with coding, robotics, AI fundamentals, and digital design from an early age. Our innovation labs and maker spaces encourage experimentation, computational thinking, and the development of future-ready technology skills.",
-    image: `${IMG}/2022/08/technolgyup1.jpg`,
+    image: `/assets/technolgyup1.jpg`,
     reversed: true,
   },
   {
@@ -83,7 +81,7 @@ const programSections = [
     tagline: "Every Learner, Every Ability, Every Day",
     description:
       "Our inclusive education program provides individualized support for students with diverse learning needs. Trained special educators, resource rooms, and adaptive curricula ensure that every child has the opportunity to learn, grow, and thrive alongside their peers.",
-    image: `${IMG}/2022/08/emotionalup1.jpg`,
+    image: `/assets/emotionalup1.jpg`,
     reversed: false,
   },
   {
@@ -92,7 +90,7 @@ const programSections = [
     tagline: "Where Technology Meets Pedagogy",
     description:
       "Equipped with interactive boards, digital projectors, and high-speed connectivity, our smart classrooms transform traditional teaching into immersive learning experiences. Teachers leverage multimedia content, virtual labs, and collaborative tools to make every lesson engaging.",
-    image: `${IMG}/2022/08/acadamicup1.jpg`,
+    image: `/assets/acadamicup1.jpg`,
     reversed: true,
   },
 ];
@@ -112,7 +110,7 @@ export default function AcademicsPage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: `url('${IMG}/2022/05/student-_led-_conference1-1.jpg')`,
+            backgroundImage: `url('/assets/student-_led-_conference1-1.jpg')`,
           }}
         />
         <div className="absolute inset-0 bg-black/30" />
@@ -275,7 +273,9 @@ export default function AcademicsPage() {
                 </motion.p>
                 <div className="flex justify-center gap-4 flex-wrap">
                   <a
-                    href="/admissions"
+                    href={REGISTRATION_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-8 py-4 rounded-full hover:bg-cream transition-all shadow-lg"
                   >
                     Register Now

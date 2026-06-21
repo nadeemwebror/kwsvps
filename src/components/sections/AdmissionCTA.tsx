@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { REGISTRATION_URL } from "@/lib/constants";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -14,12 +15,12 @@ export default function AdmissionCTA() {
   return (
     <section className="bg-white py-24">
       <div className="max-w-4xl mx-auto px-6 text-center">
-        <motion.p
+        <motion.h2
           {...fadeUp}
-          className="text-maroon text-sm font-bold tracking-[0.25em] uppercase mb-6"
+          className="text-maroon font-bold text-4xl md:text-5xl lg:text-6xl tracking-tight mb-6"
         >
           Admissions
-        </motion.p>
+        </motion.h2>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }}
@@ -46,12 +47,14 @@ export default function AdmissionCTA() {
           >
             Inquire
           </Link>
-          <Link
-            href="/admissions/enquiry"
+          <a
+            href={REGISTRATION_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 border-x border-white/30 hover:bg-maroon-dark transition-colors"
           >
             Register Now
-          </Link>
+          </a>
           <Link
             href="/contact#find-us"
             className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 hover:bg-maroon-dark transition-colors"

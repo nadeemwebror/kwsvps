@@ -26,7 +26,7 @@ export default function GalleryPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('https://khaitanworld.com/wp-content/uploads/2022/10/inaugurationceremony6.jpg')",
+              "url('/assets/inaugurationceremony6.jpg')",
           }}
         />
         <div className="absolute inset-0 bg-black/30" />

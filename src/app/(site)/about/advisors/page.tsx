@@ -12,21 +12,21 @@ const advisors = [
     name: "Mr. Kapil Dev",
     role: "Legendary Cricketer",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2022/09/1629364294_01.jpg",
+      "/assets/1629364294_01.jpg",
     desc: "India’s legendary cricketer who led the country’s bowling attack for two decades. A true icon of sportsmanship and perseverance, his guidance inspires our students to aim high and play fair.",
   },
   {
     name: "Mrs. Ira Trivedi",
     role: "Bestselling Author & Yoga Acharya",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2022/09/1629372341_bb.jpg",
+      "/assets/1629372341_bb.jpg",
     desc: "A bestselling author and yoga acharya whose works have been published internationally. Her passion for wellness and storytelling enriches our approach to holistic education.",
   },
   {
     name: "Mr. Manit Jain",
     role: "Educationist & Harvard Alumnus",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2022/09/1629361522_03.jpg",
+      "/assets/1629361522_03.jpg",
     desc: "A Harvard alumnus and Co-chair of FICCI’s School Education Committee, co-founder of Heritage Schools. His expertise in progressive education shapes our academic vision.",
   },
 ];
@@ -62,7 +62,7 @@ export default function AdvisorsPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2024/12/advisionup.jpg)",
+              "url(/assets/advisionup.jpg)",
           }}
           role="img"
           aria-label="Our Advisors — Khaitan World School"

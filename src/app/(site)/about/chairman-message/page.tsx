@@ -27,7 +27,7 @@ export default function ChairmanMessagePage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2024/12/aniup1.jpg)",
+              "url(/assets/aniup1.jpg)",
           }}
           role="img"
           aria-label="Chairman Anirudh Khaitan"
@@ -74,7 +74,7 @@ export default function ChairmanMessagePage() {
                     <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src="https://khaitanworld.com/wp-content/uploads/2024/10/ourteam4.jpg"
+                        src="/assets/ourteam4.jpg"
                         alt="Anirudh Khaitan — Chairman"
                         className="w-full h-full object-cover"
                       />

@@ -11,22 +11,22 @@ const schools = [
   {
     name: "Khaitan Public School, Ghaziabad",
     desc: "Founded in 2001 with nine students, today it has emerged as one of the best schools in Ghaziabad with more than 3200 students.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/09/wearebg1.jpg",
+    image: "/assets/wearebg1.jpg",
   },
   {
     name: "BDM International School",
     desc: "Affiliated with CBSE in Pratapgarh, West Bengal, with over 10,000 students.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/09/wearebg2.jpg",
+    image: "/assets/wearebg2.jpg",
   },
   {
     name: "The Khaitan School, Noida",
     desc: "Established in 1995, a Nursery-XII co-educational school in Noida affiliated to CBSE.",
-    image: "https://khaitanworld.com/wp-content/uploads/2025/02/wearebg3.jpg",
+    image: "/assets/wearebg3.jpg",
   },
   {
     name: "Sunny Prep & High School",
     desc: "An English medium co-education school under the ICSE curriculum.",
-    image: "https://khaitanworld.com/wp-content/uploads/2022/09/wearebg4.jpg",
+    image: "/assets/wearebg4.jpg",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function WhoWeArePage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2025/02/who_we_are_banner.jpg)",
+              "url(/assets/who_we_are_banner.jpg)",
           }}
           role="img"
           aria-label="Who We Are — Khaitan World School"

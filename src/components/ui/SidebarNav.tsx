@@ -67,12 +67,23 @@ export default function SidebarNav({ title, links, ctaLabel, ctaHref }: SidebarN
         ))}
       </ul>
       {ctaLabel && ctaHref && (
-        <Link
-          href={ctaHref}
-          className="mt-8 block text-center bg-taupe text-white text-sm font-bold tracking-widest uppercase px-6 py-3.5 rounded hover:bg-taupe-dark transition-colors"
-        >
-          {ctaLabel}
-        </Link>
+        ctaHref.startsWith("http") ? (
+          <a
+            href={ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 block text-center bg-taupe text-white text-sm font-bold tracking-widest uppercase px-6 py-3.5 rounded hover:bg-taupe-dark transition-colors"
+          >
+            {ctaLabel}
+          </a>
+        ) : (
+          <Link
+            href={ctaHref}
+            className="mt-8 block text-center bg-taupe text-white text-sm font-bold tracking-widest uppercase px-6 py-3.5 rounded hover:bg-taupe-dark transition-colors"
+          >
+            {ctaLabel}
+          </Link>
+        )
       )}
     </div>
   );

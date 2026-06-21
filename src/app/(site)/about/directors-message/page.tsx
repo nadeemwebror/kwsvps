@@ -13,7 +13,7 @@ const directors = [
     name: "Asheesh Kumar Sharma",
     role: "Founding CEO, Franchise Division",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2022/09/asheesh_new.jpg",
+      "/assets/asheesh_new.jpg",
     paragraphs: [
       "At Khaitan World School we believe that education must go beyond the traditional approach of textbook learning. Our character-building curriculum is designed to shape students into individuals who are not only academically proficient but also morally grounded and socially aware.",
       "We draw inspiration from the timeless wisdom of the Vedas, the Gita, and Buddhist philosophy to incorporate values of empathy, discipline, and self-awareness into our pedagogy. These are not add-ons but integral threads woven into every classroom interaction.",
@@ -24,7 +24,7 @@ const directors = [
     name: "Mamta Kapoor",
     role: "Executive Director, Academic",
     image:
-      "https://khaitanworld.com/wp-content/uploads/2022/09/mamta_founder_new.jpg",
+      "/assets/mamta_founder_new.jpg",
     paragraphs: [
       "We live in a rapidly changing world that demands far more than rote knowledge. Our students need skills, attitudes, and the confidence to navigate complexity with grace. Khaitan World School is built around six pillars that ensure every learner receives a comprehensive, well-rounded education.",
       "Our teachers are not mere instructors — they are guides who inspire students to explore, question, and inquire. The classroom at KWS is a space for dialogue, discovery, and creative expression, where curiosity is celebrated and every voice matters.",
@@ -64,7 +64,7 @@ export default function DirectorsMessagePage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2024/12/directorup.jpg)",
+              "url(/assets/directorup.jpg)",
           }}
           role="img"
           aria-label="Directors — Khaitan World School"

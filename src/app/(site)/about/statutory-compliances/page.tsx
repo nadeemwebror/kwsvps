@@ -351,7 +351,7 @@ export default function StatutoryCompliancesPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2024/12/kwsschoolup.jpg)",
+              "url(/assets/kwsschoolup.jpg)",
           }}
           role="img"
           aria-label="Khaitan World School campus"

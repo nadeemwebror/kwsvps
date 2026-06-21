@@ -139,7 +139,7 @@ export default function OurValuesPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2024/12/prupose.jpg)",
+              "url(/assets/prupose.jpg)",
           }}
           role="img"
           aria-label="Our Values — Khaitan World School"

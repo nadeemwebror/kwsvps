@@ -12,37 +12,37 @@ const pillars = [
     title: "Academic Excellence",
     description:
       "Academic excellence extends beyond grades; it's about equipping students for a dynamic, ever-changing world with critical thinking and creative problem-solving.",
-    image: "https://khaitanworld.com/wp-content/uploads/2024/12/aenew.jpg",
+    image: "/assets/aenew.jpg",
   },
   {
     title: "Emotional Resilience",
     description:
       "Emotional resilience is a cornerstone of student success, empowering students to manage stress, express emotions positively, and navigate challenges with confidence.",
-    image: "https://khaitanworld.com/wp-content/uploads/2024/12/emotionnew.jpg",
+    image: "/assets/emotionnew.jpg",
   },
   {
     title: "Technology & Innovation",
     description:
       "Preparing students for a future where technology and innovation are essential, through experiences that go beyond conventional learning.",
-    image: "https://khaitanworld.com/wp-content/uploads/2024/12/technew.jpg",
+    image: "/assets/technew.jpg",
   },
   {
     title: "Physical Wellness",
     description:
       "Physical wellness is fundamental to a balanced educational journey, encouraging healthy habits and a lifelong commitment to well-being.",
-    image: "https://khaitanworld.com/wp-content/uploads/2024/12/phsycalnew.jpg",
+    image: "/assets/phsycalnew.jpg",
   },
   {
     title: "Creative Expression",
     description:
       "Creative expression develops confidence, emotional intelligence, and critical thinking that empower innovative problem-solving.",
-    image: "https://khaitanworld.com/wp-content/uploads/2024/12/creativenew.jpg",
+    image: "/assets/creativenew.jpg",
   },
   {
     title: "Citizen Leaders",
     description:
       "Empowering students to become responsible, compassionate citizen leaders with integrity, empathy, and social awareness.",
-    image: "https://khaitanworld.com/wp-content/uploads/2024/12/citizennew.jpg",
+    image: "/assets/citizennew.jpg",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function OurCommitmentPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(https://khaitanworld.com/wp-content/uploads/2024/12/kwsschoolup.jpg)",
+              "url(/assets/kwsschoolup.jpg)",
           }}
           role="img"
           aria-label="Our Commitment — Khaitan World School"
