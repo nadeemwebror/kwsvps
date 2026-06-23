@@ -36,14 +36,11 @@ export default function Footer() {
       {/* Thin red separator line — Brentwood style */}
       <div className="h-1 bg-maroon" />
 
-      {/* Background campus image — fixed for parallax scroll effect */}
+      {/* Background campus image — parallax (fixed attachment), clipped to the footer */}
       <div className="absolute inset-0 top-1 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/assets/student-_led-_conference1-1.jpg"
-          alt=""
-          className="fixed inset-0 w-full h-full object-cover"
-          style={{ zIndex: -1 }}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-fixed"
+          style={{ backgroundImage: "url('/assets/kws-school.jpeg')" }}
         />
         <div className="absolute inset-0 bg-maroon/90" />
       </div>

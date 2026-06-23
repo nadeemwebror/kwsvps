@@ -47,17 +47,7 @@ export const people: Person[] = [
     image: "/images/leadership/anshu-sharma.png",
     featured: true,
   },
-  {
-    name: "Monika Sharma",
-    role: "Associate Director – Technology & Innovation",
-    image: "/images/leadership/monika_sharma.png",
-    featured: true,
-    bio: [
-      "With a profound experience spanning over 30 years in the education and operations management sectors, Monika Sharma is the Associate Director – Technology & Innovation at Khaitan Education Centre. Her expertise lies in weaving technology into the educational fabric, markedly enhancing learning experiences at KEC.",
-      "Monika is an alumnus of IMT Ghaziabad, holding a Master's in Business Administration, complemented by her advanced studies in Computer Applications and System Designing. With a profound background in Psychology from Delhi University, she has also amassed rich corporate experience with giants like Vodafone, Standard Chartered, and GE.",
-      "Her unique mix of technical, business, and psychological expertise empowers her to lead innovative educational technology initiatives at KEC, blending her corporate acumen with a passion for transformative learning.",
-    ],
-  },
+
   {
     name: "Vishwa Srivastava",
     role: "Director of Professional Learning",
@@ -68,6 +58,17 @@ export const people: Person[] = [
       "Vishwa's work focuses on designing the KEYS curriculum for Lower Foundation, building and streamlining the English programme across stages, and strengthening teacher training and professional development. He works closely with school teams to create clearer academic structures, improve classroom practice, and build a more cohesive learning experience across KEC.",
       "Vishwa holds a diploma-certificate in School Management and Leadership from Harvard Business School, along with Master's degrees in Psychology and English Literature, and a Bachelor of Education. His professional journey includes significant work with The Riverside School, Design for Change, I Am A Teacher, Heritage Xperiential Learning School, and Learning Matters.",
       "Known for blending research-informed pedagogy with practical school improvement, Vishwa brings together expertise in curriculum, literacy, psychology, teacher coaching, assessment, and educational technology. His work at KEC continues to focus on building systems where teachers grow professionally, classrooms become more reflective, and children experience deeper, more meaningful learning.",
+    ],
+  },
+  {
+    name: "Monika Sharma",
+    role: "Associate Director – Technology & Innovation",
+    image: "/images/leadership/monika-sharma.png",
+    featured: true,
+    bio: [
+      "With a profound experience spanning over 30 years in the education and operations management sectors, Monika Sharma is the Associate Director – Technology & Innovation at Khaitan Education Centre. Her expertise lies in weaving technology into the educational fabric, markedly enhancing learning experiences at KEC.",
+      "Monika is an alumnus of IMT Ghaziabad, holding a Master's in Business Administration, complemented by her advanced studies in Computer Applications and System Designing. With a profound background in Psychology from Delhi University, she has also amassed rich corporate experience with giants like Vodafone, Standard Chartered, and GE.",
+      "Her unique mix of technical, business, and psychological expertise empowers her to lead innovative educational technology initiatives at KEC, blending her corporate acumen with a passion for transformative learning.",
     ],
   },
   {
@@ -144,35 +145,39 @@ export const people: Person[] = [
   },
   {
     name: "Nidhi Srivastava",
-    role: "Admission Manager",
+    role: "Head of Admission",
     image: "/images/leadership/nidhi-srivastava.png",
   },
   {
     name: "Raman Kochhar",
-    role: "Admin Manager",
+    role: "Head of Administration",
     image: "/images/leadership/raman-kochhar.png",
   },
   {
     name: "Deepika Malhotra",
-    role: "Admissions",
+    role: "Admission Counsellor",
     image: "/images/leadership/deepika-malhotra.png",
   },
   {
     name: "Srishti Nagar",
-    role: "Admissions",
+    role: "Admission Counsellor",
     image: "/images/leadership/srishti-nagar.png",
   },
-  {
-    name: "Himani Sishodia",
-    image: "/images/leadership/himani-sishodia.png",
-  },
+ 
   {
     name: "Shalu K",
+    role: "Parent Connect Officer",
     image: "/images/leadership/shalu-k.png",
   },
   {
     name: "Shriya Chawla",
+    role: "Operations Manager",
     image: "/images/leadership/shriya-chawla.png",
+  },
+  {
+    name: "Himani Sishodia",
+    role: "Executive Assistant",
+    image: "/images/leadership/himani-sishodia.png",
   },
 ];
 

@@ -35,9 +35,11 @@ const contactInfo = [
 
 const sectionLinks = [
   { label: "Contact Info", href: "#contact-info" },
-  { label: "Send a Message", href: "#send-message" },
+  { label: "Schedule a Meeting", href: "#schedule-meeting" },
   { label: "Find Us", href: "#find-us" },
 ];
+
+const CALENDLY_URL = "https://calendly.com/admission-khaitanworld/30min";
 
 
 export default function ContactPage() {
@@ -83,8 +85,8 @@ export default function ContactPage() {
               <SidebarNav
                 title="Contact Us"
                 links={sectionLinks}
-                ctaLabel="Send a Message"
-                ctaHref="#send-message"
+                ctaLabel="Schedule a Meeting"
+                ctaHref="#schedule-meeting"
               />
             </div>
 
@@ -122,93 +124,54 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Send a Message */}
-              <div id="send-message" className="pb-20 bg-cream rounded-2xl p-8">
+              {/* Schedule a Meeting */}
+              <div id="schedule-meeting" className="pb-20 bg-cream rounded-2xl p-8">
                 <motion.h2
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, ease: "easeOut" as const }}
-                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-12"
+                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-4"
                 >
-                  Send a <span className="text-maroon">Message</span>
+                  Schedule a <span className="text-maroon">Meeting</span>
                 </motion.h2>
 
-                <motion.form
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.05, ease: "easeOut" as const }}
+                  className="text-warm-gray text-center max-w-2xl mx-auto mb-10"
+                >
+                  Pick a time that works for you and our admissions team will meet
+                  with you to answer your questions and guide you through the process.
+                </motion.p>
+
+                <motion.div
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-                  className="space-y-5"
-                  onSubmit={(e) => e.preventDefault()}
+                  className="rounded-xl overflow-hidden bg-white"
                 >
-                  <div className="grid md:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-sm font-medium text-charcoal mb-2">
-                        Full Name *
-                      </label>
-                      <input
-                        type="text"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all"
-                        placeholder="Your name"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-charcoal mb-2">
-                        Email *
-                      </label>
-                      <input
-                        type="email"
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all"
-                        placeholder="your@email.com"
-                      />
-                    </div>
-                  </div>
+                  <iframe
+                    src={CALENDLY_URL}
+                    title="Schedule a meeting with Khaitan World School"
+                    className="w-full border-0"
+                    style={{ height: "700px" }}
+                  />
+                </motion.div>
 
-                  <div>
-                    <label className="block text-sm font-medium text-charcoal mb-2">
-                      Phone
-                    </label>
-                    <input
-                      type="tel"
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all"
-                      placeholder="+91 XXXXX XXXXX"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-charcoal mb-2">
-                      Subject *
-                    </label>
-                    <select className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all">
-                      <option>General Enquiry</option>
-                      <option>Admission Enquiry</option>
-                      <option>Campus Visit</option>
-                      <option>Career Opportunities</option>
-                      <option>Feedback</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-charcoal mb-2">
-                      Message *
-                    </label>
-                    <textarea
-                      rows={5}
-                      className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all resize-none"
-                      placeholder="How can we help you?"
-                    />
-                  </div>
-
-                  <div className="text-center pt-2">
-                    <button
-                      type="submit"
-                      className="bg-maroon text-white font-semibold px-8 py-3 rounded-full hover:bg-maroon-dark transition-colors inline-flex items-center gap-2"
-                    >
-                      Send Message <ArrowRight size={18} />
-                    </button>
-                  </div>
-                </motion.form>
+                <div className="text-center mt-6">
+                  <a
+                    href={CALENDLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-maroon font-semibold hover:gap-3 transition-all"
+                  >
+                    Open scheduling page in a new tab <ArrowRight size={16} />
+                  </a>
+                </div>
               </div>
 
               {/* Find Us / Map */}

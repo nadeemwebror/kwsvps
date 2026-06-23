@@ -60,8 +60,10 @@ function PersonCard({
             : "group-hover:-translate-y-1.5 group-hover:shadow-2xl"
         }`}
       >
-        {/* Cut-out portrait pops out above the top edge of the card */}
-        <div className="relative -mt-20 mb-1 flex h-48 w-full items-end justify-center">
+        {/* Cut-out portrait pops out above the top edge of the card.
+            Fixed aspect frame + object-top crops every photo identically
+            from the bottom, so all leaders show a consistent head-to-chest crop. */}
+        <div className="relative -mt-20 mb-1 flex aspect-square w-full items-end justify-center overflow-hidden">
           {/* Initials placeholder — only when the photo is missing or fails to load */}
           {(!person.image || imgFailed) && (
             <span className="absolute bottom-2 flex h-28 w-28 items-center justify-center rounded-full bg-cream-dark font-serif text-3xl text-maroon/40 select-none">
@@ -81,7 +83,7 @@ function PersonCard({
               src={person.image}
               alt={person.name}
               onError={() => setImgFailed(true)}
-              className="relative h-full w-full object-contain object-bottom drop-shadow-[0_10px_14px_rgba(0,0,0,0.14)] transition-transform duration-500 group-hover:scale-[1.03]"
+              className="relative h-full w-full object-cover object-center rounded-t-2xl drop-shadow-[0_10px_14px_rgba(0,0,0,0.14)] transition-transform duration-500 group-hover:scale-[1.03]"
             />
           )}
         </div>
@@ -218,14 +220,15 @@ export default function LeadershipGrid({ people }: { people: Person[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      {/* Flex-wrap (not grid) so an incomplete last row stays centered */}
+      <div className="flex flex-wrap justify-center gap-5">
         {people.map((person, i) => (
-          <PersonCard
+          <div
             key={person.name}
-            person={person}
-            i={i}
-            onSelect={setSelected}
-          />
+            className="basis-[calc(50%-10px)] lg:basis-[calc(33.333%-14px)] xl:basis-[calc(25%-15px)]"
+          >
+            <PersonCard person={person} i={i} onSelect={setSelected} />
+          </div>
         ))}
       </div>
 
