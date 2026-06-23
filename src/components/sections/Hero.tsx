@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
 
 export default function Hero() {
@@ -56,24 +55,20 @@ export default function Hero() {
             Nurturing Minds, Shaping Futures
           </motion.p>
 
+          {/* Mission statement — red opaque block */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.85, duration: 0.5, ease: "easeOut" as const }}
-            className="flex flex-wrap justify-center gap-3 mt-6 sm:mt-10"
+            className="mt-6 sm:mt-10 max-w-3xl bg-maroon/85 px-6 sm:px-10 py-5 sm:py-7"
           >
-            <Link
-              href="/about"
-              className="bg-maroon text-white text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase px-8 sm:px-10 md:px-12 py-3.5 sm:py-4 hover:bg-maroon-dark transition-colors"
-            >
-              Discover More
-            </Link>
-            <Link
-              href="/admissions"
-              className="bg-maroon text-white text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase px-8 sm:px-10 md:px-12 py-3.5 sm:py-4 hover:bg-maroon-dark transition-colors"
-            >
-              Admission
-            </Link>
+            <p className="text-white text-xs sm:text-sm md:text-base leading-relaxed">
+              We are committed to provide quality learning experiences in a
+              caring, inspiring and creative environment. We aspire to enable all
+              learners to recognize and achieve their greatest potential and
+              empower them with the knowledge, skills and attitude they need to
+              become active, responsible and engaged citizens.
+            </p>
           </motion.div>
         </div>
 

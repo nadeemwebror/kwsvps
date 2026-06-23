@@ -30,6 +30,15 @@ function PersonCard({
 }) {
   const clickable = Boolean(person.bio && onSelect);
   const [imgFailed, setImgFailed] = useState(false);
+  // Same-size cards: long roles shrink their own font so the card keeps a
+  // uniform height instead of growing taller than its neighbours.
+  const role = person.role ?? "";
+  const roleSize =
+    role.length > 38
+      ? "text-[11px]"
+      : role.length > 26
+      ? "text-xs"
+      : "text-sm";
   return (
     <motion.div
       {...stagger((i % 4) * 0.08)}
@@ -47,7 +56,7 @@ function PersonCard({
       role={clickable ? "button" : undefined}
       tabIndex={clickable ? 0 : undefined}
       aria-label={clickable ? `Read more about ${person.name}` : undefined}
-      className={`group relative flex flex-col pt-20 ${
+      className={`group relative flex h-full flex-col pt-20 ${
         clickable
           ? "cursor-pointer focus:outline-none"
           : ""
@@ -87,15 +96,22 @@ function PersonCard({
             />
           )}
         </div>
-        <h3 className="font-cursive font-bold text-maroon text-[23px] md:text-[26px] leading-tight text-center">
-          {person.name}
-        </h3>
-        {person.role && (
-          <p className="text-charcoal text-sm font-bold mt-2 leading-snug text-center">
-            {person.role}
+        {/* Text region — flex-1 so every card settles to the same height */}
+        <div className="flex flex-1 flex-col items-center">
+          <h3 className="font-cursive font-bold text-maroon text-[23px] md:text-[26px] leading-tight text-center">
+            {person.name}
+          </h3>
+          {person.role && (
+            <p
+              className={`text-charcoal ${roleSize} font-bold mt-2 leading-snug text-center`}
+            >
+              {person.role}
+            </p>
+          )}
+          <p className="text-warm-gray text-xs mt-auto pt-1 text-center">
+            Khaitan Education Centre
           </p>
-        )}
-        <p className="text-warm-gray text-xs mt-1 text-center">Khaitan Education Centre</p>
+        </div>
       </div>
     </motion.div>
   );

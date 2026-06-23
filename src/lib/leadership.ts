@@ -152,32 +152,11 @@ export const people: Person[] = [
     name: "Raman Kochhar",
     role: "Head of Administration",
     image: "/images/leadership/raman-kochhar.png",
-  },
-  {
-    name: "Deepika Malhotra",
-    role: "Admission Counsellor",
-    image: "/images/leadership/deepika-malhotra.png",
-  },
-  {
-    name: "Srishti Nagar",
-    role: "Admission Counsellor",
-    image: "/images/leadership/srishti-nagar.png",
-  },
- 
-  {
-    name: "Shalu K",
-    role: "Parent Connect Officer",
-    image: "/images/leadership/shalu-k.png",
-  },
-  {
-    name: "Shriya Chawla",
-    role: "Operations Manager",
-    image: "/images/leadership/shriya-chawla.png",
-  },
-  {
-    name: "Himani Sishodia",
-    role: "Executive Assistant",
-    image: "/images/leadership/himani-sishodia.png",
+    bio: [
+      "Raman Kochhar serves as the Admin Head at Khaitan World School, bringing over 20 years of extensive experience in educational administration, operations management, and campus development. With a strong foundation in institutional administration and continuous professional learning through specialized training programs, he has developed expertise in facility management, transport operations, security systems, statutory compliance, procurement, and infrastructure planning.",
+      "Throughout his career, Raman has been instrumental in establishing efficient administrative processes and fostering safe, well-organized, and student-centric learning environments. His leadership focuses on operational excellence, resource optimization, and maintaining the highest standards of campus management.",
+      "At Khaitan World School, he plays a pivotal role in ensuring the seamless functioning of day-to-day operations while supporting the school's vision of academic excellence and holistic development. His commitment to continuous improvement and collaborative leadership contributes significantly to creating an environment where students and educators can thrive.",
+    ],
   },
 ];
 
