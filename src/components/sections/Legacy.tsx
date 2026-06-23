@@ -16,13 +16,13 @@ export default function Legacy() {
       />
       {/* Text overlaid on top */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 pt-16 md:pt-20 text-center">
-        {/* Gold medallion */}
+        {/* Maroon medallion */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="mx-auto mb-8 w-24 h-24 md:w-28 md:h-28 rounded-full bg-gold ring-4 ring-gold/25 ring-offset-4 ring-offset-transparent flex flex-col items-center justify-center text-white shadow-lg"
+          className="mx-auto mb-8 w-24 h-24 md:w-28 md:h-28 rounded-full bg-maroon ring-4 ring-maroon/25 ring-offset-4 ring-offset-transparent flex flex-col items-center justify-center text-white shadow-lg"
         >
           <span className="font-serif text-2xl md:text-3xl font-bold leading-none">25+</span>
           <span className="text-[9px] md:text-[10px] tracking-[0.3em] uppercase mt-1">Years</span>
@@ -33,7 +33,7 @@ export default function Legacy() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-          className="font-serif text-white text-3xl md:text-5xl font-bold tracking-tight"
+          className="font-serif text-white font-bold tracking-tight whitespace-nowrap text-[clamp(0.85rem,3.6vw,3rem)]"
           style={{ textShadow: "0 2px 18px rgba(0,0,0,0.45)" }}
         >
           A 25-year tradition of excellence and purpose

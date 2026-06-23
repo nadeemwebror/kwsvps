@@ -185,7 +185,7 @@ function MenuLink({ label, href, hasArrow, onClose }: { label: string; href: str
     <Link
       href={href}
       onClick={onClose}
-      className="flex items-center justify-between py-[14px] border-b border-white/20 text-white text-[16px] font-normal transition-transform duration-200 hover:translate-x-1.5 group"
+      className="flex items-center justify-between py-[9px] border-b border-white/20 text-white text-[14px] font-normal transition-transform duration-200 hover:translate-x-1.5 group"
     >
       <span>{label}</span>
       {hasArrow && (
@@ -203,7 +203,7 @@ function MenuLink({ label, href, hasArrow, onClose }: { label: string; href: str
 function MenuColumn({ title, links, onClose }: { title: string; links: { label: string; href: string; hasArrow?: boolean }[]; onClose: () => void }) {
   return (
     <div>
-      <h3 className="text-[24px] md:text-[28px] font-extrabold tracking-[0.06em] uppercase text-white mb-5 font-heading">
+      <h3 className="text-[16px] md:text-[18px] font-extrabold tracking-[0.06em] uppercase text-white mb-3 font-heading">
         {title}
       </h3>
       <div>
@@ -486,28 +486,28 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
-              className="hidden lg:block fixed left-0 right-0 bottom-0 top-[128px] z-40 overflow-y-auto"
+              className="hidden lg:block fixed left-0 right-0 bottom-0 top-[128px] z-40 overflow-y-auto bg-maroon"
             >
               {/* Background image + maroon wash */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/student-_led-_conference1-1.jpg"
+                src="/assets/kws-school.jpeg"
                 alt=""
                 className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-maroon/95" />
+              <div className="absolute inset-0 bg-maroon/85" />
 
-              {/* Menu content — fills the panel, fits one screen */}
-              <div className="relative z-10 max-w-[1560px] mx-auto h-full px-12 py-8 flex flex-col">
+              {/* Menu content — natural flow, scrolls if taller than the panel */}
+              <div className="relative z-10 max-w-[1560px] mx-auto px-6 md:px-10 xl:px-12 py-7">
                 {/* Sections */}
-                <div className="grid grid-cols-3 xl:grid-cols-6 gap-x-10 gap-y-6 items-start">
+                <div className="grid grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-6 items-start">
                   {allSections.map((section) => (
                     <MenuColumn key={section.title} title={section.title} links={section.links} onClose={closeMenu} />
                   ))}
                 </div>
 
-                {/* Search — bottom right, after the sections */}
-                <form onSubmit={handleSearch} className="mt-6 -translate-y-5 flex items-center gap-3 w-full max-w-sm ml-auto">
+                {/* Search — right, after the sections */}
+                <form onSubmit={handleSearch} className="mt-8 flex items-center gap-3 w-full max-w-sm ml-auto">
                   <span className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-white/80 shrink-0">
                     Search
                   </span>
@@ -527,7 +527,7 @@ export default function Navbar() {
                 </form>
 
                 {/* Bottom — featured card (left) + career / social / register (right) */}
-                <div className="mt-auto pt-8 flex items-end justify-between gap-8 border-t border-white/15">
+                <div className="mt-10 pt-8 flex flex-col xl:flex-row xl:items-end xl:justify-between gap-8 border-t border-white/15">
                   {/* Featured card slideshow */}
                   <div className="flex items-center gap-5">
                     <div className="w-32 aspect-[4/3] overflow-hidden shrink-0">

@@ -40,7 +40,7 @@ export default function Footer() {
       <div className="absolute inset-0 top-1 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-fixed"
-          style={{ backgroundImage: "url('/assets/student-_led-_conference1-1.jpg')" }}
+          style={{ backgroundImage: "url('/assets/kws-school.jpeg')" }}
         />
         <div className="absolute inset-0 bg-maroon/90" />
       </div>

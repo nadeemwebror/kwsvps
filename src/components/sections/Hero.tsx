@@ -35,58 +35,60 @@ export default function Hero() {
       />
 
       {/* Hero content — centered like the reference */}
-      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6 md:px-12 lg:px-20">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" as const }}
-          className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight"
-        >
-          BE MORE. BE BETTER.
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.6, ease: "easeOut" as const }}
-          className="text-white/90 text-sm md:text-base font-bold tracking-[0.3em] uppercase mt-6"
-        >
-          Nurturing Minds, Shaping Futures
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.85, duration: 0.5, ease: "easeOut" as const }}
-          className="flex flex-wrap justify-center gap-3 mt-10"
-        >
-          <Link
-            href="/about"
-            className="bg-maroon text-white text-[13px] font-bold tracking-[0.18em] uppercase px-10 md:px-12 py-4 hover:bg-maroon-dark transition-colors"
+      <div className="relative z-10 h-full flex flex-col items-center text-center px-6 md:px-12 lg:px-20 py-8">
+        {/* Main block — vertically centered in the remaining space */}
+        <div className="flex-1 flex flex-col items-center justify-center min-h-0">
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" as const }}
+            className="text-white font-bold text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight"
           >
-            Discover More
-          </Link>
-          <Link
-            href="/admissions"
-            className="bg-maroon text-white text-[13px] font-bold tracking-[0.18em] uppercase px-10 md:px-12 py-4 hover:bg-maroon-dark transition-colors"
-          >
-            Admission
-          </Link>
-        </motion.div>
+            BE MORE. BE BETTER.
+          </motion.h1>
 
-        {/* Scroll-down arrow — centered at bottom */}
-        {/* Explore more — scroll cue with golden spotlight */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.6, ease: "easeOut" as const }}
+            className="text-white/90 text-xs sm:text-sm md:text-base font-bold tracking-[0.25em] sm:tracking-[0.3em] uppercase mt-4 sm:mt-6"
+          >
+            Nurturing Minds, Shaping Futures
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.85, duration: 0.5, ease: "easeOut" as const }}
+            className="flex flex-wrap justify-center gap-3 mt-6 sm:mt-10"
+          >
+            <Link
+              href="/about"
+              className="bg-maroon text-white text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase px-8 sm:px-10 md:px-12 py-3.5 sm:py-4 hover:bg-maroon-dark transition-colors"
+            >
+              Discover More
+            </Link>
+            <Link
+              href="/admissions"
+              className="bg-maroon text-white text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase px-8 sm:px-10 md:px-12 py-3.5 sm:py-4 hover:bg-maroon-dark transition-colors"
+            >
+              Admission
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Explore more — in normal flow at the bottom (never overlaps) */}
         <motion.button
           type="button"
           onClick={() => window.scrollTo({ top: window.innerHeight, behavior: "smooth" })}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.5 }}
-          className="absolute bottom-24 md:bottom-28 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
+          className="relative shrink-0 mt-4 mb-6 sm:mb-10 flex flex-col items-center gap-1.5 cursor-pointer"
           aria-label="Explore more"
         >
-          {/* Soft gray circle */}
-          <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 rounded-full bg-white/15 backdrop-blur-[1px]" />
+          {/* Dark gray circle — scales with the viewport */}
+          <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[clamp(6.5rem,11vw,9.5rem)] h-[clamp(6.5rem,11vw,9.5rem)] rounded-full bg-[rgba(45,45,45,0.5)] backdrop-blur-[1px]" />
           <span className="relative text-white text-xs md:text-sm font-semibold tracking-[0.12em]">
             Explore more
           </span>
@@ -95,9 +97,9 @@ export default function Hero() {
             transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
             className="relative text-white"
           >
-            <svg width="18" height="38" viewBox="0 0 18 38" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="9" y1="0" x2="9" y2="30" />
-              <polyline points="3 24 9 32 15 24" />
+            <svg width="16" height="32" viewBox="0 0 16 32" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="8" y1="0" x2="8" y2="24" />
+              <polyline points="2 19 8 26 14 19" />
             </svg>
           </motion.span>
         </motion.button>

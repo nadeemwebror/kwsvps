@@ -220,14 +220,15 @@ export default function LeadershipGrid({ people }: { people: Person[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      {/* Flex-wrap (not grid) so an incomplete last row stays centered */}
+      <div className="flex flex-wrap justify-center gap-5">
         {people.map((person, i) => (
-          <PersonCard
+          <div
             key={person.name}
-            person={person}
-            i={i}
-            onSelect={setSelected}
-          />
+            className="basis-[calc(50%-10px)] lg:basis-[calc(33.333%-14px)] xl:basis-[calc(25%-15px)]"
+          >
+            <PersonCard person={person} i={i} onSelect={setSelected} />
+          </div>
         ))}
       </div>
 
