@@ -222,7 +222,6 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [menuSearchQuery, setMenuSearchQuery] = useState("");
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [featuredIndex, setFeaturedIndex] = useState(0);
 
@@ -251,7 +250,7 @@ export default function Navbar() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const q = searchQuery.trim() || menuSearchQuery.trim();
+    const q = searchQuery.trim();
     if (q) {
       setSearchOpen(false);
       setIsOpen(false);
@@ -317,7 +316,7 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-maroon shadow-md"
         style={{ height: 128 }}
       >
-        <div className="relative h-full px-6 md:px-12 lg:px-20 flex items-center">
+        <div className="relative h-full max-w-[1560px] mx-auto px-6 md:px-12 flex items-center">
           {/* Left — contact info (desktop) */}
           <div className="hidden lg:flex flex-col gap-1.5 text-white/85 text-[14px] leading-none z-10">
             <a href={`mailto:${SCHOOL_EMAIL}`} className="flex items-center gap-2 hover:text-white transition-colors">
@@ -334,7 +333,7 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex items-center lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+            className="flex flex-col items-center lg:absolute lg:left-1/2 lg:-translate-x-1/2"
           >
             <Image
               src="/kw_logo.png"
@@ -342,8 +341,11 @@ export default function Navbar() {
               width={457}
               height={120}
               priority
-              className="object-contain h-14 md:h-16"
+              className="object-contain brightness-0 invert h-14 md:h-16"
             />
+            <span className="text-white/60 text-[9px] md:text-[11px] tracking-[0.35em] uppercase mt-1 -translate-x-3">
+              Ghaziabad, India
+            </span>
           </Link>
 
           {/* Right — actions */}
@@ -363,18 +365,28 @@ export default function Navbar() {
               <SearchIcon size={20} />
             </button>
 
-            {/* Desktop — boxed MENU button */}
+            {/* Desktop — boxed MENU / CLOSE toggle */}
             <button
-              onClick={() => { setIsOpen(true); setSearchOpen(false); }}
+              onClick={() => { setIsOpen(!isOpen); setSearchOpen(false); }}
               className="hidden lg:flex items-center gap-2.5 border-2 border-white/70 hover:bg-white/10 px-4 py-2 text-white transition-colors"
-              aria-label="Open menu"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
             >
-              <span className="text-[12px] font-bold tracking-[0.18em] uppercase">Menu</span>
-              <div className="w-[20px] flex flex-col gap-[4px]">
-                <span className="block h-[2px] w-full bg-current" />
-                <span className="block h-[2px] w-full bg-current" />
-                <span className="block h-[2px] w-full bg-current" />
-              </div>
+              <span className="text-[12px] font-bold tracking-[0.18em] uppercase">
+                {isOpen ? "Close" : "Menu"}
+              </span>
+              {isOpen ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              ) : (
+                <div className="w-[20px] flex flex-col gap-[4px]">
+                  <span className="block h-[2px] w-full bg-current" />
+                  <span className="block h-[2px] w-full bg-current" />
+                  <span className="block h-[2px] w-full bg-current" />
+                </div>
+              )}
             </button>
 
             {/* Mobile — hamburger */}
@@ -468,96 +480,77 @@ export default function Navbar() {
               onClick={closeMenu}
             />
 
-            {/* ─── DESKTOP MENU (lg+) — Two-panel Brentwood layout, slides left-to-right ─── */}
+            {/* ─── DESKTOP MENU (lg+) — drops below the header, QE-style ─── */}
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-              className="hidden lg:block fixed inset-0 z-[80] overflow-y-auto"
+              transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
+              className="hidden lg:block fixed left-0 right-0 bottom-0 top-[128px] z-40 overflow-y-auto"
             >
-              {/* LEFT SIDEBAR STRIP — fixed, vertically centered */}
-              <button
-                onClick={closeMenu}
-                className="fixed left-0 top-0 w-[52px] h-full z-[90] bg-maroon flex flex-col items-center justify-center cursor-pointer border-none outline-none"
-                aria-label="Close menu"
-              >
-                <div className="flex flex-col items-center gap-2.5 text-white/90 hover:text-white transition-colors">
-                  <div className="w-[22px] flex flex-col gap-[5px]">
-                    <span className="block h-[2px] w-full bg-current" />
-                    <span className="block h-[2px] w-full bg-current" />
-                    <span className="block h-[2px] w-full bg-current" />
-                  </div>
-                  <span className="text-[9px] font-bold tracking-[0.2em] uppercase">Menu</span>
+              {/* Background image + maroon wash */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/assets/student-_led-_conference1-1.jpg"
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-maroon/95" />
+
+              {/* Menu content — fills the panel, fits one screen */}
+              <div className="relative z-10 max-w-[1560px] mx-auto h-full px-12 py-8 flex flex-col">
+                {/* Sections */}
+                <div className="grid grid-cols-3 xl:grid-cols-6 gap-x-10 gap-y-6 items-start">
+                  {allSections.map((section) => (
+                    <MenuColumn key={section.title} title={section.title} links={section.links} onClose={closeMenu} />
+                  ))}
                 </div>
-              </button>
 
-              <div className="flex min-h-full ml-[52px]">
-              {/* LEFT PANEL */}
-              <div className="relative w-[55%]">
-                {/* Background image with dark overlay */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/assets/student-_led-_conference1-1.jpg"
-                  alt=""
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-maroon/85" />
+                {/* Search — bottom right, after the sections */}
+                <form onSubmit={handleSearch} className="mt-6 -translate-y-5 flex items-center gap-3 w-full max-w-sm ml-auto">
+                  <span className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-white/80 shrink-0">
+                    Search
+                  </span>
+                  <div className="flex-1 relative">
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Keyword"
+                      className="w-full bg-transparent text-white text-base placeholder-white/30 pb-2 pr-9 outline-none"
+                      style={{ borderBottom: "1px solid rgba(255,255,255,0.4)" }}
+                    />
+                    <button type="submit" className="absolute right-0 bottom-2 text-white/50 hover:text-white transition-colors" aria-label="Search">
+                      <SearchIcon size={18} />
+                    </button>
+                  </div>
+                </form>
 
-                {/* Content over image */}
-                <div className="relative z-10 h-full flex flex-col">
-                  {/* Logo */}
-                  <div className="px-10 pt-12 pb-20">
-                    <Link href="/" onClick={closeMenu}>
-                      <Image
-                        src="/kw_logo.png"
-                        alt={`${SCHOOL_NAME} logo`}
-                        width={200}
-                        height={70}
-                        className="h-12 w-auto object-contain brightness-0 invert"
+                {/* Bottom — featured card (left) + career / social / register (right) */}
+                <div className="mt-auto pt-8 flex items-end justify-between gap-8 border-t border-white/15">
+                  {/* Featured card slideshow */}
+                  <div className="flex items-center gap-5">
+                    <div className="w-32 aspect-[4/3] overflow-hidden shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={featuredCards[featuredIndex].image}
+                        alt={featuredCards[featuredIndex].title}
+                        className="w-full h-full object-cover"
                       />
-                    </Link>
-                  </div>
-
-                  {/* 3 Menu columns */}
-                  <div className="flex-1 px-10 pb-12">
-                    <div className="grid grid-cols-4 gap-x-10 gap-y-8">
-                      {leftSections.map((section) => (
-                        <MenuColumn key={section.title} title={section.title} links={section.links} onClose={closeMenu} />
-                      ))}
                     </div>
-                  </div>
-
-                  {/* Featured card slideshow — Brentwood style */}
-                  <div className="px-10 pb-10">
-                    <div className="max-w-lg">
-                      {/* Card image */}
-                      <div className="w-[65%] aspect-[4/3] overflow-hidden mb-6">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={featuredCards[featuredIndex].image}
-                          alt={featuredCards[featuredIndex].title}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-
-                      {/* Title */}
-                      <h4 className="text-[24px] md:text-[28px] font-extrabold uppercase tracking-[0.06em] text-white mb-4 font-heading leading-tight">
+                    <div>
+                      <h4 className="text-[18px] font-extrabold uppercase tracking-[0.05em] text-white mb-1 font-heading leading-tight">
                         {featuredCards[featuredIndex].title}
                       </h4>
-
-                      {/* Description */}
-                      <p className="text-white/60 text-[15px] leading-relaxed mb-6 max-w-md">
+                      <p className="text-white/60 text-[13px] leading-snug mb-2 max-w-xs">
                         {featuredCards[featuredIndex].description}
                       </p>
-
-                      {/* Dot indicators */}
-                      <div className="flex gap-3">
+                      <div className="flex gap-2">
                         {featuredCards.map((_, i) => (
                           <button
                             key={i}
                             onClick={() => setFeaturedIndex(i)}
-                            className={`w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${
+                            className={`w-2.5 h-2.5 rounded-full border-2 transition-all duration-300 ${
                               i === featuredIndex
                                 ? "bg-white border-white"
                                 : "bg-transparent border-white/40 hover:border-white/70"
@@ -568,89 +561,43 @@ export default function Navbar() {
                       </div>
                     </div>
                   </div>
-                </div>
-              </div>
 
-              {/* RIGHT PANEL — separated by subtle left border */}
-              <div className="relative w-[45%] bg-maroon flex flex-col border-l border-white/10">
-                {/* Close button */}
-                <div className="flex justify-end px-10 pt-8">
-                  <button
-                    onClick={closeMenu}
-                    className="w-9 h-9 border border-white/30 flex items-center justify-center hover:bg-white/10 transition-colors"
-                    aria-label="Close menu"
-                  >
-                    <span className="text-white text-sm font-light">✕</span>
-                  </button>
-                </div>
-
-                {/* 2 Menu columns + Follow Us — pt matches left panel logo+gap so titles align */}
-                <div className="px-10 pt-[108px] pb-6">
-                  <div className="grid grid-cols-2 gap-x-14 gap-y-8">
-                    {rightSections.map((section) => (
-                      <MenuColumn key={section.title} title={section.title} links={section.links} onClose={closeMenu} />
-                    ))}
-                  </div>
-
-                  {/* Career Opportunities + social icons */}
-                  <div className="flex items-center justify-end gap-3 mt-12">
+                  {/* Career + social + register */}
+                  <div className="flex items-center gap-5 shrink-0">
                     <a
                       href="https://khaitanworld.com/career/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-white/80 hover:text-white transition-colors mr-1"
+                      className="text-[11px] font-extrabold tracking-[0.18em] uppercase text-white/80 hover:text-white transition-colors"
                     >
                       Career Opportunities
                     </a>
-                    {socialIcons.map(({ Icon, href, label }) => (
-                      <a
-                        key={label}
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white/60 hover:text-white hover:border-white transition-all duration-300"
-                        aria-label={label}
-                      >
-                        <Icon />
-                      </a>
-                    ))}
-                  </div>
-
-                  {/* Search bar — vertically aligned with Career Opportunities */}
-                  <form onSubmit={handleSearch} className="flex items-center gap-4 mt-8 max-w-lg ml-auto">
-                    <span className="text-[12px] font-extrabold tracking-[0.18em] uppercase text-white/80 shrink-0">
-                      Search
-                    </span>
-                    <div className="flex-1 relative">
-                      <input
-                        type="text"
-                        value={menuSearchQuery}
-                        onChange={(e) => setMenuSearchQuery(e.target.value)}
-                        placeholder="Keyword"
-                        className="w-full bg-transparent text-white text-lg placeholder-white/30 pb-3 pr-10 outline-none"
-                        style={{ borderBottom: "1px solid rgba(255,255,255,0.4)" }}
-                      />
-                      <button type="submit" className="absolute right-0 bottom-2.5 text-white/50 hover:text-white transition-colors">
-                        <SearchIcon size={20} />
-                      </button>
+                    <div className="flex items-center gap-3">
+                      {socialIcons.map(({ Icon, href, label }) => (
+                        <a
+                          key={label}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white/60 hover:text-white hover:border-white transition-all duration-300"
+                          aria-label={label}
+                        >
+                          <Icon />
+                        </a>
+                      ))}
                     </div>
-                  </form>
-
-                  {/* Register Now CTA */}
-                  <div className="flex justify-end mt-8">
                     <a
                       href={REGISTRATION_URL}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={closeMenu}
-                      className="inline-block bg-taupe border-2 border-taupe text-white text-center text-[12px] font-bold tracking-[0.2em] uppercase px-10 py-3 hover:bg-transparent hover:border-taupe transition-colors"
+                      className="inline-block bg-taupe border-2 border-taupe text-white text-center text-[12px] font-bold tracking-[0.2em] uppercase px-8 py-2.5 hover:bg-transparent hover:border-taupe transition-colors"
                     >
                       Register Now
                     </a>
                   </div>
                 </div>
               </div>
-              </div>{/* close flex min-h-full wrapper */}
             </motion.div>
 
             {/* ─── MOBILE MENU (<lg) — Full-screen accordion ─── */}

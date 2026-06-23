@@ -39,7 +39,7 @@ export default function LeadershipPage() {
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
             className="text-white font-serif font-bold text-4xl md:text-6xl lg:text-7xl tracking-tight mt-3"
           >
-            Our Community
+            Our Leadership
           </motion.h1>
           <motion.div
             initial={{ opacity: 0, scaleX: 0 }}
@@ -75,8 +75,8 @@ export default function LeadershipPage() {
                   Leadership Team
                 </p>
                 <h2 className="font-bold text-3xl md:text-5xl leading-tight tracking-tight mt-3">
-                  <span className="text-maroon">The educators driving</span>{" "}
-                  <span className="text-charcoal">our vision</span>
+                  <span className="text-charcoal">The educators driving</span>{" "}
+                  <span className="text-maroon">our vision</span>
                 </h2>
                 <p className="text-warm-gray text-sm md:text-base max-w-2xl mx-auto mt-5 leading-relaxed">
                   At Khaitan World School, we believe great schools are built by

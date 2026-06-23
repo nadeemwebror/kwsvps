@@ -17,7 +17,7 @@ export default function AdmissionCTA() {
       <div className="max-w-4xl mx-auto px-6 text-center">
         <motion.h2
           {...fadeUp}
-          className="text-maroon font-bold text-4xl md:text-5xl lg:text-6xl tracking-tight mb-6"
+          className="text-maroon font-bold text-2xl md:text-3xl lg:text-4xl tracking-tight mb-6"
         >
           Admissions
         </motion.h2>

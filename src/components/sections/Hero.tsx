@@ -75,30 +75,32 @@ export default function Hero() {
         </motion.div>
 
         {/* Scroll-down arrow — centered at bottom */}
-        <motion.div
+        {/* Explore more — scroll cue with golden spotlight */}
+        <motion.button
+          type="button"
+          onClick={() => window.scrollTo({ top: window.innerHeight, behavior: "smooth" })}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className="absolute bottom-24 md:bottom-28 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 cursor-pointer"
+          aria-label="Explore more"
         >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
+          {/* Soft gray circle */}
+          <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-36 h-36 rounded-full bg-white/15 backdrop-blur-[1px]" />
+          <span className="relative text-white text-xs md:text-sm font-semibold tracking-[0.12em]">
+            Explore more
+          </span>
+          <motion.span
+            animate={{ y: [0, 8, 0] }}
             transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-            className="text-white"
+            className="relative text-white"
           >
-            <svg
-              width="54"
-              height="90"
-              viewBox="0 0 54 90"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-            >
-              <line x1="27" y1="0" x2="27" y2="76" />
-              <polyline points="13 64 27 78 41 64" />
+            <svg width="18" height="38" viewBox="0 0 18 38" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="9" y1="0" x2="9" y2="30" />
+              <polyline points="3 24 9 32 15 24" />
             </svg>
-          </motion.div>
-        </motion.div>
+          </motion.span>
+        </motion.button>
       </div>
     </section>
   );
