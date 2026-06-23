@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -150,6 +150,33 @@ const ChevronDownIcon = () => (
   </svg>
 );
 
+const HomeIcon = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 9.5L12 3l9 6.5" />
+    <path d="M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10" />
+    <path d="M9 21v-6h6v6" />
+  </svg>
+);
+
+const MailIcon = ({ size = 13 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="m22 7-10 6L2 7" />
+  </svg>
+);
+
+const PhoneIcon = ({ size = 13 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.95.36 1.88.7 2.77a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.31-1.31a2 2 0 0 1 2.11-.45c.89.34 1.82.57 2.77.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+
+const WhatsAppIcon = ({ size = 28 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.821 9.821 0 0 0 1.518 5.238l-.999 3.648 3.97-1.041zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.078 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+  </svg>
+);
+
 /* ═══════════════════════════════════════════════════════
    MENU LINK ITEM — shared between desktop columns
    ═══════════════════════════════════════════════════════ */
@@ -193,21 +220,11 @@ function MenuColumn({ title, links, onClose }: { title: string; links: { label: 
    ═══════════════════════════════════════════════════════ */
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [menuSearchQuery, setMenuSearchQuery] = useState("");
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [featuredIndex, setFeaturedIndex] = useState(0);
-
-  const handleScroll = useCallback(() => {
-    setScrolled(window.scrollY > 80);
-  }, []);
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [handleScroll]);
 
   useEffect(() => {
     if (isOpen || searchOpen) {
@@ -247,115 +264,120 @@ export default function Navbar() {
   return (
     <>
       {/* ══════════════════════════════════════════════════
-          DESKTOP RIGHT SIDEBAR — solid maroon, search + hamburger + MENU
+          DESKTOP RIGHT EDGE — compact, vertically-centered action tabs
+          (Apply · Enquire · WhatsApp — same style, grouped)
           ══════════════════════════════════════════════════ */}
-      <div className="hidden lg:flex fixed top-0 right-0 h-full w-[52px] z-[60] flex-col items-center bg-maroon">
-        {/* Search icon — top */}
-        <button
-          onClick={() => { setSearchOpen(!searchOpen); setIsOpen(false); }}
-          className="w-full h-[52px] flex items-center justify-center text-white/80 hover:text-white transition-colors"
-          aria-label="Search"
+      <div className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 w-[52px] z-[60] flex-col gap-2">
+        <a
+          href={REGISTRATION_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-maroon hover:bg-maroon-dark transition-colors flex items-center justify-center py-6 text-white rounded-l-lg shadow-lg"
         >
-          <SearchIcon size={18} />
-        </button>
-
-        <div className="flex-1" />
-
-        {/* Hamburger + MENU */}
-        <button
-          onClick={() => { setIsOpen(true); setSearchOpen(false); }}
-          className="flex flex-col items-center gap-2.5 text-white/90 hover:text-white transition-colors group py-4"
-          aria-label="Open menu"
+          <span className="[writing-mode:vertical-rl] rotate-180 text-[12px] font-bold tracking-[0.22em] uppercase">
+            Apply Now
+          </span>
+        </a>
+        <a
+          href="/admissions/enquiry"
+          className="bg-taupe hover:bg-taupe-dark transition-colors flex items-center justify-center py-6 text-white rounded-l-lg shadow-lg"
         >
-          <div className="w-[22px] flex flex-col gap-[5px]">
-            <span className="block h-[2px] w-full bg-current transition-all group-hover:w-[18px]" />
-            <span className="block h-[2px] w-full bg-current" />
-            <span className="block h-[2px] w-full bg-current transition-all group-hover:w-[18px]" />
-          </div>
-          <span className="text-[9px] font-bold tracking-[0.2em] uppercase">Menu</span>
-        </button>
-
-        <div className="flex-1" />
+          <span className="[writing-mode:vertical-rl] rotate-180 text-[12px] font-bold tracking-[0.22em] uppercase">
+            Enquire Now
+          </span>
+        </a>
+        <a
+          href="https://wa.me/919289121401"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+          className="bg-[#25D366] hover:brightness-95 transition-all flex items-center justify-center py-4 text-white rounded-l-lg shadow-lg"
+        >
+          <WhatsAppIcon size={24} />
+        </a>
       </div>
 
+      {/* Floating WhatsApp button — mobile only */}
+      <a
+        href="https://wa.me/919289121401"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="lg:hidden fixed bottom-5 right-3 z-[70] w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
+      >
+        <WhatsAppIcon size={28} />
+      </a>
+
       {/* ══════════════════════════════════════════════════
-          TOP HEADER BAR
+          TOP HEADER BAR — QE-style: contact (left) · logo (center) · actions (right)
           ══════════════════════════════════════════════════ */}
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className={`fixed left-0 right-0 lg:right-[52px] z-50 transition-all duration-500 ${
-          scrolled ? "top-0 bg-maroon shadow-md" : "top-4 md:top-6"
-        }`}
-        style={{ height: scrolled ? 80 : 110 }}
+        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-maroon shadow-md"
+        style={{ height: 128 }}
       >
-        <div className="h-full px-6 md:px-12 lg:px-20 flex items-center justify-between">
-          {/* Left — Logos */}
-          <div className="flex items-center gap-0">
-            <Image
-              src="/microsoft_logo.png"
-              alt="Microsoft Showcase School"
-              width={80}
-              height={80}
-              priority
-              className={`object-contain brightness-0 invert transition-all duration-500 ${
-                scrolled ? "h-10 md:h-12" : "h-14 md:h-16"
-              }`}
-            />
-            <Link href="/" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="-ml-4">
-              <Image
-                src="/kw_logo.png"
-                alt={`${SCHOOL_NAME} logo`}
-                width={457}
-                height={120}
-                priority
-                className={`object-contain transition-all duration-500 ${
-                  scrolled ? "h-10 md:h-12" : "h-14 md:h-16"
-                }`}
-              />
-            </Link>
-          </div>
-          {/* Right */}
-          <div className="flex items-center gap-1 md:gap-3">
-            {/* Latest News icon with pulse effect */}
-            {/* <Link
-              href="/news"
-              className="relative w-10 h-10 flex items-center justify-center text-white hover:text-white/80 transition-colors group"
-              aria-label="Latest News"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2" />
-                <line x1="10" y1="7" x2="18" y2="7" />
-                <line x1="10" y1="11" x2="18" y2="11" />
-                <line x1="10" y1="15" x2="14" y2="15" />
-              </svg>
-              <span className="absolute top-1.5 right-1.5 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-maroon opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-maroon" />
-              </span>
-            </Link> */}
-
-            <a
-              href={REGISTRATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`hidden md:inline-block text-white text-[13px] font-bold tracking-[0.15em] uppercase px-6 py-2.5 border-2 transition-all duration-300 ${
-                scrolled
-                  ? "bg-taupe border-taupe hover:bg-transparent hover:border-taupe"
-                  : "bg-maroon border-maroon hover:bg-transparent hover:border-maroon"
-              }`}
-            >
-              Register Now
+        <div className="relative h-full px-6 md:px-12 lg:px-20 flex items-center">
+          {/* Left — contact info (desktop) */}
+          <div className="hidden lg:flex flex-col gap-1.5 text-white/85 text-[14px] leading-none z-10">
+            <a href={`mailto:${SCHOOL_EMAIL}`} className="flex items-center gap-2 hover:text-white transition-colors">
+              <MailIcon size={15} /> {SCHOOL_EMAIL}
             </a>
+            {SCHOOL_PHONE.map((phone) => (
+              <a key={phone} href={`tel:${phone}`} className="flex items-center gap-2 hover:text-white transition-colors">
+                <PhoneIcon size={15} /> {phone}
+              </a>
+            ))}
+          </div>
 
-            {/* Mobile-only search + hamburger */}
+          {/* Center — Khaitan logo */}
+          <Link
+            href="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex items-center lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+          >
+            <Image
+              src="/kw_logo.png"
+              alt={`${SCHOOL_NAME} logo`}
+              width={457}
+              height={120}
+              priority
+              className="object-contain h-14 md:h-16"
+            />
+          </Link>
+
+          {/* Right — actions */}
+          <div className="ml-auto flex items-center gap-1 md:gap-2 z-10">
+            <Link
+              href="/"
+              className="hidden lg:flex w-9 h-9 items-center justify-center text-white hover:text-white/70 transition-colors"
+              aria-label="Home"
+            >
+              <HomeIcon />
+            </Link>
             <button
               onClick={() => { setSearchOpen(!searchOpen); setIsOpen(false); }}
-              className="lg:hidden w-10 h-10 flex items-center justify-center text-white hover:text-white/70 transition-colors"
+              className="w-9 h-9 flex items-center justify-center text-white hover:text-white/70 transition-colors"
               aria-label="Search"
             >
               <SearchIcon size={20} />
             </button>
+
+            {/* Desktop — boxed MENU button */}
+            <button
+              onClick={() => { setIsOpen(true); setSearchOpen(false); }}
+              className="hidden lg:flex items-center gap-2.5 border-2 border-white/70 hover:bg-white/10 px-4 py-2 text-white transition-colors"
+              aria-label="Open menu"
+            >
+              <span className="text-[12px] font-bold tracking-[0.18em] uppercase">Menu</span>
+              <div className="w-[20px] flex flex-col gap-[4px]">
+                <span className="block h-[2px] w-full bg-current" />
+                <span className="block h-[2px] w-full bg-current" />
+                <span className="block h-[2px] w-full bg-current" />
+              </div>
+            </button>
+
+            {/* Mobile — hamburger */}
             <button
               onClick={() => { setIsOpen(true); setSearchOpen(false); }}
               className="lg:hidden w-10 h-10 flex items-center justify-center text-white hover:text-white/70 transition-colors"
@@ -367,6 +389,16 @@ export default function Navbar() {
                 <span className="block h-[2px] w-full bg-white" />
               </div>
             </button>
+
+            {/* Secondary logo — after the menu button */}
+            <Image
+              src="/microsoft_logo.png"
+              alt="Microsoft Showcase School"
+              width={120}
+              height={120}
+              priority
+              className="object-contain brightness-0 invert h-16 md:h-20 ml-2 md:ml-3"
+            />
           </div>
         </div>
       </motion.nav>

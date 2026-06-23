@@ -51,18 +51,6 @@
   box-shadow: 0 6px 28px rgba(157, 24, 31, 0.5);
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-maroon);
-  border-radius: 4px;
-}
-
 html {
   scroll-behavior: smooth;
 }

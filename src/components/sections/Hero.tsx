@@ -6,7 +6,7 @@ import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
 
 export default function Hero() {
   return (
-    <section id="content" className="relative w-full h-screen overflow-hidden">
+    <section id="content" className="relative w-full h-[calc(100vh-128px)] overflow-hidden">
       {/* Video background — fully immersive */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -34,33 +34,31 @@ export default function Hero() {
         }}
       />
 
-      {/* Hero content — left-aligned, vertically centered like Brentwood */}
-      <div className="relative z-10 h-full flex flex-col justify-center px-6 md:px-12 lg:px-20">
+      {/* Hero content — centered like the reference */}
+      <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6 md:px-12 lg:px-20">
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" as const }}
+          className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight"
+        >
+          BE MORE. BE BETTER.
+        </motion.h1>
+
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" as const }}
-          className="text-white/90 text-sm md:text-base font-bold tracking-[0.3em] uppercase mb-2"
+          transition={{ delay: 0.6, duration: 0.6, ease: "easeOut" as const }}
+          className="text-white/90 text-sm md:text-base font-bold tracking-[0.3em] uppercase mt-6"
         >
           Nurturing Minds, Shaping Futures
         </motion.p>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.7, ease: "easeOut" as const }}
-          className="text-white font-bold text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-10"
-        >
-          BE MORE.
-          <br />
-          BE BETTER.
-        </motion.h1>
-
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.5, ease: "easeOut" as const }}
-          className="flex flex-wrap gap-3"
+          transition={{ delay: 0.85, duration: 0.5, ease: "easeOut" as const }}
+          className="flex flex-wrap justify-center gap-3 mt-10"
         >
           <Link
             href="/about"
@@ -81,7 +79,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.5 }}
-          className="mt-6"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
         >
           <motion.div
             animate={{ y: [0, 10, 0] }}

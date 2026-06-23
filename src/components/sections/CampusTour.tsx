@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { Calendar } from "lucide-react";
 
 export default function CampusTour() {
@@ -54,13 +53,15 @@ export default function CampusTour() {
             Tours are available daily by appointment during the school year.
             Come experience our campus and see what makes KWS special.
           </p>
-          <Link
-            href="/campus-tour"
+          <a
+            href="https://calendly.com/admission-khaitanworld/30min"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-maroon text-white text-sm font-bold tracking-widest uppercase px-10 py-4 rounded hover:bg-maroon-dark transition-colors"
           >
             <Calendar size={18} />
             Schedule a Visit
-          </Link>
+          </a>
         </motion.div>
       </div>
     </section>
