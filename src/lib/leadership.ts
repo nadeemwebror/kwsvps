@@ -61,13 +61,6 @@ export const people: Person[] = [
   },
 
   {
-    name: "Anshu Sharma",
-    role: "Principal",
-    image: "/images/leadership/anshu-sharma.png",
-    featured: true,
-  },
-
-  {
     name: "Vishwa Srivastava",
     role: "Director of Professional Learning",
     image: "/images/leadership/vishwa-srivastava.png",
@@ -93,6 +86,12 @@ export const people: Person[] = [
     ],
     organization: "Khaitan Education Centre"
 
+  },
+  {
+    name: "Anshu Sharma",
+    role: "Principal",
+    image: "/images/leadership/anshu-sharma.png",
+    featured: true,
   },
   {
     name: "Kavita Guglani",
