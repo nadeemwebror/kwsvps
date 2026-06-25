@@ -92,6 +92,15 @@ export const people: Person[] = [
     role: "Principal",
     image: "/images/leadership/anshu-sharma.png",
     featured: true,
+    bio: [
+      "Ms. Sharma is an experienced educator and educational leader with over 24 years of dedicated service in some of India’s most progressive schools. Passionate about pedagogical innovation and student-centered learning, she believes in nurturing curiosity, critical thinking, and a lifelong love for learning.",
+     "She holds a Bachelor of Science from Sophia College, Mumbai, and a Master’s degree in Science from M.S. University, Vadodara. Her academic excellence earned her a seat for a Ph.D. at IIT Bombay, which she chose to forgo in order to pursue her true passion—working with young people and shaping meaningful learning experiences. With extensive research experience in Biochemistry and a GATE percentile of 94.7, she brings a strong scientific and analytical perspective to education.",
+"Ms. Sharma’s professional journey has included leadership and teaching roles at renowned institutions such as Mother’s International School, Delhi, Delhi Public School, Noida, and Step by Step School, Noida. Over the years, she has led curriculum innovation initiatives, designed experiential and inquiry-driven learning programs, and facilitated professional development for educators. Her contribution to education has been recognized by the Federation of Public Schools, Delhi, for her innovation in teaching and learning practices.",
+"Committed to continuous professional growth, Ms. Sharma has successfully completed a Leadership Programme at the Indian Institute of Management (IIM), Kolkata, strengthening her expertise in educational leadership and organizational excellence. She has also received specialized training in Project-Based Learning (PBL) in San Francisco, USA, enabling her to champion authentic, real-world learning experiences that empower students to become problem-solvers and change-makers.",
+"Further enriching her educational leadership portfolio, Ms. Sharma is a Design Thinking and Innovation Specialist, having received advanced training at IIT Bombay. She is passionate about fostering creativity, empathy, innovation, and entrepreneurial thinking among both students and educators, helping schools build cultures of continuous improvement and future readiness.",
+"A recipient of The K.C. Mahindra Honour Award at Sophia College, Mumbai, for her research work, Ms. Sharma encourages students to reflect deeply, make informed choices, and develop resilience in the face of challenges. She firmly believes that meaningful education goes beyond academic achievement and should equip learners with the skills, values, and mindset required to thrive in an ever-changing world.",
+"An optimistic and positive individual, Ms. Sharma enjoys travelling and reading, drawing inspiration from diverse cultures, ideas, and experiences. She is a strong advocate of collaboration, hard work, and collective learning, and believes that excellence is best achieved when individuals learn, grow, and succeed together."
+    ]
   },
   {
     name: "Kavita Guglani",
