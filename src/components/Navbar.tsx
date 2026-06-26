@@ -43,7 +43,7 @@ const leftSections = [
       { label: "Our Advisors", href: "/about/advisors" },
       { label: "Our Purpose", href: "/about/our-purpose" },
       { label: "Our Commitment", href: "/about/our-commitment" },
-      { label: "Our Leadership", href: "/about/leadership" },
+      { label: "Our Mentors", href: "/about/leadership" },
       { label: "Our Spaces", href: "/about/our-spaces" },
       { label: "Compliances", href: "/about/statutory-compliances" },
       { label: "News", href: "/news" },

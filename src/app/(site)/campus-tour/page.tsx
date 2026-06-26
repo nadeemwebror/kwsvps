@@ -42,7 +42,7 @@ const facilities = [
 
 /* ── Tour highlights ── */
 const tourHighlights = [
-  "Meet our leadership team and faculty",
+  "Meet our mentors team and faculty",
   "Explore classrooms, labs & maker spaces",
   "Experience our sports & arts facilities",
   "Understand our pedagogy first-hand",

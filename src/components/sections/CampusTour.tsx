@@ -5,7 +5,7 @@ import { Calendar } from "lucide-react";
 
 export default function CampusTour() {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <motion.div

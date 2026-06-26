@@ -77,7 +77,7 @@ export default function ContactPage() {
       </section>
 
       {/* Sidebar + Content Layout */}
-      <section className="bg-white py-16">
+      <section className="bg-light-gray py-16">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row gap-10">
             {/* Sidebar */}

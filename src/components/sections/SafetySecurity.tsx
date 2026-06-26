@@ -5,7 +5,7 @@ import { Play, ShieldCheck } from "lucide-react";
 
 export default function SafetySecurity() {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-light-gray">
       <div className="max-w-5xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

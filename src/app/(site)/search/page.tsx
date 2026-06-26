@@ -440,7 +440,7 @@ function SearchContent() {
       </section>
 
       {/* Results */}
-      <section className="bg-white py-16 min-h-[50vh]">
+      <section className="bg-light-gray py-16 min-h-[50vh]">
         <div className="max-w-4xl mx-auto px-6">
           {!query.trim() && (
             <div className="text-center py-20">
