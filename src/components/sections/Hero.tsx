@@ -41,7 +41,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" as const }}
-            className="text-white font-bold text-3xl sm:text-5xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight"
+            className="text-white font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] tracking-tight"
           >
             BE MORE. BE BETTER.
           </motion.h1>
@@ -50,19 +50,19 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6, ease: "easeOut" as const }}
-            className="text-white/90 text-xs sm:text-sm md:text-base font-bold tracking-[0.25em] sm:tracking-[0.3em] uppercase mt-4 sm:mt-6"
+            className="text-white/90 text-[10px] sm:text-xs md:text-sm font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase mt-3 sm:mt-4"
           >
             Nurturing Minds, Shaping Futures
           </motion.p>
 
-          {/* Mission statement — red opaque block */}
+          {/* Mission statement — lighter grey opaque block */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.85, duration: 0.5, ease: "easeOut" as const }}
-            className="mt-6 sm:mt-10 max-w-3xl bg-maroon/85 px-6 sm:px-10 py-5 sm:py-7"
+            className="mt-5 sm:mt-8 max-w-3xl rounded-sm bg-slate-600/70 px-5 sm:px-8 py-4 sm:py-6 shadow-lg"
           >
-            <p className="text-white text-xs sm:text-sm md:text-base leading-relaxed">
+            <p className="text-white text-[11px] sm:text-sm md:text-[15px] leading-relaxed">
               We are committed to provide quality learning experiences in a
               caring, inspiring and creative environment. We aspire to enable all
               learners to recognize and achieve their greatest potential and

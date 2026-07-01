@@ -2,19 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { GALLERY_ITEMS } from "@/lib/constants";
+import { PROGRAMS } from "@/lib/programs";
 
-const programs = [
-  "Foundation School",
-  "Preparatory School",
-  "Middle School",
-  "Senior School",
-  "Visual Arts",
-  "Performing Arts",
-  "Sports & Physical Education",
-  "Digital Literacy & Innovation",
-  "Special Education Program",
-];
+const programs = PROGRAMS;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -61,32 +51,25 @@ export default function LearningPrograms() {
           viewport={{ once: true, margin: "-50px" }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {programs.map((program, idx) => {
-            const img = GALLERY_ITEMS[idx % GALLERY_ITEMS.length]?.image;
-            return (
-              <motion.div key={program} variants={itemVariants}>
-                <Link href="/academics">
-                  <div className="group relative rounded-xl overflow-hidden img-hover-pop cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300">
-                    {/* Image area */}
-                    <div
-                      className="h-52 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                      style={{
-                        backgroundImage: img
-                          ? `url(${img})`
-                          : "linear-gradient(135deg, #6B6B6B 0%, #2D2D2D 100%)",
-                      }}
-                    />
-                    {/* Title overlay — bottom center with drop shadow */}
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-5 py-5 text-center">
-                      <h3 className="font-heading text-lg font-semibold text-white drop-shadow-lg">
-                        {program}
-                      </h3>
-                    </div>
+          {programs.map((program) => (
+            <motion.div key={program.slug} variants={itemVariants}>
+              <Link href={`/academics/${program.slug}`}>
+                <div className="group relative rounded-xl overflow-hidden img-hover-pop cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                  {/* Image area */}
+                  <div
+                    className="h-52 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                    style={{ backgroundImage: `url(${program.heroImage})` }}
+                  />
+                  {/* Title overlay — bottom center with drop shadow */}
+                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-5 py-5 text-center">
+                    <h3 className="font-heading text-lg font-semibold text-white drop-shadow-lg">
+                      {program.title}
+                    </h3>
                   </div>
-                </Link>
-              </motion.div>
-            );
-          })}
+                </div>
+              </Link>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>
