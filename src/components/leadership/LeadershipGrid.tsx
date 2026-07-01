@@ -109,7 +109,7 @@ function PersonCard({
             </p>
           )}
           <p className="text-warm-gray text-xs mt-auto pt-1 text-center">
-            Khaitan Education Centre
+            {person.organization ?? "Khaitan World School"}
           </p>
         </div>
       </div>

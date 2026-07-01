@@ -70,34 +70,34 @@ export default function Hero() {
               become active, responsible and engaged citizens.
             </p>
           </motion.div>
-        </div>
 
-        {/* Explore more — in normal flow at the bottom (never overlaps) */}
-        <motion.button
-          type="button"
-          onClick={() => window.scrollTo({ top: window.innerHeight, behavior: "smooth" })}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.5 }}
-          className="relative shrink-0 mt-4 mb-6 sm:mb-10 flex flex-col items-center gap-1.5 cursor-pointer"
-          aria-label="Explore more"
-        >
-          {/* Dark gray circle — scales with the viewport */}
-          <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[clamp(6.5rem,11vw,9.5rem)] h-[clamp(6.5rem,11vw,9.5rem)] rounded-full bg-[rgba(45,45,45,0.5)] backdrop-blur-[1px]" />
-          <span className="relative text-white text-xs md:text-sm font-semibold tracking-[0.12em]">
-            Explore more
-          </span>
-          <motion.span
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-            className="relative text-white"
+          {/* Explore more — sits just below the mission block */}
+          <motion.button
+            type="button"
+            onClick={() => window.scrollTo({ top: window.innerHeight, behavior: "smooth" })}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.2, duration: 0.5 }}
+            className="relative shrink-0 mt-[46px] sm:mt-[42px] flex flex-col items-center gap-1 cursor-pointer"
+            aria-label="Explore more"
           >
-            <svg width="16" height="32" viewBox="0 0 16 32" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="8" y1="0" x2="8" y2="24" />
-              <polyline points="2 19 8 26 14 19" />
-            </svg>
-          </motion.span>
-        </motion.button>
+            {/* Dark gray circle — scales with the viewport */}
+            <span className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[clamp(4.5rem,7vw,6rem)] h-[clamp(4.5rem,7vw,6rem)] rounded-full bg-[rgba(45,45,45,0.5)] backdrop-blur-[1px] m-0" />
+            <span className="relative text-white text-[9px] md:text-[11px] font-semibold tracking-[0.08em] px-2">
+              Explore more
+            </span>
+            <motion.span
+              animate={{ y: [0, 8, 0] }}
+              transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+              className="relative text-white"
+            >
+              <svg width="14" height="26" viewBox="0 0 16 32" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="8" y1="0" x2="8" y2="24" />
+                <polyline points="2 19 8 26 14 19" />
+              </svg>
+            </motion.span>
+          </motion.button>
+        </div>
       </div>
     </section>
   );

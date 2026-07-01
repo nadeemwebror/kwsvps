@@ -259,7 +259,7 @@ export default function Stats() {
   };
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-light-gray">
       <div className="max-w-[1500px] mx-auto px-4 md:px-8 lg:px-12">
         {/* Heading */}
         <motion.div

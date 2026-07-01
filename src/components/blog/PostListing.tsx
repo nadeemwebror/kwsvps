@@ -41,7 +41,7 @@ export default function PostListing({
         breadcrumb={breadcrumb}
       />
 
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
           {cards.length === 0 ? (
             <p className="text-center text-warm-gray text-lg py-16">{emptyMessage}</p>

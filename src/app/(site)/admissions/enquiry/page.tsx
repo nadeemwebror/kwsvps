@@ -102,7 +102,7 @@ export default function AdmissionEnquiryPage() {
         </div>
       </section>
 
-    <section className="bg-white py-16 md:py-24">
+    <section className="bg-light-gray py-16 md:py-24">
       <div className="max-w-4xl mx-auto px-6">
         <Link
           href="/admissions"

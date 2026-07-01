@@ -15,7 +15,7 @@ const highlights = [
 
 export default function Approach() {
   return (
-    <section className="py-24 bg-white">
+    <section className="py-24 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Image side */}

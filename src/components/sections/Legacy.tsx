@@ -8,7 +8,7 @@ export default function Legacy() {
     <section className="relative w-full min-h-[620px] md:min-h-[780px] overflow-hidden">
       {/* Background school image */}
       <Image
-        src="/assets/kwsschoolup.jpg"
+        src="/assets/kws-school.jpeg"
         alt="Khaitan World School campus"
         fill
         priority={false}

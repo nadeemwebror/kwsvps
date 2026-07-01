@@ -13,6 +13,7 @@ export type Person = {
   bio?: string[];
   /** Shown on the main Leadership page; everyone appears on All Leaders. */
   featured?: boolean;
+  organization?: string;
 };
 
 export const people: Person[] = [
@@ -28,6 +29,7 @@ export const people: Person[] = [
       "With over a decade of experience in institutional development and strategic leadership, Mr. Khaitan works closely with educators, administrators, and parents to ensure that the schools continuously evolve with the changing needs of students and the future of education. He is particularly interested in leveraging technology and data-driven approaches to improve personalized learning and educational outcomes.",
       "Through his work in both education and social impact, Mr. Khaitan remains committed to the belief that schools play a transformative role in society by developing confident, responsible, and compassionate young citizens.",
     ],
+    organization: "Khaitan Education Centre"
   },
   {
     name: "Mamta Kapoor",
@@ -40,12 +42,22 @@ export const people: Person[] = [
       "An instructional coach, she is passionate about curriculum design and assessments. Skilled in educational leadership and strategy management, she is excited to build teacher capacity through evidence-based practice and offers school-based consultancy and school improvement programmes.",
       "She brings with her a wealth of experience in innovative teacher-learning methodologies and school management systems. A nature and wellness enthusiast and committed yoga practitioner, meditation and painting are her favourite de-stressing activities.",
     ],
+    organization: "Khaitan Education Centre"
+
   },
+
   {
-    name: "Anshu Sharma",
-    role: "Principal",
-    image: "/images/leadership/anshu-sharma.png",
+    name: "Akshat Tewari",
+    role: "Director-Curriculum and Assessment",
+    image: "/images/leadership/akshat-tewari.png",
     featured: true,
+    bio: [
+      "Akshat Tewari is a seasoned professional with over ten years of leadership experience in the Education and IT sectors. Before joining Khaitan Education Centre (KEC) as the Director of Curriculum and Assessments, he significantly contributed as the Director of Academics at the Sitare Foundation. There, he successfully developed and implemented Sitare’s educational model and continues to serve as an Advisor to the Board.",
+      "Holding a Bachelor of Technology degree in Electronics and Communication, Akshat’s journey began as an engineer with a US-based MNC. During his tenure, he volunteered with several NGOs, initiating projects to teach children in slums, orphanages, and juvenile homes. The profound impact of this work on at-risk children began to reshape his perspective on schooling and education, inspiring him to leave his corporate job for a more meaningful contribution in the education sector.",
+      "Since then, Akshat has dedicated himself to K-12 education, working as a data-driven educator with reputed organizations and schools, including Teach for India and Step by Step School.",
+    ],
+    organization: "Khaitan Education Centre"
+
   },
 
   {
@@ -59,6 +71,8 @@ export const people: Person[] = [
       "Vishwa holds a diploma-certificate in School Management and Leadership from Harvard Business School, along with Master's degrees in Psychology and English Literature, and a Bachelor of Education. His professional journey includes significant work with The Riverside School, Design for Change, I Am A Teacher, Heritage Xperiential Learning School, and Learning Matters.",
       "Known for blending research-informed pedagogy with practical school improvement, Vishwa brings together expertise in curriculum, literacy, psychology, teacher coaching, assessment, and educational technology. His work at KEC continues to focus on building systems where teachers grow professionally, classrooms become more reflective, and children experience deeper, more meaningful learning.",
     ],
+    organization: "Khaitan Education Centre"
+
   },
   {
     name: "Monika Sharma",
@@ -70,6 +84,23 @@ export const people: Person[] = [
       "Monika is an alumnus of IMT Ghaziabad, holding a Master's in Business Administration, complemented by her advanced studies in Computer Applications and System Designing. With a profound background in Psychology from Delhi University, she has also amassed rich corporate experience with giants like Vodafone, Standard Chartered, and GE.",
       "Her unique mix of technical, business, and psychological expertise empowers her to lead innovative educational technology initiatives at KEC, blending her corporate acumen with a passion for transformative learning.",
     ],
+    organization: "Khaitan Education Centre"
+
+  },
+  {
+    name: "Anshu Sharma",
+    role: "Principal",
+    image: "/images/leadership/anshu-sharma.png",
+    featured: true,
+    bio: [
+      "Ms. Sharma is an experienced educator and educational leader with over 24 years of dedicated service in some of India’s most progressive schools. Passionate about pedagogical innovation and student-centered learning, she believes in nurturing curiosity, critical thinking, and a lifelong love for learning.",
+     "She holds a Bachelor of Science from Sophia College, Mumbai, and a Master’s degree in Science from M.S. University, Vadodara. Her academic excellence earned her a seat for a Ph.D. at IIT Bombay, which she chose to forgo in order to pursue her true passion—working with young people and shaping meaningful learning experiences. With extensive research experience in Biochemistry and a GATE percentile of 94.7, she brings a strong scientific and analytical perspective to education.",
+"Ms. Sharma’s professional journey has included leadership and teaching roles at renowned institutions such as Mother’s International School, Delhi, Delhi Public School, Noida, and Step by Step School, Noida. Over the years, she has led curriculum innovation initiatives, designed experiential and inquiry-driven learning programs, and facilitated professional development for educators. Her contribution to education has been recognized by the Federation of Public Schools, Delhi, for her innovation in teaching and learning practices.",
+"Committed to continuous professional growth, Ms. Sharma has successfully completed a Leadership Programme at the Indian Institute of Management (IIM), Kolkata, strengthening her expertise in educational leadership and organizational excellence. She has also received specialized training in Project-Based Learning (PBL) in San Francisco, USA, enabling her to champion authentic, real-world learning experiences that empower students to become problem-solvers and change-makers.",
+"Further enriching her educational leadership portfolio, Ms. Sharma is a Design Thinking and Innovation Specialist, having received advanced training at IIT Bombay. She is passionate about fostering creativity, empathy, innovation, and entrepreneurial thinking among both students and educators, helping schools build cultures of continuous improvement and future readiness.",
+"A recipient of The K.C. Mahindra Honour Award at Sophia College, Mumbai, for her research work, Ms. Sharma encourages students to reflect deeply, make informed choices, and develop resilience in the face of challenges. She firmly believes that meaningful education goes beyond academic achievement and should equip learners with the skills, values, and mindset required to thrive in an ever-changing world.",
+"An optimistic and positive individual, Ms. Sharma enjoys travelling and reading, drawing inspiration from diverse cultures, ideas, and experiences. She is a strong advocate of collaboration, hard work, and collective learning, and believes that excellence is best achieved when individuals learn, grow, and succeed together."
+    ]
   },
   {
     name: "Kavita Guglani",
@@ -143,11 +174,11 @@ export const people: Person[] = [
       "A former National Basketball Player and former Head Coach of the NBA Basketball School Program India, Deependra has played a pivotal role in promoting grassroots sports and nurturing young athletes. As the Founder of Sportzyogi.com, a platform recognized by Khelo India and Fit India, he contributes to the advancement of sports education and professional development. Honoured with the MVP Award by the Government of Madhya Pradesh, he is committed to fostering excellence, leadership, and holistic growth through sports.",
     ],
   },
-  {
-    name: "Nidhi Srivastava",
-    role: "Head of Admission",
-    image: "/images/leadership/nidhi-srivastava.png",
-  },
+  // {
+  //   name: "Nidhi Srivastava",
+  //   role: "Head of Admission",
+  //   image: "/images/leadership/nidhi-srivastava.png",
+  // },
   {
     name: "Raman Kochhar",
     role: "Head of Administration",
