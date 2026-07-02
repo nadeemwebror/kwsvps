@@ -13,6 +13,7 @@ export default function Legacy() {
         fill
         priority={false}
         className="object-cover object-bottom"
+        
       />
       {/* Text overlaid on top */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 pt-16 md:pt-20 text-center">
