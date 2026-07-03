@@ -25,7 +25,7 @@ export default function PostDetail({
   const modifiedAt = asDate(post.updatedAt);
 
   return (
-    <article className="bg-white">
+    <article className="bg-light-gray">
       <ArticleJsonLd
         type={jsonLdType}
         url={url}

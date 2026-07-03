@@ -140,7 +140,7 @@ export default function CampusTourPage() {
       </section>
 
       {/* ══════ INTRO — Why visit KWS ══════ */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row items-center gap-14">
             {/* Text */}
@@ -190,7 +190,7 @@ export default function CampusTourPage() {
       </section>
 
       {/* ══════ FACILITIES GRID — Brentwood-style alternating layout ══════ */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-16">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">

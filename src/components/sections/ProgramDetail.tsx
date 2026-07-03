@@ -51,7 +51,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-            className="text-gold text-lg md:text-2xl font-medium mt-3"
+            className="text-white text-lg md:text-2xl font-medium mt-3"
           >
             {program.tagline}
           </motion.p>
@@ -59,7 +59,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
       </section>
 
       {/* Intro + content */}
-      <section className="bg-white py-16 md:py-20">
+      <section className="bg-light-gray py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-6">
           <motion.p
             {...fadeUp}
@@ -86,7 +86,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
           </div>
 
           {/* Highlights */}
-          <motion.div {...fadeUp} className="mt-14 bg-cream rounded-2xl p-8">
+          <motion.div {...fadeUp} className="mt-14 bg-neutral-200 rounded-2xl p-8">
             <h3 className="font-heading text-xl font-bold text-charcoal mb-6">
               Program Highlights
             </h3>
@@ -139,7 +139,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
       </section>
 
       {/* CTA */}
-      <section className="bg-white pb-20">
+      <section className="bg-light-gray pb-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="py-16 bg-gradient-to-r from-maroon to-maroon-dark text-white text-center rounded-2xl px-8">
             <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
