@@ -45,7 +45,7 @@ export default function FAQs() {
   };
 
   return (
-    <section className="py-24 bg-cream">
+    <section className="py-24 bg-light-gray">
       <div className="max-w-4xl mx-auto px-6">
         {/* Heading */}
         <motion.div

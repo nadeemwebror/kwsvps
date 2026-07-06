@@ -60,7 +60,7 @@ export default function LeadershipPage() {
       </section>
 
       {/* Sidebar + Content */}
-      <section className="bg-cream py-16 md:py-20">
+      <section className="bg-light-gray py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row gap-10">
             {/* Sidebar */}

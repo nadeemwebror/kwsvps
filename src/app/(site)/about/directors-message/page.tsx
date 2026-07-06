@@ -106,7 +106,7 @@ export default function DirectorsMessagePage() {
                   key={director.name}
                   {...stagger(idx * 0.15)}
                   className={`rounded-2xl p-8 md:p-12 ${
-                    idx % 2 === 0 ? "bg-cream" : "bg-white border border-gray-100 shadow-sm"
+                    idx % 2 === 0 ? "bg-white shadow-sm" : "bg-white border border-gray-100 shadow-sm"
                   }`}
                 >
                   <div

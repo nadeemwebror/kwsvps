@@ -43,7 +43,7 @@ export default function CampusTour() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" as const }}
-          className="bg-cream rounded-2xl p-10 md:p-14 text-center"
+          className="bg-white rounded-2xl p-10 md:p-14 text-center"
         >
           <Calendar size={40} className="text-maroon mx-auto mb-4" />
           <h3 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-3">

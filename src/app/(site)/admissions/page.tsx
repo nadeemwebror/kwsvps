@@ -112,7 +112,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
     >
       <button
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-cream/50 transition-colors"
+        className="w-full flex items-center justify-between px-6 py-5 text-left hover:bg-gray-50 transition-colors"
       >
         <span className="font-semibold text-charcoal pr-4">{q}</span>
         <ChevronDown
@@ -292,7 +292,7 @@ export default function AdmissionsPage() {
                       are open for classes Nursery through XII, subject to seat
                       availability.
                     </p>
-                    <div className="bg-cream rounded-2xl p-6 mt-6">
+                    <div className="bg-white rounded-2xl p-6 mt-6">
                       <h3 className="font-semibold text-charcoal text-lg mb-4">
                         Eligibility &amp; Documents Required
                       </h3>
@@ -328,7 +328,7 @@ export default function AdmissionsPage() {
               </div>
 
               {/* ── Admission Process ── */}
-              <div id="process" className="pb-20 bg-cream rounded-2xl p-8">
+              <div id="process" className="pb-20 bg-white rounded-2xl p-8">
                 <motion.h2
                   {...fadeUp}
                   className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-14"
@@ -356,7 +356,7 @@ export default function AdmissionsPage() {
                       </div>
 
                       <div className="pt-4">
-                        <div className="w-16 h-16 bg-cream rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-maroon/10 transition-colors">
+                        <div className="w-16 h-16 bg-light-gray rounded-2xl flex items-center justify-center mx-auto mb-5 group-hover:bg-maroon/10 transition-colors">
                           <step.icon size={28} className="text-maroon" />
                         </div>
                         <h3 className="font-serif text-lg font-bold text-charcoal mb-2">
@@ -403,7 +403,7 @@ export default function AdmissionsPage() {
                     {feeRows.map((row) => (
                       <div
                         key={row.grade}
-                        className="flex justify-between items-center px-6 py-4 hover:bg-cream/50 transition-colors"
+                        className="flex justify-between items-center px-6 py-4 hover:bg-gray-50 transition-colors"
                       >
                         <span className="font-medium text-charcoal">
                           {row.grade}
@@ -414,7 +414,7 @@ export default function AdmissionsPage() {
                       </div>
                     ))}
                   </div>
-                  <div className="p-6 bg-cream/30 text-center">
+                  <div className="p-6 bg-gray-50 text-center">
                     <p className="text-warm-gray text-xs">
                       * Fees are subject to revision. Contact admissions office for
                       exact figures.
@@ -450,7 +450,7 @@ export default function AdmissionsPage() {
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                       <a
                         href="#enquiry"
-                        className="inline-flex items-center justify-center gap-2 bg-white text-maroon rounded-full px-8 py-3.5 font-semibold hover:bg-cream transition-all shadow-lg"
+                        className="inline-flex items-center justify-center gap-2 bg-white text-maroon rounded-full px-8 py-3.5 font-semibold hover:bg-gray-100 transition-all shadow-lg"
                       >
                         <MapPin size={18} />
                         Book a Campus Tour
@@ -471,7 +471,7 @@ export default function AdmissionsPage() {
               <div id="enquiry" className="pb-20">
                 <motion.div
                   {...fadeUp}
-                  className="bg-cream rounded-3xl p-8 md:p-12 shadow-sm text-center"
+                  className="bg-white rounded-3xl p-8 md:p-12 shadow-sm text-center"
                 >
                   <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4">
                     Admission <span className="text-maroon">Enquiry</span>
@@ -491,7 +491,7 @@ export default function AdmissionsPage() {
 
                 {/* Contact shortcuts */}
                 <div className="grid md:grid-cols-2 gap-6 mt-12">
-                  <div className="flex items-center gap-4 bg-cream rounded-2xl p-6 shadow-sm">
+                  <div className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm">
                     <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
                       <Phone size={20} className="text-maroon" />
                     </div>
@@ -500,7 +500,7 @@ export default function AdmissionsPage() {
                       <p className="font-semibold text-charcoal">+91-9289121401</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-4 bg-cream rounded-2xl p-6 shadow-sm">
+                  <div className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm">
                     <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
                       <Mail size={20} className="text-maroon" />
                     </div>

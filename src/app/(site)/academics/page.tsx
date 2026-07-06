@@ -145,7 +145,7 @@ export default function AcademicsPage() {
                 <div
                   key={section.slug}
                   id={section.slug}
-                  className={`pb-20 scroll-mt-24 ${i % 2 !== 0 ? "bg-cream rounded-2xl p-8 mb-8" : ""}`}
+                  className={`pb-20 scroll-mt-24 ${i % 2 !== 0 ? "bg-white rounded-2xl p-8 mb-8" : ""}`}
                 >
                   <motion.div
                     initial={{ opacity: 0, y: 40 }}
@@ -212,7 +212,7 @@ export default function AcademicsPage() {
                     href={REGISTRATION_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-8 py-4 rounded-full hover:bg-cream transition-all shadow-lg"
+                    className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-8 py-4 rounded-full hover:bg-gray-100 transition-all shadow-lg"
                   >
                     Register Now
                   </a>

@@ -67,7 +67,7 @@ export function FeaturedPost({ post }: { post: CardPost }) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="grid md:grid-cols-2 gap-0 bg-cream rounded-3xl overflow-hidden mb-16 group"
+      className="grid md:grid-cols-2 gap-0 bg-white rounded-3xl overflow-hidden mb-16 group"
     >
       <Link href={href} className="h-64 md:h-auto relative overflow-hidden block">
         <Image

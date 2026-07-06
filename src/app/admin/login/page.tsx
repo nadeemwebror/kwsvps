@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cream px-6">
+    <div className="min-h-screen flex items-center justify-center bg-light-gray px-6">
       <div className="w-full max-w-md bg-white rounded-3xl shadow-xl p-8 md:p-10">
         <div className="flex flex-col items-center mb-8">
           <div className="w-14 h-14 rounded-full bg-maroon/10 flex items-center justify-center mb-4">

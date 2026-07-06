@@ -46,14 +46,14 @@ export default function Hero() {
             BE MORE. BE BETTER.
           </motion.h1>
 
-          <motion.p
+          {/* <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6, ease: "easeOut" as const }}
             className="text-white/90 text-[10px] sm:text-xs md:text-sm font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase mt-3 sm:mt-4"
           >
             Nurturing Minds, Shaping Futures
-          </motion.p>
+          </motion.p> */}
 
           {/* Mission statement — lighter grey opaque block */}
           <motion.div
