@@ -11,6 +11,7 @@ export type Person = {
   role?: string;
   image: string;
   bio?: string[];
+  
   /** Shown on the main Leadership page; everyone appears on All Leaders. */
   featured?: boolean;
   organization?: string;
