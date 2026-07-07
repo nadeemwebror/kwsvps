@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { ImagePlus, Quote } from "lucide-react";
 import AboutSidebar from "@/components/ui/AboutSidebar";
-import HoverMediaCard from "@/components/ui/HoverMediaCard";
 
 /* ------------------------------------------------------------------ */
 /*  Animation helpers                                                  */
@@ -193,50 +192,30 @@ export default function OurValuesPage() {
                 </p>
               </motion.div>
 
-              {/* Values — checkerboard grid: image placeholders alternate with
-                  hover-reveal value cards (description slides up from the bottom)
-                  Row 1: [image] [Accountability] [image]
-                  Row 2: [Respect] [Integrity] [Safety]
-                  Row 3: [image] [Empathy & Ethics] [image] */}
+              {/* Values — static cards, content visible by default */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
-                {[
-                  { type: "image" as const },
-                  { type: "value" as const, value: values[0] },
-                  { type: "image" as const },
-                  { type: "value" as const, value: values[1] },
-                  { type: "value" as const, value: values[2] },
-                  { type: "value" as const, value: values[3] },
-                  { type: "image" as const },
-                  { type: "value" as const, value: values[4] },
-                  { type: "image" as const },
-                ].map((cell, index) =>
-                  cell.type === "value" ? (
-                    <HoverMediaCard
-                      key={cell.value!.title}
-                      title={cell.value!.title}
-                      description={cell.value!.description}
-                      index={index}
-                    />
-                  ) : (
-                    <motion.div
-                      key={`ph-${index}`}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{
-                        duration: 0.5,
-                        delay: (index % 3) * 0.08,
-                        ease: "easeOut" as const,
-                      }}
-                      className="h-56 md:h-64 border-2 border-dashed border-warm-gray/40 bg-white/70 rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80 p-4"
-                    >
-                      <ImagePlus size={28} className="opacity-60" />
-                      <span className="text-xs font-medium">
-                        Image Placeholder
-                      </span>
-                    </motion.div>
-                  ),
-                )}
+                {values.map((value, index) => (
+                  <motion.div
+                    key={value.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.5,
+                      delay: (index % 3) * 0.08,
+                      ease: "easeOut" as const,
+                    }}
+                    className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100"
+                  >
+                    <div className="text-maroon mb-5">{value.icon}</div>
+                    <h3 className="font-heading text-charcoal text-xl font-bold mb-3">
+                      {value.title}
+                    </h3>
+                    <p className="text-warm-gray text-sm leading-relaxed">
+                      {value.description}
+                    </p>
+                  </motion.div>
+                ))}
               </div>
 
               {/* Principal's Message — photo left, message right */}
