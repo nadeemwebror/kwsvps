@@ -79,7 +79,7 @@ export default function StudentsSpotlight() {
   };
 
   return (
-    <section className="py-24 bg-gray-50">
+    <section className="py-24 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <motion.div

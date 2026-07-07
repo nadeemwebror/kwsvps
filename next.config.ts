@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
     return [
       { source: "/blog", destination: "/news", permanent: true },
       { source: "/blog/:slug", destination: "/news/:slug", permanent: true },
+      // Fee structure moved under Admissions.
+      {
+        source: "/fee-structure",
+        destination: "/admissions/fee-structure",
+        permanent: true,
+      },
     ];
   },
 };

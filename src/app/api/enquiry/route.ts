@@ -19,7 +19,19 @@ const enquirySchema = z.object({
   phone: z
     .string()
     .regex(/^[+\d][\d\s-]{7,14}$/, "A valid phone number is required"),
+  address: z.string().min(1, "Address is required").max(300),
+  city: z.string().min(1, "City is required").max(100),
+  country: z.string().min(1, "Country is required").max(100),
   fatherName: z.string().min(1, "Father's name is required").max(100),
+  fatherMobile: z
+    .string()
+    .regex(/^[+\d][\d\s-]{7,14}$/, "A valid father's mobile number is required"),
+  fatherEmail: z.string().email("A valid father's email is required"),
+  motherName: z.string().min(1, "Mother's name is required").max(100),
+  motherMobile: z
+    .string()
+    .regex(/^[+\d][\d\s-]{7,14}$/, "A valid mother's mobile number is required"),
+  motherEmail: z.string().email("A valid mother's email is required"),
   pinCode: z
     .string()
     .regex(/^\d{6}$/, "PIN code must be 6 digits")
@@ -70,7 +82,15 @@ export async function POST(req: Request) {
     Date_Of_Birth: d.dateOfBirth,
     Email: d.email,
     Phone: d.phone.replace(/[\s-]/g, ""),
+    Address: d.address,
+    City: d.city,
+    Country: d.country,
     Father_s_Name: d.fatherName,
+    Father_s_Mobile: d.fatherMobile.replace(/[\s-]/g, ""),
+    Father_s_Email: d.fatherEmail,
+    Mother_s_Name: d.motherName,
+    Mother_s_Mobile: d.motherMobile.replace(/[\s-]/g, ""),
+    Mother_s_Email: d.motherEmail,
     Pin_Code: d.pinCode ?? "",
     Lead_Source: "Website- Khaitan World School",
     School_Owner: "Khaitan World School",

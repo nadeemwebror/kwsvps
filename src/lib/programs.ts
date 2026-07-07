@@ -13,6 +13,8 @@ export type Program = {
   /** Key highlights rendered as a checklist */
   highlights: string[];
   heroImage: string;
+  /** Optional hero video — when set, plays in the hero instead of heroImage */
+  heroVideo?: string;
   /** Images shown in the detail-page gallery */
   gallery: string[];
   /** Grouping used on the academics overview page */

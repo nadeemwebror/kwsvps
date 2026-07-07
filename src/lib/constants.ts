@@ -21,9 +21,10 @@ export const EXTRA_NAV_LINKS = [
   { label: "News", href: "/news" },
 
   { label: "Contact", href: "/contact" },
-  { label: "Admissions Guidelines", href: "/admissions#guidelines" },
-  { label: "Fee Structure", href: "/admissions#fees" },
-  { label: "Application Process", href: "/admissions#process" },
+  { label: "Admissions Guidelines", href: "/admissions/guidelines" },
+  { label: "Online Registration", href: "/admissions/online-registration" },
+  { label: "Fee Structure", href: "/admissions/fee-structure" },
+  { label: "Admission Procedure", href: "/admissions/procedure" },
   { label: "Wings of Learning", href: "/academics#wings-of-learning" },
   { label: "Visual Arts", href: "/academics#visual-arts" },
   { label: "Sports", href: "/academics#sports" },

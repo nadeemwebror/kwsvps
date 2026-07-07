@@ -58,9 +58,10 @@ const rightSections = [
     links: [
       { label: "Campus Tours", href: "/campus-tour" },
       { label: "Enquiry", href: "/admissions/enquiry" },
-      { label: "Admissions Guidelines", href: "/admissions#guidelines" },
-      { label: "Fee Structure", href: "/fee-structure" },
-      { label: "Application Process", href: "/admissions#process" },
+      { label: "Online Registration", href: "/admissions/online-registration" },
+      { label: "Admissions Guidelines", href: "/admissions/guidelines" },
+      { label: "Fee Structure", href: "/admissions/fee-structure" },
+      { label: "Admission Procedure", href: "/admissions/procedure" },
       { label: "FAQs", href: "/about/faqs" },
       { label: "Contact Us", href: "/contact" },
     ],

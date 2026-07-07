@@ -60,7 +60,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.85, duration: 0.5, ease: "easeOut" as const }}
-            className="mt-5 sm:mt-8 max-w-3xl rounded-sm bg-neutral-600/70 px-5 sm:px-8 py-4 sm:py-6 shadow-lg"
+            className="mt-5 sm:mt-8 max-w-4xl rounded-sm bg-neutral-600/70 px-5 sm:px-8 py-4 sm:py-6 shadow-lg"
           >
             <p className="text-white text-[11px] sm:text-sm md:text-[15px] leading-relaxed">
               We are committed to provide quality learning experiences in a

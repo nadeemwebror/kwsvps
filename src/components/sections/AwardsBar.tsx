@@ -28,7 +28,7 @@ const awardImages = GALLERY_ITEMS.slice(0, 6);
 
 export default function AwardsBar() {
   return (
-    <section className="py-24 bg-gray-50">
+    <section className="py-24 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <motion.div

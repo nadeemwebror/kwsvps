@@ -6,34 +6,34 @@ import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   {
-    question: "What is the admission process at Khaitan World School?",
+    question: "What is the admission process and age criteria?",
     answer:
-      "The admission process at KWS is transparent and merit-based. We conduct entrance assessments in English, Mathematics, and Reasoning for students seeking admission to classes I-XII. The process includes written tests, interviews, and interaction with parents. Seats are allocated based on performance and availability.",
+      "Age criteria (as of 31st July of the admission year): Nursery 3+, LKG 4+, UKG 5+, Grade I 6+. For higher classes, admission is subject to seat availability and successful completion of the previous grade from a recognized school. Contact: +91 92891 21401.",
   },
   {
-    question: "What curriculum does KWS follow?",
+    question: "What curriculum does the school follow?",
     answer:
-      "Khaitan World School follows the CBSE (Central Board of Secondary Education) curriculum. Our curriculum is designed to provide a well-rounded education that balances academic excellence with holistic development, including co-curricular activities, sports, and values education.",
+      "Khaitan World School is a CBSE-affiliated school. The curriculum is aligned with CBSE standards and the National Education Policy (NEP), while incorporating global perspectives and experiential learning practices.",
   },
   {
-    question: "What are the school timings and holidays?",
+    question: "What are the school timings?",
     answer:
-      "School timings vary by class level. Classes I-III operate from 8:15 AM to 1:15 PM, Classes IV-VI from 8:15 AM to 3:30 PM, and Classes VII-XII from 8:15 AM to 3:45 PM. The school observes major national and state holidays, plus summer vacation (approximately 6 weeks in May-June) and winter vacation during December-January.",
+      "Nursery–UKG: 09:00 AM – 12:30 PM. Grade I onwards: 07:45 AM – 02:05 PM.",
   },
   {
-    question: "What facilities and amenities are available on campus?",
+    question: "Does the school provide transportation?",
     answer:
-      "KWS offers world-class facilities including well-equipped science and computer labs, digital classrooms, a well-stocked library, sports complex with cricket field and basketball courts, performing arts auditorium, art studios, and cafeteria. All facilities are modern, secure, and designed for optimal student development.",
+      "Yes. The school operates a fleet of fully air-conditioned buses equipped with GPS tracking and CCTV surveillance for student safety. Transportation is available across Ghaziabad, Raj Nagar Extension, Vasundhara, and nearby areas.",
   },
   {
-    question: "Does the school offer transportation and meal services?",
+    question: "Does the school offer extracurricular activities and sports?",
     answer:
-      "Yes, KWS provides comprehensive transportation services with a fleet of well-maintained buses covering multiple routes across the city. We also offer a nutritious meal program in our cafeteria, with menus designed to meet dietary requirements and preferences of our students.",
+      "Yes. KWS offers a wide range of co-curricular and sports opportunities including theatre, dance, drama, music, and visual arts. Sports facilities include a shooting range, table tennis, badminton courts, skating rink, pickleball court, and various indoor and outdoor sports activities.",
   },
   {
-    question: "How can I stay updated about school activities and progress?",
+    question: "How do you ensure my child's safety?",
     answer:
-      "We maintain regular communication with parents through our parent portal, regular progress reports, parent-teacher meetings, and newsletters. Parents receive updates on their child's academic performance, co-curricular activities, and general school news through email and SMS alerts.",
+      "Student safety is our highest priority. The campus is equipped with CCTV surveillance, trained security personnel, secure entry and exit protocols, and regular safety drills.",
   },
 ];
 

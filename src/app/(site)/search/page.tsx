@@ -208,7 +208,7 @@ const searchIndex: {
       "Step-by-step guide to the KWS admission process including documents required and eligibility criteria.",
     keywords:
       "admission guidelines process documents eligibility criteria requirements steps",
-    href: "/admissions#guidelines",
+    href: "/admissions/guidelines",
     category: "Admissions",
   },
   {
@@ -217,7 +217,7 @@ const searchIndex: {
       "Transparent fee structure for all grades from pre-primary to senior secondary.",
     keywords:
       "fee structure tuition fees payment schedule financial pre-primary primary senior",
-    href: "/admissions#fees",
+    href: "/admissions/fee-structure",
     category: "Admissions",
   },
   {
@@ -226,7 +226,7 @@ const searchIndex: {
       "How to apply for admission at Khaitan World School — online application, campus visit, and enrollment.",
     keywords:
       "application process apply online campus visit enrollment form",
-    href: "/admissions#process",
+    href: "/admissions/procedure",
     category: "Admissions",
   },
   {
@@ -238,12 +238,21 @@ const searchIndex: {
     category: "Admissions",
   },
   {
+    title: "Online Registration",
+    description:
+      "Register online for the academic session — documents required, registration fee, and the registration portal.",
+    keywords:
+      "online registration register portal registration fee documents session",
+    href: "/admissions/online-registration",
+    category: "Admissions",
+  },
+  {
     title: "FAQs",
     description:
       "Frequently asked questions about admissions, academics, facilities, and school life at KWS.",
     keywords:
       "faq frequently asked questions admissions academics facilities school life",
-    href: "/admissions#faqs",
+    href: "/about/faqs",
     category: "Admissions",
   },
 

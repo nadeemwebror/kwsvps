@@ -16,6 +16,60 @@ const fadeUp = {
 const FIELD_CLS =
   "w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white";
 
+const COUNTRIES = [
+  "India",
+  "Afghanistan",
+  "Australia",
+  "Bahrain",
+  "Bangladesh",
+  "Bhutan",
+  "Canada",
+  "China",
+  "Egypt",
+  "France",
+  "Germany",
+  "Hong Kong",
+  "Indonesia",
+  "Iran",
+  "Iraq",
+  "Ireland",
+  "Israel",
+  "Italy",
+  "Japan",
+  "Jordan",
+  "Kenya",
+  "Kuwait",
+  "Malaysia",
+  "Maldives",
+  "Mauritius",
+  "Myanmar",
+  "Nepal",
+  "Netherlands",
+  "New Zealand",
+  "Nigeria",
+  "Oman",
+  "Pakistan",
+  "Philippines",
+  "Qatar",
+  "Russia",
+  "Saudi Arabia",
+  "Singapore",
+  "South Africa",
+  "South Korea",
+  "Spain",
+  "Sri Lanka",
+  "Sweden",
+  "Switzerland",
+  "Tanzania",
+  "Thailand",
+  "Turkey",
+  "United Arab Emirates",
+  "United Kingdom",
+  "United States",
+  "Vietnam",
+  "Other",
+];
+
 export default function AdmissionEnquiryPage() {
   const [formStatus, setFormStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -44,8 +98,16 @@ export default function AdmissionEnquiryPage() {
           gender: fd.get("gender"),
           phone: fd.get("phone"),
           email: fd.get("email"),
-          fatherName: fd.get("fatherName"),
+          address: fd.get("address"),
+          city: fd.get("city"),
           pinCode: fd.get("pinCode") || "",
+          country: fd.get("country"),
+          fatherName: fd.get("fatherName"),
+          fatherMobile: fd.get("fatherMobile"),
+          fatherEmail: fd.get("fatherEmail"),
+          motherName: fd.get("motherName"),
+          motherMobile: fd.get("motherMobile"),
+          motherEmail: fd.get("motherEmail"),
           adCampaignName: utm.get("utm_ad_campaign") ?? "",
           campaignsName: utm.get("utm_campaign") ?? "",
           adsetName: utm.get("utm_adset") ?? "",
@@ -117,9 +179,9 @@ export default function AdmissionEnquiryPage() {
           className="bg-white rounded-3xl p-8 md:p-12 shadow-sm"
           onSubmit={handleEnquirySubmit}
         >
-          {/* Enquiry Details */}
+          {/* Student Information */}
           <h3 className="font-heading text-charcoal text-xl font-bold mb-1">
-            Enquiry Details
+            Student Information
           </h3>
           <div className="h-px w-12 bg-gold mb-6" />
           <div className="grid md:grid-cols-2 gap-6">
@@ -242,16 +304,28 @@ export default function AdmissionEnquiryPage() {
                 placeholder="your@email.com"
               />
             </div>
-            <div>
+            <div className="md:col-span-2">
               <label className="block text-sm font-medium text-charcoal mb-2">
-                Father&apos;s Name *
+                Address *
               </label>
               <input
                 type="text"
-                name="fatherName"
+                name="address"
                 required
                 className={FIELD_CLS}
-                placeholder="Father's full name"
+                placeholder="House / street / locality"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                City *
+              </label>
+              <input
+                type="text"
+                name="city"
+                required
+                className={FIELD_CLS}
+                placeholder="City"
               />
             </div>
             <div>
@@ -267,6 +341,101 @@ export default function AdmissionEnquiryPage() {
                 title="6-digit PIN code"
                 className={FIELD_CLS}
                 placeholder="PIN code"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Country *
+              </label>
+              <select
+                name="country"
+                required
+                defaultValue="India"
+                className={FIELD_CLS}
+              >
+                {COUNTRIES.map((country) => (
+                  <option key={country}>{country}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Parent Information */}
+          <h3 className="font-heading text-charcoal text-xl font-bold mb-1 mt-10">
+            Parent Information
+          </h3>
+          <div className="h-px w-12 bg-gold mb-6" />
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Father&apos;s Name *
+              </label>
+              <input
+                type="text"
+                name="fatherName"
+                required
+                className={FIELD_CLS}
+                placeholder="Father's full name"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Father&apos;s Mobile Number *
+              </label>
+              <input
+                type="tel"
+                name="fatherMobile"
+                required
+                className={FIELD_CLS}
+                placeholder="+91 XXXXX XXXXX"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Father&apos;s Email ID *
+              </label>
+              <input
+                type="email"
+                name="fatherEmail"
+                required
+                className={FIELD_CLS}
+                placeholder="father@email.com"
+              />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Mother&apos;s Name *
+              </label>
+              <input
+                type="text"
+                name="motherName"
+                required
+                className={FIELD_CLS}
+                placeholder="Mother's full name"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Mother&apos;s Mobile Number *
+              </label>
+              <input
+                type="tel"
+                name="motherMobile"
+                required
+                className={FIELD_CLS}
+                placeholder="+91 XXXXX XXXXX"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-charcoal mb-2">
+                Mother&apos;s Email ID *
+              </label>
+              <input
+                type="email"
+                name="motherEmail"
+                required
+                className={FIELD_CLS}
+                placeholder="mother@email.com"
               />
             </div>
           </div>

@@ -21,42 +21,48 @@ export default function ProgramDetail({ program }: { program: Program }) {
 
   return (
     <>
-      {/* Hero — video placeholder with the page content on it */}
-      <section className="bg-light-gray pt-8">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="relative w-full h-[70vh] min-h-[420px] border-2 border-dashed border-warm-gray/40 bg-white/70 rounded-2xl overflow-hidden flex items-end">
-            {/* Placeholder marker — centered */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-warm-gray/70">
-              <VideoIcon size={40} className="opacity-60" />
-              <span className="text-sm font-medium">Video Placeholder</span>
-            </div>
-
-            {/* Page content — overlaid like the old hero image */}
-            <div className="relative z-10 w-full px-6 md:px-12 pb-12">
-              <Link
-                href="/academics"
-                className="inline-flex items-center gap-2 text-maroon hover:text-maroon-dark text-sm font-medium mb-5 transition-colors"
-              >
-                <ArrowLeft size={16} /> Back to Academics
-              </Link>
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: "easeOut" as const }}
-                className="text-charcoal font-heading font-bold text-4xl md:text-6xl tracking-tight"
-              >
-                {program.title}
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-                className="text-warm-gray text-lg md:text-2xl font-medium mt-3"
-              >
-                {program.tagline}
-              </motion.p>
-            </div>
+      {/* Hero with Title Overlay — swap in program.heroVideo when ready */}
+      <section className="relative w-full h-[85vh] flex items-end">
+        {program.heroVideo ? (
+          <video
+            className="absolute inset-0 w-full h-full object-cover"
+            src={program.heroVideo}
+            poster={program.heroImage}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        ) : (
+          <div className="absolute inset-0 bg-charcoal flex flex-col items-center justify-center gap-2 text-white/50">
+            <VideoIcon size={40} className="opacity-70" />
+            <span className="text-sm font-medium">Video Placeholder</span>
           </div>
+        )}
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+          <Link
+            href="/academics"
+            className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium mb-5 transition-colors"
+          >
+            <ArrowLeft size={16} /> Back to Academics
+          </Link>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+          >
+            {program.title}
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
+            className="text-white/90 text-lg md:text-2xl font-medium mt-3"
+          >
+            {program.tagline}
+          </motion.p>
         </div>
       </section>
 
@@ -88,7 +94,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
           </div>
 
           {/* Highlights */}
-          <motion.div {...fadeUp} className="mt-14 bg-neutral-200 rounded-2xl p-8">
+          <motion.div {...fadeUp} className="mt-14 bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
             <h3 className="font-heading text-xl font-bold text-charcoal mb-6">
               Program Highlights
             </h3>

@@ -22,52 +22,58 @@ export default function WingDetail({ program }: { program: Program }) {
 
   return (
     <>
-      {/* ── Hero — video placeholder with the page content on it ── */}
-      <section className="bg-light-gray pt-8 pb-0">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="relative w-full h-[70vh] min-h-[420px] border-2 border-dashed border-warm-gray/40 bg-white/70 rounded-2xl overflow-hidden flex items-end">
-            {/* Placeholder marker — centered */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-warm-gray/70">
-              <Video size={40} className="opacity-60" />
-              <span className="text-sm font-medium">Video Placeholder</span>
-            </div>
-
-            {/* Page content — overlaid like the old hero image */}
-            <div className="relative z-10 w-full px-6 md:px-12 pb-12">
-              <Link
-                href="/academics"
-                className="inline-flex items-center gap-2 text-maroon hover:text-maroon-dark text-sm font-medium mb-5 transition-colors"
-              >
-                <ArrowLeft size={16} /> Back to Academics
-              </Link>
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: "easeOut" as const }}
-                className="text-charcoal font-heading font-bold text-4xl md:text-6xl tracking-tight"
-              >
-                {program.title}
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-                className="text-warm-gray text-lg md:text-2xl font-medium mt-3"
-              >
-                {program.tagline}
-              </motion.p>
-              {program.gradeRange && (
-                <motion.span
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="inline-block bg-maroon text-white font-semibold text-sm px-4 py-1.5 rounded-full mt-4"
-                >
-                  {program.gradeRange}
-                </motion.span>
-              )}
-            </div>
+      {/* ── Hero with Title Overlay — swap in program.heroVideo when ready ── */}
+      <section className="relative w-full h-[85vh] flex items-end">
+        {program.heroVideo ? (
+          <video
+            className="absolute inset-0 w-full h-full object-cover"
+            src={program.heroVideo}
+            poster={program.heroImage}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        ) : (
+          <div className="absolute inset-0 bg-charcoal flex flex-col items-center justify-center gap-2 text-white/50">
+            <Video size={40} className="opacity-70" />
+            <span className="text-sm font-medium">Video Placeholder</span>
           </div>
+        )}
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+          <Link
+            href="/academics"
+            className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium mb-5 transition-colors"
+          >
+            <ArrowLeft size={16} /> Back to Academics
+          </Link>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+          >
+            {program.title}
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
+            className="text-white/90 text-lg md:text-2xl font-medium mt-3"
+          >
+            {program.tagline}
+          </motion.p>
+          {program.gradeRange && (
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="inline-block bg-maroon text-white font-semibold text-sm px-4 py-1.5 rounded-full mt-4"
+            >
+              {program.gradeRange}
+            </motion.span>
+          )}
         </div>
       </section>
 
@@ -97,7 +103,7 @@ export default function WingDetail({ program }: { program: Program }) {
 
       {/* ── Curriculum as hover tiles — hover reveals the description ── */}
       {program.curriculum && (
-        <section className="bg-cream/60 py-16 md:py-20">
+        <section className="bg-light-gray py-16 md:py-20">
           <div className="max-w-7xl mx-auto px-6">
             <motion.h2
               {...fadeUp}
@@ -162,7 +168,7 @@ export default function WingDetail({ program }: { program: Program }) {
       </section>
 
       {/* ── Mentors ── */}
-      <section className="bg-cream/60 py-16 md:py-20">
+      <section className="bg-light-gray py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-6">
           <motion.h2
             {...fadeUp}
@@ -227,7 +233,7 @@ export default function WingDetail({ program }: { program: Program }) {
                 href={REGISTRATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-8 py-4 rounded-full hover:bg-cream transition-all shadow-lg"
+                className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-8 py-4 rounded-full hover:bg-light-gray transition-all shadow-lg"
               >
                 Register Now
               </a>

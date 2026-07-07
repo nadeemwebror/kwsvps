@@ -178,12 +178,12 @@ export default function Footer() {
                   </Link>
                 </div>
                 <div>
-                  <Link href="/admissions#guidelines" className="text-white/60 text-base hover:text-white transition-colors">
+                  <Link href="/admissions/guidelines" className="text-white/60 text-base hover:text-white transition-colors">
                     Admissions Guidelines
                   </Link>
                 </div>
                 <div>
-                  <Link href="/admissions#fees" className="text-white/60 text-base hover:text-white transition-colors">
+                  <Link href="/admissions/fee-structure" className="text-white/60 text-base hover:text-white transition-colors">
                     Fee Structure
                   </Link>
                 </div>
