@@ -69,67 +69,12 @@ const processSteps = [
   },
 ];
 
-const coreFees = [
-  { label: "Registration Fee (one-time, non-refundable)", amount: "₹1,100" },
-  { label: "Admission Fee (one-time, non-refundable)", amount: "₹9,000" },
-  { label: "Composite Fee — monthly (payable quarterly)", amount: "₹13,800" },
-  {
-    label: "Innovation Hub / TechZone (Class III onwards) — monthly",
-    amount: "₹618",
-  },
-];
-
-const siblingConcessions = [
-  "50% sibling concession on the admission fee",
-  "20% sibling concession for the eldest child on the school fee",
-];
-
-const feeDueDates = [
-  { quarter: "Quarter 1 (Apr – Jun)", due: "15th April" },
-  { quarter: "Quarter 2 (Jul – Sep)", due: "15th July" },
-  { quarter: "Quarter 3 (Oct – Dec)", due: "15th October" },
-  { quarter: "Quarter 4 (Jan – Mar)", due: "15th January" },
-];
-
-const transportFees = [
-  { area: "Nearby Village", fee: "₹2,353" },
-  { area: "Meerut Road", fee: "₹2,745" },
-  { area: "Rajnagar", fee: "₹2,745" },
-  { area: "Rajnagar Extension", fee: "₹2,745" },
-  { area: "Sanjay Nagar", fee: "₹2,745" },
-  { area: "Gandhi Nagar", fee: "₹3,137" },
-  { area: "Maliwara Chowk", fee: "₹3,137" },
-  { area: "Lohia Nagar", fee: "₹3,267" },
-  { area: "Patel Marg", fee: "₹3,267" },
-  { area: "Patel Nagar", fee: "₹3,267" },
-  { area: "Shastri Nagar", fee: "₹3,399" },
-  { area: "Avantika", fee: "₹3,529" },
-  { area: "Karhera", fee: "₹3,529" },
-  { area: "Navyug Market", fee: "₹3,529" },
-  { area: "Chiranjeev Vihar", fee: "₹3,660" },
-  { area: "Golf Links", fee: "₹3,660" },
-  { area: "Govindpuram", fee: "₹3,790" },
-  { area: "Model Town", fee: "₹3,790" },
-  { area: "Nehru Nagar", fee: "₹3,790" },
-  { area: "Rajinder Nagar Sahibabad", fee: "₹3,790" },
-  { area: "Siddharth Vihar", fee: "₹3,790" },
-  { area: "Wave City", fee: "₹4,051" },
-  { area: "Murad Nagar", fee: "₹4,183" },
-  { area: "Modinagar", fee: "₹4,574" },
-];
-
-const feeNotes = [
-  "Fees are payable quarterly, before or on the given due dates.",
-  "A late fee of ₹50 per day applies after the due date; thereafter payment is accepted only via demand draft or online transfer.",
-  "If the fee remains unpaid by the 30th of the month following the quarter, the child's name is struck off the rolls.",
-  "A dishonoured cheque attracts a ₹250 service charge, plus applicable late fees until payment is made by demand draft.",
-  "Extra charges on card payments, as applicable, are borne by the parent.",
-  "The fee is refundable in full only if a new student has not availed the facility even for a single day.",
-  "If the child has attended school even for a single day in the quarter, the entire quarter's fee is applicable.",
-  "A student may be de-enrolled if absent for more than a month without notice, or if fees remain unpaid for more than 20 days past the due date.",
-  "Withdrawal requires one month's written notice to head.admissions@khaitanworld.com.",
-  "Books, uniforms, excursions, optional activities, and competitive exam charges are not included in the fee.",
-  "The school does not charge any donation / capitation fees.",
+const feeRows = [
+  { grade: "Nursery - KG", fee: "Contact for details" },
+  { grade: "Class I - V", fee: "Contact for details" },
+  { grade: "Class VI - VIII", fee: "Contact for details" },
+  { grade: "Class IX - X", fee: "Contact for details" },
+  { grade: "Class XI - XII", fee: "Contact for details" },
 ];
 
 const faqs = [
@@ -265,7 +210,7 @@ export default function AdmissionsPage() {
                         Admissions Guidelines
                       </a>
                       <a
-                        href="/fee-structure"
+                        href="#fees"
                         className="inline-block bg-maroon text-white text-center rounded-full px-6 py-3 font-medium hover:bg-maroon-dark transition-colors text-sm"
                       >
                         Fee Structure
@@ -442,127 +387,41 @@ export default function AdmissionsPage() {
                   structure is designed to be transparent and fair.
                 </motion.p>
 
-                {/* Core fees */}
                 <motion.div
                   {...fadeUp}
                   className="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100"
                 >
                   <div className="bg-maroon text-white p-6">
                     <h3 className="font-serif text-xl font-bold">
-                      Fee Structure 2026-27
+                      Fee Overview 2026-27
                     </h3>
                     <p className="text-white/70 text-sm mt-1">
-                      All classes — Nursery to Senior School
+                      Annual fee structure (approx.)
                     </p>
                   </div>
                   <div className="divide-y divide-gray-100">
-                    {coreFees.map((row) => (
+                    {feeRows.map((row) => (
                       <div
-<<<<<<< HEAD
-                        key={row.label}
-                        className="flex justify-between items-center gap-4 px-6 py-4 hover:bg-cream/50 transition-colors"
-=======
                         key={row.grade}
                         className="flex justify-between items-center px-6 py-4 hover:bg-gray-50 transition-colors"
->>>>>>> b1f098b8362c3d29ef483cb38f6aa1820226ee28
                       >
                         <span className="font-medium text-charcoal">
-                          {row.label}
+                          {row.grade}
                         </span>
-                        <span className="text-maroon font-semibold shrink-0">
-                          {row.amount}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-
-                {/* Sibling concessions */}
-                <motion.div {...fadeUp} className="grid sm:grid-cols-2 gap-6 mt-8">
-                  {siblingConcessions.map((item) => (
-                    <div
-                      key={item}
-                      className="bg-cream rounded-2xl p-6 text-center shadow-sm"
-                    >
-                      <p className="font-semibold text-charcoal">{item}</p>
-                    </div>
-                  ))}
-                </motion.div>
-
-                {/* Quarterly due dates */}
-                <motion.div {...fadeUp} className="mt-12">
-                  <h3 className="font-serif text-xl font-bold text-charcoal text-center mb-6">
-                    Quarterly Payment Due Dates
-                  </h3>
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    {feeDueDates.map((row) => (
-                      <div
-                        key={row.quarter}
-                        className="bg-white border border-gray-100 rounded-2xl p-5 text-center shadow-sm"
-                      >
-                        <p className="text-warm-gray text-sm mb-1">{row.quarter}</p>
-                        <p className="font-bold text-maroon">{row.due}</p>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-
-                {/* Transport fees */}
-                <motion.div
-                  {...fadeUp}
-                  className="mt-12 bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100"
-                >
-                  <div className="bg-maroon text-white p-6">
-                    <h3 className="font-serif text-xl font-bold">
-                      Transport Fees 2026-27
-                    </h3>
-                    <p className="text-white/70 text-sm mt-1">
-                      Monthly fee by area / route
-                    </p>
-                  </div>
-                  <div className="grid sm:grid-cols-2 divide-y divide-gray-100 sm:divide-y-0">
-                    {transportFees.map((row) => (
-                      <div
-                        key={row.area}
-                        className="flex justify-between items-center gap-4 px-6 py-3 border-b border-gray-100 hover:bg-cream/50 transition-colors"
-                      >
-                        <span className="text-charcoal text-sm">{row.area}</span>
-                        <span className="text-maroon font-semibold text-sm shrink-0">
+                        <span className="text-maroon font-semibold text-sm">
                           {row.fee}
                         </span>
                       </div>
                     ))}
                   </div>
-<<<<<<< HEAD
-                </motion.div>
-
-                {/* Important notes */}
-                <motion.div {...fadeUp} className="mt-12 bg-cream rounded-3xl p-8">
-                  <h3 className="font-serif text-xl font-bold text-charcoal mb-5">
-                    Important Fee Rules &amp; Notes
-                  </h3>
-                  <ul className="space-y-3">
-                    {feeNotes.map((note) => (
-                      <li
-                        key={note}
-                        className="flex items-start gap-2 text-warm-gray text-sm leading-relaxed"
-                      >
-                        <BookOpen size={15} className="text-maroon mt-1 shrink-0" />
-                        {note}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="text-center mt-6">
-=======
                   <div className="p-6 bg-gray-50 text-center">
                     <p className="text-warm-gray text-xs">
                       * Fees are subject to revision. Contact admissions office for
                       exact figures.
                     </p>
->>>>>>> b1f098b8362c3d29ef483cb38f6aa1820226ee28
                     <a
                       href="#enquiry"
-                      className="inline-block bg-maroon text-white rounded-full px-6 py-2.5 text-sm font-medium hover:bg-maroon-dark transition-colors"
+                      className="inline-block mt-3 bg-maroon text-white rounded-full px-6 py-2.5 text-sm font-medium hover:bg-maroon-dark transition-colors"
                     >
                       Request Fee Details
                     </a>
@@ -581,7 +440,7 @@ export default function AdmissionsPage() {
                   >
                     <Calendar size={48} className="text-gold mx-auto mb-6" />
                     <h2 className="font-heading text-white text-3xl md:text-4xl font-bold tracking-tight mb-4">
-                      Schedule a <span className="text-black">Visit</span>
+                      Schedule a <span className="text-gold">Visit</span>
                     </h2>
                     <p className="text-white/80 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
                       Experience the KWS campus, meet our educators, and see our
@@ -590,13 +449,8 @@ export default function AdmissionsPage() {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                       <a
-<<<<<<< HEAD
-                        href="/contact"
-                        className="inline-flex items-center justify-center gap-2 bg-white text-maroon rounded-full px-8 py-3.5 font-semibold hover:bg-cream transition-all shadow-lg"
-=======
                         href="#enquiry"
                         className="inline-flex items-center justify-center gap-2 bg-white text-maroon rounded-full px-8 py-3.5 font-semibold hover:bg-gray-100 transition-all shadow-lg"
->>>>>>> b1f098b8362c3d29ef483cb38f6aa1820226ee28
                       >
                         <MapPin size={18} />
                         Book a Campus Tour
