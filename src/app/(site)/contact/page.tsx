@@ -125,7 +125,7 @@ export default function ContactPage() {
               </div>
 
               {/* Schedule a Meeting */}
-              <div id="schedule-meeting" className="pb-20 bg-cream rounded-2xl p-8">
+              <div id="schedule-meeting" className="pb-20 bg-white rounded-2xl p-8">
                 <motion.h2
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -191,7 +191,7 @@ export default function ContactPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-                  className="rounded-xl overflow-hidden bg-cream min-h-[350px] flex items-center justify-center"
+                  className="rounded-xl overflow-hidden bg-white min-h-[350px] flex items-center justify-center"
                 >
                   <div className="text-center p-8">
                     <MapPin size={48} className="text-maroon/30 mx-auto mb-4" />

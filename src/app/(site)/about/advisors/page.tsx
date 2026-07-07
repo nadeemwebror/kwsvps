@@ -122,7 +122,7 @@ export default function AdvisorsPage() {
                   <motion.div
                     key={advisor.name}
                     {...stagger(i * 0.12)}
-                    className="rounded-2xl bg-cream p-8 text-center hover:shadow-md transition-shadow"
+                    className="rounded-2xl bg-white p-8 text-center hover:shadow-md transition-shadow"
                   >
                     <div className="w-40 h-40 mx-auto rounded-full overflow-hidden shadow-lg mb-6">
                       {/* eslint-disable-next-line @next/next/no-img-element */}

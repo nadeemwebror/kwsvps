@@ -114,7 +114,7 @@ export default function AdmissionEnquiryPage() {
 
         <motion.form
           {...fadeUp}
-          className="bg-cream rounded-3xl p-8 md:p-12 shadow-sm"
+          className="bg-white rounded-3xl p-8 md:p-12 shadow-sm"
           onSubmit={handleEnquirySubmit}
         >
           {/* Enquiry Details */}
@@ -298,7 +298,7 @@ export default function AdmissionEnquiryPage() {
 
         {/* Contact shortcuts */}
         <div className="grid md:grid-cols-2 gap-6 mt-12">
-          <div className="flex items-center gap-4 bg-cream rounded-2xl p-6 shadow-sm">
+          <div className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm">
             <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
               <Phone size={20} className="text-maroon" />
             </div>
@@ -307,7 +307,7 @@ export default function AdmissionEnquiryPage() {
               <p className="font-semibold text-charcoal">+91-9289121401</p>
             </div>
           </div>
-          <div className="flex items-center gap-4 bg-cream rounded-2xl p-6 shadow-sm">
+          <div className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm">
             <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
               <Mail size={20} className="text-maroon" />
             </div>

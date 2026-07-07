@@ -75,7 +75,7 @@ function PersonCard({
         <div className="relative -mt-20 mb-1 flex aspect-square w-full items-end justify-center overflow-hidden">
           {/* Initials placeholder — only when the photo is missing or fails to load */}
           {(!person.image || imgFailed) && (
-            <span className="absolute bottom-2 flex h-28 w-28 items-center justify-center rounded-full bg-cream-dark font-serif text-3xl text-maroon/40 select-none">
+            <span className="absolute bottom-2 flex h-28 w-28 items-center justify-center rounded-full bg-gray-200 font-serif text-3xl text-maroon/40 select-none">
               {initials(person.name)}
             </span>
           )}

@@ -101,13 +101,13 @@ function FAQItem({
     >
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between px-6 py-5 text-left bg-white hover:bg-cream/50 transition-colors"
+        className="w-full flex items-center justify-between px-6 py-5 text-left bg-white hover:bg-gray-50 transition-colors"
         aria-expanded={isOpen}
       >
         <span className="font-semibold text-charcoal text-base pr-4">
           {faq.question}
         </span>
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream text-maroon">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-light-gray text-maroon">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className={`h-4 w-4 transition-transform duration-300 ${

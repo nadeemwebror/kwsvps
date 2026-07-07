@@ -17,7 +17,7 @@ const iconMap: Record<string, React.ElementType> = {
 
 export default function Commitments() {
   return (
-    <section className="py-24 bg-cream">
+    <section className="py-24 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
           subtitle="What We Stand For"

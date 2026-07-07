@@ -433,7 +433,7 @@ export default function StatutoryCompliancesPage() {
                       <>
                         <tr
                           key={`row-${item.no}`}
-                          className={i % 2 === 0 ? "bg-white" : "bg-cream/60"}
+                          className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}
                         >
                           <td className="px-4 py-3.5 text-maroon font-bold text-sm text-center align-top">
                             {item.no}
@@ -449,7 +449,7 @@ export default function StatutoryCompliancesPage() {
                           <tr
                             key={`sub-${item.no}-${s.label}`}
                             className={
-                              i % 2 === 0 ? "bg-white" : "bg-cream/60"
+                              i % 2 === 0 ? "bg-white" : "bg-gray-50"
                             }
                           >
                             <td className="px-4 py-2" />
@@ -561,7 +561,7 @@ export default function StatutoryCompliancesPage() {
                       rel="noopener noreferrer"
                       className="flex items-start gap-3 rounded-xl border border-gray-100 bg-white px-5 py-4 shadow-sm hover:shadow-md hover:border-maroon/30 transition-all group"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cream text-maroon mt-0.5">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-light-gray text-maroon mt-0.5">
                         <FileIcon />
                       </span>
                       <div className="flex-1 min-w-0">

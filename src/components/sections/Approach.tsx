@@ -61,7 +61,7 @@ export default function Approach() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.4 }}
-                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-cream transition-colors"
+                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-white transition-colors"
                 >
                   <CheckCircle size={20} className="text-maroon mt-0.5 shrink-0" />
                   <p className="text-charcoal">{item}</p>

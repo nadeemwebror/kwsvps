@@ -136,7 +136,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
       )}
 
       {/* Gallery */}
-      <section className="bg-cream/60 py-16 md:py-20">
+      <section className="bg-light-gray py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-6">
           <motion.h2
             {...fadeUp}
@@ -186,7 +186,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                 href={REGISTRATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-8 py-4 rounded-full hover:bg-cream transition-all shadow-lg"
+                className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-8 py-4 rounded-full hover:bg-gray-100 transition-all shadow-lg"
               >
                 Register Now
               </a>

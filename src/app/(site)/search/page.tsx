@@ -498,7 +498,7 @@ function SearchContent() {
                       >
                         <Link
                           href={item.href}
-                          className="group block py-5 border-b border-gray-100 hover:bg-cream/50 -mx-4 px-4 rounded-lg transition-colors"
+                          className="group block py-5 border-b border-gray-100 hover:bg-gray-50 -mx-4 px-4 rounded-lg transition-colors"
                         >
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex-1">

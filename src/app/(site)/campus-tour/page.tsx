@@ -108,7 +108,7 @@ export default function CampusTourPage() {
       </section>
 
       {/* ══════ VIRTUAL TOUR — Video walkthrough ══════ */}
-      <section className="py-20 bg-cream">
+      <section className="py-20 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-12">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
@@ -292,7 +292,7 @@ export default function CampusTourPage() {
       </section>
 
       {/* ══════ SCHEDULE A VISIT — CTA section ══════ */}
-      <section id="schedule" className="py-20 bg-cream">
+      <section id="schedule" className="py-20 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-14">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
@@ -438,7 +438,7 @@ export default function CampusTourPage() {
                 href={REGISTRATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-white text-maroon text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-cream transition-colors"
+                className="bg-white text-maroon text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-gray-100 transition-colors"
               >
                 Register Now
               </a>

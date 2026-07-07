@@ -66,7 +66,7 @@ export default function ChairmanMessagePage() {
             <div className="flex-1 min-w-0">
               <motion.div
                 {...fadeUp}
-                className="bg-cream rounded-2xl p-8 md:p-12"
+                className="bg-white rounded-2xl p-8 md:p-12"
               >
                 <div className="flex flex-col md:flex-row gap-10">
                   {/* Portrait */}
