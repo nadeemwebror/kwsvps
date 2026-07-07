@@ -40,6 +40,7 @@ export default async function NewsPage({
       posts={posts}
       heroTitle="School"
       heroHighlight="News"
+      heroHighlightClassName="text-black"
       heroSubtitle={DESCRIPTION}
       breadcrumb="News"
       emptyMessage="No news yet. Check back soon!"

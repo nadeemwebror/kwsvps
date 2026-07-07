@@ -1,7 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ImagePlus, Quote } from "lucide-react";
 import AboutSidebar from "@/components/ui/AboutSidebar";
+import HoverMediaCard from "@/components/ui/HoverMediaCard";
 
 /* ------------------------------------------------------------------ */
 /*  Animation helpers                                                  */
@@ -191,33 +193,122 @@ export default function OurValuesPage() {
                 </p>
               </motion.div>
 
-              {/* Values Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {values.map((value, index) => (
-                  <motion.div
-                    key={value.title}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
-                      ease: "easeOut" as const,
-                    }}
-                    className={`${
-                      index % 2 === 0 ? "bg-taupe" : "bg-maroon"
-                    } rounded-2xl p-8 text-white text-center flex flex-col items-center`}
-                  >
-                    <div className="mb-4 text-white/90">{value.icon}</div>
-                    <h3 className="font-serif text-xl font-bold mb-3">
-                      {value.title}
-                    </h3>
-                    <p className="text-white/80 text-sm leading-relaxed">
-                      {value.description}
-                    </p>
-                  </motion.div>
-                ))}
+              {/* Values — checkerboard grid: image placeholders alternate with
+                  hover-reveal value cards (description slides up from the bottom)
+                  Row 1: [image] [Accountability] [image]
+                  Row 2: [Respect] [Integrity] [Safety]
+                  Row 3: [image] [Empathy & Ethics] [image] */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+                {[
+                  { type: "image" as const },
+                  { type: "value" as const, value: values[0] },
+                  { type: "image" as const },
+                  { type: "value" as const, value: values[1] },
+                  { type: "value" as const, value: values[2] },
+                  { type: "value" as const, value: values[3] },
+                  { type: "image" as const },
+                  { type: "value" as const, value: values[4] },
+                  { type: "image" as const },
+                ].map((cell, index) =>
+                  cell.type === "value" ? (
+                    <HoverMediaCard
+                      key={cell.value!.title}
+                      title={cell.value!.title}
+                      description={cell.value!.description}
+                      index={index}
+                    />
+                  ) : (
+                    <motion.div
+                      key={`ph-${index}`}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        duration: 0.5,
+                        delay: (index % 3) * 0.08,
+                        ease: "easeOut" as const,
+                      }}
+                      className="h-56 md:h-64 border-2 border-dashed border-warm-gray/40 bg-white/70 rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80 p-4"
+                    >
+                      <ImagePlus size={28} className="opacity-60" />
+                      <span className="text-xs font-medium">
+                        Image Placeholder
+                      </span>
+                    </motion.div>
+                  ),
+                )}
               </div>
+
+              {/* Principal's Message — photo left, message right */}
+              <motion.div {...fadeUp}>
+                <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-8">
+                  Principal&apos;s <span className="text-maroon">Message</span>
+                </h2>
+                <div className="flex flex-col md:flex-row gap-10 items-start">
+                  {/* Rectangular portrait placeholder — left */}
+                  <div className="w-full md:w-72 shrink-0">
+                    <div className="aspect-[3/4] border-2 border-dashed border-warm-gray/40 bg-white/70 rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80">
+                      <ImagePlus size={28} className="opacity-60" />
+                      <span className="text-xs font-medium">
+                        Image Placeholder
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Message — right */}
+                  <div className="flex-1 min-w-0">
+                    <div className="space-y-5 text-warm-gray leading-relaxed">
+                      <Quote size={32} className="text-maroon/30" />
+                      <p className="italic">
+                        Placeholder for the Principal&apos;s message — an opening
+                        note welcoming families and sharing the school&apos;s
+                        guiding philosophy.
+                      </p>
+                      <p className="italic">
+                        Placeholder for the Principal&apos;s thoughts on
+                        values-based education and how the school&apos;s values
+                        shape everyday learning.
+                      </p>
+                      <p className="italic">
+                        Placeholder for the Principal&apos;s vision — nurturing
+                        confident, compassionate, and globally minded citizens.
+                      </p>
+                      <p className="italic">
+                        Placeholder for a closing message and invitation to visit
+                        the campus.
+                      </p>
+                    </div>
+
+                    {/* Name below the message */}
+                    <p className="font-cursive text-3xl text-maroon mt-8">
+                      Principal&apos;s Name
+                    </p>
+                    <p className="font-cursive text-xl text-warm-gray">
+                      Principal
+                    </p>
+                  </div>
+                </div>
+
+                {/* Campus images — from /assets */}
+                <div className="grid grid-cols-2 gap-4 md:gap-6 mt-12">
+                  <div className="rounded-2xl overflow-hidden shadow-md">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/assets/kws-school.jpeg"
+                      alt="Khaitan World School campus"
+                      className="w-full h-48 md:h-56 object-cover"
+                    />
+                  </div>
+                  <div className="rounded-2xl overflow-hidden shadow-md">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/assets/our_vision1.jpg"
+                      alt="Learning at Khaitan World School"
+                      className="w-full h-48 md:h-56 object-cover"
+                    />
+                  </div>
+                </div>
+              </motion.div>
             </div>
           </div>
         </div>

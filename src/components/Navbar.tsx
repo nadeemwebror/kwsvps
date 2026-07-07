@@ -39,9 +39,10 @@ const leftSections = [
     links: [
       { label: "Who We Are", href: "/about/who-we-are" },
       { label: "Chairman's Message", href: "/about/chairman-message" },
-      { label: "Directors' Message", href: "/about/directors-message" },
+      { label: "Executive Director's Message", href: "/about/directors-message" },
       { label: "Our Advisors", href: "/about/advisors" },
       { label: "Our Purpose", href: "/about/our-purpose" },
+      { label: "Our Values", href: "/about/our-values" },
       { label: "Our Commitment", href: "/about/our-commitment" },
       { label: "Our Mentors", href: "/about/leadership" },
       { label: "Our Spaces", href: "/about/our-spaces" },
@@ -58,18 +59,9 @@ const rightSections = [
       { label: "Campus Tours", href: "/campus-tour" },
       { label: "Enquiry", href: "/admissions/enquiry" },
       { label: "Admissions Guidelines", href: "/admissions#guidelines" },
-      { label: "Fee Structure", href: "/admissions#fees" },
+      { label: "Fee Structure", href: "/fee-structure" },
       { label: "Application Process", href: "/admissions#process" },
       { label: "FAQs", href: "/about/faqs" },
-    ],
-  },
-  {
-    title: "EXPLORE",
-    links: [
-      { label: "Pre-Primary", href: "/academics#wings-of-learning", hasArrow: true },
-      { label: "Primary", href: "/academics#wings-of-learning", hasArrow: true },
-      { label: "Middle School", href: "/academics#wings-of-learning" },
-      { label: "Senior School", href: "/academics#wings-of-learning" },
       { label: "Contact Us", href: "/contact" },
     ],
   },
@@ -501,7 +493,7 @@ export default function Navbar() {
               {/* Menu content — natural flow, scrolls if taller than the panel */}
               <div className="relative z-10 max-w-[1560px] mx-auto px-6 md:px-10 xl:px-12 py-7">
                 {/* Sections */}
-                <div className="grid grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-6 items-start">
+                <div className="grid grid-cols-3 xl:grid-cols-5 gap-x-8 gap-y-6 items-start">
                   {allSections.map((section) => (
                     <MenuColumn key={section.title} title={section.title} links={section.links} onClose={closeMenu} />
                   ))}

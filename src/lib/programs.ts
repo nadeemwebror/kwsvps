@@ -1,3 +1,5 @@
+export type WingCurriculumItem = { title: string; description: string };
+
 export type Program = {
   slug: string;
   title: string;
@@ -15,6 +17,14 @@ export type Program = {
   gallery: string[];
   /** Grouping used on the academics overview page */
   group: "wings" | "program";
+  /** Grade range shown on wing detail pages */
+  gradeRange?: string;
+  /** Heading above the wing curriculum grid */
+  learningHeading?: string;
+  /** Curriculum areas rendered as cards on wing detail pages */
+  curriculum?: WingCurriculumItem[];
+  /** Image-placeholder tiles with hover descriptions on program detail pages */
+  mediaCards?: WingCurriculumItem[];
 };
 
 export const PROGRAMS: Program[] = [
@@ -51,6 +61,70 @@ export const PROGRAMS: Program[] = [
       "/assets/orientationthumb-min.png",
     ],
     group: "wings",
+    gradeRange: "Nursery – Grade 1",
+    learningHeading: "Learning Designed for Discovery",
+    curriculum: [
+      {
+        title: "Balanced Literacy Curriculum",
+        description:
+          "Phonics, read-alouds, storytelling, and print-rich classrooms build strong early reading and writing habits at each child's own pace.",
+      },
+      {
+        title: "Numeracy",
+        description:
+          "Hands-on materials, games, and everyday contexts help children see, touch, and talk about numbers before moving to abstract concepts.",
+      },
+      {
+        title: "Value & Character Building",
+        description:
+          "Simple daily routines — sharing, turn-taking, gratitude circles — plant the seeds of kindness, honesty, and responsibility.",
+      },
+      {
+        title: "Socio-Emotional Learning",
+        description:
+          "Children learn to name their feelings, listen to others, and resolve small conflicts with the gentle guidance of their teachers.",
+      },
+      {
+        title: "Performing Arts",
+        description:
+          "Rhymes, music, movement, and role play give every child a joyful stage to express themselves and build early confidence.",
+      },
+      {
+        title: "Visual Arts",
+        description:
+          "Painting, clay, collage, and craft develop fine motor skills, imagination, and pride in creating something of one's own.",
+      },
+      {
+        title: "Physical Education",
+        description:
+          "Structured play, balance, and coordination activities build gross motor skills, fitness, and a lifelong love for movement.",
+      },
+      {
+        title: "Inclusive Education",
+        description:
+          "Trained educators observe and support every learner, adapting activities so that each child feels seen, capable, and included.",
+      },
+      {
+        title: "Play-Based Learning",
+        description:
+          "Sand and water tables, blocks, and role-play corners turn play into purposeful learning across every domain of development.",
+      },
+      {
+        title: "Parents as Partners",
+        description:
+          "Regular communication, open classrooms, and family events make parents active partners in their child's earliest learning journey.",
+      },
+      {
+        title: "Creativo — Foundation STEM Lab",
+        description:
+          "A dedicated maker space where our youngest learners tinker, build, and explore the first ideas of science and design.",
+      },
+      {
+        title: "Library",
+        description:
+          "A warm, inviting reading corner with picture books and story sessions that make books a beloved part of every week.",
+      },
+    ],
   },
   {
     slug: "preparatory-school",
@@ -84,6 +158,70 @@ export const PROGRAMS: Program[] = [
       "/assets/library-1-1.jpg",
     ],
     group: "wings",
+    gradeRange: "Grades 2 – 5",
+    learningHeading: "Learning Designed for Deeper Understanding",
+    curriculum: [
+      {
+        title: "Balanced Literacy Curriculum",
+        description:
+          "Guided reading, writing workshops, and rich texts help students grow into fluent readers and confident, expressive writers.",
+      },
+      {
+        title: "Numeracy",
+        description:
+          "Concept-first mathematics connects models and manipulatives to reasoning, so students understand the why behind every method.",
+      },
+      {
+        title: "Value & Character Building",
+        description:
+          "Class charters, service projects, and reflection time help students practise respect, integrity, and accountability every day.",
+      },
+      {
+        title: "Socio-Emotional Learning",
+        description:
+          "Circle time and mentoring conversations build self-awareness, empathy, and healthy friendships as students grow.",
+      },
+      {
+        title: "Performing Arts",
+        description:
+          "Music, dance, and theatre classes develop rhythm, voice, and stage presence through regular practice and performances.",
+      },
+      {
+        title: "Visual Arts",
+        description:
+          "Students explore drawing, painting, and craft techniques while learning to observe closely and express original ideas.",
+      },
+      {
+        title: "Physical Education",
+        description:
+          "A structured PE programme introduces team games and individual sports, building fitness, discipline, and sportsmanship.",
+      },
+      {
+        title: "Inclusion",
+        description:
+          "Individualised support and flexible strategies ensure that learners of every profile progress with confidence.",
+      },
+      {
+        title: "Digital Learning",
+        description:
+          "Age-appropriate technology skills — from typing to safe searching — prepare students to be responsible digital citizens.",
+      },
+      {
+        title: "Project-Based Learning",
+        description:
+          "Cross-subject projects let students investigate real questions, collaborate in teams, and present their findings.",
+      },
+      {
+        title: "Parents as Partners",
+        description:
+          "Student-led conferences and regular updates keep families closely involved in each child's learning story.",
+      },
+      {
+        title: "STEM & Makerspace",
+        description:
+          "A preparatory STEM lab where students design, build, and test — turning curiosity into hands-on problem-solving.",
+      },
+    ],
   },
   {
     slug: "middle-school",
@@ -117,6 +255,70 @@ export const PROGRAMS: Program[] = [
       "/assets/physicsup1.jpg",
     ],
     group: "wings",
+    gradeRange: "Grades 6 – 8",
+    learningHeading: "Learning Designed for Insight",
+    curriculum: [
+      {
+        title: "Gifted & Talented Programme",
+        description:
+          "Advanced learners are stretched with enrichment work, higher-order mathematics, and Olympiad preparation.",
+      },
+      {
+        title: "Project-Based Learning",
+        description:
+          "Student teams take on real-world challenges, learning to research, plan, iterate, and lead together.",
+      },
+      {
+        title: "STEM, Technology & Innovation",
+        description:
+          "Coding, robotics, and design thinking move students from consuming technology to creating with it.",
+      },
+      {
+        title: "Reading & Literary Engagement",
+        description:
+          "Daily independent reading time and book discussions build strong reading habits and a rich vocabulary.",
+      },
+      {
+        title: "Bagless Days",
+        description:
+          "Regular no-books days devoted to life skills, collaboration, and hands-on problem-solving beyond the syllabus.",
+      },
+      {
+        title: "Student Leadership & Voice",
+        description:
+          "Councils, clubs, and camps give every learner real responsibility and a genuine say in school life.",
+      },
+      {
+        title: "Visual & Performing Arts",
+        description:
+          "Drawing, dance, drama, and music deepen from exploration into technique, expression, and performance.",
+      },
+      {
+        title: "Physical Education",
+        description:
+          "A wide menu of sports — from football to taekwondo — builds fitness, focus, and competitive spirit.",
+      },
+      {
+        title: "Vocational Education",
+        description:
+          "CBSE-aligned skill courses introduce practical, career-linked learning from the middle years onward.",
+      },
+      {
+        title: "Inclusive Education",
+        description:
+          "Specialised educators and individualised plans keep every learner supported through the middle-school transition.",
+      },
+      {
+        title: "Learning Beyond Classrooms",
+        description:
+          "Educational trips and outbound programmes connect classroom concepts to culture, nature, and community.",
+      },
+      {
+        title: "Financial Literacy",
+        description:
+          "Students learn budgeting, saving, and entrepreneurial thinking through age-appropriate, hands-on activities.",
+      },
+    ],
   },
   {
     slug: "senior-school",
@@ -150,6 +352,70 @@ export const PROGRAMS: Program[] = [
       "/assets/student-_led-_conference1-1.jpg",
     ],
     group: "wings",
+    gradeRange: "Grades 9 – 12",
+    learningHeading: "Learning Designed for Purpose",
+    curriculum: [
+      {
+        title: "Academic Excellence",
+        description:
+          "Personalised mentoring and rigorous coursework prepare students for board examinations and competitive entrances alike.",
+      },
+      {
+        title: "Integrated Exam Preparation",
+        description:
+          "Preparation for JEE, NEET, and CUET is woven into regular coursework, so students excel without duplicating effort.",
+      },
+      {
+        title: "Mentorship Programme",
+        description:
+          "Every senior student is paired with a trained mentor for academic guidance and personal support through the crucial years.",
+      },
+      {
+        title: "Career Guidance & Counselling",
+        description:
+          "Aptitude assessments, expert interactions, and one-on-one counselling give students a 360° view of their options.",
+      },
+      {
+        title: "Internship Programme",
+        description:
+          "Real workplace exposure connects students with professionals across sectors, turning ambitions into informed choices.",
+      },
+      {
+        title: "Entrepreneurship & Changemaking",
+        description:
+          "Students ideate, prototype, and pitch ventures — learning innovation, resilience, and social responsibility.",
+      },
+      {
+        title: "Vocational Skills for Life",
+        description:
+          "NEP-aligned vocational courses across diverse domains build practical skills alongside academic depth.",
+      },
+      {
+        title: "National Cadet Corps (NCC)",
+        description:
+          "NCC training develops discipline, leadership, and a spirit of service to the nation.",
+      },
+      {
+        title: "Student Leadership",
+        description:
+          "Councils, house captaincies, and event ownership give seniors real leadership experience before they graduate.",
+      },
+      {
+        title: "Financial Literacy",
+        description:
+          "Money management, investing basics, and entrepreneurial thinking prepare students for independent adult life.",
+      },
+      {
+        title: "Learning Beyond Classrooms",
+        description:
+          "Outbound adventures and educational travel build independence, teamwork, and perspective.",
+      },
+      {
+        title: "Inclusive Education",
+        description:
+          "Continued SEN support and flexible pathways ensure every senior learner finishes school strong.",
+      },
+    ],
   },
 
   // ————————————————————————— Programs —————————————————————————
@@ -189,6 +455,38 @@ export const PROGRAMS: Program[] = [
       "/assets/amphitheatre.jpg",
     ],
     group: "program",
+    mediaCards: [
+      {
+        title: "Drawing & Painting",
+        description:
+          "Foundational skills in shading, blending, perspective, and colour theory build the confidence to create with intention.",
+      },
+      {
+        title: "Sculpture",
+        description:
+          "Three-dimensional work through modelling, carving, assemblage, and mould-making develops spatial thinking and craft.",
+      },
+      {
+        title: "Ceramics & Pottery",
+        description:
+          "Hand-building and wheel throwing, with slip decoration, sgraffito, and glazing, connect students to a timeless craft.",
+      },
+      {
+        title: "Printmaking",
+        description:
+          "Linocut, woodcut, drypoint, monotype, and screen printing introduce students to the world of editioned art.",
+      },
+      {
+        title: "Digital Arts",
+        description:
+          "Digital drawing and design tools extend each learner's artistic voice into contemporary media.",
+      },
+      {
+        title: "Exhibitions",
+        description:
+          "Regular exhibitions and inter-school competitions celebrate every student's artistic journey.",
+      },
+    ],
   },
   {
     slug: "performing-arts",
@@ -222,6 +520,58 @@ export const PROGRAMS: Program[] = [
       "/assets/inaugurationceremony6.jpg",
     ],
     group: "program",
+    mediaCards: [
+      {
+        title: "Hindustani Vocal",
+        description:
+          "Classical voice training rooted in ragas, taals, and traditional compositions develops pitch, modulation, and expression.",
+      },
+      {
+        title: "Western Vocal",
+        description:
+          "Pop, rock, jazz, and blues repertoire builds vocal technique, breath control, and stage presence.",
+      },
+      {
+        title: "Bharatanatyam",
+        description:
+          "One of India's oldest classical dance forms — footwork, mudras, and expression combine to tell powerful stories.",
+      },
+      {
+        title: "Kathak",
+        description:
+          "Swift footwork, graceful spins, and expressive storytelling bring this classical tradition alive.",
+      },
+      {
+        title: "Western Dance",
+        description:
+          "Hip-hop, jazz, freestyle, and modern choreography build rhythm, fitness, and creative confidence.",
+      },
+      {
+        title: "Guitar",
+        description:
+          "Melody, rhythm, and chord work across genres — from first strums to confident performance.",
+      },
+      {
+        title: "Keyboard",
+        description:
+          "Western and contemporary styles grounded in music theory develop versatile young musicians.",
+      },
+      {
+        title: "Tabla & Percussion",
+        description:
+          "Indian rhythm cycles and hand techniques build precision, timing, and a deep feel for taal.",
+      },
+      {
+        title: "Drums",
+        description:
+          "Contemporary percussion develops timing, coordination, and the energy that anchors every band.",
+      },
+      {
+        title: "Theatre",
+        description:
+          "Acting, improvisation, and character work build collaboration, cultural awareness, and stagecraft.",
+      },
+    ],
   },
   {
     slug: "sports",
@@ -255,6 +605,58 @@ export const PROGRAMS: Program[] = [
       "/assets/physicsup1.jpg",
     ],
     group: "program",
+    mediaCards: [
+      {
+        title: "Cricket",
+        description:
+          "Structured coaching on well-maintained wickets and practice nets builds technique, patience, and team spirit.",
+      },
+      {
+        title: "Football",
+        description:
+          "Professional coaching on full-size fields develops fitness, tactics, and the joy of the beautiful game.",
+      },
+      {
+        title: "Skating",
+        description:
+          "Balance, speed, and agility training takes skaters from first glides to competitive confidence.",
+      },
+      {
+        title: "Taekwondo",
+        description:
+          "Certified instructors build discipline, agility, and self-defence skills in a safe, structured setting.",
+      },
+      {
+        title: "Lawn Tennis",
+        description:
+          "Court craft, footwork, and match play develop young players ready for competitive exposure.",
+      },
+      {
+        title: "Basketball",
+        description:
+          "Fast-paced team play builds coordination, communication, and competitive character.",
+      },
+      {
+        title: "Swimming",
+        description:
+          "A life skill taught with care — stroke technique, water safety, and stamina for every age group.",
+      },
+      {
+        title: "Yoga",
+        description:
+          "Daily practice builds balance, flexibility, and mindfulness that lasts well beyond school.",
+      },
+      {
+        title: "Table Tennis",
+        description:
+          "Quick reflexes, focus, and precision develop through regular practice and friendly competition.",
+      },
+      {
+        title: "Athletics",
+        description:
+          "Track and field events build speed, strength, and the discipline of personal bests.",
+      },
+    ],
   },
   {
     slug: "digital-literacy",
@@ -288,6 +690,38 @@ export const PROGRAMS: Program[] = [
       "/assets/learning_studios.jpg",
     ],
     group: "program",
+    mediaCards: [
+      {
+        title: "Coding",
+        description:
+          "Logic, sequencing, and problem-solving grow as students write real programs from the early grades onward.",
+      },
+      {
+        title: "Robotics",
+        description:
+          "Hands-on building and programming develop an engineering mindset, teamwork, and innovation.",
+      },
+      {
+        title: "Artificial Intelligence",
+        description:
+          "Machine learning, image recognition, and chatbots introduce learners to the technology shaping their future.",
+      },
+      {
+        title: "Design Thinking",
+        description:
+          "Empathy, observation, and iterative prototyping mirror how real-world innovation happens.",
+      },
+      {
+        title: "Animation & Graphic Design",
+        description:
+          "Visual storytelling tools turn imagination into polished digital creations.",
+      },
+      {
+        title: "Audio Engineering",
+        description:
+          "Recording, mixing, and sound design give students a studio-grade creative outlet.",
+      },
+    ],
   },
   {
     slug: "special-education",
@@ -321,6 +755,38 @@ export const PROGRAMS: Program[] = [
       "/assets/citizennew.jpg",
     ],
     group: "program",
+    mediaCards: [
+      {
+        title: "Individualized Education Plans",
+        description:
+          "Tailored learning plans meet each learner where they are and celebrate progress in every form.",
+      },
+      {
+        title: "Therapies & Interventions",
+        description:
+          "Structured interventions with specialised educators and therapists support each child's growth.",
+      },
+      {
+        title: "Life Skills",
+        description:
+          "Practical, everyday skills build independence, confidence, and self-esteem.",
+      },
+      {
+        title: "Counselling & Emotional Support",
+        description:
+          "Caring counsellors nurture emotional well-being alongside academic development.",
+      },
+      {
+        title: "Inclusive Classrooms",
+        description:
+          "Learners with diverse needs participate fully in school life, fostering empathy across the community.",
+      },
+      {
+        title: "Parent Partnership",
+        description:
+          "Families and educators work hand in hand, reviewing progress and setting goals together.",
+      },
+    ],
   },
   {
     slug: "smart-classrooms",
@@ -354,6 +820,38 @@ export const PROGRAMS: Program[] = [
       "/assets/infa2.jpg",
     ],
     group: "program",
+    mediaCards: [
+      {
+        title: "Interactive Smart Screens",
+        description:
+          "Every classroom is equipped with interactive displays that turn abstract concepts into vivid experiences.",
+      },
+      {
+        title: "Creativo — Foundation STEM Lab",
+        description:
+          "A discovery space for the youngest learners to explore, tinker, and wonder.",
+      },
+      {
+        title: "Makerspace — Preparatory STEM Lab",
+        description:
+          "Design-and-build projects connect classroom concepts to real-world problem-solving.",
+      },
+      {
+        title: "TechZone",
+        description:
+          "Coding, animation, AI, app development, robotics, audio engineering, and graphic design under one roof.",
+      },
+      {
+        title: "Digital Resources",
+        description:
+          "Rich media and adaptive tools help teachers personalise learning for every pace and style.",
+      },
+      {
+        title: "Connected Learning",
+        description:
+          "A modern, connected environment keeps collaboration at the heart of every lesson.",
+      },
+    ],
   },
 ];
 

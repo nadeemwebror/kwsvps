@@ -4,9 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, CheckCircle, X } from "lucide-react";
+import { ArrowLeft, CheckCircle, X, Video as VideoIcon } from "lucide-react";
 import type { Program } from "@/lib/programs";
 import { REGISTRATION_URL } from "@/lib/constants";
+import HoverMediaCard from "@/components/ui/HoverMediaCard";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -20,41 +21,42 @@ export default function ProgramDetail({ program }: { program: Program }) {
 
   return (
     <>
-      {/* Hero with title overlay */}
-      <section className="relative w-full h-[70vh] min-h-[420px] flex items-end">
-        <div className="absolute inset-0">
-          <Image
-            src={program.heroImage}
-            alt={program.title}
-            fill
-            priority
-            className="object-cover"
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-16 w-full">
-          <Link
-            href="/academics"
-            className="inline-flex items-center gap-2 text-white/90 hover:text-white text-sm font-medium mb-5 transition-colors"
-          >
-            <ArrowLeft size={16} /> Back to Academics
-          </Link>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-heading font-bold text-4xl md:text-6xl tracking-tight"
-          >
-            {program.title}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-            className="text-white text-lg md:text-2xl font-medium mt-3"
-          >
-            {program.tagline}
-          </motion.p>
+      {/* Hero — video placeholder with the page content on it */}
+      <section className="bg-light-gray pt-8">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="relative w-full h-[70vh] min-h-[420px] border-2 border-dashed border-warm-gray/40 bg-white/70 rounded-2xl overflow-hidden flex items-end">
+            {/* Placeholder marker — centered */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-warm-gray/70">
+              <VideoIcon size={40} className="opacity-60" />
+              <span className="text-sm font-medium">Video Placeholder</span>
+            </div>
+
+            {/* Page content — overlaid like the old hero image */}
+            <div className="relative z-10 w-full px-6 md:px-12 pb-12">
+              <Link
+                href="/academics"
+                className="inline-flex items-center gap-2 text-maroon hover:text-maroon-dark text-sm font-medium mb-5 transition-colors"
+              >
+                <ArrowLeft size={16} /> Back to Academics
+              </Link>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" as const }}
+                className="text-charcoal font-heading font-bold text-4xl md:text-6xl tracking-tight"
+              >
+                {program.title}
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
+                className="text-warm-gray text-lg md:text-2xl font-medium mt-3"
+              >
+                {program.tagline}
+              </motion.p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -101,6 +103,37 @@ export default function ProgramDetail({ program }: { program: Program }) {
           </motion.div>
         </div>
       </section>
+
+      {/* Explore tiles — hover reveals each area's description */}
+      {program.mediaCards && (
+        <section className="bg-white py-16 md:py-20">
+          <div className="max-w-7xl mx-auto px-6">
+            <motion.h2
+              {...fadeUp}
+              className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight text-center mb-4"
+            >
+              Explore {program.title.split(" ")[0]}{" "}
+              <span className="text-maroon">at KWS</span>
+            </motion.h2>
+            <motion.p
+              {...fadeUp}
+              className="text-warm-gray text-center max-w-2xl mx-auto mb-12"
+            >
+              Hover over each card to learn more. Photos coming soon.
+            </motion.p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {program.mediaCards.map((item, i) => (
+                <HoverMediaCard
+                  key={item.title}
+                  title={item.title}
+                  description={item.description}
+                  index={i}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Gallery */}
       <section className="bg-cream/60 py-16 md:py-20">

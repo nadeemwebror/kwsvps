@@ -10,17 +10,6 @@ import AboutSidebar from "@/components/ui/AboutSidebar";
 
 const directors = [
   {
-    name: "Asheesh Kumar Sharma",
-    role: "Founding CEO, Franchise Division",
-    image:
-      "/assets/asheesh_new.jpg",
-    paragraphs: [
-      "At Khaitan World School we believe that education must go beyond the traditional approach of textbook learning. Our character-building curriculum is designed to shape students into individuals who are not only academically proficient but also morally grounded and socially aware.",
-      "We draw inspiration from the timeless wisdom of the Vedas, the Gita, and Buddhist philosophy to incorporate values of empathy, discipline, and self-awareness into our pedagogy. These are not add-ons but integral threads woven into every classroom interaction.",
-      "Our mission is to create institutions that prepare young people for a balanced life and strong character — citizens who contribute positively to their communities and lead with conviction and compassion.",
-    ],
-  },
-  {
     name: "Mamta Kapoor",
     role: "Executive Director, Academic",
     image:
@@ -77,7 +66,7 @@ export default function DirectorsMessagePage() {
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            DIRECTORS&apos; MESSAGE
+            EXECUTIVE DIRECTOR&apos;S MESSAGE
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -85,7 +74,7 @@ export default function DirectorsMessagePage() {
             transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" as const }}
             className="text-white/90 text-lg max-w-2xl mt-4"
           >
-            Insights from our directors on pedagogy and the future of learning.
+            Insights from our executive director on pedagogy and the future of learning.
           </motion.p>
         </div>
       </section>
@@ -133,7 +122,7 @@ export default function DirectorsMessagePage() {
                     {/* Text */}
                     <div className="flex-1 space-y-5 text-warm-gray leading-relaxed">
                       <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-6">
-                        {director.name.split(" ")[0]}&apos;s{" "}
+                        Director&apos;s{" "}
                         <span className="text-maroon">Message</span>
                       </h2>
                       {director.paragraphs.map((p, pi) => (

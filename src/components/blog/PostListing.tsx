@@ -7,6 +7,7 @@ interface PostListingProps {
   posts: PostWithRelations[];
   heroTitle: string;
   heroHighlight: string;
+  heroHighlightClassName?: string;
   heroSubtitle: string;
   breadcrumb: string;
   emptyMessage: string;
@@ -19,6 +20,7 @@ export default function PostListing({
   posts,
   heroTitle,
   heroHighlight,
+  heroHighlightClassName,
   heroSubtitle,
   breadcrumb,
   emptyMessage,
@@ -37,6 +39,7 @@ export default function PostListing({
       <PageHero
         title={heroTitle}
         highlight={heroHighlight}
+        highlightClassName={heroHighlightClassName}
         subtitle={heroSubtitle}
         breadcrumb={breadcrumb}
       />

@@ -7,9 +7,17 @@ interface PageHeroProps {
   highlight?: string;
   subtitle?: string;
   breadcrumb?: string;
+  /** Tailwind text-color class for the highlighted word (defaults to gold) */
+  highlightClassName?: string;
 }
 
-export default function PageHero({ title, highlight, subtitle, breadcrumb }: PageHeroProps) {
+export default function PageHero({
+  title,
+  highlight,
+  subtitle,
+  breadcrumb,
+  highlightClassName = "text-gold",
+}: PageHeroProps) {
   return (
     <section className="relative bg-gradient-to-br from-maroon via-maroon-dark to-maroon-dark py-20 md:py-28 overflow-hidden">
       {/* Decorative elements */}
@@ -37,7 +45,7 @@ export default function PageHero({ title, highlight, subtitle, breadcrumb }: Pag
           transition={{ duration: 0.6 }}
           className="font-serif text-4xl md:text-6xl font-bold text-white"
         >
-          {title} {highlight && <span className="text-gold">{highlight}</span>}
+          {title} {highlight && <span className={highlightClassName}>{highlight}</span>}
         </motion.h1>
         {subtitle && (
           <motion.p

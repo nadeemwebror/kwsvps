@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProgramDetail from "@/components/sections/ProgramDetail";
+import WingDetail from "@/components/sections/WingDetail";
 import { PROGRAMS, getProgramBySlug } from "@/lib/programs";
 
 export function generateStaticParams() {
@@ -30,5 +31,8 @@ export default async function ProgramPage({
   const program = getProgramBySlug(slug);
   if (!program) notFound();
 
+  if (program.group === "wings") {
+    return <WingDetail program={program} />;
+  }
   return <ProgramDetail program={program} />;
 }

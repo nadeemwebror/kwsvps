@@ -1,0 +1,47 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { ImagePlus } from "lucide-react";
+
+/**
+ * Dashed image-placeholder tile with a visible title and a description
+ * overlay revealed on hover. Swap the placeholder for a real photo later.
+ */
+export default function HoverMediaCard({
+  title,
+  description,
+  index = 0,
+}: {
+  title: string;
+  description: string;
+  index?: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: "easeOut" as const }}
+      className="group relative h-56 md:h-64 border-2 border-dashed border-warm-gray/40 bg-white/70 rounded-2xl overflow-hidden"
+    >
+      {/* Placeholder body */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-warm-gray/80 pb-10">
+        <ImagePlus size={28} className="opacity-60" />
+        <span className="text-xs font-medium">Image Placeholder</span>
+      </div>
+
+      {/* Title bar — always visible */}
+      <div className="absolute bottom-0 inset-x-0 bg-charcoal/85 text-white px-4 py-3">
+        <h4 className="font-serif text-sm md:text-base font-bold leading-snug">
+          {title}
+        </h4>
+      </div>
+
+      {/* Description panel — slides up from the bottom on hover */}
+      <div className="absolute inset-x-0 bottom-0 h-full bg-maroon/95 text-white p-5 md:p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out flex flex-col justify-center">
+        <h4 className="font-serif text-lg font-bold mb-3">{title}</h4>
+        <p className="text-white/85 text-sm leading-relaxed">{description}</p>
+      </div>
+    </motion.div>
+  );
+}
