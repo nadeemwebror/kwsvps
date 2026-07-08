@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ImagePlus, Quote } from "lucide-react";
 import AboutSidebar from "@/components/ui/AboutSidebar";
+import { PENDING_MEDIA } from "@/lib/constants";
 
 /* ------------------------------------------------------------------ */
 /*  Animation helpers                                                  */
@@ -224,14 +225,24 @@ export default function OurValuesPage() {
                   Principal&apos;s <span className="text-maroon">Message</span>
                 </h2>
                 <div className="flex flex-col md:flex-row gap-10 items-start">
-                  {/* Rectangular portrait placeholder — left */}
+                  {/* Rectangular portrait — left (placeholder until
+                      PENDING_MEDIA.ourValues.principalPortrait is set) */}
                   <div className="w-full md:w-72 shrink-0">
-                    <div className="aspect-[3/4] border-2 border-dashed border-warm-gray/40 bg-white/70 rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80">
-                      <ImagePlus size={28} className="opacity-60" />
-                      <span className="text-xs font-medium">
-                        Image Placeholder
-                      </span>
-                    </div>
+                    {PENDING_MEDIA.ourValues.principalPortrait ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={PENDING_MEDIA.ourValues.principalPortrait}
+                        alt="Principal, Khaitan World School"
+                        className="aspect-[3/4] w-full object-cover rounded-2xl shadow-md"
+                      />
+                    ) : (
+                      <div className="aspect-[3/4] border-2 border-dashed border-warm-gray/40 bg-white/70 rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80">
+                        <ImagePlus size={28} className="opacity-60" />
+                        <span className="text-xs font-medium">
+                          Image Placeholder
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Message — right */}

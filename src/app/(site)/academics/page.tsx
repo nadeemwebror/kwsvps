@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { REGISTRATION_URL } from "@/lib/constants";
+import { ImagePlus } from "lucide-react";
+import { REGISTRATION_URL, PENDING_MEDIA } from "@/lib/constants";
 import { WINGS_PROGRAMS, PROGRAM_SECTIONS } from "@/lib/programs";
 import SidebarNav from "@/components/ui/SidebarNav";
 
@@ -27,14 +28,21 @@ const fadeUp = {
 export default function AcademicsPage() {
   return (
     <>
-      {/* Hero with Title Overlay */}
+      {/* Hero with Title Overlay — placeholder until PENDING_MEDIA.academics.heroImage is set */}
       <section className="relative w-full h-[85vh] flex items-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('/assets/student-_led-_conference1-1.jpg')`,
-          }}
-        />
+        {PENDING_MEDIA.academics.heroImage ? (
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `url('${PENDING_MEDIA.academics.heroImage}')`,
+            }}
+          />
+        ) : (
+          <div className="absolute inset-0 bg-charcoal flex flex-col items-center justify-center gap-2 text-white/50">
+            <ImagePlus size={40} className="opacity-70" />
+            <span className="text-sm font-medium">Image Placeholder</span>
+          </div>
+        )}
         <div className="absolute inset-0 bg-black/30" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.h1

@@ -4,16 +4,19 @@ import { motion } from "framer-motion";
 import { ImagePlus } from "lucide-react";
 
 /**
- * Dashed image-placeholder tile with a visible title and a description
- * overlay revealed on hover. Swap the placeholder for a real photo later.
+ * Media tile with a visible title and a description overlay revealed on
+ * hover. Shows a dashed image placeholder until an `image` path is
+ * provided (set per item in src/lib/programs.ts).
  */
 export default function HoverMediaCard({
   title,
   description,
+  image,
   index = 0,
 }: {
   title: string;
   description: string;
+  image?: string;
   index?: number;
 }) {
   return (
@@ -22,13 +25,25 @@ export default function HoverMediaCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: "easeOut" as const }}
-      className="group relative h-56 md:h-64 border-2 border-dashed border-warm-gray/40 bg-white/70 rounded-2xl overflow-hidden"
+      className={`group relative h-56 md:h-64 rounded-2xl overflow-hidden ${
+        image ? "shadow-md" : "border-2 border-dashed border-warm-gray/40 bg-white/70"
+      }`}
     >
-      {/* Placeholder body */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-warm-gray/80 pb-10">
-        <ImagePlus size={28} className="opacity-60" />
-        <span className="text-xs font-medium">Image Placeholder</span>
-      </div>
+      {image ? (
+        /* Real photo */
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={image}
+          alt={title}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+      ) : (
+        /* Placeholder body */
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-warm-gray/80 pb-10">
+          <ImagePlus size={28} className="opacity-60" />
+          <span className="text-xs font-medium">Image Placeholder</span>
+        </div>
+      )}
 
       {/* Title bar — always visible */}
       <div className="absolute bottom-0 inset-x-0 bg-charcoal/85 text-white px-4 py-3">

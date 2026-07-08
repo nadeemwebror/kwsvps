@@ -127,6 +127,47 @@ export const PRINCIPAL_IMAGE = `/assets/priyali.jpg`;
 export const HERO_VIDEO_DESKTOP = `/assets/kwsdesktopnew.mov`;
 export const HERO_VIDEO_MOBILE = `/assets/kwsmobilenew.mov`;
 
+/* ------------------------------------------------------------------ */
+/*  PENDING MEDIA — image / video placeholders across the site         */
+/*                                                                     */
+/*  Every entry below is currently shown as a placeholder on the page. */
+/*  Drop the file into /public/assets and put its path here            */
+/*  (e.g. "/assets/academics-hero.jpg") — the placeholder disappears   */
+/*  automatically. Leave "" to keep showing the placeholder.           */
+/* ------------------------------------------------------------------ */
+
+export const PENDING_MEDIA = {
+  /* ── Academics — landing page (/academics) ────────────────────── */
+  academics: {
+    /** Full-bleed hero banner behind the "ACADEMICS" title */
+    heroImage: "",
+  },
+
+  /* ── Academics — wing pages (/academics/foundation-school etc.) ──
+     Hero VIDEOS for each wing/program page are set per-program in
+     src/lib/programs.ts via the `heroVideo` field (poster falls back
+     to `heroImage`). The "Life in the..." / "Explore ... at KWS"
+     hover tiles take an optional `image` on each curriculum /
+     mediaCards item in the same file. */
+  wings: {
+    /** Portrait for the "Message from the Head" card, keyed by wing slug */
+    headPortraits: {
+      "foundation-school": "",
+      "preparatory-school": "",
+      "middle-school": "",
+      "senior-school": "",
+    } as Record<string, string>,
+    // Mentor photos ("Mentors Who Nurture With Heart") will be added
+    // together with real mentor names/designations in WingDetail.tsx.
+  },
+
+  /* ── About — School Values (/about/our-values) ────────────────── */
+  ourValues: {
+    /** Portrait next to the Principal's Message */
+    principalPortrait: "",
+  },
+};
+
 export const SOCIAL_LINKS = {
   facebook: "https://facebook.com/khaitanworldschool",
   twitter: "https://x.com/khaitanworld",

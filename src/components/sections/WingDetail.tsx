@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, CheckCircle, Video, Quote } from "lucide-react";
 import type { Program } from "@/lib/programs";
-import { REGISTRATION_URL } from "@/lib/constants";
+import { REGISTRATION_URL, PENDING_MEDIA } from "@/lib/constants";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 import Testimonials from "@/components/sections/Testimonials";
 
@@ -123,6 +123,7 @@ export default function WingDetail({ program }: { program: Program }) {
                   key={item.title}
                   title={item.title}
                   description={item.description}
+                  image={item.image}
                   index={i}
                 />
               ))}
@@ -145,9 +146,18 @@ export default function WingDetail({ program }: { program: Program }) {
             className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center"
           >
             <div className="w-48 shrink-0">
-              <div className="aspect-[3/4] w-full border-2 border-dashed border-warm-gray/40 bg-light-gray rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80">
-                <span className="text-xs font-medium">Image Placeholder</span>
-              </div>
+              {PENDING_MEDIA.wings.headPortraits[program.slug] ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={PENDING_MEDIA.wings.headPortraits[program.slug]}
+                  alt={`Head of ${program.title}`}
+                  className="aspect-[3/4] w-full object-cover rounded-2xl shadow-md"
+                />
+              ) : (
+                <div className="aspect-[3/4] w-full border-2 border-dashed border-warm-gray/40 bg-light-gray rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80">
+                  <span className="text-xs font-medium">Image Placeholder</span>
+                </div>
+              )}
             </div>
             <div className="flex-1">
               <Quote size={32} className="text-maroon/30 mb-4" />

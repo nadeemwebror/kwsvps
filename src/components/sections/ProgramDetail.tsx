@@ -133,6 +133,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                   key={item.title}
                   title={item.title}
                   description={item.description}
+                  image={item.image}
                   index={i}
                 />
               ))}

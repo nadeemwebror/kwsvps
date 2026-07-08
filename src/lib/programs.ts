@@ -1,4 +1,9 @@
-export type WingCurriculumItem = { title: string; description: string };
+export type WingCurriculumItem = {
+  title: string;
+  description: string;
+  /** Optional photo path — the tile shows an image placeholder until set */
+  image?: string;
+};
 
 export type Program = {
   slug: string;
