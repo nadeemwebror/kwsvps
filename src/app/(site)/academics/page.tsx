@@ -73,7 +73,10 @@ export default function AcademicsPage() {
             {/* Content */}
             <div className="flex-1 min-w-0">
               {/* Wings of Learning */}
-              <div id="wings-of-learning" className="pb-20">
+              <div
+                id="wings-of-learning"
+                className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12 scroll-mt-24"
+              >
                 <div className="text-center">
                   <motion.h2
                     {...fadeUp}
@@ -92,7 +95,7 @@ export default function AcademicsPage() {
                   </motion.p>
                 </div>
 
-                <div className="space-y-10">
+                <div className="divide-y divide-gray-200">
                   {WINGS_PROGRAMS.map((card, i) => (
                     <motion.div
                       key={card.slug}
@@ -106,7 +109,7 @@ export default function AcademicsPage() {
                       }}
                       className={`flex flex-col ${
                         i % 2 !== 0 ? "md:flex-row-reverse" : "md:flex-row"
-                      } gap-8 items-center`}
+                      } gap-8 items-center py-10 first:pt-0 last:pb-0`}
                     >
                       {/* Image */}
                       <Link
@@ -153,7 +156,7 @@ export default function AcademicsPage() {
                 <div
                   key={section.slug}
                   id={section.slug}
-                  className={`pb-20 scroll-mt-24 ${i % 2 !== 0 ? "bg-white rounded-2xl p-8 mb-8" : ""}`}
+                  className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12 scroll-mt-24"
                 >
                   <motion.div
                     initial={{ opacity: 0, y: 40 }}
