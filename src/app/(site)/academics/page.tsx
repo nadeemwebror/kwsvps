@@ -90,7 +90,7 @@ export default function AcademicsPage() {
                     className="text-warm-gray text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-12"
                   >
                     Learning unfolds through four key stages — Foundation,
-                    Preparatory, Middle, and Senior — each thoughtfully designed to
+                    Primary, Middle, and Senior — each thoughtfully designed to
                     nurture growth appropriate to every age and stage of development.
                   </motion.p>
                 </div>

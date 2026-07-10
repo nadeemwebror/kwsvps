@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft, CheckCircle, Video, Quote } from "lucide-react";
+import { ArrowLeft, Video, Quote } from "lucide-react";
 import type { Program } from "@/lib/programs";
 import { REGISTRATION_URL, PENDING_MEDIA } from "@/lib/constants";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
+import ImageSlideshow from "@/components/ui/ImageSlideshow";
 import Testimonials from "@/components/sections/Testimonials";
 
 const fadeUp = {
@@ -16,6 +17,16 @@ const fadeUp = {
 };
 
 const mentorSlots = [1, 2, 3, 4];
+
+function accentLastWord(text: string) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.slice(0, -1).join(" ")}{" "}
+      <span className="text-maroon">{words.at(-1)}</span>
+    </>
+  );
+}
 
 export default function WingDetail({ program }: { program: Program }) {
   const shortName = program.title.replace(/\s*School$/i, "");
@@ -56,24 +67,6 @@ export default function WingDetail({ program }: { program: Program }) {
           >
             {program.title}
           </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-            className="text-white/90 text-lg md:text-2xl font-medium mt-3"
-          >
-            {program.tagline}
-          </motion.p>
-          {program.gradeRange && (
-            <motion.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="inline-block bg-maroon text-white font-semibold text-sm px-4 py-1.5 rounded-full mt-4"
-            >
-              {program.gradeRange}
-            </motion.span>
-          )}
         </div>
       </section>
 
@@ -82,21 +75,14 @@ export default function WingDetail({ program }: { program: Program }) {
         <div className="max-w-4xl mx-auto px-6">
           <motion.div {...fadeUp}>
             <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4 text-center">
-              What Makes Our {shortName}{" "}
-              <span className="text-maroon">Special?</span>
+              {accentLastWord(
+                program.introHeading ?? `What Makes Our ${shortName} Special?`
+              )}
             </h2>
             <div className="w-16 h-1 bg-maroon rounded-full mb-8 mx-auto" />
-            <p className="text-warm-gray leading-relaxed text-base md:text-lg mb-10 text-center">
+            <p className="text-warm-gray leading-relaxed text-base md:text-lg text-center">
               {program.intro}
             </p>
-            <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-              {program.highlights.map((item) => (
-                <div key={item} className="flex items-start gap-2.5">
-                  <CheckCircle size={18} className="text-maroon mt-0.5 shrink-0" />
-                  <p className="text-charcoal text-sm">{item}</p>
-                </div>
-              ))}
-            </div>
           </motion.div>
         </div>
       </section>
@@ -109,13 +95,20 @@ export default function WingDetail({ program }: { program: Program }) {
               {...fadeUp}
               className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-4"
             >
-              Life in the <span className="text-maroon">{shortName}</span>
+              {program.learningHeading ? (
+                accentLastWord(program.learningHeading)
+              ) : (
+                <>
+                  Life in the <span className="text-maroon">{shortName}</span>
+                </>
+              )}
             </motion.h2>
             <motion.p
               {...fadeUp}
               className="text-warm-gray text-center max-w-2xl mx-auto mb-12"
             >
-              Hover over each card to learn more. Photos coming soon.
+              {program.learningSubtitle ??
+                "Hover over each card to learn more. Photos coming soon."}
             </motion.p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {program.curriculum.map((item, i) => (
@@ -177,6 +170,13 @@ export default function WingDetail({ program }: { program: Program }) {
         </div>
       </section>
 
+      {/* ── Slideshow — captioned photos, placeholders until images are set ── */}
+      {program.slideshow && (
+        <section className="bg-light-gray pb-16 md:pb-20">
+          <ImageSlideshow slides={program.slideshow} />
+        </section>
+      )}
+
       {/* ── Mentors ── */}
       <section className="bg-light-gray py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-6">
@@ -184,14 +184,16 @@ export default function WingDetail({ program }: { program: Program }) {
             {...fadeUp}
             className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-4"
           >
-            Mentors Who Nurture <span className="text-maroon">With Heart</span>
+            {accentLastWord(
+              program.mentorsHeading ?? "Mentors Who Nurture With Heart"
+            )}
           </motion.h2>
           <motion.p
             {...fadeUp}
             className="text-warm-gray text-center max-w-2xl mx-auto mb-12"
           >
-            Meet the educators who guide our {shortName.toLowerCase()} learners
-            every day.
+            {program.mentorsSubtitle ??
+              `Meet the educators who guide our ${shortName.toLowerCase()} learners every day.`}
           </motion.p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {mentorSlots.map((n) => (

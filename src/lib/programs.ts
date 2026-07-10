@@ -24,10 +24,28 @@ export type Program = {
   gallery: string[];
   /** Grouping used on the academics overview page */
   group: "wings" | "program";
-  /** Grade range shown on wing detail pages */
-  gradeRange?: string;
+  /** Heading for the intro section on wing pages (e.g. "What Makes Our Preparatory Years Special?") */
+  introHeading?: string;
   /** Heading above the wing curriculum grid */
   learningHeading?: string;
+  /** Subtitle line under the wing curriculum heading */
+  learningSubtitle?: string;
+  /** Heading for the mentors section on wing detail pages */
+  mentorsHeading?: string;
+  /** Subtitle line under the mentors heading */
+  mentorsSubtitle?: string;
+  /** Captioned photo slideshow — placeholders until images are set */
+  slideshow?: { caption: string; image?: string }[];
+  /** Heading for the head/leaders message section on program pages (e.g. "Our Leaders Speak") */
+  leadersHeading?: string;
+  /** Heading for the student-gains section on program pages */
+  gainsHeading?: string;
+  /** Subtitle line under the gains heading */
+  gainsSubtitle?: string;
+  /** Benefit tiles rendered under the gains heading */
+  gains?: WingCurriculumItem[];
+  /** Render the community voices/testimonials section */
+  showTestimonials?: boolean;
   /** Curriculum areas rendered as cards on wing detail pages */
   curriculum?: WingCurriculumItem[];
   /** Image-placeholder tiles with hover descriptions on program detail pages */
@@ -43,7 +61,7 @@ export const PROGRAMS: Program[] = [
     cardDescription:
       "The joyful beginning of lifelong learning — building early literacy, numeracy, and social skills through play-based exploration.",
     intro:
-      "The Foundation Wing is the joyful beginning of lifelong learning. Through play, wonder, and discovery, our youngest learners build early literacy, numeracy, and social skills in a warm, secure environment that grows their language, motor skills, and confidence at their own pace.",
+      "The Foundation Years at Khaitan World School offers a joyful, play-based environment where curiosity leads the way and learning unfolds naturally. Rooted in the NEP and NCF, it nurtures foundational literacy and numeracy, communication, creativity, and problem-solving through multisensory and experiential experiences. Every child is encouraged to explore, imagine, and express; developing confidence, curiosity, and a lifelong love for learning.",
     sections: [
       {
         heading: "Learning Through Play",
@@ -68,68 +86,85 @@ export const PROGRAMS: Program[] = [
       "/assets/orientationthumb-min.png",
     ],
     group: "wings",
-    gradeRange: "Nursery – Grade 1",
+    introHeading: "What Makes Our Foundation Years Special?",
+    mentorsHeading: "Mentors Who Nurture With Heart",
+    mentorsSubtitle:
+      "At Khaitan, our Foundation Years are guided by trained early childhood educators who understand the unique needs of young learners. With warmth, patience, and expertise, they create safe, engaging spaces where children feel seen, heard, and supported.",
+    slideshow: [
+      { caption: "Little creators bringing their stories to life on screen" },
+      { caption: "Every child shines on stage." },
+      { caption: "Creativo: Where ideas take shape." },
+      { caption: "Sportsmanship starts early at KWS." },
+      { caption: "Foundational Literacy in Action" },
+      { caption: "Every child is a star." },
+      { caption: "Parents as partners in education." },
+      { caption: "Learning through care." },
+      { caption: "Empowering educators through hands-on training." },
+      { caption: "When Teachers Become Storytellers" },
+    ],
     learningHeading: "Learning Designed for Discovery",
+    learningSubtitle:
+      "At Khaitan, our Foundation Years learning spaces are thoughtfully crafted to spark curiosity, imagination, and joy.",
     curriculum: [
       {
         title: "Balanced Literacy Curriculum",
         description:
-          "Phonics, read-alouds, storytelling, and print-rich classrooms build strong early reading and writing habits at each child's own pace.",
+          "At its heart, Balanced Literacy Curriculum recognizes that the true purpose of language is to communicate ideas freely, express oneself with confidence, and connect meaningfully with others. Through read-alouds, shared reading, guided instruction, and independent practice children learn to think deeply, speak clearly and confidently, read with understanding, and write while discovering the joy of meaningful expressions.",
       },
       {
         title: "Numeracy",
         description:
-          "Hands-on materials, games, and everyday contexts help children see, touch, and talk about numbers before moving to abstract concepts.",
+          "At Khaitan, children build a real sense of numbers through exploration, play, and discovery. They count, sort, compare, and measure using objects from everyday life, making math a part of what they see and do. Gradually, ideas take shape; from concrete experiences to pictures and symbols; helping every child understand, not memorise, and see math as something they can enjoy and use with confidence.",
       },
       {
-        title: "Value & Character Building",
+        title: "Value and Character Building",
         description:
-          "Simple daily routines — sharing, turn-taking, gratitude circles — plant the seeds of kindness, honesty, and responsibility.",
+          "At Khaitan, values are nurtured through everyday experiences; circle time, read-aloud, journaling, and reflection help children understand themselves and others. Each day offers moments to practise empathy, gratitude, and respect; shaping character from the inside out.",
       },
       {
         title: "Socio-Emotional Learning",
         description:
-          "Children learn to name their feelings, listen to others, and resolve small conflicts with the gentle guidance of their teachers.",
+          "Socio-emotional learning is not an add-on at our school; it is at the very heart of our philosophy. Through conversations, stories, art, and play, children are gently guided to recognise, name, and express their emotions in safe, supportive spaces. Our dedicated Socio-emotional learning curriculum, inspired by global best practices, helps teachers design experiences that build self-awareness of managing and responding to emotions with care and understanding.",
       },
       {
         title: "Performing Arts",
         description:
-          "Rhymes, music, movement, and role play give every child a joyful stage to express themselves and build early confidence.",
+          "Music, movement, and drama bring energy and emotion to learning in the early years. Integrated across the curriculum, children learn to listen, observe, and respond to one another through singing rhymes, storytelling, role play, or rhythm-based activities thus building language fluency, coordination, and confidence. Every performance, however small, becomes an act of courage; helping children discover their voice and the joy of sharing it with others.",
       },
       {
         title: "Visual Arts",
         description:
-          "Painting, clay, collage, and craft develop fine motor skills, imagination, and pride in creating something of one's own.",
+          "At Khaitan, art is used as the language through which children make sense of their world. Through drawing, painting, collage, and clay modelling they observe, imagine, and express ideas freely, build focus and confidence, and discover that creativity is about expression, not perfection.",
       },
       {
         title: "Physical Education",
         description:
-          "Structured play, balance, and coordination activities build gross motor skills, fitness, and a lifelong love for movement.",
+          "Physical education in the early years is not just about movement; it is about building the foundation for a healthy body, a focused mind, and a confident self. Through structured play, guided movement, and joyful exploration children develop fine and gross motor skills and build stamina, coordination, and spatial awareness that prepare them for both learning and life.",
       },
       {
         title: "Inclusive Education",
         description:
-          "Trained educators observe and support every learner, adapting activities so that each child feels seen, capable, and included.",
+          "Our team of special educators, counsellors, and therapists works closely with classroom teachers and parents to design Individualized Education Plans (IEPs) tailored to each child's unique learning profile, strengths, and developmental needs. Depending on the nature and intensity of the need, children receive in-class support, pull-out or full learning support, or targeted interventions such as one-on-one remediation, speech and language therapy, or occupational therapy. The goal is integration, not isolation.",
       },
       {
-        title: "Play-Based Learning",
+        title: "Play Based Learning",
         description:
-          "Sand and water tables, blocks, and role-play corners turn play into purposeful learning across every domain of development.",
+          "At the Foundation Stage, play is not a break from learning; it is learning. In thoughtfully designed environments; both indoors and outdoors; children explore, build, imagine, and role-play developing essential skills in communication, problem-solving, and self-regulation while building strong social-emotional foundations.",
       },
       {
         title: "Parents as Partners",
         description:
-          "Regular communication, open classrooms, and family events make parents active partners in their child's earliest learning journey.",
+          "Parents at Khaitan are not passive observers; they are active partners in their child's learning journey. Through workshops, showcases, and open communication, we build a shared understanding that helps every child learn, grow, and flourish.",
       },
       {
-        title: "Creativo — Foundation STEM Lab",
+        title: "Creativo",
         description:
-          "A dedicated maker space where our youngest learners tinker, build, and explore the first ideas of science and design.",
+          "A joyful space designed on the principles of Reggio and Montessori based learning, it's a space where curiosity meets craftsmanship, and every child discovers the joy of turning 'I wonder' into 'I can.'",
       },
       {
         title: "Library",
         description:
-          "A warm, inviting reading corner with picture books and story sessions that make books a beloved part of every week.",
+          "The Khaitan library is a world of stories and discovery, with over 4,000 books across genres. From picture books and classics to science, art, and adventure it's where children read, imagine, question, and fall in love with words and builds a lifelong habit of joyful reading.",
       },
     ],
   },
@@ -140,7 +175,7 @@ export const PROGRAMS: Program[] = [
     cardDescription:
       "Building strong foundations for thinking, communicating, and creating with confidence.",
     intro:
-      "In the Preparatory School, ideas come alive. Learners build strong foundations for thinking, communicating, and creating with confidence through an engaging, inquiry-driven curriculum that keeps curiosity alive and makes learning meaningful.",
+      "The Preparatory Years builds upon early learning through inquiry-based and integrated experiences. Learners engage in conceptual understanding, critical thinking, and collaboration across disciplines, reflecting the NCF's focus on competency-based learning. Guided exploration, reflection, and meaningful projects help students develop agency, responsibility, and the joy of connecting learning with real life.",
     sections: [
       {
         heading: "Curiosity at the Core",
@@ -165,68 +200,77 @@ export const PROGRAMS: Program[] = [
       "/assets/library-1-1.jpg",
     ],
     group: "wings",
-    gradeRange: "Grades 2 – 5",
+    introHeading: "What Makes Our Preparatory Years Special?",
+    mentorsHeading: "Mentors Who Inspire Confidence",
+    mentorsSubtitle:
+      "Our educators encourage curiosity and collaboration; helping students explore new ideas, build independence, and express themselves with confidence.",
+    slideshow: [
+      { caption: "Celebrating culture through music." },
+      { caption: "Building numeracy through play." },
+      { caption: "Project-based learning in action." },
+      { caption: "Makerspace: a playground for problem-solvers." },
+      { caption: "Class Assemblies: Learning Beyond Books" },
+      { caption: "Research in Action" },
+      { caption: "Fireless Cooking: Hands-on culinary" },
+    ],
     learningHeading: "Learning Designed for Deeper Understanding",
+    learningSubtitle:
+      "In the Preparatory Years, learners move beyond exploration to develop conceptual understanding, critical thinking, and meaningful connections with the real world.",
     curriculum: [
       {
         title: "Balanced Literacy Curriculum",
         description:
-          "Guided reading, writing workshops, and rich texts help students grow into fluent readers and confident, expressive writers.",
+          "As children transition from learning to read to reading to learn, they move from simple readers to engaging novels, explore rich texts that spark imagination and deepen understanding.",
       },
       {
         title: "Numeracy",
         description:
-          "Concept-first mathematics connects models and manipulatives to reasoning, so students understand the why behind every method.",
+          "Learners move beyond numbers to explore patterns, relationships, and real-world applications of math. They reason, estimate, and problem-solve through hands-on tasks, projects, and games.",
       },
       {
-        title: "Value & Character Building",
+        title: "Value and Character Building",
         description:
-          "Class charters, service projects, and reflection time help students practise respect, integrity, and accountability every day.",
+          "Children begin to understand values in action - through teamwork, classroom discussions, stories, and daily reflection. They learn to recognise feelings, make thoughtful choices.",
       },
       {
         title: "Socio-Emotional Learning",
         description:
-          "Circle time and mentoring conversations build self-awareness, empathy, and healthy friendships as students grow.",
+          "Through Social Emotional Learning children continue to grow more aware of themselves and others as they begin to connect their emotions to real-life experiences.",
       },
       {
         title: "Performing Arts",
         description:
-          "Music, dance, and theatre classes develop rhythm, voice, and stage presence through regular practice and performances.",
+          "Through music, dance, theatre, and movement-based activities, learners explore rhythm, storytelling, and expression in age-appropriate ways.",
       },
       {
         title: "Visual Arts",
         description:
-          "Students explore drawing, painting, and craft techniques while learning to observe closely and express original ideas.",
+          "Visual Arts invite children to explore their creativity through drawing, painting, and simple sculpture work. Learners experiment with colours, shapes, textures, and materials.",
       },
       {
         title: "Physical Education",
         description:
-          "A structured PE programme introduces team games and individual sports, building fitness, discipline, and sportsmanship.",
+          "Students begin to explore and choose the sports they love, discovering their interests and talents along the way. This growing sense of autonomy nurtures confidence.",
       },
       {
         title: "Inclusion",
         description:
-          "Individualised support and flexible strategies ensure that learners of every profile progress with confidence.",
+          "Our Learning Support Programme offers just the right balance of care and challenge from in-class assistance and small-group sessions to focused remediation.",
       },
       {
         title: "Digital Learning",
         description:
-          "Age-appropriate technology skills — from typing to safe searching — prepare students to be responsible digital citizens.",
+          "Children explore storytelling through Scratch 3.0, experiment with graphic design, and learn the basics of app and game development using block-based programming.",
       },
       {
-        title: "Project-Based Learning",
+        title: "Project Based Learning",
         description:
-          "Cross-subject projects let students investigate real questions, collaborate in teams, and present their findings.",
+          "Through inquiry and hands-on projects, they connect concepts from science, art, language and technology to make learning purposeful and relevant.",
       },
       {
-        title: "Parents as Partners",
+        title: "STEM",
         description:
-          "Student-led conferences and regular updates keep families closely involved in each child's learning story.",
-      },
-      {
-        title: "STEM & Makerspace",
-        description:
-          "A preparatory STEM lab where students design, build, and test — turning curiosity into hands-on problem-solving.",
+          "From simple circuits and models to creative prototypes, they learn to think like designers, innovators, and engineers.",
       },
     ],
   },
@@ -237,7 +281,7 @@ export const PROGRAMS: Program[] = [
     cardDescription:
       "Nurturing independent thinkers who question, create, and lead with empathy.",
     intro:
-      "In the Middle School, curiosity meets capability. We nurture independent thinkers who question, create, and lead with empathy — helping students take ownership of their learning and develop the critical skills they will need for the future.",
+      "The Middle Years nurtures independent, analytical, and compassionate thinkers. In alignment with the NEP's vision of multidisciplinary and experiential learning, this stage emphasizes skill integration, communication, digital literacy, and problem-solving. Through inquiry cycles, collaborative projects, and reflection, learners build the confidence and empathy needed to navigate complexity with purpose.",
     sections: [
       {
         heading: "Deeper Understanding",
@@ -262,68 +306,85 @@ export const PROGRAMS: Program[] = [
       "/assets/physicsup1.jpg",
     ],
     group: "wings",
-    gradeRange: "Grades 6 – 8",
+    introHeading: "What Makes Our Middle Years Special?",
+    mentorsHeading: "Mentors Who Inspire Confidence",
+    mentorsSubtitle:
+      "In Grades 6 to 8, our educators guide students through a crucial stage of transition—encouraging self-expression, building academic strength, and nurturing emotional resilience.",
+    slideshow: [
+      { caption: "Learning Beyond Classrooms" },
+      { caption: "Building Responsible Citizens" },
+      { caption: "Morning Assemblies, Meaningful Beginnings" },
+      { caption: "Strengthening socio-emotional skills." },
+      { caption: "Expert-led Cyber Safety Sessions" },
+      { caption: "Inter-House Chess Competition" },
+      { caption: "Celebrating Every Achiever" },
+      { caption: "Giving Back to Society" },
+      { caption: "Innovation Begins With Imagination" },
+      { caption: "Project Based Learning" },
+    ],
     learningHeading: "Learning Designed for Insight",
+    learningSubtitle:
+      "At Khaitan, our Middle Wing learning ecosystem strengthens critical thinking, independence, and perspective through inquiry, collaboration, and real-world application.",
     curriculum: [
       {
-        title: "Gifted & Talented Programme",
+        title: "Gifted and Talented Programme",
         description:
-          "Advanced learners are stretched with enrichment work, higher-order mathematics, and Olympiad preparation.",
+          "We create space for advanced learners to grow. Our Gifted and Talented Programs challenge students who are ready for more, combining personalised mentoring with inquiry-based learning. The Aryabhatta Program builds deeper math skills and prepares students for top competitions. The Praveen Program supports Olympiad and national-level aspirants with focused assignments and self-paced learning that strengthens core concepts.",
       },
       {
         title: "Project-Based Learning",
         description:
-          "Student teams take on real-world challenges, learning to research, plan, iterate, and lead together.",
+          "Our Middle School students dive into real-world challenges, work together in teams, and create meaningful solutions. Through PBL, they build problem-solving skills, collaborate confidently, and grow as young leaders all while making learning exciting and purposeful.",
       },
       {
-        title: "STEM, Technology & Innovation",
+        title: "STEM, Technology and Innovation",
         description:
-          "Coding, robotics, and design thinking move students from consuming technology to creating with it.",
+          "Technology & Innovation fuel creative problem-solving and purposeful making. Students explore coding, robotics, animation, AI, graphic design, and audio engineering through hands-on experiences. Design Thinking sits at the heart of our curriculum, empowering learners to ideate, prototype, and innovate with confidence.",
       },
       {
-        title: "Reading & Literary Engagement",
+        title: "Reading and Literary Engagement",
         description:
-          "Daily independent reading time and book discussions build strong reading habits and a rich vocabulary.",
+          "Our mornings begin with Drop Everything and Read, a quiet 30-minute ritual where students and teachers read together. Children bring their favourite books from home or pick novels from the school library, nurturing a joyful habit of independent reading and literary exploration.",
       },
       {
         title: "Bagless Days",
         description:
-          "Regular no-books days devoted to life skills, collaboration, and hands-on problem-solving beyond the syllabus.",
+          "Skill enrichment in Middle School focuses on developing essential life and academic skills through problem-solving tasks, collaborative learning, creative activities, and leadership experiences. Students strengthen critical thinking, communication, and social-emotional skills while engaging in hands-on, inquiry-based activities. This program helps them become confident, responsible, and future-ready learners equipped to navigate real-world challenges.",
       },
       {
         title: "Student Leadership & Voice",
         description:
-          "Councils, clubs, and camps give every learner real responsibility and a genuine say in school life.",
+          "Leadership is more than a title—it's a mindset. Our Student Leadership Program empowers every learner to discover their voice, take initiative, and create positive change within the school and beyond. Interactive leadership camps, workshops, and mentorship sessions help them build confidence, empathy, and strategic thinking skills essential for success in life. By nurturing student voice and agency, we cultivate confident, compassionate, and future-ready leaders—young changemakers who lead with integrity, purpose, and heart.",
       },
       {
-        title: "Visual & Performing Arts",
+        title: "Visual and Performing Arts",
         description:
-          "Drawing, dance, drama, and music deepen from exploration into technique, expression, and performance.",
+          "At KWS, the Visual and Performing Arts program is designed to nurture creativity, expression, and aesthetic understanding in every learner. Through a structured yet exploratory approach, students engage with a wide range of artistic domains, including drawing, painting, printmaking, sculpture, dance, drama, music and instruments. The Visual and Performing Arts program aims to cultivate artistic sensibility, cultural appreciation, and creative problem-solving.",
       },
       {
         title: "Physical Education",
         description:
-          "A wide menu of sports — from football to taekwondo — builds fitness, focus, and competitive spirit.",
+          "From football and basketball to swimming, yoga, taekwondo, cricket, shooting, and more, children explore diverse sporting experiences that boost confidence and cultivate lifelong healthy habits.",
       },
       {
         title: "Vocational Education",
         description:
-          "CBSE-aligned skill courses introduce practical, career-linked learning from the middle years onward.",
+          "Equipping students with practical, hands-on skills for real-life challenges and early career exposure. Learning today is about discovering passions, building abilities, and preparing for life beyond textbooks. Students in Grades 6 to 8 will choose one CBSE-designed vocational course each year, gaining confidence through projects, real-world experiences, and guidance from our parent community of professionals. Each CBSE-certified course contributes to their academic credit score, recognizing both skill development and personal growth.",
       },
       {
         title: "Inclusive Education",
         description:
-          "Specialised educators and individualised plans keep every learner supported through the middle-school transition.",
+          "Ensuring inclusive education by catering to diverse learning needs with care and sensitivity. Specialised educators, targeted strategies, and individualised learning plans ensure that every student receives the support they need to succeed.",
       },
       {
         title: "Learning Beyond Classrooms",
         description:
-          "Educational trips and outbound programmes connect classroom concepts to culture, nature, and community.",
+          "KWS's Outbound Trips Program enriches learning by taking students to culturally and historically significant places. Guided activity booklets encourage inquiry and reflection, turning travel into powerful experiential learning. These trips build confidence, teamwork, responsibility, and global awareness. Through real-world exposure, students grow into curious, independent, and well-rounded learners.",
       },
       {
         title: "Financial Literacy",
         description:
-          "Students learn budgeting, saving, and entrepreneurial thinking through age-appropriate, hands-on activities.",
+          "Our Financial Literacy Program empowers students to understand how money works—earning, saving, investing, and spending wisely—thus builds financial confidence, critical thinking, and problem-solving skills, helping children see the impact of their decisions beyond the classroom.",
       },
     ],
   },
@@ -334,7 +395,7 @@ export const PROGRAMS: Program[] = [
     cardDescription:
       "Empowering young adults to think deeply, act responsibly, and shape their world.",
     intro:
-      "In the Senior School, purpose takes flight. We empower young adults to think deeply, act responsibly, and shape their world — combining rigorous academics with personalised guidance and holistic development for higher education and life beyond school.",
+      "The Senior Years is where learners refine their purpose and prepare for the world ahead. Guided by the NEP's principles of flexibility, depth, and choice, students engage in research, critical inquiry, and multidisciplinary exploration that develop intellectual rigor and self-awareness. Through reflection and ethical reasoning, they graduate as confident, compassionate, and future-ready individuals, equipped to shape a meaningful life beyond school for self and the world around them.",
     sections: [
       {
         heading: "Academic Excellence",
@@ -359,69 +420,73 @@ export const PROGRAMS: Program[] = [
       "/assets/student-_led-_conference1-1.jpg",
     ],
     group: "wings",
-    gradeRange: "Grades 9 – 12",
+    introHeading: "What Makes Our Senior Years Special?",
+    mentorsHeading: "Mentors Who Inspire Futures",
+    mentorsSubtitle:
+      "In Grades 9 to 12, our mentors become academic guides and life coaches; supporting students in self-discovery, goal-setting, and navigating the path towards higher education and careers with clarity and confidence.",
+    slideshow: [
+      { caption: "Exploring technology through practice and real skills." },
+      { caption: "TEDx: A signature event that connects students with thought leaders." },
+      { caption: "Campus visits that turn aspirations into informed choices." },
+      { caption: "Experiments that make concepts stick." },
+      { caption: "Model United Nations: where students learn diplomacy, debate, and informed perspectives." },
+      { caption: "Where creativity meets love for the nation." },
+      { caption: "Where reading becomes a habit." },
+      { caption: "Service Before Self - serving meals to the less privileged with dignity and care." },
+      { caption: "CPR Training: skills that save lives." },
+      { caption: "Celebrating Excellence — recognising our toppers and trailblazers." },
+    ],
     learningHeading: "Learning Designed for Purpose",
+    learningSubtitle:
+      "At Khaitan, our Senior Years empowers learners to pursue depth, make thoughtful choices, and shape a meaningful path toward life beyond school.",
     curriculum: [
       {
         title: "Academic Excellence",
         description:
-          "Personalised mentoring and rigorous coursework prepare students for board examinations and competitive entrances alike.",
+          "We believe that true excellence nurtures confidence, self-belief, and a deep sense of achievement. At Senior School, excellence is not just about high score, it is the pursuit of one's highest potential with discipline, determination, and purpose. Through personalized mentoring, data-driven learning strategies, and consistent academic support, we empower students to aim higher and achieve more. This commitment to excellence is reflected in our outstanding board results and the remarkable success of our students in IIT, NEET, CUET, and other competitive examinations which is a testament to their hard work, perseverance, and the culture of high aspiration that defines KWS.",
       },
       {
-        title: "Integrated Exam Preparation",
+        title: "SIDDHI – Our School Integrated Program (SIP)",
         description:
-          "Preparation for JEE, NEET, and CUET is woven into regular coursework, so students excel without duplicating effort.",
+          "Our School Integrated Program (SIP) is a uniquely designed initiative that blends competitive exam preparation seamlessly into the regular school schedule. It offers a highly personalized learning pathway that equips students to excel in JEE, NEET, CUET and other national-level entrance examinations without compromising on their holistic school experience. The SIP ensures that learners are not only well-prepared for competitive success but also develops the discipline, resilience, and confidence to thrive in every challenge beyond school.",
       },
       {
-        title: "Mentorship Programme",
+        title: "Prerna: Guiding Every Learner's Journey",
         description:
-          "Every senior student is paired with a trained mentor for academic guidance and personal support through the crucial years.",
+          "Prerna, our Mentorship Program pairs each student with a trained mentor who provides personalized guidance, emotional support, and academic direction through the most crucial years of school. Led by teachers who have been meticulously trained in mentoring practices, the program creates a safe, nurturing space for students to reflect, set goals, and navigate the challenges of adolescence, expectations, and aspirations with confidence. Through regular one-on-one conversations, progress check-ins, and growth reflections, the mentor–mentee bond becomes a cornerstone of well-being and success.",
       },
       {
-        title: "Career Guidance & Counselling",
+        title: "Margdarshan - Our Guidance and Counselling Program",
         description:
-          "Aptitude assessments, expert interactions, and one-on-one counselling give students a 360° view of their options.",
+          "Our Guidance and Counselling Program, follows a 360-degree approach that engages students, parents, and teachers in helping each learner discover their strengths and aspirations. Through aptitude assessments, career festivals, expert talks, and personalised counselling, guidance becomes a continuous journey rather than a one-time intervention. Margdarshan empowers every student to make confident, well-informed choices, building the foundation for a purposeful and fulfilling future.",
       },
       {
-        title: "Internship Programme",
+        title: "Anubhav - Our Internship Program",
         description:
-          "Real workplace exposure connects students with professionals across sectors, turning ambitions into informed choices.",
+          "Anubhav our internship program embodies this belief by offering students meaningful opportunities to explore career pathways through hands-on internships and industry interactions. Through this program, students engage with professionals across diverse fields, attend expert-led workshops, and experience real workplace environments. These experiences help them understand the expectations, skills, and mindsets required in their chosen domains while reflecting on their own strengths, interests, and aspirations.",
       },
       {
-        title: "Entrepreneurship & Changemaking",
+        title: "Udyam: Creating the Changemakers of Tomorrow",
         description:
-          "Students ideate, prototype, and pitch ventures — learning innovation, resilience, and social responsibility.",
+          "The Khaitan Entrepreneurship Program is a forward-thinking initiative that empowers students to think innovatively, act decisively, and lead with purpose. Through experiential projects, business simulations, and problem-solving challenges, students learn to transform ideas into impact. At its core, Udyam nurtures the entrepreneurial spirit that values creativity, ethics, and social responsibility. With mentorship from industry experts and opportunities to design and launch ventures, students gain the confidence to take risks, adapt, and persevere.",
       },
       {
-        title: "Vocational Skills for Life",
+        title: "Khaitan Old School Association (KOSA) - Forever Khaitanians",
         description:
-          "NEP-aligned vocational courses across diverse domains build practical skills alongside academic depth.",
+          "The Khaitan Old School Association (KOSA) is a vibrant and ever-growing community that celebrates the enduring bond between the school and its alumni. KOSA serves as a bridge between the past and the present, where former students return as mentors, guest speakers, and collaborators, guiding current learners with their experience and wisdom. Through reunions, mentorship sessions, and outreach initiatives, KOSA members keep alive the legacy of learning, friendship, and purpose that defines the Khaitan journey. More than an association, KOSA is a family, rooted in shared memories and united by pride.",
       },
       {
-        title: "National Cadet Corps (NCC)",
+        title: "Pravinya - Skills for Life, Confidence for the Future",
         description:
-          "NCC training develops discipline, leadership, and a spirit of service to the nation.",
+          "In alignment with the National Education Policy (NEP 2020) and the National Credit Framework (NCrF), our Vocational Education Program integrates skill development as a core part of the curriculum, ensuring every child gains real-world readiness from an early stage. Through diverse, hands-on modules spanning technology, entrepreneurship, design, culinary arts, health and wellness, robotics, and sustainable living, students explore their interests and discover potential career pathways. Expert-led workshops, project-based learning, and experiential training bridge classroom concepts with practical application, building creativity, problem-solving, and self-reliance.",
       },
       {
-        title: "Student Leadership",
+        title: "National Cadet Corps (NCC) – Discipline. Service. Leadership.",
         description:
-          "Councils, house captaincies, and event ownership give seniors real leadership experience before they graduate.",
+          "The National Cadet Corps (NCC) is a proud platform that nurtures discipline, leadership, and a deep sense of patriotism among students. Through regular drills, leadership camps, adventure expeditions, and community service, students develop teamwork, resilience, and civic responsibility. Participation in parades, social initiatives, and national camps instills pride and a spirit of service. At KWS, the NCC is more than a co-curricular activity it's a journey that transforms young learners into responsible citizens and future leaders of the nation.",
       },
-      {
-        title: "Financial Literacy",
-        description:
-          "Money management, investing basics, and entrepreneurial thinking prepare students for independent adult life.",
-      },
-      {
-        title: "Learning Beyond Classrooms",
-        description:
-          "Outbound adventures and educational travel build independence, teamwork, and perspective.",
-      },
-      {
-        title: "Inclusive Education",
-        description:
-          "Continued SEN support and flexible pathways ensure every senior learner finishes school strong.",
-      },
+   
+  
     ],
   },
 
@@ -429,69 +494,86 @@ export const PROGRAMS: Program[] = [
   {
     slug: "visual-arts",
     title: "Visual Arts",
-    tagline: "See, Think, and Create Beyond Boundaries",
+    tagline: "Where imagination finds form and creativity finds voice.",
     cardDescription:
       "An immersive journey through painting, sculpture, ceramic-pottery, printmaking, and digital arts.",
     intro:
-      "A vibrant, multidisciplinary space where creativity and reflection intersect. Our Department of Visual Arts, guided by professional art educators, offers students an immersive journey through painting, sculpture, ceramic-pottery, printmaking, and digital arts — supporting every learner's artistic voice through hands-on exploration, personal expression, and cross-disciplinary collaboration.",
-    sections: [
-      {
-        heading: "Drawing & Painting",
-        body: "Students develop foundational skills across a range of media while learning shading, blending, layering, perspective, and colour theory alongside observation and composition — building the confidence to create with intention.",
-      },
-      {
-        heading: "Printmaking, Sculpture & Ceramics",
-        body: "Learners explore printmaking through linocut, woodcut, drypoint, monotype, and screen printing; create three-dimensional work using modelling, carving, assemblage, and mould-making; and shape ceramics through hand-building and wheel throwing with slip decoration, sgraffito, and glazing.",
-      },
-      {
-        heading: "Originality Over Imitation",
-        body: "The department prioritises originality instead of copied work, transforming young artists into thoughtful creators ready to shape the world with imagination and vision. Regular exhibitions celebrate every student's artistic journey.",
-      },
-    ],
-    highlights: [
-      "Drawing, painting, and colour theory",
-      "Printmaking — linocut, woodcut, screen printing",
-      "Sculpture, clay modelling, and ceramic pottery",
-      "Digital arts and an emphasis on originality",
-    ],
+      "A vibrant, multidisciplinary space where creativity and reflection intersect. Our state-of-the-art Department of Visual Arts guided by nine professional art educators; offers students an immersive journey through painting, sculpture, ceramic-pottery, printmaking and digital arts. From traditional fine arts to contemporary digital practices, we support every learner's artistic voice through hands-on exploration, personal expression, and cross-disciplinary collaboration empowering them to see, think, and create beyond boundaries. By encouraging originality instead of copied work, we transform young artists into thoughtful creators ready to shape the world with imagination and vision.",
+    sections: [],
+    highlights: [],
     heroImage: "/assets/creativeup1.jpg",
-    gallery: [
-      "/assets/creativeup1.jpg",
-      "/assets/creativenew.jpg",
-      "/assets/aniup1.jpg",
-      "/assets/amphitheatre.jpg",
-    ],
+    gallery: [],
     group: "program",
+    introHeading: "Visual Arts",
+    learningHeading: "Creative Expression in Action: Inside Our Ateliers",
+    leadersHeading: "Our Leaders Speak",
+    mentorsHeading: "Mentors Who Shape Creative Vision",
+    mentorsSubtitle:
+      "Our Visual Arts educators are not merely teachers—they are creative mentors who inspire imagination, artistic expression, and visual storytelling while nurturing discipline, confidence, and an appreciation for aesthetics and culture.",
+    gainsHeading: "What Students Gain Through Visual Arts",
+    gainsSubtitle:
+      "Creativity helps learners express themselves, build confidence, and discover their creative potential.",
+    gains: [
+      {
+        title: "Imagination & Innovation",
+        description:
+          "Fuels creativity by encouraging students to think beyond the obvious.",
+      },
+      {
+        title: "Emotional Expression",
+        description:
+          "Provides a safe space to express, build empathy, and strengthen emotions.",
+      },
+      {
+        title: "Collaboration & Teamwork",
+        description:
+          "Builds cooperation through group performances, shared projects.",
+      },
+      {
+        title: "Confidence On & Off Stage",
+        description:
+          "Boosts self-esteem through presentation, performance, and visual storytelling.",
+      },
+    ],
+    showTestimonials: true,
+    slideshow: [
+      { caption: "From sketch to expression - every stroke has a purpose." },
+      { caption: "Kala Parv prep - art, effort, and endless imagination." },
+      { caption: "Outdoor sketching - where real spaces become real subjects." },
+      { caption: "Creating structures from simple materials — learning by doing." },
+      { caption: "Kala Parv - where our campus turns into an open-air art gallery." },
+      { caption: "From concept to installation - our students turn imagination into immersive art." },
+      { caption: "Clay to character - imagination in 3D." },
+      { caption: "Identity on canvas - where every silhouette tells a story." },
+      { caption: "Creativity without walls." },
+      { caption: "Learning the language of art - where every stroke carries meaning." },
+      { caption: "Sculpting ideas into tangible form." },
+      { caption: "Directed practice that refines technique and deepens artistic intent." },
+      { caption: "Focused practice that strengthens foundational drawing skills." },
+      { caption: "Collaborative projects that teach teamwork beyond the canvas." },
+      { caption: "Sculpting ideas into reality." },
+      { caption: "A gallery visit that opens minds and expands imagination." },
+    ],
     mediaCards: [
       {
         title: "Drawing & Painting",
         description:
-          "Foundational skills in shading, blending, perspective, and colour theory build the confidence to create with intention.",
+          "In Drawing and Painting, students build foundational art skills through pencil, charcoal, ink, watercolour, acrylics, and mixed media. They learn key techniques such as shading, blending, layering, perspective, and colour theory while developing observation and composition skills. This discipline encourages creativity, expression, and confidence as students explore both realistic and imaginative approaches to visual storytelling.",
       },
       {
-        title: "Sculpture",
+        title: "Printmaking (Graphic Art)",
         description:
-          "Three-dimensional work through modelling, carving, assemblage, and mould-making develops spatial thinking and craft.",
+          "In Printmaking, students explore techniques such as linocut, woodcut, drypoint, monotype, and screen printing to create original artwork through carved or prepared surfaces. The process encourages experimentation with texture, repetition, and positive–negative space. Through hands-on practice, students develop precision, patience, design thinking, and confidence while experiencing the joy of creating multiple prints from their own handcrafted plates.",
       },
       {
-        title: "Ceramics & Pottery",
+        title: "Sculpture & Clay Modelling",
         description:
-          "Hand-building and wheel throwing, with slip decoration, sgraffito, and glazing, connect students to a timeless craft.",
+          "In Sculpture and Clay Modelling, students create three-dimensional artworks using clay, wire, plaster, paper pulp, and mixed media. They explore additive, subtractive, and constructive techniques through modelling, carving, assemblage, and mould-making. The process strengthens spatial understanding, tactile awareness, and craftsmanship, while encouraging imagination, problem-solving, and hands-on creative expression.",
       },
       {
-        title: "Printmaking",
+        title: "Ceramic Pottery",
         description:
-          "Linocut, woodcut, drypoint, monotype, and screen printing introduce students to the world of editioned art.",
-      },
-      {
-        title: "Digital Arts",
-        description:
-          "Digital drawing and design tools extend each learner's artistic voice into contemporary media.",
-      },
-      {
-        title: "Exhibitions",
-        description:
-          "Regular exhibitions and inter-school competitions celebrate every student's artistic journey.",
+          "In Ceramic Pottery, students learn to shape functional and decorative clay forms through hand-building, slab work, and wheel throwing. They explore surface treatments such as slip decoration, sgraffito, and glazing to enhance texture and design. Pieces are then kiln-fired through bisque and glaze cycles, allowing students to experience the complete ceramic process. This discipline builds patience, precision, control over form, and an understanding of clay behaviour and glaze interaction resulting in meaningful, tactile, and expressive craftsmanship.",
       },
     ],
   },
