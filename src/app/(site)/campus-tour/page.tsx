@@ -2,53 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { REGISTRATION_URL } from "@/lib/constants";
 import { motion } from "framer-motion";
-import { Calendar, MapPin, Clock, Phone, ChevronRight } from "lucide-react";
-
-/* ── Facility data ── */
-const facilities = [
-  {
-    title: "Smart Classrooms",
-    desc: "Digitally enabled classrooms with interactive boards, high-speed connectivity, and modern learning tools that bring every lesson to life.",
-    image: "/assets/infa.jpg",
-  },
-  {
-    title: "Science & Innovation Labs",
-    desc: "State-of-the-art Physics, Chemistry, Biology, and Robotics labs encouraging hands-on experimentation and discovery.",
-    image: "/assets/infa2.jpg",
-  },
-  {
-    title: "Sports Complex",
-    desc: "Olympic-standard facilities including swimming pool, indoor courts, cricket nets, football ground, and a fully equipped gymnasium.",
-    image: "/assets/sports_new.jpg",
-  },
-  {
-    title: "Performing Arts Centre",
-    desc: "A 500-seat auditorium with professional acoustics, lighting, and backstage facilities for drama, music, and dance performances.",
-    image: "/assets/inaugurationceremony6.jpg",
-  },
-  {
-    title: "Library & Media Centre",
-    desc: "An expansive library housing thousands of books, digital resources, quiet reading zones, and collaborative learning spaces.",
-    image: "/assets/student-_led-_conference1-1.jpg",
-  },
-  {
-    title: "Early Years Wing",
-    desc: "Purpose-built spaces for pre-primary and primary learners with age-appropriate furnishings, play areas, and sensory rooms.",
-    image: "/assets/openday7.jpg",
-  },
-];
-
-/* ── Tour highlights ── */
-const tourHighlights = [
-  "Meet our mentors team and faculty",
-  "Explore classrooms, labs & maker spaces",
-  "Experience our sports & arts facilities",
-  "Understand our pedagogy first-hand",
-  "Interact with current students",
-  "Learn about admissions & financial aid",
-];
+import { Calendar, MapPin, Clock, Phone } from "lucide-react";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -189,108 +144,6 @@ export default function CampusTourPage() {
         </div>
       </section>
 
-      {/* ══════ FACILITIES GRID — Brentwood-style alternating layout ══════ */}
-      <section className="py-20 bg-light-gray">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-16">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Our <span className="text-maroon">Facilities</span>
-            </h2>
-            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              World-class infrastructure designed to nurture every dimension of
-              a child&apos;s growth.
-            </p>
-          </motion.div>
-
-          <div className="space-y-16">
-            {facilities.map((facility, idx) => {
-              const isReversed = idx % 2 !== 0;
-              return (
-                <motion.div
-                  key={facility.title}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.6, ease: "easeOut" as const }}
-                  className={`flex flex-col ${
-                    isReversed ? "md:flex-row-reverse" : "md:flex-row"
-                  } items-center gap-10 md:gap-14`}
-                >
-                  {/* Image */}
-                  <div className="w-full md:w-1/2">
-                    <div className="relative aspect-[16/10] rounded-xl overflow-hidden img-hover-pop shadow-lg">
-                      <Image
-                        src={facility.image}
-                        alt={facility.title}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Text */}
-                  <div className="w-full md:w-1/2">
-                    <h3 className="font-heading text-2xl md:text-3xl font-bold text-charcoal mb-4">
-                      {facility.title}
-                    </h3>
-                    <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mb-5" />
-                    <p className="text-warm-gray text-[17px] leading-relaxed">
-                      {facility.desc}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════ WHAT TO EXPECT — Tour highlights ══════ */}
-      <section className="py-20 bg-maroon text-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-start gap-14">
-            <motion.div {...fadeUp} className="flex-1">
-              <h2 className="font-heading text-3xl md:text-4xl font-bold tracking-tight mb-4">
-                What to Expect on <span className="text-gold">Your Tour</span>
-              </h2>
-              <p className="text-white/70 text-lg leading-relaxed mb-10">
-                Our personalised campus tours are designed to give you a
-                comprehensive understanding of the KWS experience.
-              </p>
-
-              <div className="space-y-5">
-                {tourHighlights.map((item) => (
-                  <div key={item} className="flex items-center gap-4">
-                    <div className="w-8 h-8 rounded-full bg-maroon/80 flex items-center justify-center shrink-0">
-                      <ChevronRight size={16} className="text-white" />
-                    </div>
-                    <span className="text-white/90 text-[17px]">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Image */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: "easeOut" as const }}
-              className="flex-1 w-full"
-            >
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
-                <Image
-                  src="/assets/ParentWalk-in.jpg"
-                  alt="Parent Walk-in Day"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
       {/* ══════ SCHEDULE A VISIT — CTA section ══════ */}
       <section id="schedule" className="py-20 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
@@ -422,36 +275,6 @@ export default function CampusTourPage() {
         </div>
       </section>
 
-      {/* ══════ BOTTOM CTA BANNER ══════ */}
-      <section className="py-16 bg-maroon">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <motion.div {...fadeUp}>
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-white tracking-tight mb-4">
-              Ready to Begin Your Journey?
-            </h2>
-            <p className="text-white/80 text-lg max-w-2xl mx-auto mb-8">
-              Take the first step towards an exceptional education. Register for
-              admissions or get in touch with us today.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <a
-                href={REGISTRATION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white text-maroon text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-gray-100 transition-colors"
-              >
-                Register Now
-              </a>
-              <Link
-                href="/contact"
-                className="border-2 border-white text-white text-sm font-bold tracking-widest uppercase px-10 py-4 hover:bg-white hover:text-maroon transition-colors"
-              >
-                Contact Us
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
     </>
   );
 }
