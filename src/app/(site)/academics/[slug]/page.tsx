@@ -20,6 +20,7 @@ export async function generateMetadata({
     title: `${program.title} — Academics | Khaitan World School`,
     description: program.cardDescription,
   };
+  
 }
 
 export default async function ProgramPage({
