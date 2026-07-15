@@ -8,8 +8,10 @@ import { TESTIMONIALS } from "@/lib/constants";
 
 const TABS = ["Parents", "Teachers", "Students"] as const;
 
+type Tab = (typeof TABS)[number];
+
 const testimonialsByTab: Record<
-  (typeof TABS)[number],
+  Tab,
   { name: string; role: string; text: string; image: string }[]
 > = {
   Parents: TESTIMONIALS,
@@ -55,15 +57,16 @@ const testimonialsByTab: Record<
   ],
 };
 
-export default function Testimonials() {
-  const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>("Parents");
+/** `tabs` limits which voices appear; the pills are hidden when only one remains. */
+export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] }) {
+  const [activeTab, setActiveTab] = useState<Tab>(tabs[0]);
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   const items = testimonialsByTab[activeTab];
   const current = items[index];
 
-  const switchTab = (tab: (typeof TABS)[number]) => {
+  const switchTab = (tab: Tab) => {
     setActiveTab(tab);
     setIndex(0);
   };
@@ -108,9 +111,9 @@ export default function Testimonials() {
           </p>
         </motion.div>
 
-        {/* Tab pills */}
+        {/* Tab pills — always shown, so a single tab still labels whose voices these are */}
         <div className="flex justify-center gap-3 mb-14">
-          {TABS.map((tab) => (
+          {tabs.map((tab) => (
             <button
               key={tab}
               onClick={() => switchTab(tab)}

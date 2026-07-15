@@ -6,7 +6,6 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, CheckCircle, Quote, X, Video as VideoIcon } from "lucide-react";
 import type { Program } from "@/lib/programs";
-import { REGISTRATION_URL } from "@/lib/constants";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
 import Testimonials from "@/components/sections/Testimonials";
@@ -348,37 +347,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
       )}
 
       {/* Community Voices */}
-      {program.showTestimonials && <Testimonials />}
-
-      {/* CTA */}
-      <section className="bg-light-gray py-16 md:pb-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="py-16 bg-gradient-to-r from-maroon to-maroon-dark text-white text-center rounded-2xl px-8">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
-              Discover More at Khaitan World School
-            </h2>
-            <p className="text-white/80 mb-8 text-lg">
-              Schedule a campus visit and experience our {program.title.toLowerCase()} firsthand.
-            </p>
-            <div className="flex justify-center gap-4 flex-wrap">
-              <a
-                href={REGISTRATION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-8 py-4 rounded-full hover:bg-gray-100 transition-all shadow-lg"
-              >
-                Register Now
-              </a>
-              <Link
-                href="/academics"
-                className="inline-flex items-center gap-2 bg-maroon text-white font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-maroon transition-all shadow-lg"
-              >
-                Explore More Programs
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {program.showTestimonials && <Testimonials tabs={["Students"]} />}
 
       {/* Lightbox */}
       <AnimatePresence>

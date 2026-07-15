@@ -4,15 +4,24 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { REGISTRATION_URL } from "@/lib/constants";
 
+/** Pages that skip this card: home closes with its own AdmissionCTA, and the
+ *  wing pages close without a CTA. */
+const HIDDEN_ON = new Set([
+  "/",
+  "/academics/foundation-school",
+  "/academics/preparatory-school",
+  "/academics/middle-school",
+  "/academics/senior-school",
+]);
+
 /**
- * Standard closing card, rendered from the site layout on every page except the
- * home page, which closes with its own AdmissionCTA section instead. Button
- * colours mirror the right-edge action tabs in the Navbar: Enquire is taupe,
- * Register/Apply is maroon.
+ * Standard closing card, rendered from the site layout on every page except
+ * those in HIDDEN_ON. Buttons mirror the right-edge action tabs in the Navbar:
+ * Enquire Now is taupe, Apply Now is maroon.
  */
 export default function EnquiryCTA() {
   const pathname = usePathname();
-  if (pathname === "/") return null;
+  if (HIDDEN_ON.has(pathname)) return null;
 
   return (
     <section className="bg-light-gray py-16 md:pb-20">
@@ -40,7 +49,7 @@ export default function EnquiryCTA() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-maroon text-white font-semibold px-8 py-4 rounded-full hover:bg-maroon-dark transition-all shadow-lg"
             >
-              Register Now
+              Apply Now
             </a>
           </div>
         </div>
