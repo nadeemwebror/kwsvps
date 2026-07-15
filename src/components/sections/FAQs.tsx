@@ -1,41 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
+import { FAQS } from "@/lib/faqs";
 
-const faqs = [
-  {
-    question: "What is the admission process and age criteria?",
-    answer:
-      "Age criteria (as of 31st July of the admission year): Nursery 3+, LKG 4+, UKG 5+, Grade I 6+. For higher classes, admission is subject to seat availability and successful completion of the previous grade from a recognized school. Contact: +91 92891 21401.",
-  },
-  {
-    question: "What curriculum does the school follow?",
-    answer:
-      "Khaitan World School is a CBSE-affiliated school. The curriculum is aligned with CBSE standards and the National Education Policy (NEP), while incorporating global perspectives and experiential learning practices.",
-  },
-  {
-    question: "What are the school timings?",
-    answer:
-      "Nursery–UKG: 09:00 AM – 12:30 PM. Grade I onwards: 07:45 AM – 02:05 PM.",
-  },
-  {
-    question: "Does the school provide transportation?",
-    answer:
-      "Yes. The school operates a fleet of fully air-conditioned buses equipped with GPS tracking and CCTV surveillance for student safety. Transportation is available across Ghaziabad, Raj Nagar Extension, Vasundhara, and nearby areas.",
-  },
-  {
-    question: "Does the school offer extracurricular activities and sports?",
-    answer:
-      "Yes. KWS offers a wide range of co-curricular and sports opportunities including theatre, dance, drama, music, and visual arts. Sports facilities include a shooting range, table tennis, badminton courts, skating rink, pickleball court, and various indoor and outdoor sports activities.",
-  },
-  {
-    question: "How do you ensure my child's safety?",
-    answer:
-      "Student safety is our highest priority. The campus is equipped with CCTV surveillance, trained security personnel, secure entry and exit protocols, and regular safety drills.",
-  },
-];
+const faqs = FAQS.slice(0, 4);
 
 export default function FAQs() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -116,6 +87,22 @@ export default function FAQs() {
             );
           })}
         </div>
+
+        {/* View all */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, ease: "easeOut" as const }}
+          className="text-center mt-10"
+        >
+          <Link
+            href="/about/faqs"
+            className="inline-flex items-center gap-2 bg-maroon text-white font-semibold px-8 py-4 rounded-full hover:bg-maroon-dark transition-all shadow-lg"
+          >
+            View All FAQs
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

@@ -5,8 +5,23 @@ export type WingCurriculumItem = {
   image?: string;
 };
 
+export type WingBlock = {
+  /** Section heading, e.g. "Upper Foundation Programme (Grades 1 to 2)" */
+  heading?: string;
+  /** Short line under the heading */
+  subheading?: string;
+  paragraphs?: string[];
+  /** Bulleted lists — rendered as cards side by side when there are two */
+  lists?: { title?: string; items: string[] }[];
+  /** Alternating image+text rows — e.g. six pillars / learning domains */
+  features?: WingCurriculumItem[];
+  /** Captioned image tiles — e.g. "A glimpse of the middle years" */
+  tiles?: WingCurriculumItem[];
+};
+
 export type Program = {
   slug: string;
+  isHomeVisible?: boolean;
   title: string;
   tagline: string;
   /** Short line used on overview cards */
@@ -26,6 +41,8 @@ export type Program = {
   group: "wings" | "program";
   /** Heading for the intro section on wing pages (e.g. "What Makes Our Preparatory Years Special?") */
   introHeading?: string;
+  /** Content blocks rendered right after the hero on wing pages (replaces the intro section) */
+  wingBlocks?: WingBlock[];
   /** Heading above the wing curriculum grid */
   learningHeading?: string;
   /** Subtitle line under the wing curriculum heading */
@@ -87,6 +104,47 @@ export const PROGRAMS: Program[] = [
     ],
     group: "wings",
     introHeading: "What Makes Our Foundation Years Special?",
+    wingBlocks: [
+      {
+        paragraphs: [
+          "KWS champions the mantra Play, Play, Play for early learners. Our Early Years Programme, powered by ECCE and enriched by IEYC, focuses on primary and specialized areas, in line with the National Curriculum Framework.",
+        ],
+      },
+      {
+        heading: "Early Years Programme, Lower Foundation (Nursery to KG)",
+        paragraphs: [
+          "Leveraging discussions, music, art and storytelling, our approach fosters dynamic, play-based learning. Graduates from this stage emerge as articulate, curious individuals, ready for advanced learning phases.",
+        ],
+      },
+      {
+        heading: "Inside the Foundation School",
+        subheading:
+          "A look at learning through play, inquiry and joy in the early years at KWS.",
+        lists: [
+          {
+            title: "Core learning areas",
+            items: [
+              "Personal and Socio-Emotional Development",
+              "Language and Communication",
+              "Physical Health and Skills",
+              "Critical Thinking",
+              "Exploration",
+            ],
+          },
+          {
+            title: "Specialized areas",
+            items: ["Literacy", "Numeracy", "World Awareness", "Arts and Design"],
+          },
+        ],
+      },
+      {
+        heading: "Upper Foundation Programme (Grades 1 to 2)",
+        paragraphs: [
+          "KWS's Upper Foundation fosters an immersive learning experience through hands-on exploration. The curriculum centers on holistic language development, covering listening, speaking, reading and writing. Our mathematics module uses the CPA method, ensuring comprehensive understanding.",
+          "Additionally, we emphasize arts and physical education, honing learners' creativity and physical capabilities, equipping them for their future learning journey.",
+        ],
+      },
+    ],
     mentorsHeading: "Mentors Who Nurture With Heart",
     mentorsSubtitle:
       "At Khaitan, our Foundation Years are guided by trained early childhood educators who understand the unique needs of young learners. With warmth, patience, and expertise, they create safe, engaging spaces where children feel seen, heard, and supported.",
@@ -201,6 +259,75 @@ export const PROGRAMS: Program[] = [
     ],
     group: "wings",
     introHeading: "What Makes Our Preparatory Years Special?",
+    wingBlocks: [
+      {
+        paragraphs: [
+          "The preparatory years play a pivotal role in a child's formative journey, deeply influencing their cognitive and emotional growth. At KWS, our aim is to guide students towards becoming independent, self-directed learners.",
+        ],
+      },
+      {
+        heading: "Learning that connects to the real world",
+        paragraphs: [
+          "Building on their existing skills and dispositions, we employ pedagogical strategies such as the Balanced Literacy approach for literacy, the CPA (Concrete-Pictorial-Abstract) method for numeracy, and an amalgamation of inquiry-based and project-based learning for Sciences and Social Sciences.",
+          "Parallel to academic pursuits, we emphasize physical-motor training, social-emotional development and the honing of 21st-century life skills like creativity and critical thinking, all via engaging multisensory programs. At KWS, the Preparatory stage is thoroughly experiential. We prioritize real-world connections, tethering classroom instruction to practical, real-life scenarios. Our curated daily schedule ensures a holistic and well-rounded educational experience, priming students for both ongoing academic success and profound personal growth.",
+        ],
+      },
+      {
+        heading: "Inside the Preparatory School",
+        subheading:
+          "Project-based, real-world learning that builds confidence and independence.",
+        lists: [
+          {
+            title: "How we teach in the Preparatory years",
+            items: [
+              "Balanced Literacy approach for literacy",
+              "Concrete-Pictorial-Abstract (CPA) method for numeracy",
+              "Inquiry-based and project-based learning for Sciences and Social Sciences",
+              "Physical-motor training and social-emotional development",
+              "21st-century life skills like creativity and critical thinking",
+              "Real-world connections that root learning in practical, real-life scenarios",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "The learning domains",
+        subheading:
+          "Six connected domains shape the preparatory day, each one experiential and rooted in real-world connections.",
+        features: [
+          {
+            title: "Literacy",
+            description:
+              "The literacy program develops children's ability to understand and use language to interact effectively, express themselves creatively and communicate confidently. Structured activities across listening, speaking, reading and writing develop aural and visual memory and consolidate ideas across the curriculum.",
+          },
+          {
+            title: "The world around us",
+            description:
+              "This domain helps children explore concepts of sciences and social sciences and build their own understanding of the world. Through experiential and inquiry-based learning, children appreciate the beauty and wonder of the world and become aware of themselves, other places, cultures and the world at large.",
+          },
+          {
+            title: "Numeracy",
+            description:
+              "Numeracy involves children in mathematical processes like exploring and investigating, doing and observing, talking and listening, questioning and reflecting, and reading and recording. This life skill is applied to daily tasks like planning time, handling money, managing budgets and organizing homes.",
+          },
+          {
+            title: "Creative Arts and Technology",
+            description:
+              "Creative arts and technology foster creativity and digital literacy, letting children express ideas, emotions and perceptions through visuals, sound, drama, dance and digital platforms. The curriculum helps children discover their individuality, nurture their imagination, and develop artistic, musical and kinesthetic abilities alongside ICT competence.",
+          },
+          {
+            title: "Physical Education and Sports",
+            description:
+              "Physical education helps children understand the importance of activity and the relationship between physical activity and a healthy body and mind. A robust curriculum develops fundamental movement skills like body management, coordination and locomotion, along with self-confidence, responsibility, fairness, working with others and leadership.",
+          },
+          {
+            title: "Social Emotional Ethical Learning",
+            description:
+              "The SEE Learning program focuses on children's emotional and moral development, helping them become personally, emotionally and socially effective. Through mindful activities children become aware of their own emotions, attitudes and values, gain insights into society and environment, and learn to manage relationships and their place in the community.",
+          },
+        ],
+      },
+    ],
     mentorsHeading: "Mentors Who Inspire Confidence",
     mentorsSubtitle:
       "Our educators encourage curiosity and collaboration; helping students explore new ideas, build independence, and express themselves with confidence.",
@@ -307,6 +434,90 @@ export const PROGRAMS: Program[] = [
     ],
     group: "wings",
     introHeading: "What Makes Our Middle Years Special?",
+    wingBlocks: [
+      {
+        paragraphs: [
+          "Middle school at KWS offers a broad curriculum, with Project-Based Learning as a cornerstone pedagogical tool that engages students in deep learning built around real-world problems.",
+        ],
+      },
+      {
+        heading: "Learning through Project-Based Learning",
+        paragraphs: [
+          "Project-Based Learning (PBL) actively engages students in deep learning by crafting activities centered on real-world problems. This teaching method leverages complex, real-world issues as a means to promote student understanding of concepts and principles, rather than relying solely on direct presentation of facts and concepts.",
+        ],
+      },
+      {
+        heading: "Inside the Middle School",
+        subheading:
+          "Critical thinking, collaboration and character in the middle years.",
+      },
+      {
+        heading: "Where our young adolescents are nurtured",
+        paragraphs: [
+          "At KWS our young adolescents are nurtured in a caring environment where teachers, mentors and other adults work with them to help fulfil their potential. This means supporting students both inside and outside the classroom by helping them develop their sense of self-discipline and confidence. By taking responsibility for their schoolwork and working with adult leaders, students learn how to become more independent and self-reliant with their education and everyday life. In doing so, they learn in dynamic ways and develop important life skills.",
+          "Projects also help build habits of mind and work, and personal qualities such as perseverance, growth mindset and compassion, based on what teachers, schools, parents and communities value.",
+        ],
+      },
+      {
+        heading: "Courses and spaces that spark innovation",
+        paragraphs: [
+          "Numerous course options help develop our adolescents' sense of innovation, while our Makerspace Lab gives learners a space to work on projects with their hands. Students are encouraged to collaborate with their peers, develop critical thinking skills and approach their learning in more creative ways.",
+        ],
+        lists: [
+          {
+            items: [
+              "Science",
+              "Robotics",
+              "Visual and Performing Arts",
+              "Makerspace Lab, a place to build projects by hand",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "A glimpse of the middle years",
+        subheading:
+          "Project-Based Learning comes alive across the lab, the studio, the stage and the field.",
+        tiles: [
+          {
+            title: "In the science lab",
+            description:
+              "Hands-on investigation brings science to life, one of the course options that develop our adolescents' sense of innovation.",
+          },
+          {
+            title: "On the stage",
+            description:
+              "The visual and performing arts give our young adolescents the confidence to express themselves before an audience.",
+          },
+          {
+            title: "On the field",
+            description:
+              "Time on the sports field builds teamwork, discipline and the resolve to push through and persist.",
+          },
+          {
+            title: "Hands-on in visual art",
+            description:
+              "In the studio, learners shape their ideas with their hands and grow their understanding of different mediums.",
+          },
+          {
+            title: "Presenting their work",
+            description:
+              "Presenting and public speaking help students become more independent and self-reliant learners.",
+          },
+          {
+            title: "Learning outdoors",
+            description:
+              "Learning moves beyond four walls, connecting classroom ideas to real-world contexts and reflection.",
+          },
+        ],
+      },
+      {
+        heading: "Core competencies",
+        paragraphs: [
+          "Apart from learning in a supportive environment that nurtures their sense of self-sufficiency and responsibility, our young adolescents also learn in ways that challenge them and help cultivate a greater sense of creativity. Project-Based Learning is the high point of the curriculum in the middle years, lending an opportunity to learn through a multidisciplinary approach and to make real-world connections.",
+        ],
+      },
+    ],
     mentorsHeading: "Mentors Who Inspire Confidence",
     mentorsSubtitle:
       "In Grades 6 to 8, our educators guide students through a crucial stage of transition—encouraging self-expression, building academic strength, and nurturing emotional resilience.",
@@ -421,6 +632,74 @@ export const PROGRAMS: Program[] = [
     ],
     group: "wings",
     introHeading: "What Makes Our Senior Years Special?",
+    wingBlocks: [
+      {
+        paragraphs: [
+          "The senior years at KWS are where learning gains depth and direction. Students pursue subjects of their choice with rigour, guided by expert faculty and personalised mentoring, as they prepare for board examinations, competitive pathways and a meaningful life beyond school.",
+        ],
+      },
+      {
+        heading: "Learning with depth and direction",
+        paragraphs: [
+          "Our senior curriculum balances genuine subject mastery with focused exam preparation. Data-driven learning strategies, research projects and critical inquiry push students to reason, analyse and connect ideas across disciplines, while integrated support for JEE, NEET, CUET and other national examinations keeps every aspiration within reach.",
+        ],
+      },
+      {
+        heading: "Inside the Senior School",
+        subheading:
+          "Purpose, mentorship and academic excellence in the senior years.",
+        lists: [
+          {
+            title: "How we teach in the Senior years",
+            items: [
+              "Rigorous, exam-focused academics with expert faculty",
+              "Integrated competitive-exam preparation within the school day",
+              "One-on-one mentorship for goals, well-being and growth",
+              "360-degree career guidance and counselling",
+              "Internships and real-world industry exposure",
+              "Leadership, service and entrepreneurship opportunities",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Pillars of the senior years",
+        subheading:
+          "Six commitments shape how our senior students learn, choose and grow.",
+        features: [
+          {
+            title: "Academic Rigour",
+            description:
+              "A challenging, well-structured curriculum and consistent academic support help students pursue their highest potential with discipline and purpose. This commitment is reflected in outstanding board results and genuine subject mastery that lasts well beyond the examination hall.",
+          },
+          {
+            title: "Career Guidance and Counselling",
+            description:
+              "Aptitude assessments, career festivals, expert talks and personalised counselling engage students, parents and teachers in a continuous journey of discovery, empowering every learner to make confident, well-informed choices about the road ahead.",
+          },
+          {
+            title: "Competitive Readiness",
+            description:
+              "Competitive exam preparation is woven seamlessly into the regular school schedule, equipping students to excel in IIT-JEE, NEET, CUET and other national-level examinations without compromising their holistic school experience.",
+          },
+          {
+            title: "Mentorship and Well-being",
+            description:
+              "Every student is paired with a trained mentor who offers personalised guidance, emotional support and academic direction. Regular one-on-one conversations and progress check-ins make well-being a cornerstone of success through the most crucial years of school.",
+          },
+          {
+            title: "Leadership and Service",
+            description:
+              "From student councils and TEDx to NCC drills, community service and entrepreneurship ventures, senior students learn to lead with integrity and give back with heart, growing into responsible citizens and changemakers.",
+          },
+          {
+            title: "Real-World Exposure",
+            description:
+              "Internships, industry interactions and expert-led workshops let students experience real workplace environments, understand the skills their chosen fields demand, and reflect on their own strengths, interests and aspirations.",
+          },
+        ],
+      },
+    ],
     mentorsHeading: "Mentors Who Inspire Futures",
     mentorsSubtitle:
       "In Grades 9 to 12, our mentors become academic guides and life coaches; supporting students in self-discovery, goal-setting, and navigating the path towards higher education and careers with clarity and confidence.",
@@ -878,6 +1157,7 @@ export const PROGRAMS: Program[] = [
     ],
   },
   {
+    isHomeVisible: false,
     slug: "smart-classrooms",
     title: "Smart Classrooms",
     tagline: "Where Technology Meets Pedagogy",
@@ -943,6 +1223,8 @@ export const PROGRAMS: Program[] = [
     ],
   },
 ];
+
+
 
 export function getProgramBySlug(slug: string): Program | undefined {
   return PROGRAMS.find((p) => p.slug === slug);

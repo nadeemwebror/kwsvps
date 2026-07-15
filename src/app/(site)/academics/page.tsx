@@ -96,7 +96,44 @@ export default function AcademicsPage() {
                   </motion.p>
                 </div>
 
-                <WingsAccordion wings={WINGS_PROGRAMS} />
+                <div className="flex flex-col lg:flex-row gap-6">
+                  {WINGS_PROGRAMS.map((card, i) => (
+                    <motion.div
+                      key={card.slug}
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{
+                        delay: i * 0.1,
+                        duration: 0.5,
+                        ease: "easeOut" as const,
+                      }}
+                      className="group lg:flex-1 lg:hover:flex-[2.5] transition-all duration-500 ease-out min-w-0"
+                    >
+                      <Link
+                        href={`/academics/${card.slug}`}
+                        className="block relative rounded-2xl overflow-hidden h-72 shadow-lg group-hover:shadow-2xl transition-shadow duration-300"
+                        aria-label={`View ${card.title} details`}
+                      >
+                        <Image
+                          src={card.heroImage}
+                          alt={card.title}
+                          fill
+                          className="object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                        <div className="absolute bottom-0 left-0 right-0 p-5 text-center">
+                          <h3 className="font-heading text-white text-lg lg:group-hover:text-2xl font-semibold drop-shadow-lg transition-all duration-500 whitespace-nowrap">
+                            {card.title}
+                          </h3>
+                          <p className="text-white/90 text-sm leading-relaxed drop-shadow max-h-0 opacity-0 overflow-hidden lg:group-hover:max-h-24 lg:group-hover:opacity-100 lg:group-hover:mt-2 transition-all duration-500 delay-100">
+                            {card.cardDescription}
+                          </p>
+                        </div>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
 
               {/* Program Sections — alternating layout */}

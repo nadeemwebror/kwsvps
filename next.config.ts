@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Fresh build dir — .next has root-owned files (needs `sudo rm -rf .next` to reclaim)
+  distDir: ".next-verify",
   images: {
     remotePatterns: [
       {
@@ -20,6 +22,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/blog", destination: "/news", permanent: true },
       { source: "/blog/:slug", destination: "/news/:slug", permanent: true },
+      // News now surfaces as "PR News" under Life@KWS.
+      { source: "/pr-news", destination: "/news", permanent: false },
+      { source: "/pr-news/:slug", destination: "/news/:slug", permanent: false },
       // Fee structure moved under Admissions.
       {
         source: "/fee-structure",

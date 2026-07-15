@@ -17,6 +17,13 @@ const STATIC_ROUTES = [
   "/campus-tour",
   "/contact",
   "/news",
+  "/awards",
+  "/achievements",
+  "/board-results",
+  "/spotlight",
+  "/newsletters",
+  "/enrichment-clubs",
+  "/wellbeing",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

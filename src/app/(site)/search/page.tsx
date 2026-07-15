@@ -30,7 +30,7 @@ const searchIndex: {
   {
     title: "Strengths at a Glance",
     description:
-      "25+ years of excellence, 15:1 student-teacher ratio, 3000+ happy students, 14+ sports & activities, 20+ clubs & societies.",
+      "5+ years of excellence, 15:1 student-teacher ratio, 600+ happy students, 4+ sports & activities, 10+ clubs & societies.",
     keywords:
       "stats strengths glance years excellence student teacher ratio happy students sports clubs societies",
     href: "/#content",
