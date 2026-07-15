@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, Video, Quote } from "lucide-react";
-import type { Program } from "@/lib/programs";
+import { PROGRAMS, type Program } from "@/lib/programs";
 import { REGISTRATION_URL, PENDING_MEDIA } from "@/lib/constants";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
@@ -30,6 +30,9 @@ function accentLastWord(text: string) {
 
 export default function WingDetail({ program }: { program: Program }) {
   const shortName = program.title.replace(/\s*School$/i, "");
+  const otherPrograms = PROGRAMS.filter(
+    (p) => p.slug !== program.slug && p.isHomeVisible !== false
+  );
 
   return (
     <>
@@ -70,22 +73,146 @@ export default function WingDetail({ program }: { program: Program }) {
         </div>
       </section>
 
-      {/* ── What Makes Us Special ── */}
-      <section className="bg-light-gray py-16 md:py-20">
-        <div className="max-w-4xl mx-auto px-6">
-          <motion.div {...fadeUp}>
-            <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4 text-center">
-              {accentLastWord(
-                program.introHeading ?? `What Makes Our ${shortName} Special?`
+      {/* ── Wing content blocks — replaces the intro section when set ── */}
+      {program.wingBlocks ? (
+        program.wingBlocks.map((block, blockIndex) => (
+          <section
+            key={block.heading ?? blockIndex}
+            className={`bg-light-gray ${blockIndex === 0 ? "pt-16 md:pt-20" : "pt-12 md:pt-14"} ${
+              blockIndex === program.wingBlocks!.length - 1
+                ? "pb-16 md:pb-20"
+                : "pb-4"
+            }`}
+          >
+            <div className="max-w-7xl mx-auto px-6">
+              {block.heading && (
+                <motion.div {...fadeUp} className="text-center mb-8">
+                  <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4">
+                    {accentLastWord(block.heading)}
+                  </h2>
+                  <div className="w-16 h-1 bg-maroon rounded-full mx-auto" />
+                  {block.subheading && (
+                    <p className="text-warm-gray max-w-2xl mx-auto mt-4">
+                      {block.subheading}
+                    </p>
+                  )}
+                </motion.div>
               )}
-            </h2>
-            <div className="w-16 h-1 bg-maroon rounded-full mb-8 mx-auto" />
-            <p className="text-warm-gray leading-relaxed text-base md:text-lg text-center">
-              {program.intro}
-            </p>
-          </motion.div>
-        </div>
-      </section>
+              {block.paragraphs && (
+                <motion.div {...fadeUp} className="max-w-4xl mx-auto space-y-5">
+                  {block.paragraphs.map((paragraph) => (
+                    <p
+                      key={paragraph.slice(0, 40)}
+                      className="text-warm-gray leading-relaxed text-base md:text-lg text-center"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </motion.div>
+              )}
+              {block.lists && (
+                <div
+                  className={`mt-8 grid grid-cols-1 gap-6 max-w-4xl mx-auto ${
+                    block.lists.length > 1 ? "sm:grid-cols-2" : ""
+                  }`}
+                >
+                  {block.lists.map((list, listIndex) => (
+                    <motion.div
+                      key={list.title ?? listIndex}
+                      {...fadeUp}
+                      className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8"
+                    >
+                      {list.title && (
+                        <h3 className="font-serif text-lg font-bold text-charcoal mb-4">
+                          {list.title}
+                        </h3>
+                      )}
+                      <ul className="space-y-3">
+                        {list.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-3 text-warm-gray"
+                          >
+                            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-maroon shrink-0" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+              {block.features && (
+                <div className="mt-10 space-y-10 md:space-y-14">
+                  {block.features.map((feature, featureIndex) => (
+                    <motion.div
+                      key={feature.title}
+                      {...fadeUp}
+                      className={`flex flex-col md:flex-row gap-8 md:gap-12 items-center ${
+                        featureIndex % 2 === 1 ? "md:flex-row-reverse" : ""
+                      }`}
+                    >
+                      <div className="w-full md:w-2/5 shrink-0">
+                        {feature.image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={feature.image}
+                            alt={feature.title}
+                            className="aspect-[4/3] w-full object-cover rounded-2xl shadow-md"
+                          />
+                        ) : (
+                          <div className="aspect-[4/3] w-full border-2 border-dashed border-warm-gray/40 bg-white rounded-2xl flex items-center justify-center text-warm-gray/80">
+                            <span className="text-xs font-medium">
+                              Image Placeholder
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-heading text-charcoal text-2xl font-bold tracking-tight mb-3">
+                          {accentLastWord(feature.title)}
+                        </h3>
+                        <p className="text-warm-gray leading-relaxed">
+                          {feature.description}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+              {block.tiles && (
+                <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {block.tiles.map((tile, tileIndex) => (
+                    <HoverMediaCard
+                      key={tile.title}
+                      title={tile.title}
+                      description={tile.description}
+                      image={tile.image}
+                      index={tileIndex}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        ))
+      ) : (
+        <section className="bg-light-gray py-16 md:py-20">
+          <div className="max-w-4xl mx-auto px-6">
+            <motion.div {...fadeUp}>
+              <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4 text-center">
+                {accentLastWord(
+                  program.introHeading ?? `What Makes Our ${shortName} Special?`
+                )}
+              </h2>
+              <div className="w-16 h-1 bg-maroon rounded-full mb-8 mx-auto" />
+              <p className="text-warm-gray leading-relaxed text-base md:text-lg text-center">
+                {program.intro}
+              </p>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* ── Curriculum as hover tiles — hover reveals the description ── */}
       {program.curriculum && (
@@ -229,32 +356,57 @@ export default function WingDetail({ program }: { program: Program }) {
       {/* ── Community Voices — the home page "Voices of Trust" ── */}
       <Testimonials />
 
+      {/* ── Explore our academics ── */}
+      <section className="bg-light-gray py-12 md:py-16">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.p
+            {...fadeUp}
+            className="text-warm-gray text-xs font-semibold uppercase tracking-[0.2em] mb-6"
+          >
+            Explore our academics
+          </motion.p>
+          <motion.div {...fadeUp} className="flex flex-wrap gap-x-8 gap-y-3">
+            {otherPrograms.map((p) => (
+              <Link
+                key={p.slug}
+                href={`/academics/${p.slug}`}
+                className="text-maroon font-semibold text-lg hover:text-maroon-dark transition-colors"
+              >
+                {p.title}
+              </Link>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       {/* ── CTA ── */}
       <section className="bg-light-gray py-16 md:pb-20">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="py-16 bg-gradient-to-r from-maroon to-maroon-dark text-white text-center rounded-2xl px-8">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
-              Ready to Begin?
-            </h2>
-            <p className="text-white/80 mb-8 text-lg">
-              Schedule a campus visit and experience the {program.title}{" "}
-              firsthand.
-            </p>
-            <div className="flex justify-center gap-4 flex-wrap">
+          <div className="bg-white rounded-3xl shadow-sm border border-gray-100 px-8 py-12 md:px-14 md:py-14 flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-12">
+            <div className="flex-1">
+              <h2 className="font-serif text-charcoal text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+                Come and see the school for yourself.
+              </h2>
+              <p className="text-warm-gray text-base md:text-lg leading-relaxed">
+                Admissions are open for Nursery to Class IX. Send an enquiry
+                and our team replies within one working day.
+              </p>
+            </div>
+            <div className="flex gap-4 flex-wrap shrink-0">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 bg-maroon text-white font-semibold px-8 py-4 rounded-full hover:bg-maroon-dark transition-all shadow-lg"
+              >
+                Admission enquiry
+              </Link>
               <a
                 href={REGISTRATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-white text-maroon font-semibold px-8 py-4 rounded-full hover:bg-light-gray transition-all shadow-lg"
+                className="inline-flex items-center gap-2 bg-charcoal text-white font-semibold px-8 py-4 rounded-full hover:bg-maroon transition-all shadow-lg"
               >
-                Register Now
+                Register now
               </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 bg-maroon text-white font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-maroon transition-all shadow-lg"
-              >
-                Schedule a Visit
-              </Link>
             </div>
           </div>
         </div>

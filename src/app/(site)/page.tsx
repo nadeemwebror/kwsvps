@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Legacy />
+      {/* <Legacy /> */}
       <Stats />
       <LearningPrograms />
       <Happenings />

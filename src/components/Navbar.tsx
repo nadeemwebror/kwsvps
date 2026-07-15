@@ -8,32 +8,13 @@ import { SCHOOL_NAME, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS, REGISTRATION_URL
 
 /* ═══════════════════════════════════════════════════════
    MENU DATA — Brentwood-style columns
-   Left panel: first 3 sections (over background image)
-   Right panel: last 2 sections (maroon bg)
+   Order: About · Academics · Campus · Admission · Awards · Life@KWS
    ═══════════════════════════════════════════════════════ */
-const leftSections = [
-  {
-    title: "BODY",
-    links: [
-      { label: "Sports", href: "/academics#sports" },
-    ],
-  },
-  {
-    title: "MIND",
-    links: [
-      { label: "Wings of Learning", href: "/academics#wings-of-learning" },
-      { label: "Performing Arts", href: "/academics#performing-arts" },
-      { label: "Visual Arts", href: "/academics#visual-arts" },
-      { label: "Digital Literacy & Innovation", href: "/academics#digital-literacy" },
-    ],
-  },
-  {
-    title: "SPIRIT",
-    links: [
-      { label: "SEWA", href: "/about/our-commitment" },
-      { label: "Student Support", href: "/academics#special-education" },
-    ],
-  },
+type MenuLinkItem = { label: string; href: string; hasArrow?: boolean };
+type MenuGroup = { heading: string; links: MenuLinkItem[] };
+type MenuSection = { title: string; links?: MenuLinkItem[]; groups?: MenuGroup[] };
+
+const leftSections: MenuSection[] = [
   {
     title: "ABOUT",
     links: [
@@ -45,18 +26,49 @@ const leftSections = [
       { label: "Our Values", href: "/about/our-values" },
       { label: "Our Commitment", href: "/about/our-commitment" },
       { label: "Our Mentors", href: "/about/leadership" },
+      { label: "Disclosure", href: "/about/statutory-compliances" },
+    ],
+  },
+  {
+    title: "ACADEMICS",
+    groups: [
+      {
+        heading: "Body",
+        links: [
+          { label: "Sports & Physical Education", href: "/academics#sports" },
+        ],
+      },
+      {
+        heading: "Mind",
+        links: [
+          { label: "Wings of Learning", href: "/academics#wings-of-learning" },
+          { label: "Performing Arts", href: "/academics#performing-arts" },
+          { label: "Visual Arts", href: "/academics#visual-arts" },
+          { label: "Digital Literacy & Innovation", href: "/academics#digital-literacy" },
+        ],
+      },
+      {
+        heading: "Spirit",
+        links: [
+          { label: "SEWA", href: "/about/our-commitment" },
+          { label: "Student Support", href: "/academics#special-education" },
+        ],
+      },
+    ],
+  },
+  {
+    title: "CAMPUS",
+    links: [
       { label: "Our Spaces", href: "/about/our-spaces" },
-      { label: "Compliances", href: "/about/statutory-compliances" },
-      { label: "News", href: "/news" },
+      { label: "Campus Tour", href: "/campus-tour" },
     ],
   },
 ];
 
-const rightSections = [
+const rightSections: MenuSection[] = [
   {
     title: "ADMISSION",
     links: [
-      { label: "Campus Tours", href: "/campus-tour" },
       { label: "Enquiry", href: "/admissions/enquiry" },
       { label: "Online Registration", href: "/admissions/online-registration" },
       { label: "Admissions Guidelines", href: "/admissions/guidelines" },
@@ -64,6 +76,25 @@ const rightSections = [
       { label: "Admission Procedure", href: "/admissions/procedure" },
       { label: "FAQs", href: "/about/faqs" },
       { label: "Contact Us", href: "/contact" },
+    ],
+  },
+  {
+    title: "AWARDS",
+    links: [
+      { label: "Awards", href: "/awards" },
+      { label: "Achievements", href: "/achievements" },
+      { label: "Board Results", href: "/board-results" },
+    ],
+  },
+  {
+    title: "LIFE@KWS",
+    links: [
+      { label: "Spotlight", href: "/spotlight" },
+      { label: "PR News", href: "/news" },
+      { label: "Newsletters", href: "/newsletters" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Enrichment Clubs", href: "/enrichment-clubs" },
+      { label: "Wellbeing", href: "/wellbeing" },
     ],
   },
 ];
@@ -77,7 +108,7 @@ const featuredCards = [
     title: "Virtual Campus Tour",
     description: "Experience our world-class facilities from anywhere.",
     image: "/assets/openday7.jpg",
-    href: "/gallery",
+    href: "/campus-tour",
   },
   {
     title: "Admissions Open",
@@ -193,17 +224,61 @@ function MenuLink({ label, href, hasArrow, onClose }: { label: string; href: str
 /* ═══════════════════════════════════════════════════════
    MENU COLUMN — a section title + links
    ═══════════════════════════════════════════════════════ */
-function MenuColumn({ title, links, onClose }: { title: string; links: { label: string; href: string; hasArrow?: boolean }[]; onClose: () => void }) {
+function MenuColumn({ section, onClose }: { section: MenuSection; onClose: () => void }) {
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   return (
     <div>
       <h3 className="text-[16px] md:text-[18px] font-extrabold tracking-[0.06em] uppercase text-white mb-3 font-heading">
-        {title}
+        {section.title}
       </h3>
-      <div>
-        {links.map((link) => (
-          <MenuLink key={link.label} {...link} onClose={onClose} />
-        ))}
-      </div>
+      {section.groups ? (
+        <div>
+          {section.groups.map((group) => {
+            const isOpen = openGroup === group.heading;
+            return (
+              <div key={group.heading}>
+                <button
+                  onClick={() => setOpenGroup(isOpen ? null : group.heading)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between py-[9px] border-b border-white/20 text-left group"
+                >
+                  <span className="text-[13px] font-bold tracking-[0.14em] uppercase text-white/80 group-hover:text-white transition-colors">
+                    {group.heading}
+                  </span>
+                  <span
+                    className={`text-white/40 group-hover:text-white transition-transform duration-200 ${
+                      isOpen ? "rotate-90" : ""
+                    }`}
+                  >
+                    <ChevronRightSmall />
+                  </span>
+                </button>
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.25, ease: "easeOut" as const }}
+                      className="overflow-hidden pl-3"
+                    >
+                      {group.links.map((link) => (
+                        <MenuLink key={link.label} {...link} onClose={onClose} />
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div>
+          {(section.links ?? []).map((link) => (
+            <MenuLink key={link.label} {...link} onClose={onClose} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -216,7 +291,16 @@ export default function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
   const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (isOpen || searchOpen) {
@@ -306,8 +390,12 @@ export default function Navbar() {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-maroon shadow-md"
-        style={{ height: 128 }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled || isOpen
+            ? "bg-maroon shadow-md"
+            : "bg-gradient-to-b from-black/60 via-black/25 to-transparent"
+        }`}
+        style={{ height: 88 }}
       >
         <div className="relative h-full max-w-[1560px] mx-auto px-6 md:px-12 flex items-center">
           {/* Left — contact info (desktop) */}
@@ -334,7 +422,7 @@ export default function Navbar() {
               width={457}
               height={120}
               priority
-              className="object-contain brightness-0 invert h-14 md:h-16"
+              className="object-contain brightness-0 invert h-10 md:h-12"
             />
             <span className="text-white/60 text-[9px] md:text-[11px] tracking-[0.35em] uppercase mt-1 -translate-x-3">
               Ghaziabad, India
@@ -402,7 +490,7 @@ export default function Navbar() {
               width={120}
               height={120}
               priority
-              className="object-contain brightness-0 invert h-16 md:h-20 ml-2 md:ml-3"
+              className="object-contain brightness-0 invert h-12 md:h-14 ml-2 md:ml-3"
             />
           </div>
         </div>
@@ -479,7 +567,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
-              className="hidden lg:block fixed left-0 right-0 bottom-0 top-[128px] z-40 overflow-y-auto bg-maroon"
+              className="hidden lg:block fixed left-0 right-0 bottom-0 top-[88px] z-40 overflow-y-auto bg-maroon"
             >
               {/* Background image + maroon wash */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -489,14 +577,20 @@ export default function Navbar() {
                 className="absolute inset-0 w-full h-full object-cover"
                 
               />
-              <div className="absolute inset-0 bg-maroon/85" />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to right, rgba(191, 29, 38, 0.70) 50%, rgba(191, 29, 38, 0.85) 50%)",
+                }}
+              />
 
               {/* Menu content — natural flow, scrolls if taller than the panel */}
               <div className="relative z-10 max-w-[1560px] mx-auto px-6 md:px-10 xl:px-12 py-7">
                 {/* Sections */}
-                <div className="grid grid-cols-3 xl:grid-cols-5 gap-x-8 gap-y-6 items-start">
+                <div className="grid grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-6 items-start">
                   {allSections.map((section) => (
-                    <MenuColumn key={section.title} title={section.title} links={section.links} onClose={closeMenu} />
+                    <MenuColumn key={section.title} section={section} onClose={closeMenu} />
                   ))}
                 </div>
 
@@ -649,16 +743,64 @@ export default function Navbar() {
                             className="overflow-hidden"
                           >
                             <div className="pb-4 pl-5">
-                              {section.links.map((link) => (
-                                <Link
-                                  key={link.label}
-                                  href={link.href}
-                                  onClick={closeMenu}
-                                  className="block py-2 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
-                                >
-                                  {link.label}
-                                </Link>
-                              ))}
+                              {section.groups
+                                ? section.groups.map((group) => {
+                                    const isGroupOpen = expandedGroup === group.heading;
+                                    return (
+                                      <div key={group.heading}>
+                                        <button
+                                          onClick={() =>
+                                            setExpandedGroup(isGroupOpen ? null : group.heading)
+                                          }
+                                          aria-expanded={isGroupOpen}
+                                          className="w-full flex items-center justify-between py-2.5 text-left"
+                                        >
+                                          <span className="text-[13px] font-bold tracking-[0.14em] uppercase text-white/60">
+                                            {group.heading}
+                                          </span>
+                                          <span
+                                            className={`text-white/40 transition-transform duration-200 ${
+                                              isGroupOpen ? "rotate-90" : ""
+                                            }`}
+                                          >
+                                            <ChevronRightSmall />
+                                          </span>
+                                        </button>
+                                        <AnimatePresence>
+                                          {isGroupOpen && (
+                                            <motion.div
+                                              initial={{ opacity: 0, height: 0 }}
+                                              animate={{ opacity: 1, height: "auto" }}
+                                              exit={{ opacity: 0, height: 0 }}
+                                              transition={{ duration: 0.2, ease: "easeOut" as const }}
+                                              className="overflow-hidden"
+                                            >
+                                              {group.links.map((link) => (
+                                                <Link
+                                                  key={link.label}
+                                                  href={link.href}
+                                                  onClick={closeMenu}
+                                                  className="block py-2 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
+                                                >
+                                                  {link.label}
+                                                </Link>
+                                              ))}
+                                            </motion.div>
+                                          )}
+                                        </AnimatePresence>
+                                      </div>
+                                    );
+                                  })
+                                : (section.links ?? []).map((link) => (
+                                    <Link
+                                      key={link.label}
+                                      href={link.href}
+                                      onClick={closeMenu}
+                                      className="block py-2 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
+                                    >
+                                      {link.label}
+                                    </Link>
+                                  ))}
                             </div>
                           </motion.div>
                         )}

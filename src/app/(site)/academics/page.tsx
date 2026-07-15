@@ -95,7 +95,7 @@ export default function AcademicsPage() {
                   </motion.p>
                 </div>
 
-                <div className="divide-y divide-gray-200">
+                <div className="flex flex-col lg:flex-row gap-6">
                   {WINGS_PROGRAMS.map((card, i) => (
                     <motion.div
                       key={card.slug}
@@ -107,45 +107,29 @@ export default function AcademicsPage() {
                         duration: 0.5,
                         ease: "easeOut" as const,
                       }}
-                      className={`flex flex-col ${
-                        i % 2 !== 0 ? "md:flex-row-reverse" : "md:flex-row"
-                      } gap-8 items-center py-10 first:pt-0 last:pb-0`}
+                      className="group lg:flex-1 lg:hover:flex-[2.5] transition-all duration-500 ease-out min-w-0"
                     >
-                      {/* Image */}
                       <Link
                         href={`/academics/${card.slug}`}
-                        className="block w-full md:w-1/2 relative rounded-2xl overflow-hidden h-64 img-hover-pop group"
+                        className="block relative rounded-2xl overflow-hidden h-72 shadow-lg group-hover:shadow-2xl transition-shadow duration-300"
                         aria-label={`View ${card.title} details`}
                       >
                         <Image
                           src={card.heroImage}
                           alt={card.title}
                           fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
                         <div className="absolute bottom-0 left-0 right-0 p-5 text-center">
-                          <h3 className="font-heading text-white text-lg font-semibold drop-shadow-lg">
+                          <h3 className="font-heading text-white text-lg lg:group-hover:text-2xl font-semibold drop-shadow-lg transition-all duration-500 whitespace-nowrap">
                             {card.title}
                           </h3>
+                          <p className="text-white/90 text-sm leading-relaxed drop-shadow max-h-0 opacity-0 overflow-hidden lg:group-hover:max-h-24 lg:group-hover:opacity-100 lg:group-hover:mt-2 transition-all duration-500 delay-100">
+                            {card.cardDescription}
+                          </p>
                         </div>
                       </Link>
-                      {/* Text */}
-                      <div className="w-full md:w-1/2">
-                        <h3 className="font-heading text-2xl font-bold text-charcoal mb-3">
-                          {card.title.split(" ").slice(0, -1).join(" ")}{" "}
-                          <span className="text-maroon">{card.title.split(" ").at(-1)}</span>
-                        </h3>
-                        <p className="text-warm-gray leading-relaxed">
-                          {card.cardDescription}
-                        </p>
-                        <Link
-                          href={`/academics/${card.slug}`}
-                          className="inline-block mt-5 border-2 border-maroon text-maroon rounded-full px-6 py-2 font-medium hover:bg-maroon-dark hover:text-white transition-all duration-300"
-                        >
-                          View &rarr;
-                        </Link>
-                      </div>
                     </motion.div>
                   ))}
                 </div>

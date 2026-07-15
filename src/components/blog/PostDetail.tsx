@@ -46,7 +46,7 @@ export default function PostDetail({
       />
 
       {/* Header */}
-      <header className="bg-gradient-to-br from-maroon to-maroon-dark text-white pt-32 pb-16">
+      <header className="bg-gradient-to-br from-maroon to-maroon-dark text-white pt-44 pb-16">
         <div className="max-w-3xl mx-auto px-6">
           <nav className="flex items-center gap-2 text-sm text-white/70 mb-6">
             <Link href="/" className="hover:text-white">Home</Link>

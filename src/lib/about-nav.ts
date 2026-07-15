@@ -8,6 +8,5 @@ export const aboutSidebarLinks = [
   { label: "Our Values", href: "/about/our-values" },
   { label: "Our Commitment", href: "/about/our-commitment" },
   { label: "Our Spaces", href: "/about/our-spaces" },
-  { label: "Statutory Compliances", href: "/about/statutory-compliances" },
-  { label: "News", href: "/news" },
+  { label: "Disclosure", href: "/about/statutory-compliances" },
 ];

@@ -4,7 +4,7 @@ import { getPublishedPostsPage } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/site";
 
 const DESCRIPTION =
-  "Latest news, events, stories, and announcements from the Khaitan World School community.";
+  "Latest PR news, events, stories, and announcements from the Khaitan World School community.";
 
 function parsePage(value?: string): number {
   const n = Number(value);
@@ -19,7 +19,7 @@ export async function generateMetadata({
   const page = parsePage((await searchParams).page);
   const canonical = page > 1 ? absoluteUrl(`/news?page=${page}`) : absoluteUrl("/news");
   return {
-    title: page > 1 ? `News – Page ${page}` : "News",
+    title: page > 1 ? `PR News – Page ${page}` : "PR News",
     description: DESCRIPTION,
     alternates: { canonical },
   };
@@ -38,11 +38,11 @@ export default async function NewsPage({
   return (
     <PostListing
       posts={posts}
-      heroTitle="School"
+      heroTitle="PR"
       heroHighlight="News"
       heroHighlightClassName="text-black"
       heroSubtitle={DESCRIPTION}
-      breadcrumb="News"
+      breadcrumb="PR News"
       emptyMessage="No news yet. Check back soon!"
       page={current}
       totalPages={totalPages}

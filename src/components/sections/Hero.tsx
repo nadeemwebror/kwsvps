@@ -5,7 +5,7 @@ import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
 
 export default function Hero() {
   return (
-    <section id="content" className="relative w-full h-[calc(100vh-128px)] overflow-hidden">
+    <section id="content" className="relative w-full h-screen overflow-hidden">
       {/* Video background — fully immersive */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -34,7 +34,7 @@ export default function Hero() {
       />
 
       {/* Hero content — centered like the reference */}
-      <div className="relative z-10 h-full flex flex-col items-center text-center px-6 md:px-12 lg:px-20 py-8">
+      <div className="relative z-10 h-full flex flex-col items-center text-center px-6 md:px-12 lg:px-20 pt-[88px] pb-8">
         {/* Main block — vertically centered in the remaining space */}
         <div className="flex-1 flex flex-col items-center justify-center min-h-0">
           <motion.h1
@@ -43,7 +43,7 @@ export default function Hero() {
             transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" as const }}
             className="text-white font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] tracking-tight"
           >
-            BE MORE. BE BETTER.
+            GHAZIABAD'S FIRST BOUTIQUE SCHOOL
           </motion.h1>
 
           {/* <motion.p

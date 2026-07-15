@@ -35,10 +35,10 @@ export const EXTRA_NAV_LINKS = [
 ];
 
 export const STATS = [
-  { value: 25, suffix: "+", label: "Years of Excellence" },
+  { value: 5, suffix: "+", label: "Years of Excellence" },
   { value: 15, suffix: ":1", label: "Student Teacher Ratio" },
-  { value: 3000, suffix: "+", label: "Happy Students" },
-  { value: 14, suffix: "+", label: "Sports & Activities" },
+  { value: 600, suffix: "+", label: "Happy Students" },
+  { value: 4, suffix: "+", label: "Sports & Activities" },
 ];
 
 export const COMMITMENTS = [
