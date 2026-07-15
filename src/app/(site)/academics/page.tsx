@@ -7,6 +7,7 @@ import { ImagePlus } from "lucide-react";
 import { REGISTRATION_URL, PENDING_MEDIA } from "@/lib/constants";
 import { WINGS_PROGRAMS, PROGRAM_SECTIONS } from "@/lib/programs";
 import SidebarNav from "@/components/ui/SidebarNav";
+import WingsAccordion from "@/components/WingsAccordion";
 
 const sectionNavItems = [
   { label: "Wings of Learning", href: "#wings-of-learning" },
@@ -90,65 +91,12 @@ export default function AcademicsPage() {
                     className="text-warm-gray text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-12"
                   >
                     Learning unfolds through four key stages — Foundation,
-                    Primary, Middle, and Senior — each thoughtfully designed to
+                    Preparatory, Middle, and Senior — each thoughtfully designed to
                     nurture growth appropriate to every age and stage of development.
                   </motion.p>
                 </div>
 
-                <div className="divide-y divide-gray-200">
-                  {WINGS_PROGRAMS.map((card, i) => (
-                    <motion.div
-                      key={card.slug}
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{
-                        delay: i * 0.1,
-                        duration: 0.5,
-                        ease: "easeOut" as const,
-                      }}
-                      className={`flex flex-col ${
-                        i % 2 !== 0 ? "md:flex-row-reverse" : "md:flex-row"
-                      } gap-8 items-center py-10 first:pt-0 last:pb-0`}
-                    >
-                      {/* Image */}
-                      <Link
-                        href={`/academics/${card.slug}`}
-                        className="block w-full md:w-1/2 relative rounded-2xl overflow-hidden h-64 img-hover-pop group"
-                        aria-label={`View ${card.title} details`}
-                      >
-                        <Image
-                          src={card.heroImage}
-                          alt={card.title}
-                          fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                        <div className="absolute bottom-0 left-0 right-0 p-5 text-center">
-                          <h3 className="font-heading text-white text-lg font-semibold drop-shadow-lg">
-                            {card.title}
-                          </h3>
-                        </div>
-                      </Link>
-                      {/* Text */}
-                      <div className="w-full md:w-1/2">
-                        <h3 className="font-heading text-2xl font-bold text-charcoal mb-3">
-                          {card.title.split(" ").slice(0, -1).join(" ")}{" "}
-                          <span className="text-maroon">{card.title.split(" ").at(-1)}</span>
-                        </h3>
-                        <p className="text-warm-gray leading-relaxed">
-                          {card.cardDescription}
-                        </p>
-                        <Link
-                          href={`/academics/${card.slug}`}
-                          className="inline-block mt-5 border-2 border-maroon text-maroon rounded-full px-6 py-2 font-medium hover:bg-maroon-dark hover:text-white transition-all duration-300"
-                        >
-                          View &rarr;
-                        </Link>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
+                <WingsAccordion wings={WINGS_PROGRAMS} />
               </div>
 
               {/* Program Sections — alternating layout */}

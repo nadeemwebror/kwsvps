@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { PROGRAMS } from "@/lib/programs";
 
-const programs = PROGRAMS;
+const programs = PROGRAMS.filter((p) => p.slug !== "smart-classrooms");
 
 const containerVariants = {
   hidden: { opacity: 0 },

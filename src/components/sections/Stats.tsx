@@ -11,7 +11,7 @@ const enhancedStats = [
   { ...STATS[1], topText: "STUDENT", bottomText: "TEACHER RATIO" },
   { ...STATS[2], topText: "HAPPY", bottomText: "STUDENTS" },
   { ...STATS[3], topText: "SPORTS &", bottomText: "ACTIVITIES" },
-  { value: 20, suffix: "+", label: "Clubs", topText: "CLUBS &", bottomText: "SOCIETIES" },
+  { value: 10, suffix: "+", label: "Clubs", topText: "CLUBS &", bottomText: "SOCIETIES" },
 ];
 
 /* ── Decorative SVG icon paths ── */

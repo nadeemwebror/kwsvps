@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function Legacy() {
   return (
-    <section className="relative w-full min-h-[620px] md:min-h-[780px] overflow-hidden">
+    <section className="relative w-full min-h-[520px] md:min-h-[640px] overflow-hidden">
       {/* Background school image */}
       <Image
         src="/assets/kws-school.jpeg"
@@ -29,17 +29,6 @@ export default function Legacy() {
           <span className="font-serif text-2xl md:text-3xl font-bold leading-none">25+</span>
           <span className="text-[9px] md:text-[10px] tracking-[0.3em] uppercase mt-1">Years</span>
         </motion.div>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-          className="font-serif text-white font-bold tracking-tight whitespace-nowrap text-[clamp(0.85rem,3.6vw,3rem)]"
-          style={{ textShadow: "0 2px 18px rgba(0,0,0,0.45)" }}
-        >
-          A 25-year tradition of excellence and purpose
-        </motion.h2>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
