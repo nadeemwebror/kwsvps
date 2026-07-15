@@ -16,7 +16,6 @@ const sectionNavItems = [
   { label: "Sports", href: "#sports" },
   { label: "Digital Literacy", href: "#digital-literacy" },
   { label: "Special Education", href: "#special-education" },
-  { label: "Smart Classrooms", href: "#smart-classrooms" },
 ];
 
 const fadeUp = {
@@ -189,7 +188,7 @@ export default function AcademicsPage() {
               ))}
 
               {/* CTA */}
-              <div className="py-20 bg-gradient-to-r from-maroon to-maroon-dark text-white text-center rounded-2xl px-8">
+              {/* <div className="py-20 bg-gradient-to-r from-maroon to-maroon-dark text-white text-center rounded-2xl px-8">
                 <motion.h2
                   {...fadeUp}
                   className="font-serif text-3xl md:text-4xl font-bold mb-4"
@@ -219,7 +218,7 @@ export default function AcademicsPage() {
                     Schedule a Visit
                   </a>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

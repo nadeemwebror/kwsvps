@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import PageHero from "@/components/ui/PageHero";
+import { ImagePlus } from "lucide-react";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 
@@ -34,12 +34,33 @@ const fadeUp = {
 export default function BoardResultsPage() {
   return (
     <>
-      <PageHero
-        title="Board"
-        highlight="Results"
-        subtitle="Results that reflect consistent teaching, focused mentoring, and the hard work of our students."
-        breadcrumb="Awards / Board Results"
-      />
+      {/* Hero with Title Overlay — image placeholder until a photo is set */}
+      <section className="relative w-full h-[85vh] flex items-end">
+        <div className="absolute inset-0 bg-charcoal flex flex-col items-center justify-center gap-2 text-white/50">
+          <ImagePlus size={40} className="opacity-70" />
+          <span className="text-sm font-medium">Image Placeholder</span>
+        </div>
+        <div className="absolute inset-0 bg-black/30" />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+          >
+            Board Results
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" as const }}
+            className="text-white/90 text-lg max-w-2xl mt-4"
+          >
+            Results that reflect consistent teaching, focused mentoring, and
+            the hard work of our students.
+          </motion.p>
+        </div>
+      </section>
 
       <section className="py-20 bg-light-gray">
         <div className="max-w-5xl mx-auto px-6 space-y-12">

@@ -86,7 +86,7 @@ export default function SpotlightPage() {
             transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" as const }}
             className="text-white/80 text-sm font-bold tracking-[0.3em] uppercase mb-3"
           >
-            Life@KWS
+            Life @KWS
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
