@@ -4,15 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { REGISTRATION_URL } from "@/lib/constants";
 
-/** Pages that skip this card: home closes with its own AdmissionCTA, and the
- *  wing pages close without a CTA. */
-const HIDDEN_ON = new Set([
-  "/",
-  "/academics/foundation-school",
-  "/academics/preparatory-school",
-  "/academics/middle-school",
-  "/academics/senior-school",
-]);
+/** Home closes with its own AdmissionCTA section, so it skips this card. */
+const HIDDEN_ON = new Set(["/"]);
 
 /**
  * Standard closing card, rendered from the site layout on every page except
