@@ -397,7 +397,7 @@ export default function WingDetail({ program }: { program: Program }) {
                 href="/contact"
                 className="inline-flex items-center gap-2 bg-maroon text-white font-semibold px-8 py-4 rounded-full hover:bg-maroon-dark transition-all shadow-lg"
               >
-                Admission enquiry
+                Enquire now
               </Link>
               <a
                 href={REGISTRATION_URL}
@@ -405,7 +405,7 @@ export default function WingDetail({ program }: { program: Program }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-charcoal text-white font-semibold px-8 py-4 rounded-full hover:bg-maroon transition-all shadow-lg"
               >
-                Register now
+                Apply now
               </a>
             </div>
           </div>
