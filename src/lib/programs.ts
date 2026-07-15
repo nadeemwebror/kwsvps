@@ -555,7 +555,8 @@ export const PROGRAMS: Program[] = [
       "Holistic development and leadership",
     ],
     heroImage: "/assets/sports_gallery1.jpg",
-    heroVideo: "/assets/video/senior-school.mp4",
+    // Reuses the middle-school video until a senior-specific one is available.
+    heroVideo: "/assets/video/middle-school.mp4",
     gallery: [
       "/assets/sports_gallery1.jpg",
       "/assets/inaugurationceremony6.jpg",
