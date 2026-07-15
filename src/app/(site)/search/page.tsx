@@ -182,15 +182,6 @@ const searchIndex: {
     href: "/academics#special-education",
     category: "Academics",
   },
-  {
-    title: "Smart Classrooms",
-    description:
-      "Interactive boards, digital projectors, and high-speed connectivity transforming traditional teaching into immersive learning.",
-    keywords:
-      "smart classrooms interactive boards digital projectors technology immersive learning",
-    href: "/academics#smart-classrooms",
-    category: "Academics",
-  },
 
   // ── Admissions ──
   {

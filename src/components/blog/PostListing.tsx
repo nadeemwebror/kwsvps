@@ -1,4 +1,4 @@
-import PageHero from "@/components/ui/PageHero";
+import StandardHero from "@/components/ui/StandardHero";
 import Pagination from "@/components/ui/Pagination";
 import { FeaturedPost, PostCard } from "@/components/blog/PostCard";
 import { toCardPost, type PostWithRelations } from "@/lib/posts";
@@ -6,10 +6,9 @@ import { toCardPost, type PostWithRelations } from "@/lib/posts";
 interface PostListingProps {
   posts: PostWithRelations[];
   heroTitle: string;
-  heroHighlight: string;
-  heroHighlightClassName?: string;
   heroSubtitle: string;
-  breadcrumb: string;
+  /** Hero background photo — image placeholder until set */
+  heroImage?: string;
   emptyMessage: string;
   page: number;
   totalPages: number;
@@ -19,10 +18,8 @@ interface PostListingProps {
 export default function PostListing({
   posts,
   heroTitle,
-  heroHighlight,
-  heroHighlightClassName,
   heroSubtitle,
-  breadcrumb,
+  heroImage,
   emptyMessage,
   page,
   totalPages,
@@ -36,13 +33,7 @@ export default function PostListing({
 
   return (
     <>
-      <PageHero
-        title={heroTitle}
-        highlight={heroHighlight}
-        highlightClassName={heroHighlightClassName}
-        subtitle={heroSubtitle}
-        breadcrumb={breadcrumb}
-      />
+      <StandardHero title={heroTitle} subtitle={heroSubtitle} image={heroImage} />
 
       <section className="py-24 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">

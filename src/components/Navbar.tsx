@@ -87,7 +87,7 @@ const rightSections: MenuSection[] = [
     ],
   },
   {
-    title: "LIFE@KWS",
+    title: "LIFE @KWS",
     links: [
       { label: "Spotlight", href: "/spotlight" },
       { label: "PR News", href: "/news" },
@@ -581,7 +581,7 @@ export default function Navbar() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(to right, rgba(191, 29, 38, 0.70) 50%, rgba(191, 29, 38, 0.85) 50%)",
+                    "linear-gradient(to right, rgba(191, 29, 38, 0.60) 50%, rgba(191, 29, 38, 0.80) 50%)",
                 }}
               />
 

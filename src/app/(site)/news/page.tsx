@@ -38,11 +38,8 @@ export default async function NewsPage({
   return (
     <PostListing
       posts={posts}
-      heroTitle="PR"
-      heroHighlight="News"
-      heroHighlightClassName="text-black"
+      heroTitle="PR News"
       heroSubtitle={DESCRIPTION}
-      breadcrumb="PR News"
       emptyMessage="No news yet. Check back soon!"
       page={current}
       totalPages={totalPages}
