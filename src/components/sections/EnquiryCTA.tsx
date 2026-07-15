@@ -1,13 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { REGISTRATION_URL } from "@/lib/constants";
 
 /**
- * Standard closing card for every page. Button colours mirror the right-edge
- * action tabs in the Navbar: Enquire is taupe, Register/Apply is maroon.
+ * Standard closing card, rendered from the site layout on every page except the
+ * home page, which closes with its own AdmissionCTA section instead. Button
+ * colours mirror the right-edge action tabs in the Navbar: Enquire is taupe,
+ * Register/Apply is maroon.
  */
 export default function EnquiryCTA() {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   return (
     <section className="bg-light-gray py-16 md:pb-20">
       <div className="max-w-7xl mx-auto px-6">

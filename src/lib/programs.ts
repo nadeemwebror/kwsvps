@@ -96,6 +96,7 @@ export const PROGRAMS: Program[] = [
       "Social-emotional learning and self-help skills",
     ],
     heroImage: "/assets/bhoomi_poojan.jpg",
+    heroVideo: "/assets/video/foundation-school.mp4",
     gallery: [
       "/assets/bhoomi_poojan.jpg",
       "/assets/christmas1.jpg",
@@ -251,6 +252,7 @@ export const PROGRAMS: Program[] = [
       "Integrated arts, sports, and technology",
     ],
     heroImage: "/assets/student-_led-_conference1-1.jpg",
+    heroVideo: "/assets/video/preparatory-school.mp4",
     gallery: [
       "/assets/student-_led-_conference1-1.jpg",
       "/assets/acadamicup1.jpg",
@@ -287,43 +289,6 @@ export const PROGRAMS: Program[] = [
               "21st-century life skills like creativity and critical thinking",
               "Real-world connections that root learning in practical, real-life scenarios",
             ],
-          },
-        ],
-      },
-      {
-        heading: "The learning domains",
-        subheading:
-          "Six connected domains shape the preparatory day, each one experiential and rooted in real-world connections.",
-        features: [
-          {
-            title: "Literacy",
-            description:
-              "The literacy program develops children's ability to understand and use language to interact effectively, express themselves creatively and communicate confidently. Structured activities across listening, speaking, reading and writing develop aural and visual memory and consolidate ideas across the curriculum.",
-          },
-          {
-            title: "The world around us",
-            description:
-              "This domain helps children explore concepts of sciences and social sciences and build their own understanding of the world. Through experiential and inquiry-based learning, children appreciate the beauty and wonder of the world and become aware of themselves, other places, cultures and the world at large.",
-          },
-          {
-            title: "Numeracy",
-            description:
-              "Numeracy involves children in mathematical processes like exploring and investigating, doing and observing, talking and listening, questioning and reflecting, and reading and recording. This life skill is applied to daily tasks like planning time, handling money, managing budgets and organizing homes.",
-          },
-          {
-            title: "Creative Arts and Technology",
-            description:
-              "Creative arts and technology foster creativity and digital literacy, letting children express ideas, emotions and perceptions through visuals, sound, drama, dance and digital platforms. The curriculum helps children discover their individuality, nurture their imagination, and develop artistic, musical and kinesthetic abilities alongside ICT competence.",
-          },
-          {
-            title: "Physical Education and Sports",
-            description:
-              "Physical education helps children understand the importance of activity and the relationship between physical activity and a healthy body and mind. A robust curriculum develops fundamental movement skills like body management, coordination and locomotion, along with self-confidence, responsibility, fairness, working with others and leadership.",
-          },
-          {
-            title: "Social Emotional Ethical Learning",
-            description:
-              "The SEE Learning program focuses on children's emotional and moral development, helping them become personally, emotionally and socially effective. Through mindful activities children become aware of their own emotions, attitudes and values, gain insights into society and environment, and learn to manage relationships and their place in the community.",
           },
         ],
       },
@@ -426,6 +391,7 @@ export const PROGRAMS: Program[] = [
       "Guidance for academic self-direction",
     ],
     heroImage: "/assets/infa.jpg",
+    heroVideo: "/assets/video/middle-school.mp4",
     gallery: [
       "/assets/infa.jpg",
       "/assets/infa2.jpg",
@@ -471,43 +437,6 @@ export const PROGRAMS: Program[] = [
               "Visual and Performing Arts",
               "Makerspace Lab, a place to build projects by hand",
             ],
-          },
-        ],
-      },
-      {
-        heading: "A glimpse of the middle years",
-        subheading:
-          "Project-Based Learning comes alive across the lab, the studio, the stage and the field.",
-        tiles: [
-          {
-            title: "In the science lab",
-            description:
-              "Hands-on investigation brings science to life, one of the course options that develop our adolescents' sense of innovation.",
-          },
-          {
-            title: "On the stage",
-            description:
-              "The visual and performing arts give our young adolescents the confidence to express themselves before an audience.",
-          },
-          {
-            title: "On the field",
-            description:
-              "Time on the sports field builds teamwork, discipline and the resolve to push through and persist.",
-          },
-          {
-            title: "Hands-on in visual art",
-            description:
-              "In the studio, learners shape their ideas with their hands and grow their understanding of different mediums.",
-          },
-          {
-            title: "Presenting their work",
-            description:
-              "Presenting and public speaking help students become more independent and self-reliant learners.",
-          },
-          {
-            title: "Learning outdoors",
-            description:
-              "Learning moves beyond four walls, connecting classroom ideas to real-world contexts and reflection.",
           },
         ],
       },
@@ -624,6 +553,7 @@ export const PROGRAMS: Program[] = [
       "Holistic development and leadership",
     ],
     heroImage: "/assets/sports_gallery1.jpg",
+    heroVideo: "/assets/video/senior-school.mp4",
     gallery: [
       "/assets/sports_gallery1.jpg",
       "/assets/inaugurationceremony6.jpg",
@@ -659,43 +589,6 @@ export const PROGRAMS: Program[] = [
               "Internships and real-world industry exposure",
               "Leadership, service and entrepreneurship opportunities",
             ],
-          },
-        ],
-      },
-      {
-        heading: "Pillars of the senior years",
-        subheading:
-          "Six commitments shape how our senior students learn, choose and grow.",
-        features: [
-          {
-            title: "Academic Rigour",
-            description:
-              "A challenging, well-structured curriculum and consistent academic support help students pursue their highest potential with discipline and purpose. This commitment is reflected in outstanding board results and genuine subject mastery that lasts well beyond the examination hall.",
-          },
-          {
-            title: "Career Guidance and Counselling",
-            description:
-              "Aptitude assessments, career festivals, expert talks and personalised counselling engage students, parents and teachers in a continuous journey of discovery, empowering every learner to make confident, well-informed choices about the road ahead.",
-          },
-          {
-            title: "Competitive Readiness",
-            description:
-              "Competitive exam preparation is woven seamlessly into the regular school schedule, equipping students to excel in IIT-JEE, NEET, CUET and other national-level examinations without compromising their holistic school experience.",
-          },
-          {
-            title: "Mentorship and Well-being",
-            description:
-              "Every student is paired with a trained mentor who offers personalised guidance, emotional support and academic direction. Regular one-on-one conversations and progress check-ins make well-being a cornerstone of success through the most crucial years of school.",
-          },
-          {
-            title: "Leadership and Service",
-            description:
-              "From student councils and TEDx to NCC drills, community service and entrepreneurship ventures, senior students learn to lead with integrity and give back with heart, growing into responsible citizens and changemakers.",
-          },
-          {
-            title: "Real-World Exposure",
-            description:
-              "Internships, industry interactions and expert-led workshops let students experience real workplace environments, understand the skills their chosen fields demand, and reflect on their own strengths, interests and aspirations.",
           },
         ],
       },
@@ -863,7 +756,7 @@ export const PROGRAMS: Program[] = [
     cardDescription:
       "Music, dance, theatre, and movement — building confidence, discipline, and creative expression.",
     intro:
-      "The Performing Arts Program is not just an extracurricular offering; it is an essential pathway to identity, confidence, and creative expression. By integrating music, dance, theatre, and movement into learning through structured skill-building, improvisation, stagecraft, and collaborative performances, students develop critical thinking, emotional intelligence, discipline, and performance confidence — regardless of background.",
+      "At Khaitan World School, the Performing Arts Program is not just an extracurricular offering; it is an essential pathway to identity, confidence, and creative expression. Our vision is to nurture articulate, expressive, and culturally aware learners by integrating music, dance, theatre, and movement into everyday learning. Through structured skill-building, improvisation, stagecraft, and collaborative performances, students develop critical thinking, emotional intelligence, discipline, and the courage to perform without fear. Every child is given the space to explore, experiment, and shine regardless of skill level or background.",
     sections: [
       {
         heading: "Music — Vocal & Instrumental",
@@ -888,6 +781,39 @@ export const PROGRAMS: Program[] = [
       "/assets/inaugurationceremony6.jpg",
     ],
     group: "program",
+    introHeading: "Performing Arts",
+    learningHeading:
+      "Creative Expression Comes Alive: Inside Our Studios & Stages",
+    leadersHeading: "Our Leaders Speak",
+    mentorsHeading: "Mentors Who Shape Artistic Journeys",
+    mentorsSubtitle:
+      "Our Performing Arts educators are not just instructors; they are creative guides who nurture expression, confidence, discipline, and cultural appreciation through music, dance, and theatre.",
+    gainsHeading: "What Students Gain Through Performing Arts",
+    gainsSubtitle:
+      "Performing Arts develops discipline, confidence, creativity, and expression; helping learners communicate, collaborate, and perform with clarity and purpose.",
+    gains: [
+      {
+        title: "Artistic Expression & Identity",
+        description:
+          "Helps students explore their emotions, voice, and individuality through music, movement, and performance.",
+      },
+      {
+        title: "Rhythm, Technique & Discipline",
+        description:
+          "Builds precision, stamina, body awareness, and vocal or instrumental technique through structured practice and guided rehearsals.",
+      },
+      {
+        title: "Collaboration & Stagecraft",
+        description:
+          "Encourages teamwork through ensemble work, choreography, group performances, and theatre productions.",
+      },
+      {
+        title: "Confidence On & Off Stage",
+        description:
+          "Enhances self-belief, presentation skills, and stage presence, enabling students to perform fearlessly.",
+      },
+    ],
+    showTestimonials: true,
     mediaCards: [
       {
         title: "Hindustani Vocal",

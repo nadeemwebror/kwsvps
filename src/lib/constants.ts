@@ -140,7 +140,7 @@ export const PENDING_MEDIA = {
   /* ── Academics — landing page (/academics) ────────────────────── */
   academics: {
     /** Full-bleed hero banner behind the "ACADEMICS" title */
-    heroImage: "",
+    heroImage: "/assets/academics-hero.jpg",
   },
 
   /* ── Academics — wing pages (/academics/foundation-school etc.) ──
