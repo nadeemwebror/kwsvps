@@ -36,7 +36,7 @@ export const EXTRA_NAV_LINKS = [
 
 export const STATS = [
   { value: 5, suffix: "+", label: "Years of Excellence" },
-  { value: 15, suffix: ":1", label: "Student Teacher Ratio" },
+  { value: 12, suffix: ":1", label: "Student Teacher Ratio" },
   { value: 600, suffix: "+", label: "Happy Students" },
   { value: 4, suffix: "+", label: "Sports & Activities" },
 ];
