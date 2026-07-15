@@ -440,6 +440,7 @@ export const PROGRAMS: Program[] = [
           },
         ],
       },
+      
       {
         heading: "Core competencies",
         paragraphs: [
