@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Fresh build dir — .next has root-owned files (needs `sudo rm -rf .next` to reclaim)
-  distDir: ".next-verify",
+  // Local-only fresh build dir — .next has root-owned files (needs `sudo rm -rf .next`
+  // to reclaim). Vercel must use the default ".next" or deploys fail on routes-manifest.
+  ...(process.env.VERCEL ? {} : { distDir: ".next-verify" }),
   images: {
     remotePatterns: [
       {

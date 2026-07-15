@@ -1082,72 +1082,72 @@ export const PROGRAMS: Program[] = [
       },
     ],
   },
-  {
-    isHomeVisible: false,
-    slug: "smart-classrooms",
-    title: "Smart Classrooms",
-    tagline: "Where Technology Meets Pedagogy",
-    cardDescription:
-      "Interactive technology and collaborative tools that make learning engaging, accessible, and dynamic.",
-    intro:
-      "Smart classrooms bring lessons to life through interactive technology, visual learning, and collaborative tools. Teachers use digital resources to present concepts clearly, encourage participation, and adapt learning experiences to suit different needs.",
-    sections: [
-      {
-        heading: "Learning Comes Alive",
-        body: "Interactive displays, rich media, and digital resources turn abstract concepts into vivid, memorable experiences. Lessons become more engaging, and every student can participate actively.",
-      },
-      {
-        heading: "Personalised & Dynamic",
-        body: "Technology helps teachers adapt to different learning styles and paces, keeping the focus on deep understanding and student growth in a modern, connected environment.",
-      },
-    ],
-    highlights: [
-      "Interactive displays and rich media",
-      "Visual, engaging concept delivery",
-      "Support for diverse learning styles",
-      "A modern, connected environment",
-    ],
-    heroImage: "/assets/acadamicup1.jpg",
-    gallery: [
-      "/assets/acadamicup1.jpg",
-      "/assets/learning_studios.jpg",
-      "/assets/library-1-1.jpg",
-      "/assets/infa2.jpg",
-    ],
-    group: "program",
-    mediaCards: [
-      {
-        title: "Interactive Smart Screens",
-        description:
-          "Every classroom is equipped with interactive displays that turn abstract concepts into vivid experiences.",
-      },
-      {
-        title: "Creativo — Foundation STEM Lab",
-        description:
-          "A discovery space for the youngest learners to explore, tinker, and wonder.",
-      },
-      {
-        title: "Makerspace — Preparatory STEM Lab",
-        description:
-          "Design-and-build projects connect classroom concepts to real-world problem-solving.",
-      },
-      {
-        title: "TechZone",
-        description:
-          "Coding, animation, AI, app development, robotics, audio engineering, and graphic design under one roof.",
-      },
-      {
-        title: "Digital Resources",
-        description:
-          "Rich media and adaptive tools help teachers personalise learning for every pace and style.",
-      },
-      {
-        title: "Connected Learning",
-        description:
-          "A modern, connected environment keeps collaboration at the heart of every lesson.",
-      },
-    ],
-  },
+  // {
+  //   isHomeVisible: false,
+  //   slug: "smart-classrooms",
+  //   title: "Smart Classrooms",
+  //   tagline: "Where Technology Meets Pedagogy",
+  //   cardDescription:
+  //     "Interactive technology and collaborative tools that make learning engaging, accessible, and dynamic.",
+  //   intro:
+  //     "Smart classrooms bring lessons to life through interactive technology, visual learning, and collaborative tools. Teachers use digital resources to present concepts clearly, encourage participation, and adapt learning experiences to suit different needs.",
+  //   sections: [
+  //     {
+  //       heading: "Learning Comes Alive",
+  //       body: "Interactive displays, rich media, and digital resources turn abstract concepts into vivid, memorable experiences. Lessons become more engaging, and every student can participate actively.",
+  //     },
+  //     {
+  //       heading: "Personalised & Dynamic",
+  //       body: "Technology helps teachers adapt to different learning styles and paces, keeping the focus on deep understanding and student growth in a modern, connected environment.",
+  //     },
+  //   ],
+  //   highlights: [
+  //     "Interactive displays and rich media",
+  //     "Visual, engaging concept delivery",
+  //     "Support for diverse learning styles",
+  //     "A modern, connected environment",
+  //   ],
+  //   heroImage: "/assets/acadamicup1.jpg",
+  //   gallery: [
+  //     "/assets/acadamicup1.jpg",
+  //     "/assets/learning_studios.jpg",
+  //     "/assets/library-1-1.jpg",
+  //     "/assets/infa2.jpg",
+  //   ],
+  //   group: "program",
+  //   mediaCards: [
+  //     {
+  //       title: "Interactive Smart Screens",
+  //       description:
+  //         "Every classroom is equipped with interactive displays that turn abstract concepts into vivid experiences.",
+  //     },
+  //     {
+  //       title: "Creativo — Foundation STEM Lab",
+  //       description:
+  //         "A discovery space for the youngest learners to explore, tinker, and wonder.",
+  //     },
+  //     {
+  //       title: "Makerspace — Preparatory STEM Lab",
+  //       description:
+  //         "Design-and-build projects connect classroom concepts to real-world problem-solving.",
+  //     },
+  //     {
+  //       title: "TechZone",
+  //       description:
+  //         "Coding, animation, AI, app development, robotics, audio engineering, and graphic design under one roof.",
+  //     },
+  //     {
+  //       title: "Digital Resources",
+  //       description:
+  //         "Rich media and adaptive tools help teachers personalise learning for every pace and style.",
+  //     },
+  //     {
+  //       title: "Connected Learning",
+  //       description:
+  //         "A modern, connected environment keeps collaboration at the heart of every lesson.",
+  //     },
+  //   ],
+  // },
 ];
 
 
