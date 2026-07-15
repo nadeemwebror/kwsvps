@@ -20,6 +20,7 @@
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-heading: var(--font-josefin), var(--font-geist-sans), sans-serif;
   --font-cursive: var(--font-caveat), cursive;
+  --font-lobster: var(--font-lobster-src), "Lobster", cursive;
   --animate-marquee: marquee 25s linear infinite;
 }
 

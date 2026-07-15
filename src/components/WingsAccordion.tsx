@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Program } from "@/lib/programs";
@@ -12,67 +13,81 @@ function panelText(program: Program) {
   return `${tagline} ${program.cardDescription}`;
 }
 
+/**
+ * Only the active panel animates its text in; clearing the active panel snaps
+ * the text back with no transition, matching the source accordion.
+ */
+const revealed = "opacity-100 visible translate-y-0 transition-all duration-300 delay-300";
+const hiddenTitle = "opacity-0 invisible -translate-y-[60px]";
+const hiddenText = "opacity-0 invisible translate-y-[60px]";
+
 export default function WingsAccordion({ wings }: { wings: Program[] }) {
+  const [active, setActive] = useState<string | null>(null);
+
   return (
-    <>
-      {/* Horizontal accordion — panels grow on hover, revealing the overlay text */}
-      <div className="hidden md:flex h-[280px] overflow-hidden">
-        {wings.map((wing) => (
+    <div className="flex h-[600px] overflow-hidden md:h-[280px]">
+      {wings.map((wing) => {
+        const isActive = active === wing.slug;
+        return (
           <Link
             key={wing.slug}
             href={`/academics/${wing.slug}`}
-            className="group relative flex-1 hover:flex-[3_1_0%] m-2.5 overflow-hidden rounded-[10px] transition-[flex] duration-[400ms]"
             aria-label={`View ${wing.title} details`}
+            style={{ flex: isActive ? "3 1 0%" : "1", transition: "flex .4s" }}
+            className="relative m-2.5 overflow-hidden rounded-[10px]"
+            onMouseEnter={() => setActive(wing.slug)}
+            onMouseLeave={() => setActive(null)}
+            onFocus={() => setActive(wing.slug)}
+            onBlur={() => setActive(null)}
+            onClick={(e) => {
+              // First tap on a touch device reveals the panel; the next one follows the link.
+              if (!isActive) {
+                e.preventDefault();
+                setActive(wing.slug);
+              }
+            }}
           >
             <Image
               src={wing.heroImage}
               alt={wing.title}
               fill
-              sizes="(max-width: 1024px) 50vw, 25vw"
+              sizes="(max-width: 767px) 25vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-transparent transition-all duration-300 ease-in-out group-hover:bg-black/50" />
 
-            <div className="absolute inset-0 z-[1] flex items-end justify-start px-2.5 pb-5 text-left">
-              <div>
-                <h3 className="invisible -translate-y-[60px] font-heading text-2xl font-semibold text-white opacity-0 transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-300 group-hover:duration-300">
+            {/* Scrim */}
+            <div
+              className={`absolute inset-0 z-0 transition-all duration-300 ease-in-out ${
+                isActive ? "bg-black/50" : "bg-transparent"
+              }`}
+            />
+
+            {/* Bottom bar */}
+            <div className="absolute bottom-0 left-0 w-full bg-black/80 p-2.5 font-lobster font-bold">
+              &nbsp;
+            </div>
+
+            <div className="absolute inset-0 flex items-end justify-start px-2.5 text-left">
+              <div className="z-[1]">
+                <h3
+                  className={`mt-2 mb-4 font-lobster text-[20px] leading-[1.2] font-semibold text-white md:text-[2rem] ${
+                    isActive ? revealed : hiddenTitle
+                  }`}
+                >
                   {wing.title}
                 </h3>
-                <p className="invisible translate-y-[60px] text-base leading-5 text-white opacity-0 transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-hover:delay-300 group-hover:duration-300">
+                <p
+                  className={`mb-0 text-[14px] leading-[20px] text-white md:text-[16px] lg:leading-normal ${
+                    isActive ? revealed : hiddenText
+                  }`}
+                >
                   {panelText(wing)}
                 </p>
               </div>
             </div>
           </Link>
-        ))}
-      </div>
-
-      {/* Mobile — stacked panels with the text always visible */}
-      <div className="flex flex-col gap-4 md:hidden">
-        {wings.map((wing) => (
-          <Link
-            key={wing.slug}
-            href={`/academics/${wing.slug}`}
-            className="relative h-[200px] overflow-hidden rounded-[10px]"
-            aria-label={`View ${wing.title} details`}
-          >
-            <Image
-              src={wing.heroImage}
-              alt={wing.title}
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-black/50" />
-            <div className="absolute inset-0 flex flex-col justify-end p-4 text-left">
-              <h3 className="font-heading text-xl font-semibold text-white">
-                {wing.title}
-              </h3>
-              <p className="text-sm leading-5 text-white">{panelText(wing)}</p>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </>
+        );
+      })}
+    </div>
   );
 }
