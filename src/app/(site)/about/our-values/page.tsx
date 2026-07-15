@@ -310,25 +310,6 @@ export default function OurValuesPage() {
                   </div>
                 </div>
 
-                {/* Campus images — from /assets */}
-                <div className="grid grid-cols-2 gap-4 md:gap-6 mt-12">
-                  <div className="rounded-2xl overflow-hidden shadow-md">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/assets/kws-school.jpeg"
-                      alt="Khaitan World School campus"
-                      className="w-full h-48 md:h-56 object-cover"
-                    />
-                  </div>
-                  <div className="rounded-2xl overflow-hidden shadow-md">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/assets/our_vision1.jpg"
-                      alt="Learning at Khaitan World School"
-                      className="w-full h-48 md:h-56 object-cover"
-                    />
-                  </div>
-                </div>
               </motion.div>
             </div>
           </div>
