@@ -2,47 +2,57 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FileText, Download } from "lucide-react";
+import { Mail, CheckCircle2, ArrowRight } from "lucide-react";
+import Link from "next/link";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 
-/* ── Monthly newsletters (PDFs to be supplied — drop into public/newsletters/) ── */
+/* ── Buzz@KWS monthly editions (reference lists no PDF links) ── */
 const monthlyEditions = [
+  { date: "October 2024", title: "Buzz@KWS, October 2024" },
+  { date: "June 2024", title: "Buzz@KWS, June 2024" },
+  { date: "April 2024", title: "Buzz@KWS, April 2024" },
+  { date: "January 2024", title: "Buzz@KWS, January 2024" },
+];
+
+/* ── Khaitan World Weekly bulletins ── */
+const weeklyBulletins = [
+  "Khaitan World Weekly, Grade 3",
+  "Khaitan World Weekly, Grade 4",
+  "Khaitan World Weekly, Grade 5",
+  "Khaitan World Weekly, Grade 6",
+  "Kindergarten Weekly",
+  "All About Me",
+];
+
+/* ── Recent Buzz@KWS covers.
+   Reference images (local files pending — drop into public/assets/ and swap):
+   https://khaitan-world-ghaziabad.vercel.app/img/2024_10_kwsoct.jpg
+   https://khaitan-world-ghaziabad.vercel.app/img/2024_06_newsjune.jpg
+   https://khaitan-world-ghaziabad.vercel.app/img/2024_04_kws_buzz.jpg
+   https://khaitan-world-ghaziabad.vercel.app/img/2024_02_kwsnewsletter.jpg ── */
+const recentCovers = [
   {
-    edition: "October 2025",
-    cover: "/assets/christmas1.jpg",
-    pdfUrl: "#",
+    src: "/assets/christmas1.jpg",
+    alt: "Cover of the Buzz@KWS October 2024 edition, showing three girls in festive ethnic wear hugging",
   },
   {
-    edition: "July 2025",
-    cover: "/assets/openday7.jpg",
-    pdfUrl: "#",
+    src: "/assets/openday7.jpg",
+    alt: "Cover of the Buzz@KWS June 2024 edition, with young children holding up smiley face cutouts",
   },
   {
-    edition: "April 2025",
-    cover: "/assets/dance.jpg",
-    pdfUrl: "#",
+    src: "/assets/dance.jpg",
+    alt: "Cover of the Buzz@KWS April 2024 edition, showing children lying in a circle around a flower rangoli with painted hands",
   },
   {
-    edition: "January 2025",
-    cover: "/assets/creativenew.jpg",
-    pdfUrl: "#",
+    src: "/assets/creativenew.jpg",
+    alt: "Cover of the Buzz@KWS January 2024 edition, featuring a student with a display of fresh fruits",
   },
 ];
 
-/* ── Weekly bulletins by grade band ── */
-const weeklyBulletins = [
-  {
-    band: "Pre-Primary",
-    desc: "Weekly glimpses of play-based learning, circle time, and early literacy adventures.",
-  },
-  {
-    band: "Primary (Grades I–V)",
-    desc: "Classroom round-ups, project showcases, and upcoming learning milestones.",
-  },
-  {
-    band: "Middle School (Grades VI–VIII)",
-    desc: "Subject bulletins, club updates, and assessments at a glance.",
-  },
+/* ── Explore more ── */
+const exploreMore = [
+  { label: "Read school news and press", href: "/news" },
+  { label: "See the latest happenings in Spotlight", href: "/spotlight" },
 ];
 
 const fadeUp = {
@@ -61,7 +71,7 @@ export default function NewslettersPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url(/assets/learning_studios.jpg)" }}
           role="img"
-          aria-label="Newsletters from Khaitan World School"
+          aria-label="An early years learning studio at Khaitan World School"
         />
         <div
           className="absolute inset-0"
@@ -71,14 +81,6 @@ export default function NewslettersPage() {
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" as const }}
-            className="text-white/80 text-sm font-bold tracking-[0.3em] uppercase mb-3"
-          >
-            Campus Life, Delivered
-          </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -87,104 +89,163 @@ export default function NewslettersPage() {
           >
             Newsletters
           </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-            className="text-white/90 text-lg max-w-2xl mt-4"
+        </div>
+      </section>
+
+      {/* ══════ INTRO ══════ */}
+      <section className="pt-20 bg-light-gray">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4"
           >
-            Our newsletters keep families close to the life of the school —
-            from monthly round-ups of milestones to weekly grade-level
-            bulletins.
+            Campus life, <span className="text-maroon">delivered.</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
+            className="text-warm-gray text-base md:text-lg leading-relaxed"
+          >
+            Our newsletters keep families close to the life of the school, from
+            monthly round-ups of milestones and celebrations to weekly
+            grade-level bulletins. Here is the archive.
           </motion.p>
         </div>
       </section>
 
-      {/* ══════ BUZZ@KWS MONTHLY ══════ */}
+      {/* ══════ BUZZ@KWS, THE MONTHLY EDITION ══════ */}
       <section className="py-20 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-14">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Buzz<span className="text-maroon">@KWS</span> Monthly
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
+              Buzz<span className="text-maroon">@KWS</span>, the monthly
+              edition
             </h2>
-            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              Our monthly edition celebrating milestones across sports,
-              culture, and academics.
-            </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {monthlyEditions.map((edition) => (
-              <motion.a
-                key={edition.edition}
-                {...fadeUp}
-                href={edition.pdfUrl}
-                className="group bg-white rounded-2xl shadow-lg overflow-hidden block"
-              >
-                <div className="relative aspect-[3/4] img-hover-pop">
-                  <Image
-                    src={edition.cover}
-                    alt={`Buzz@KWS ${edition.edition} cover`}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-5 flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-bold tracking-widest uppercase text-maroon">
-                      Buzz@KWS
-                    </p>
-                    <h3 className="font-heading text-lg font-bold text-charcoal">
-                      {edition.edition}
-                    </h3>
-                  </div>
-                  <Download
-                    size={20}
-                    className="text-warm-gray group-hover:text-maroon transition-colors"
-                  />
-                </div>
-              </motion.a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════ WEEKLY BULLETINS ══════ */}
-      <section className="py-20 bg-light-gray">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Weekly <span className="text-maroon">Bulletins</span>
-            </h2>
-            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              Grade-level updates shared with families every week.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {weeklyBulletins.map((bulletin) => (
               <motion.div
-                key={bulletin.band}
+                key={edition.title}
                 {...fadeUp}
                 className="bg-white rounded-2xl shadow-lg p-8"
               >
                 <div className="w-12 h-12 rounded-full bg-maroon/10 flex items-center justify-center mb-5">
-                  <FileText size={22} className="text-maroon" />
+                  <Mail size={22} className="text-maroon" />
                 </div>
-                <h3 className="font-heading text-xl font-bold text-charcoal mb-3">
-                  {bulletin.band}
-                </h3>
-                <p className="text-warm-gray text-[16px] leading-relaxed">
-                  {bulletin.desc}
+                <p className="text-xs font-bold tracking-widest uppercase text-maroon mb-2">
+                  {edition.date}
                 </p>
+                <h3 className="font-heading text-lg font-bold text-charcoal">
+                  {edition.title}
+                </h3>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <motion.p {...fadeUp} className="text-center text-warm-gray text-[15px] mt-12">
-            Newsletter archives are shared with enrolled families. New editions
-            will be published here as they are released.
-          </motion.p>
+      {/* ══════ KHAITAN WORLD WEEKLY BULLETINS ══════ */}
+      <section className="py-20 bg-light-gray">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div {...fadeUp} className="text-center mb-14">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
+              Khaitan World Weekly{" "}
+              <span className="text-maroon">bulletins</span>
+            </h2>
+            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
+              Grade-level and early years bulletins from the archive.
+            </p>
+          </motion.div>
+
+          <motion.ul
+            {...fadeUp}
+            className="bg-white rounded-2xl shadow-lg p-8 md:p-10 grid sm:grid-cols-2 gap-x-10 gap-y-5 max-w-4xl mx-auto"
+          >
+            {weeklyBulletins.map((bulletin) => (
+              <li key={bulletin} className="flex items-start gap-3">
+                <CheckCircle2
+                  size={20}
+                  className="text-maroon shrink-0 mt-0.5"
+                />
+                <span className="text-warm-gray text-[16px] leading-relaxed">
+                  {bulletin}
+                </span>
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+      </section>
+
+      {/* ══════ RECENT BUZZ@KWS COVERS ══════ */}
+      <section className="py-20 bg-light-gray">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div {...fadeUp} className="text-center mb-14">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
+              Recent Buzz<span className="text-maroon">@KWS</span> covers
+            </h2>
+            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
+              The covers of our recent monthly editions, each led by a
+              photograph from campus life.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {recentCovers.map((cover) => (
+              <motion.div
+                key={cover.src}
+                {...fadeUp}
+                className="bg-white rounded-2xl shadow-lg overflow-hidden"
+              >
+                <div className="relative aspect-[4/3] img-hover-pop">
+                  <Image
+                    src={cover.src}
+                    alt={cover.alt}
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════ EXPLORE MORE ══════ */}
+      <section className="py-20 bg-light-gray">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div {...fadeUp} className="text-center mb-14">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
+              Explore <span className="text-maroon">more</span>
+            </h2>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {exploreMore.map((item) => (
+              <motion.div key={item.href} {...fadeUp}>
+                <Link
+                  href={item.href}
+                  className="group bg-white rounded-2xl shadow-lg p-6 flex items-center gap-4"
+                >
+                  <span className="w-10 h-10 rounded-full bg-maroon/10 flex items-center justify-center shrink-0">
+                    <ArrowRight size={18} className="text-maroon" />
+                  </span>
+                  <span className="font-semibold text-charcoal flex-1">
+                    {item.label}
+                  </span>
+                  <ArrowRight
+                    size={16}
+                    className="text-warm-gray group-hover:text-maroon transition-colors"
+                  />
+                </Link>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -1,50 +1,111 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 
-/* ── Highlights, newest first (placeholder — replace with client-supplied data) ── */
+/* ── Recent highlights (synced with reference site, newest first) ── */
 const highlights = [
   {
-    title: "Annual Day Celebrations",
-    date: "March 2025",
-    desc: "Students across grades lit up the stage with music, dance, and theatre in a grand celebration of the year gone by.",
-    image: "/assets/inaugurationceremony6.jpg",
+    title: "Mathematical excellence",
+    desc: "We recognised the outstanding performances of our students in Round 1 of the Aryabhatta National Maths Competition, reflecting their aptitude, perseverance and critical thinking.",
+  },
+  {
+    title: "Inter-House Football Championship 2026-27",
+    desc: "The whole school turned into a football arena, promoting teamwork, discipline, leadership, healthy competition and the true essence of sportsmanship.",
+  },
+  {
+    title: "LC1 Culmination",
+    desc: "LC1 learners became proud storytellers of their own growth as classrooms transformed into galleries of children's work, with parents joining in as co-learners.",
+  },
+  {
+    title: "Microsoft Showcase School 2025-26",
+    desc: "A Microsoft Elevate certificate recognises Khaitan World School as a Microsoft Showcase School for 2025-26.",
+  },
+  {
+    title: "Education World India Rankings 2025-26",
+    desc: "A testament to the rigorous and holistic learning ecosystem at KWS, and our commitment to assessment methods that truly measure understanding.",
+  },
+  {
+    title: "Times School Survey, number one Innovators",
+    desc: "Ranked first in the Innovators Category, reflecting our commitment to innovation, excellence and future-ready education. Thank you to our educators, learners and parents.",
+  },
+  {
+    title: "CREO International 2025",
+    desc: "Our artists and innovators left us spellbound at the 13th CREO International inter-school competition at Nehru World School, Ghaziabad, across painting, poetry and broadcasting.",
+  },
+  {
+    title: "Kiran Nadar Museum Art Battle",
+    desc: "Sanaaya Shahi of Grade 8A won the Excellence Award and secured a spot in the national finals at the Art Battle, Season 5.",
   },
   {
     title: "National Sports Day",
-    date: "August 2024",
-    desc: "A day of races, matches, and team spirit as the whole school celebrated fitness and fair play.",
-    image: "/assets/sports_new.jpg",
+    desc: "We commemorated National Sports Day honouring hockey legend Major Dhyan Chand, bringing together students from Grades 5 to 9 at the school Skating Rink.",
   },
   {
-    title: "Student-Led Conferences",
-    date: "July 2024",
-    desc: "Learners took charge of their own progress reviews, presenting portfolios and goals to their parents.",
-    image: "/assets/student-_led-_conference1-1.jpg",
+    title: "Lynkube Young Leadership Summit 2026",
+    desc: "Our Student Council joined a two-day summit, building leadership, communication, teamwork, creativity and critical thinking through interactive workshops.",
   },
   {
-    title: "Christmas Carnival",
-    date: "December 2024",
-    desc: "Carols, crafts, and community cheer — the KWS family came together for a joyful winter celebration.",
-    image: "/assets/christmas1.jpg",
+    title: "National Shooting Championship",
+    desc: "Aradhya Teotia, our sharpshooting star, was officially selected for the prestigious National Shooting Championship.",
   },
   {
-    title: "Open Day",
-    date: "May 2024",
-    desc: "Families explored classrooms, met mentors, and experienced a day in the life of a KWS learner.",
-    image: "/assets/openday7.jpg",
+    title: "Utsav 2026",
+    desc: "Our Foundation students dazzled with graceful dances, a colourful ramp walk showcasing states, and a powerful skit bringing our freedom fighters to life.",
   },
   {
-    title: "SEWA Community Drive",
-    date: "April 2024",
-    desc: "Students led a community outreach initiative, putting our values of service and empathy into action.",
-    image: "/assets/citizennew.jpg",
+    title: "Once Upon Our Time, Annual Day 2026",
+    desc: "An evening of nostalgia, storytelling, music and dance, from Vikram and Betal to Malgudi Days, celebrating values that connect generations.",
+  },
+  {
+    title: "KalaMahotsav 2025-26",
+    desc: "Grades 3 to 8 transformed the stage into a celebration of colour, confidence and creativity, from powerful performances to seamless production and media handling.",
+  },
+  {
+    title: "JEE Mains 2025-26",
+    desc: "Our students delivered an exceptional performance in JEE Mains Session 2025-26, with Tarun Kumar securing the 99.99 percentile, Yash Arora 99.42, Nitya Sindhu 99.23 and Avni Aggarwal 99.03.",
+  },
+  {
+    title: "Class XII Stars of 2026",
+    desc: "Manvika Arora, Yashika Kaushik, Samridhi Kumari and Nitya Sindhu led a Class XII cohort that achieved a school average of 88.19 per cent and a median of 89 per cent.",
+  },
+  {
+    title: "School Youth Ideathon 2025",
+    desc: "Class 7 students Reet Sachdeva, Pearl Kumar, Anvi Manglam and Aaradhya Maheshwari secured places among the Top 2000 National Finalists of the School Youth Ideathon 2025.",
+  },
+  {
+    title: "Sangam 2025 in the press",
+    desc: "Our inter-school fest, Sangam: Confluence of Talent 2025, was spotlighted in Hindustan Times and Times of India NIE, honouring over 120 young participants.",
+  },
+  {
+    title: "The Big Gig",
+    desc: "Our first-ever Big Gig workshop and concert saw the school band Symphonia open the show, with rock band Meter Down leading an immersive workshop.",
+  },
+  {
+    title: "Cyber Safety Awareness",
+    desc: "Mr. Tandon, who has trained officers across police academies in India, led an engaging session on online safety, cyber ethics and responsible digital behaviour.",
+  },
+  {
+    title: "Math Week and Math-O-Bola",
+    desc: "Day one of Math Week, held in honour of Ramanujan's birthday, saw students dive into Math-O-Bola, combining quick calculations, number sense and teamwork.",
+  },
+  {
+    title: "Prajwal Diwali Mela 2025",
+    desc: "Stalls showcasing student creativity, along with food and games, brought the KWS family together for a lively Diwali mela.",
+  },
+  {
+    title: "Investiture Ceremony 2024-25",
+    desc: "The school held its Investiture Ceremony for the Prefectorial Board of the academic year 2024-25, marking a new era of student leadership.",
+  },
+  {
+    title: "A new chapter in sport",
+    desc: "Asheesh Kumar Sharma, Director Projects at Khaitan Education Centre, was appointed Vice President of the District Olympic Association, Gautam Buddha Nagar.",
   },
 ];
 
-/* ── Gallery strip ── */
+/* ── Gallery strip (local placeholder images) ── */
 const galleryImages = [
   { src: "/assets/dance.jpg", alt: "Dance performance" },
   { src: "/assets/creativenew.jpg", alt: "Art and craft session" },
@@ -52,6 +113,12 @@ const galleryImages = [
   { src: "/assets/sports_gallery1.jpg", alt: "Sports meet" },
   { src: "/assets/ParentWalk-in.jpg", alt: "Parent walk-in" },
   { src: "/assets/learning_studios.jpg", alt: "Learning studios" },
+];
+
+/* ── Explore more links ── */
+const exploreLinks = [
+  { label: "See our awards and recognition", href: "/awards" },
+  { label: "Read school news and press", href: "/news" },
 ];
 
 const fadeUp = {
@@ -70,7 +137,7 @@ export default function SpotlightPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url(/assets/inaugurationceremony6.jpg)" }}
           role="img"
-          aria-label="Students performing at Khaitan World School"
+          aria-label="Khaitan World School students singing on stage at a cultural evening"
         />
         <div
           className="absolute inset-0"
@@ -80,14 +147,6 @@ export default function SpotlightPage() {
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" as const }}
-            className="text-white/80 text-sm font-bold tracking-[0.3em] uppercase mb-3"
-          >
-            Life @KWS
-          </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -96,14 +155,33 @@ export default function SpotlightPage() {
           >
             Spotlight
           </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-            className="text-white/90 text-lg max-w-2xl mt-4"
+        </div>
+      </section>
+
+      {/* ══════ INTRO ══════ */}
+      <section className="pt-20 bg-light-gray">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4"
           >
-            A living record of school life — the milestones, performances, and
-            everyday moments that make KWS what it is.
+            The everyday happenings at{" "}
+            <span className="text-maroon">KWS.</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
+            className="text-warm-gray text-base md:text-lg leading-relaxed"
+          >
+            Assemblies, competitions, festivals, field trips and quiet moments
+            of growth. Spotlight is where we capture the life of the school as
+            it unfolds, and celebrate the students and teachers who make it
+            happen.
           </motion.p>
         </div>
       </section>
@@ -113,11 +191,8 @@ export default function SpotlightPage() {
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-14">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Recent <span className="text-maroon">Highlights</span>
+              Recent <span className="text-maroon">highlights</span>
             </h2>
-            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              The latest from our classrooms, stages, and playing fields.
-            </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -127,18 +202,7 @@ export default function SpotlightPage() {
                 {...fadeUp}
                 className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col"
               >
-                <div className="relative aspect-[16/10] img-hover-pop">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
                 <div className="p-7 flex-1 flex flex-col">
-                  <span className="text-xs font-bold tracking-widest uppercase text-maroon mb-2">
-                    {item.date}
-                  </span>
                   <h3 className="font-heading text-xl font-bold text-charcoal mb-2">
                     {item.title}
                   </h3>
@@ -157,8 +221,12 @@ export default function SpotlightPage() {
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-14">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Life at KWS, <span className="text-maroon">in Pictures</span>
+              Life at KWS, <span className="text-maroon">in pictures</span>
             </h2>
+            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
+              Real moments from stages, competitions and celebrations across
+              the year.
+            </p>
           </motion.div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
             {galleryImages.map((img) => (
@@ -168,6 +236,37 @@ export default function SpotlightPage() {
                 className="relative aspect-[4/3] rounded-xl overflow-hidden img-hover-pop shadow-lg"
               >
                 <Image src={img.src} alt={img.alt} fill className="object-cover" />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════ EXPLORE MORE ══════ */}
+      <section className="py-20 bg-light-gray">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div {...fadeUp} className="text-center mb-14">
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
+              Explore <span className="text-maroon">more</span>
+            </h2>
+          </motion.div>
+          <div className="grid md:grid-cols-2 gap-6">
+            {exploreLinks.map((link) => (
+              <motion.div key={link.href} {...fadeUp}>
+                <Link
+                  href={link.href}
+                  className="group bg-white rounded-2xl shadow-lg px-7 py-5 flex items-center justify-between gap-4"
+                >
+                  <span className="font-heading font-bold text-charcoal">
+                    {link.label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-maroon transition-transform group-hover:translate-x-1"
+                  >
+                    &rarr;
+                  </span>
+                </Link>
               </motion.div>
             ))}
           </div>

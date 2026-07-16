@@ -5,55 +5,82 @@ import { motion } from "framer-motion";
 import { Trophy, Medal, Star } from "lucide-react";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 
-/* ── School recognition ── */
+/* ── How the school is recognised ── */
 const schoolRecognition = [
   {
-    title: "Times School Survey 2024–25",
-    body: "Ranked among the leading emerging schools in Ghaziabad for holistic, future-ready education.",
-    year: "2024–25",
+    value: "#1",
+    label: "Times School Survey, Ghaziabad Innovators Category, 2024 and 2025",
   },
   {
-    title: "Microsoft Showcase School",
-    body: "Recognised by Microsoft for pioneering technology-enabled teaching and learning across classrooms.",
-    year: "2024",
+    value: "2025-26",
+    label: "Ranked in the Education World India Rankings",
   },
   {
-    title: "Education World Rankings",
-    body: "Featured in Education World's India School Rankings for academic and co-curricular excellence.",
-    year: "2024",
+    value: "2025-26",
+    label: "Selected as a Microsoft Showcase School",
   },
   {
-    title: "Green School Recognition",
-    body: "Acknowledged for sustainability initiatives, environment clubs, and a green, child-safe campus.",
-    year: "2023",
+    value: "Recycling Champion",
+    label: "Recognised as a Unit for Nature",
   },
 ];
 
-/* ── Student honours by category ── */
+/* ── Honours our students have earned ── */
 const studentHonours = [
   {
-    category: "Academics & Olympiads",
-    icon: Star,
-    items: [
-      "Gold and silver medals at national-level Olympiads in Mathematics, Science, and English.",
-      "Top ranks in inter-school quiz and general knowledge competitions across NCR.",
-    ],
-  },
-  {
-    category: "Sports",
+    title: "Chess podium",
+    body: "Punyashrvan Sharma finished 2nd Runner-Up in the Under-14 category at the 9th Maharathi Inter-School Chess Tournament.",
     icon: Trophy,
-    items: [
-      "District and state-level podium finishes in chess, taekwondo, and karate championships.",
-      "Inter-school honours in football, athletics, and swimming meets.",
-    ],
   },
   {
-    category: "Arts & Public Speaking",
+    title: "Taekwondo silver",
+    body: "Punyashrvan Sharma and Vihan Bedwal both won silver medals at the 41st Ghaziabad District Taekwondo Championship.",
     icon: Medal,
-    items: [
-      "Winners at inter-school art, craft, and creative writing competitions.",
-      "Best speaker and team awards at debate and declamation events across the region.",
-    ],
+  },
+  {
+    title: "Karate glory",
+    body: "Ojas Koul brought honour to the school with standout performances in recent karate championships.",
+    icon: Trophy,
+  },
+  {
+    title: "Kiran Nadar Art Battle",
+    body: "Sanaaya Shahi of Grade 8A won the Excellence Award and a place in the national finals at the Kiran Nadar Museum Art Battle, Season 5.",
+    icon: Star,
+  },
+  {
+    title: "Trash to Treasure",
+    body: "Aadavya Trivedi and Aayansh Pachori of Grade 4 secured first position in the Trash to Treasure Inter-School Competition at Paramhans Public School.",
+    icon: Trophy,
+  },
+  {
+    title: "CREO International 2025",
+    body: "KWS artists and innovators won across painting, poetry and broadcasting at the 13th CREO International inter-school competition at Nehru World School, Ghaziabad.",
+    icon: Star,
+  },
+  {
+    title: "Manthan Debate",
+    body: "Six young debaters represented Khaitan World School and triumphed at the Manthan Inter-School Debate hosted by DPS Raj Nagar.",
+    icon: Medal,
+  },
+  {
+    title: "Brainobrain Abacus gold",
+    body: "Ayushmaan won gold at the Brainobrain Abacus Competition in Haryana, a proud moment for the school.",
+    icon: Medal,
+  },
+  {
+    title: "Top honours in brand design",
+    body: "Punyashrawan Sharma, Reyansh Raheja and Vedhansh Rastogi of Grade VI earned top honours in brand design.",
+    icon: Star,
+  },
+  {
+    title: "National shooting selection",
+    body: "Devraaj Singh Teotia earned his place to compete at the Dr. Karni Singh Shooting Range, Tughlakabad, New Delhi, a proud reward for his dedication and hard work.",
+    icon: Trophy,
+  },
+  {
+    title: "MyGov and Ministry of Education",
+    body: "Khaitan World School received a Certificate of Participation from MyGov and the Ministry of Education.",
+    icon: Medal,
   },
 ];
 
@@ -93,14 +120,6 @@ export default function AwardsPage() {
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" as const }}
-            className="text-white/80 text-sm font-bold tracking-[0.3em] uppercase mb-3"
-          >
-            Recognition at KWS
-          </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -109,49 +128,59 @@ export default function AwardsPage() {
           >
             Awards
           </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-            className="text-white/90 text-lg max-w-2xl mt-4"
+        </div>
+      </section>
+
+      {/* ══════ INTRO ══════ */}
+      <section className="pt-20 bg-light-gray">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4"
           >
-            Awards that reflect real ambition — recognition earned by our
-            school and our students, on stages big and small.
+            Awards that reflect real{" "}
+            <span className="text-maroon">ambition.</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
+            className="text-warm-gray text-base md:text-lg leading-relaxed"
+          >
+            Recognition at Khaitan World School comes in two forms: the
+            accolades our young institution has earned, and the medals, ranks
+            and honours our students bring home. Both tell the same story of a
+            boutique school punching well above its age.
           </motion.p>
         </div>
       </section>
 
-      {/* ══════ SCHOOL RECOGNITION ══════ */}
+      {/* ══════ HOW THE SCHOOL IS RECOGNISED ══════ */}
       <section className="py-20 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-14">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              School <span className="text-maroon">Recognition</span>
+              How the school is <span className="text-maroon">recognised</span>
             </h2>
-            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              Institutional honours that speak to the strength of our
-              programmes, our people, and our purpose.
-            </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {schoolRecognition.map((award) => (
               <motion.div
-                key={award.title}
+                key={award.label}
                 {...fadeUp}
-                className="bg-white rounded-2xl shadow-lg p-8 md:p-10"
+                className="bg-white rounded-2xl shadow-lg p-8 text-center"
               >
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <h3 className="font-heading text-xl md:text-2xl font-bold text-charcoal">
-                    {award.title}
-                  </h3>
-                  <span className="shrink-0 text-xs font-bold tracking-widest uppercase text-maroon bg-maroon/10 rounded-full px-4 py-1.5">
-                    {award.year}
-                  </span>
+                <div className="font-heading text-2xl md:text-3xl font-bold text-maroon mb-3">
+                  {award.value}
                 </div>
-                <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mb-5" />
-                <p className="text-warm-gray text-[17px] leading-relaxed">
-                  {award.body}
+                <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mx-auto mb-4" />
+                <p className="text-warm-gray text-[15px] leading-relaxed">
+                  {award.label}
                 </p>
               </motion.div>
             ))}
@@ -164,37 +193,32 @@ export default function AwardsPage() {
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-14">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Student <span className="text-maroon">Honours</span>
+              Honours our students have{" "}
+              <span className="text-maroon">earned</span>
             </h2>
             <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              From Olympiads to the sports field to the stage — our students
-              compete, grow, and win with grace.
+              A boutique school with a big appetite for competition. These are
+              some of the medals, titles and certificates our children have won
+              across sport, the arts, academics and innovation.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {studentHonours.map(({ category, icon: Icon, items }) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {studentHonours.map(({ title, body, icon: Icon }) => (
               <motion.div
-                key={category}
+                key={title}
                 {...fadeUp}
                 className="bg-white rounded-2xl shadow-lg p-8"
               >
                 <div className="w-12 h-12 rounded-full bg-maroon/10 flex items-center justify-center mb-5">
                   <Icon size={22} className="text-maroon" />
                 </div>
-                <h3 className="font-heading text-xl font-bold text-charcoal mb-4">
-                  {category}
+                <h3 className="font-heading text-xl font-bold text-charcoal mb-3">
+                  {title}
                 </h3>
-                <ul className="space-y-3">
-                  {items.map((item) => (
-                    <li
-                      key={item}
-                      className="text-warm-gray text-[16px] leading-relaxed pl-4 border-l-2 border-gold"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <p className="text-warm-gray text-[16px] leading-relaxed">
+                  {body}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -206,8 +230,13 @@ export default function AwardsPage() {
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-14">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Moments of <span className="text-maroon">Pride</span>
+              The moments behind the{" "}
+              <span className="text-maroon">medals</span>
             </h2>
+            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
+              Real photographs from the competitions, ceremonies and podiums
+              where our students earned their honours.
+            </p>
           </motion.div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
             {galleryImages.map((img) => (
