@@ -535,21 +535,25 @@ export const PROGRAMS: Program[] = [
         title: "Imagination & Innovation",
         description:
           "Fuels creativity by encouraging students to think beyond the obvious.",
+        image: "/assets/icons/gain-imagination.png",
       },
       {
         title: "Emotional Expression",
         description:
           "Provides a safe space to express, build empathy, and strengthen emotions.",
+        image: "/assets/icons/gain-emotional.png",
       },
       {
         title: "Collaboration & Teamwork",
         description:
           "Builds cooperation through group performances, shared projects.",
+        image: "/assets/icons/gain-collaboration.png",
       },
       {
         title: "Confidence On & Off Stage",
         description:
           "Boosts self-esteem through presentation, performance, and visual storytelling.",
+        image: "/assets/icons/gain-confidence.png",
       },
     ],
     showTestimonials: true,
@@ -597,27 +601,13 @@ export const PROGRAMS: Program[] = [
   {
     slug: "performing-arts",
     title: "Performing Arts",
-    tagline: "A Pathway to Identity, Confidence & Expression",
+    tagline: "",
     cardDescription:
       "Music, dance, theatre, and movement — building confidence, discipline, and creative expression.",
     intro:
-      "At Khaitan World School, the Performing Arts Program is not just an extracurricular offering; it is an essential pathway to identity, confidence, and creative expression. Our vision is to nurture articulate, expressive, and culturally aware learners by integrating music, dance, theatre, and movement into everyday learning. Through structured skill-building, improvisation, stagecraft, and collaborative performances, students develop critical thinking, emotional intelligence, discipline, and the courage to perform without fear. Every child is given the space to explore, experiment, and shine regardless of skill level or background.",
-    sections: [
-      {
-        heading: "Music — Vocal & Instrumental",
-        body: "Hindustani Vocal training is rooted in classical Indian heritage, developing voice modulation, pitch, and emotional expression through ragas, taals, and traditional compositions. Western Vocal explores pop, rock, jazz, and blues, building technique, breath control, and stage presence — complemented by guitar, keyboard, tabla, percussion, and drums.",
-      },
-      {
-        heading: "Dance & Theatre",
-        body: "Bharatanatyam, one of India's oldest classical forms, blends movement, expression, and rhythm to tell powerful stories, while Kathak focuses on swift footwork, graceful spins, and expressive storytelling. Western Dance covers hip-hop, jazz, freestyle, and modern choreography, and Theatre builds collaboration, cultural awareness, and stagecraft.",
-      },
-    ],
-    highlights: [
-      "Hindustani and Western vocal training",
-      "Bharatanatyam, Kathak, and Western dance",
-      "Guitar, keyboard, tabla, percussion, and drums",
-      "Theatre, improvisation, and stagecraft",
-    ],
+      "कलासु रङ्गभूमिकायां, मनः सम्यक् प्रसीदति।\nमानवस्यैव जीवनं, कलासु विरसं न हि॥\n\n“In the realm of performing arts, the mind finds true peace.\nHuman life, without art, is indeed incomplete.”\n\nAt Khaitan World School, the Performing Arts Program is not just an extracurricular offering; it is an essential pathway to identity, confidence, and creative expression. Our vision is to nurture articulate, expressive, and culturally aware learners by integrating music, dance, theatre, and movement into everyday learning.\n\nThrough structured skill-building, improvisation, stagecraft, and collaborative performances, students develop critical thinking, emotional intelligence, discipline, and the courage to perform without fear. Every child is given the space to explore, experiment, and shine regardless of skill level or background.",
+    sections: [],
+    highlights: [],
     heroImage: "/assets/dance.jpg",
     gallery: [
       "/assets/dance.jpg",
@@ -642,21 +632,25 @@ export const PROGRAMS: Program[] = [
         title: "Artistic Expression & Identity",
         description:
           "Helps students explore their emotions, voice, and individuality through music, movement, and performance.",
+        image: "/assets/icons/gain-imagination.png",
       },
       {
         title: "Rhythm, Technique & Discipline",
         description:
           "Builds precision, stamina, body awareness, and vocal or instrumental technique through structured practice and guided rehearsals.",
+        image: "/assets/icons/gain-emotional.png",
       },
       {
         title: "Collaboration & Stagecraft",
         description:
           "Encourages teamwork through ensemble work, choreography, group performances, and theatre productions.",
+        image: "/assets/icons/gain-collaboration.png",
       },
       {
         title: "Confidence On & Off Stage",
         description:
           "Enhances self-belief, presentation skills, and stage presence, enabling students to perform fearlessly.",
+        image: "/assets/icons/gain-confidence.png",
       },
     ],
     showTestimonials: true,
@@ -716,27 +710,13 @@ export const PROGRAMS: Program[] = [
   {
     slug: "sports",
     title: "Sports & Physical Education",
-    tagline: "Building Champions On and Off the Field",
+    tagline: "Fostering Excellence. Building Champions. Inspiring Lifelong Fitness.",
     cardDescription:
       "Strength, coordination, resilience, and sportsmanship built through games, practice, and healthy competition.",
     intro:
-      "Physical education at KWS is designed to build strength, coordination, resilience, and sportsmanship across every age group. Students learn through guided practice, team games, mindful movement, and healthy competition.",
-    sections: [
-      {
-        heading: "Movement for Every Child",
-        body: "From foundational motor skills to specialised coaching, every learner discovers the joy of movement. A wide range of sports ensures there is something for everyone, whatever their ability.",
-      },
-      {
-        heading: "Discipline and Team Spirit",
-        body: "Team games and inter-house competitions develop discipline, focus, and collaboration. Students learn to win with grace and lose with dignity, growing as capable, balanced individuals.",
-      },
-    ],
-    highlights: [
-      "Structured, age-appropriate PE curriculum",
-      "Team sports and individual disciplines",
-      "Inter-house and inter-school competitions",
-      "Focus on fitness, discipline, and teamwork",
-    ],
+      "We see sports as a powerful medium to cultivate discipline, perseverance, empathy, and leadership; qualities essential for success in life. Through our dynamic and inclusive approach, we encourage participation, celebrate progress, and recognize potential at every stage of a child's journey. Our Khaitan Physical Education Program (K-PEP) embodies a structured, research-informed framework aligned with international standards and the National Education Policy (NEP). Designed to promote physical literacy, emotional well-being, and character development, K-PEP ensures that every child, regardless of skill or background, discovers the joy of movement, teamwork, and achievement. At KWS, we do not simply coach players; we develop champions; individuals who compete with integrity, collaborate with compassion, and celebrate every effort with pride.",
+    sections: [],
+    highlights: [],
     heroImage: "/assets/sports_new.jpg",
     gallery: [
       "/assets/sports_new.jpg",
@@ -746,56 +726,62 @@ export const PROGRAMS: Program[] = [
     ],
     group: "program",
     classRange: "All Classes",
+    introHeading: "Sports and Physical Education",
+    learningHeading: "Learning in Action: On the Field, In the Game",
+    leadersHeading: "Our Leaders Speak",
+    mentorsHeading: "Coaches Who Build Champions",
+    mentorsSubtitle:
+      "Our sports mentors ignite discipline, resilience, and skill; helping students compete with confidence on every field, court, and arena.",
+    gainsHeading: "What Students Gain Through Sports and Physical Education",
+    gainsSubtitle:
+      "A confident, healthy learner blossoms through movement and teamwork.",
+    gains: [
+      {
+        title: "Physical Fitness & Well-being",
+        description:
+          "Promotes strength, endurance, flexibility, and lifelong healthy habits for a strong active body and positive mind.",
+        image: "/assets/icons/gain-fitness.png",
+      },
+      {
+        title: "Team Spirit & Sportsmanship",
+        description:
+          "Develops fairness, respect, empathy, teamwork, confidence, and trust while working together to reach meaningful shared goals.",
+        image: "/assets/icons/gain-collaboration.png",
+      },
+      {
+        title: "Resilience & Discipline",
+        description:
+          "Teaches students to manage setbacks, push through challenges, and stay consistent in their effort.",
+        image: "/assets/icons/gain-resilience.png",
+      },
+      {
+        title: "Focus & Goal Setting",
+        description:
+          "Enhances concentration, strategic thinking, and helps students set, track, and achieve personal milestones.",
+        image: "/assets/icons/gain-focus.png",
+      },
+    ],
+    showTestimonials: true,
     mediaCards: [
       {
-        title: "Cricket",
+        title: "Team Sports",
         description:
-          "Structured coaching on well-maintained wickets and practice nets builds technique, patience, and team spirit.",
+          "Football, basketball, and cricket offer students the thrill of team play while building coordination, strategy, and physical fitness. These sports strengthen teamwork, leadership, and confidence through practice, communication, and competitive spirit.",
       },
       {
-        title: "Football",
+        title: "Racquet Sports",
         description:
-          "Professional coaching on full-size fields develops fitness, tactics, and the joy of the beautiful game.",
+          "Racquet sports like Lawn Tennis, Table Tennis, and Badminton help students build agility, precision, and strategic thinking. Through friendly competition and structured practice, learners strengthen hand–eye coordination, reaction time, and discipline. These sports also encourage resilience, focus, and sportsmanship skills that benefit students both on the court and beyond.",
       },
       {
-        title: "Skating",
+        title: "Specialized Disciplines",
         description:
-          "Balance, speed, and agility training takes skaters from first glides to competitive confidence.",
+          "Specialized sports like Swimming, Roller Skating, Taekwondo, and Shooting allow students to develop precision, discipline, and advanced motor control. These programs are led by trained coaches and provide structured pathways for skill progression, competitive exposure, and certification. Whether mastering balance, building strength, or learning focus under pressure, students gain confidence and resilience while excelling in unique athletic pursuits.",
       },
       {
-        title: "Taekwondo",
+        title: "Wellness Modules",
         description:
-          "Certified instructors build discipline, agility, and self-defence skills in a safe, structured setting.",
-      },
-      {
-        title: "Lawn Tennis",
-        description:
-          "Court craft, footwork, and match play develop young players ready for competitive exposure.",
-      },
-      {
-        title: "Basketball",
-        description:
-          "Fast-paced team play builds coordination, communication, and competitive character.",
-      },
-      {
-        title: "Swimming",
-        description:
-          "A life skill taught with care — stroke technique, water safety, and stamina for every age group.",
-      },
-      {
-        title: "Yoga",
-        description:
-          "Daily practice builds balance, flexibility, and mindfulness that lasts well beyond school.",
-      },
-      {
-        title: "Table Tennis",
-        description:
-          "Quick reflexes, focus, and precision develop through regular practice and friendly competition.",
-      },
-      {
-        title: "Athletics",
-        description:
-          "Track and field events build speed, strength, and the discipline of personal bests.",
+          "Our wellness modules help students build strength, flexibility, balance, and mindfulness. Through guided movement practices, rhythmic fitness, and breath control, learners develop body awareness, mental clarity, and emotional regulation. These modules promote healthy habits and confidence, supporting lifelong physical and mental well-being.",
       },
     ],
   },
@@ -868,68 +854,17 @@ export const PROGRAMS: Program[] = [
   {
     slug: "special-education",
     title: "Well-being Program",
-    tagline: "Every Learner, Every Ability, Every Day",
+    tagline: "",
     cardDescription:
       "Nurturing, individualized support for students with diverse learning needs in an inclusive environment.",
     intro:
-      "The Well-being Program provides nurturing, individualized support for students with diverse learning needs. With compassionate educators, structured interventions, and a flexible learning approach, every child is encouraged to grow at their own pace.",
-    sections: [
-      {
-        heading: "Individualized Support",
-        body: "Tailored learning plans, one-on-one guidance, and adaptive strategies meet each learner where they are. Progress is celebrated in every form, building academic skills, life skills, and self-confidence.",
-      },
-      {
-        heading: "An Inclusive Community",
-        body: "The program creates an environment where every learner feels respected, supported, and capable of success — fostering empathy and understanding across the whole school community.",
-      },
-    ],
-    highlights: [
-      "Individualized education plans",
-      "Compassionate, trained educators",
-      "Structured interventions and therapies",
-      "An inclusive, respectful environment",
-    ],
+      "Karuna School – The Khaitan Legacy of Inclusive Education: A safe, inclusive, and joyful learning space where every child feels respected, inspired, and loved for who they are.\n\nAs a proud part of the Khaitan legacy, Karuna is a specialized learning space that celebrates diversity and champions potential. From occupational and behavioural therapy to creative arts, sports, and cultural experiences, every program is designed to build confidence, communication, and essential life skills.\n\nDesigned for children with Autism, ADHD, Dyslexia, and other learning differences, it offers a nurturing ecosystem that blends compassion, expertise, and innovation.\n\nWith a student–teacher ratio of 1:7, a team of passionate and highly skilled special educators, therapists, and counsellors combine academics with therapies, life skills, and emotional development.\n\nAt Karuna, we believe every child is exceptional; not in spite of their differences, but because of them.",
+    sections: [],
+    highlights: [],
     heroImage: "/assets/emotionalup1.jpg",
-    gallery: [
-      "/assets/emotionalup1.jpg",
-      "/assets/emoinner1.jpg",
-      "/assets/emotionnew.jpg",
-      "/assets/citizennew.jpg",
-    ],
+    gallery: [],
     group: "program",
     classRange: "All Classes",
-    mediaCards: [
-      {
-        title: "Individualized Education Plans",
-        description:
-          "Tailored learning plans meet each learner where they are and celebrate progress in every form.",
-      },
-      {
-        title: "Therapies & Interventions",
-        description:
-          "Structured interventions with specialised educators and therapists support each child's growth.",
-      },
-      {
-        title: "Life Skills",
-        description:
-          "Practical, everyday skills build independence, confidence, and self-esteem.",
-      },
-      {
-        title: "Counselling & Emotional Support",
-        description:
-          "Caring counsellors nurture emotional well-being alongside academic development.",
-      },
-      {
-        title: "Inclusive Classrooms",
-        description:
-          "Learners with diverse needs participate fully in school life, fostering empathy across the community.",
-      },
-      {
-        title: "Parent Partnership",
-        description:
-          "Families and educators work hand in hand, reviewing progress and setting goals together.",
-      },
-    ],
   },
 ];
 

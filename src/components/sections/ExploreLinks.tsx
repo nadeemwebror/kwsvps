@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { PROGRAMS } from "@/lib/programs";
 
 const fadeUp = {
@@ -111,23 +112,30 @@ export default function ExploreLinks() {
   const links = section.links.filter((l) => l.href !== pathname);
   if (links.length === 0) return null;
 
+  const [lead, ...rest] = section.title.split(" ");
+
   return (
-    <section className="bg-light-gray py-12 md:py-16">
+    <section className="bg-light-gray py-14 md:py-20">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.p
+        <motion.h2
           {...fadeUp}
-          className="text-warm-gray text-xs font-semibold uppercase tracking-[0.2em] mb-6"
+          className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight mb-8"
         >
-          {section.title}
-        </motion.p>
-        <motion.div {...fadeUp} className="flex flex-wrap gap-x-8 gap-y-3">
+          {lead} <span className="text-maroon">{rest.join(" ")}</span>
+        </motion.h2>
+
+        <motion.div {...fadeUp} className="flex flex-wrap gap-3">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-maroon font-semibold text-lg hover:text-maroon-dark transition-colors"
+              className="group inline-flex items-center gap-2 rounded-full border border-maroon/25 bg-white px-5 py-2.5 text-[15px] font-medium text-charcoal transition-all duration-300 hover:border-maroon hover:bg-maroon hover:text-white hover:shadow-md"
             >
               {l.label}
+              <ArrowUpRight
+                size={15}
+                className="text-maroon transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+              />
             </Link>
           ))}
         </motion.div>

@@ -93,24 +93,36 @@ export default function ProgramDetail({ program }: { program: Program }) {
         <div className="max-w-4xl mx-auto px-6">
           {program.introHeading ? (
             <motion.div {...fadeUp}>
-              <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4 text-center">
+              <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-6 text-center">
                 {accentLastWord(program.introHeading)}
               </h2>
-              <div className="w-16 h-1 bg-maroon rounded-full mb-6 mx-auto" />
-              <p className="font-bold text-charcoal text-lg text-center mb-6">
-                {program.tagline}
-              </p>
-              <p className="text-warm-gray leading-relaxed text-base md:text-lg text-center">
-                {program.intro}
-              </p>
+              {program.tagline && (
+                <p className="font-bold text-charcoal text-lg text-center mb-6">
+                  {program.tagline}
+                </p>
+              )}
+              <div className="space-y-5">
+                {program.intro.split("\n\n").map((para) => (
+                  <p
+                    key={para.slice(0, 32)}
+                    className="text-warm-gray leading-relaxed text-base md:text-lg text-center whitespace-pre-line"
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
             </motion.div>
           ) : (
-            <motion.p
-              {...fadeUp}
-              className="text-charcoal text-lg md:text-xl leading-relaxed"
-            >
-              {program.intro}
-            </motion.p>
+            <motion.div {...fadeUp} className="space-y-5">
+              {program.intro.split("\n\n").map((para) => (
+                <p
+                  key={para.slice(0, 32)}
+                  className="text-charcoal text-lg md:text-xl leading-relaxed whitespace-pre-line"
+                >
+                  {para}
+                </p>
+              ))}
+            </motion.div>
           )}
 
           {program.sections.length > 0 && (
@@ -305,6 +317,15 @@ export default function ProgramDetail({ program }: { program: Program }) {
                   transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" as const }}
                   className="bg-light-gray rounded-2xl p-6 text-center"
                 >
+                  {item.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={item.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="w-16 h-16 mx-auto mb-4 object-contain"
+                    />
+                  )}
                   <h3 className="font-heading font-bold text-charcoal mb-3">
                     {item.title}
                   </h3>

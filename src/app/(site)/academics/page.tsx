@@ -180,9 +180,11 @@ export default function AcademicsPage() {
                       <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-3">
                         {accentLastWord(section.title)}
                       </h2>
-                      <p className="font-bold text-charcoal text-lg mb-4">
-                        {section.tagline}
-                      </p>
+                      {section.tagline && (
+                        <p className="font-bold text-charcoal text-lg mb-4">
+                          {section.tagline}
+                        </p>
+                      )}
                       <p className="text-warm-gray leading-relaxed mb-6">
                         {section.cardDescription}
                       </p>

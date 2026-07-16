@@ -52,8 +52,10 @@ export default function HoverMediaCard({
         </h4>
       </div>
 
-      {/* Description panel — slides up from the bottom on hover */}
-      <div className="absolute inset-x-0 bottom-0 h-full bg-maroon/95 text-white p-5 md:p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out overflow-y-auto overscroll-contain flex flex-col">
+      {/* Description panel — slides up from the bottom on hover. Long content
+          scrolls inside the panel; once it reaches the end the scroll chains to
+          the page (no overscroll-contain, so the wheel is never trapped). */}
+      <div className="absolute inset-x-0 bottom-0 h-full bg-maroon/95 text-white p-5 md:p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out overflow-y-auto flex flex-col">
         {/* my-auto centers short content and still lets long content scroll from the top */}
         <div className="my-auto">
           <h4 className="font-serif text-lg font-bold mb-3">{title}</h4>
