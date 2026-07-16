@@ -64,8 +64,8 @@ export default function Hero() {
         }}
       />
 
-      {/* Content — left-aligned, sitting slightly below center */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex flex-col justify-end pb-16">
+      {/* Content — left-aligned, nudged up toward center with slight left padding */}
+      <div className="relative z-10 h-full max-w-7xl mx-auto pl-14 pr-6 md:pl-20 flex flex-col justify-end pb-20 md:pb-24">
         <motion.h1
           {...fadeUp(0.35)}
           className="text-[#faf7f2] font-extrabold text-[2.6rem] sm:text-[3.2rem] md:text-[3.8rem] lg:text-[4.4rem] leading-[1.02] tracking-[-0.02em] max-w-[12em]"
