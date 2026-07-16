@@ -14,7 +14,7 @@ const sectionNavItems = [
   { label: "Visual Arts", href: "#visual-arts" },
   { label: "Performing Arts", href: "#performing-arts" },
   { label: "Sports & Physical Education", href: "#sports" },
-  { label: "Digital Literacy", href: "#digital-literacy" },
+  { label: "Digital Literacy & Innovation", href: "#digital-literacy" },
   { label: "Well-being", href: "#special-education" },
 ];
 
