@@ -801,12 +801,7 @@ export const PROGRAMS: Program[] = [
         body: "In Coding, students develop logic, sequencing, and problem-solving while writing real programs. Robotics builds an engineering mindset, teamwork, and innovation through hands-on building and programming. In Artificial Intelligence, learners explore machine learning, image recognition, and chatbots, while Design Thinking mirrors real-world innovation through empathy, observation, and iterative prototyping.",
       },
     ],
-    highlights: [
-      "Coding, app development, and computational thinking",
-      "Robotics, 3D printing, and an engineering mindset",
-      "AI, animation, and audio engineering",
-      "Design thinking and digital citizenship",
-    ],
+    highlights: [],
     heroImage: "/assets/technew.jpg",
     gallery: [
       "/assets/technew.jpg",
