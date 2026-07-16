@@ -65,14 +65,6 @@ export default function EnrichmentClubsPage() {
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" as const }}
-            className="text-white/80 text-sm font-bold tracking-[0.3em] uppercase mb-3"
-          >
-            Beyond The Classroom
-          </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -81,11 +73,27 @@ export default function EnrichmentClubsPage() {
           >
             Enrichment Clubs
           </motion.h1>
+        </div>
+      </section>
+
+      {/* ══════ INTRO ══════ */}
+      <section className="pt-20 bg-light-gray">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: "easeOut" as const }}
+            className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4"
+          >
+            Beyond The <span className="text-maroon">Classroom</span>
+          </motion.h2>
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-            className="text-white/90 text-lg max-w-2xl mt-4"
+            className="text-warm-gray text-base md:text-lg leading-relaxed"
           >
             At KWS, students can choose between day school or staying back for
             enrichment clubs. It is an option built to suit the convenience of
