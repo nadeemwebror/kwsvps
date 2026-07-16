@@ -86,12 +86,12 @@ const studentHonours = [
 
 /* ── Photo gallery ── */
 const galleryImages = [
-  { src: "/assets/kwwsnewawrd.jpg", alt: "KWS students receiving an award" },
-  { src: "/assets/kwsaward2.png", alt: "Award ceremony at KWS" },
-  { src: "/assets/sports_gallery1.jpg", alt: "Sports champions with medals" },
-  { src: "/assets/acadamicup1.jpg", alt: "Academic achievers felicitated" },
-  { src: "/assets/inaugurationceremony6.jpg", alt: "Students on stage" },
-  { src: "/assets/openday7.jpg", alt: "Celebrating student success" },
+  { src: "/awards/2024_05_kwsaward.jpg", alt: "KWS students receiving an award" },
+  { src: "/awards/2025_09_kwsnewspot1.jpg", alt: "Award ceremony at KWS" },
+  { src: "/awards/2022_10_skating.jpg", alt: "Skating champions with medals" },
+  { src: "/awards/2025_07_sharma.jpg", alt: "Student achiever felicitated" },
+  { src: "/awards/2025_06_spotlight5.jpg", alt: "Students on stage" },
+  { src: "/awards/2022_10_pykka.jpg", alt: "Celebrating sporting success" },
 ];
 
 const fadeUp = {

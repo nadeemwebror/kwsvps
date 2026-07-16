@@ -35,28 +35,23 @@ const weeklyBulletins = [
   "All About Me",
 ];
 
-/* ── Recent Buzz@KWS covers.
-   Reference images (local files pending — drop into public/assets/ and swap):
-   https://khaitan-world-ghaziabad.vercel.app/img/2024_10_kwsoct.jpg
-   https://khaitan-world-ghaziabad.vercel.app/img/2024_06_newsjune.jpg
-   https://khaitan-world-ghaziabad.vercel.app/img/2024_04_kws_buzz.jpg
-   https://khaitan-world-ghaziabad.vercel.app/img/2024_02_kwsnewsletter.jpg ── */
+/* ── Recent Buzz@KWS covers ── */
 const recentCovers = [
   {
-    src: "/assets/christmas1.jpg",
-    alt: "Cover of the Buzz@KWS October 2024 edition, showing three girls in festive ethnic wear hugging",
+    src: "/newsletters/2024_10_kwsoct.jpg",
+    alt: "Cover of the Buzz@KWS October 2024 edition",
   },
   {
-    src: "/assets/openday7.jpg",
-    alt: "Cover of the Buzz@KWS June 2024 edition, with young children holding up smiley face cutouts",
+    src: "/newsletters/2024_06_newsjune.jpg",
+    alt: "Cover of the Buzz@KWS June 2024 edition",
   },
   {
-    src: "/assets/dance.jpg",
-    alt: "Cover of the Buzz@KWS April 2024 edition, showing children lying in a circle around a flower rangoli with painted hands",
+    src: "/newsletters/2024_04_kws_buzz.jpg",
+    alt: "Cover of the Buzz@KWS April 2024 edition",
   },
   {
-    src: "/assets/creativenew.jpg",
-    alt: "Cover of the Buzz@KWS January 2024 edition, featuring a student with a display of fresh fruits",
+    src: "/newsletters/2024_02_kwsnewsletter.jpg",
+    alt: "Cover of the Buzz@KWS January 2024 edition",
   },
 ];
 
