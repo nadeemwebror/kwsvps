@@ -71,6 +71,10 @@ export type Program = {
   mediaCards?: WingCurriculumItem[];
 };
 
+/** Sentinel image for programs whose photos are pending — cards render the
+ *  "Image Placeholder" treatment instead of this flat gray file. */
+export const PLACEHOLDER_IMAGE = "/assets/placeholder-gray.png";
+
 export const PROGRAMS: Program[] = [
   // ————————————————————————— Wings of Learning —————————————————————————
   {
@@ -846,7 +850,7 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "special-education",
-    title: "Well-being Program",
+    title: "Well-being",
     tagline: "",
     cardDescription:
       "Nurturing, individualized support for students with diverse learning needs in an inclusive environment.",
@@ -855,6 +859,31 @@ export const PROGRAMS: Program[] = [
     sections: [],
     highlights: [],
     heroImage: "/assets/emotionalup1.jpg",
+    gallery: [],
+    group: "program",
+    classRange: "All Classes",
+  },
+  {
+    // Placeholder page — real content and photos pending from the school.
+    slug: "inclusion",
+    title: "Inclusion",
+    tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    cardDescription:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    intro:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+    sections: [
+      {
+        heading: "Lorem ipsum dolor sit amet",
+        body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      },
+      {
+        heading: "Consectetur adipiscing elit",
+        body: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      },
+    ],
+    highlights: [],
+    heroImage: PLACEHOLDER_IMAGE,
     gallery: [],
     group: "program",
     classRange: "All Classes",

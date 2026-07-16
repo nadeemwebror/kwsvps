@@ -45,7 +45,7 @@ export default function WellbeingPage() {
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            Well-being Program
+            Well-being
           </motion.h1>
         </div>
       </section>

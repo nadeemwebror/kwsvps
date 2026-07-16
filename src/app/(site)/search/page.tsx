@@ -165,7 +165,7 @@ const searchIndex: {
     category: "Academics",
   },
   {
-    title: "Well-being Program",
+    title: "Well-being",
     description:
       "Inclusive education with individualized support for students with diverse learning needs.",
     keywords:

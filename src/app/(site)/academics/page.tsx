@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { ImagePlus } from "lucide-react";
 import { REGISTRATION_URL, PENDING_MEDIA } from "@/lib/constants";
-import { WINGS_PROGRAMS, PROGRAM_SECTIONS } from "@/lib/programs";
+import { WINGS_PROGRAMS, PROGRAM_SECTIONS, PLACEHOLDER_IMAGE } from "@/lib/programs";
 import SidebarNav from "@/components/ui/SidebarNav";
 import WingsAccordion from "@/components/WingsAccordion";
 
@@ -15,7 +15,7 @@ const sectionNavItems = [
   { label: "Performing Arts", href: "#performing-arts" },
   { label: "Sports & Physical Education", href: "#sports" },
   { label: "Digital Literacy & Innovation", href: "#digital-literacy" },
-  { label: "Well-being Program", href: "#special-education" },
+  { label: "Well-being", href: "#special-education" },
 ];
 
 const fadeUp = {
@@ -167,12 +167,21 @@ export default function AcademicsPage() {
                       className="block w-full md:w-1/2 relative rounded-2xl overflow-hidden h-80 img-hover-pop group shadow-lg"
                       aria-label={`View ${section.title} details`}
                     >
-                      <Image
-                        src={section.heroImage}
-                        alt={section.title}
-                        fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
+                      {section.heroImage === PLACEHOLDER_IMAGE ? (
+                        <div className="absolute inset-0 bg-[#dcd7cd] flex flex-col items-center justify-center gap-2 text-[#221d22]/45">
+                          <ImagePlus size={40} className="opacity-70" />
+                          <span className="text-sm font-medium">
+                            Image Placeholder
+                          </span>
+                        </div>
+                      ) : (
+                        <Image
+                          src={section.heroImage}
+                          alt={section.title}
+                          fill
+                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      )}
                     </Link>
 
                     {/* Text */}
