@@ -122,7 +122,7 @@ export default function DirectorsMessagePage() {
                     {/* Text */}
                     <div className="flex-1 space-y-5 text-warm-gray leading-relaxed">
                       <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-6">
-                        Director&apos;s{" "}
+                        Executive Director&apos;s{" "}
                         <span className="text-maroon">Message</span>
                       </h2>
                       {director.paragraphs.map((p, pi) => (

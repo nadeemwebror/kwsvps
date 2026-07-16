@@ -233,6 +233,7 @@ export default function AcademicsPage() {
           </div>
         </div>
       </section>
+
     </>
   );
 }

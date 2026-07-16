@@ -263,7 +263,7 @@ export const PROGRAMS: Program[] = [
       "/assets/library-1-1.jpg",
     ],
     group: "wings",
-    classRange: "Class III to Class VIII",
+    classRange: "Class III to Class VII",
     introHeading: "What Makes Our Junior Years Special?",
     wingBlocks: [
       {
@@ -404,7 +404,7 @@ export const PROGRAMS: Program[] = [
       "/assets/student-_led-_conference1-1.jpg",
     ],
     group: "wings",
-    classRange: "Class IX to Class X",
+    classRange: "Class VIII to Class XII",
     introHeading: "What Makes Our Senior Years Special?",
     wingBlocks: [
       {

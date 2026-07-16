@@ -668,7 +668,7 @@ export default function Navbar() {
                       onClick={closeMenu}
                       className="inline-block bg-taupe border-2 border-taupe text-white text-center text-[12px] font-bold tracking-[0.2em] uppercase px-8 py-2.5 hover:bg-transparent hover:border-taupe transition-colors"
                     >
-                      Register Now
+                      Apply Now
                     </a>
                   </div>
                 </div>
@@ -853,7 +853,7 @@ export default function Navbar() {
                   onClick={closeMenu}
                   className="block w-full bg-taupe text-white text-center text-[13px] font-bold tracking-[0.2em] uppercase py-4 hover:bg-taupe-dark transition-colors"
                 >
-                  Register Now
+                  Apply Now
                 </a>
                 <div className="flex flex-wrap gap-6 mt-5 text-sm text-white/40">
                   <a href={`tel:${SCHOOL_PHONE[0]}`} className="hover:text-white transition-colors">{SCHOOL_PHONE[0]}</a>

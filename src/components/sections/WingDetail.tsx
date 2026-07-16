@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, Video, Quote } from "lucide-react";
-import { PROGRAMS, type Program } from "@/lib/programs";
+import { type Program } from "@/lib/programs";
 import { PENDING_MEDIA } from "@/lib/constants";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
@@ -30,9 +30,6 @@ function accentLastWord(text: string) {
 
 export default function WingDetail({ program }: { program: Program }) {
   const shortName = program.title.replace(/\s*School$/i, "");
-  const otherPrograms = PROGRAMS.filter(
-    (p) => p.slug !== program.slug && p.isHomeVisible !== false
-  );
 
   return (
     <>
@@ -365,29 +362,6 @@ export default function WingDetail({ program }: { program: Program }) {
 
       {/* ── Community Voices — the home page "Voices of Trust" ── */}
       <Testimonials tabs={["Parents"]} />
-
-      {/* ── Explore our academics ── */}
-      <section className="bg-light-gray py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.p
-            {...fadeUp}
-            className="text-warm-gray text-xs font-semibold uppercase tracking-[0.2em] mb-6"
-          >
-            Explore our academics
-          </motion.p>
-          <motion.div {...fadeUp} className="flex flex-wrap gap-x-8 gap-y-3">
-            {otherPrograms.map((p) => (
-              <Link
-                key={p.slug}
-                href={`/academics/${p.slug}`}
-                className="text-maroon font-semibold text-lg hover:text-maroon-dark transition-colors"
-              >
-                {p.title}
-              </Link>
-            ))}
-          </motion.div>
-        </div>
-      </section>
 
     </>
   );

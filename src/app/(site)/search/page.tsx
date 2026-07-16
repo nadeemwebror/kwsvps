@@ -215,7 +215,7 @@ const searchIndex: {
     title: "Enquiry Form",
     description:
       "Submit an enquiry for admission at KWS. Our team will get back to you promptly.",
-    keywords: "enquiry form register now admission inquiry contact",
+    keywords: "enquiry form apply now admission inquiry contact",
     href: "/admissions/enquiry",
     category: "Admissions",
   },

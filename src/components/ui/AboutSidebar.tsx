@@ -44,7 +44,7 @@ export default function AboutSidebar() {
         rel="noopener noreferrer"
         className="mt-8 block text-center bg-maroon text-white text-sm font-bold tracking-widest uppercase px-6 py-3.5 rounded hover:bg-maroon-light transition-colors"
       >
-        Register Now
+        Apply Now
       </a>
 
       {/* Campus Tour Video */}

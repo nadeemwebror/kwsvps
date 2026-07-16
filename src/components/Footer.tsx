@@ -193,7 +193,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-block text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-4"
                 >
-                  REGISTER NOW
+                  APPLY NOW
                 </a>
               </div>
             </div>

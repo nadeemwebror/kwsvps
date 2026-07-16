@@ -1,0 +1,137 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
+import { PROGRAMS } from "@/lib/programs";
+
+const fadeUp = {
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.6, ease: "easeOut" as const },
+};
+
+type ExploreLink = { label: string; href: string };
+type ExploreSection = { segments: string[]; title: string; links: ExploreLink[] };
+
+const academicsLinks: ExploreLink[] = PROGRAMS.filter(
+  (p) => p.isHomeVisible !== false
+).map((p) => ({ label: p.title, href: `/academics/${p.slug}` }));
+
+// Which links show on a page is decided by the first URL segment, so every
+// page inside a main section gets the same "Explore" block automatically.
+const SECTIONS: ExploreSection[] = [
+  {
+    segments: ["about"],
+    title: "Explore About Us",
+    links: [
+      { label: "Who We Are", href: "/about/who-we-are" },
+      { label: "Chairman's Message", href: "/about/chairman-message" },
+      { label: "Executive Director's Message", href: "/about/directors-message" },
+      { label: "Our Advisors", href: "/about/advisors" },
+      { label: "Our Purpose", href: "/about/our-purpose" },
+      { label: "Our Values", href: "/about/our-values" },
+      { label: "Our Commitment", href: "/about/our-commitment" },
+      { label: "Our Mentors", href: "/about/leadership" },
+      { label: "Our Spaces", href: "/about/our-spaces" },
+      { label: "Our Community", href: "/about/our-community" },
+      { label: "FAQs", href: "/about/faqs" },
+      { label: "Disclosure", href: "/about/statutory-compliances" },
+    ],
+  },
+  {
+    segments: ["academics"],
+    title: "Explore our academics",
+    links: academicsLinks,
+  },
+  {
+    segments: ["admissions"],
+    title: "Explore Admissions",
+    links: [
+      { label: "Enquiry", href: "/admissions/enquiry" },
+      { label: "Online Registration", href: "/admissions/online-registration" },
+      { label: "Admissions Guidelines", href: "/admissions/guidelines" },
+      { label: "Fee Structure", href: "/admissions/fee-structure" },
+      { label: "Admission Procedure", href: "/admissions/procedure" },
+      { label: "FAQs", href: "/about/faqs" },
+      { label: "Contact Us", href: "/contact" },
+    ],
+  },
+  {
+    segments: ["campus-tour"],
+    title: "Explore Our Campus",
+    links: [
+      { label: "Our Spaces", href: "/about/our-spaces" },
+      { label: "Campus Tour", href: "/campus-tour" },
+    ],
+  },
+  {
+    segments: ["awards", "achievements"],
+    title: "Explore Awards & Achievements",
+    links: [
+      { label: "Awards", href: "/awards" },
+      { label: "Achievements", href: "/achievements" },
+    ],
+  },
+  {
+    segments: [
+      "spotlight",
+      "news",
+      "newsletters",
+      "gallery",
+      "enrichment-clubs",
+      "wellbeing",
+    ],
+    title: "Explore Life @KWS",
+    links: [
+      { label: "Spotlight", href: "/spotlight" },
+      { label: "PR News", href: "/news" },
+      { label: "Newsletters", href: "/newsletters" },
+      { label: "Gallery", href: "/gallery" },
+      { label: "Enrichment Clubs", href: "/enrichment-clubs" },
+      { label: "Well-being", href: "/wellbeing" },
+    ],
+  },
+];
+
+/**
+ * "Explore …" link strip shown above the site-wide enquiry CTA. Rendered once
+ * in the (site) layout; resolves its section from the URL's first segment and
+ * hides the link for the page currently being viewed. Renders nothing on
+ * pages outside the configured sections (home, search, contact, …).
+ */
+export default function ExploreLinks() {
+  const pathname = usePathname();
+  const segment = pathname.split("/").filter(Boolean)[0] ?? "";
+  const section = SECTIONS.find((s) => s.segments.includes(segment));
+
+  if (!section) return null;
+
+  const links = section.links.filter((l) => l.href !== pathname);
+  if (links.length === 0) return null;
+
+  return (
+    <section className="bg-light-gray py-12 md:py-16">
+      <div className="max-w-7xl mx-auto px-6">
+        <motion.p
+          {...fadeUp}
+          className="text-warm-gray text-xs font-semibold uppercase tracking-[0.2em] mb-6"
+        >
+          {section.title}
+        </motion.p>
+        <motion.div {...fadeUp} className="flex flex-wrap gap-x-8 gap-y-3">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="text-maroon font-semibold text-lg hover:text-maroon-dark transition-colors"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}

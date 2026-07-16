@@ -42,7 +42,7 @@ export default function AdmissionsSidebar() {
         rel="noopener noreferrer"
         className="mt-8 block text-center bg-white text-maroon text-sm font-bold tracking-widest uppercase px-6 py-3.5 rounded hover:bg-light-gray transition-colors"
       >
-        Register Now
+        Apply Now
       </a>
     </div>
   );

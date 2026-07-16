@@ -53,7 +53,7 @@ export default function AdmissionCTA() {
             rel="noopener noreferrer"
             className="bg-maroon text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-4 border-x border-white/30 hover:bg-maroon-dark transition-colors"
           >
-            Register Now
+            Apply Now
           </a>
           <Link
             href="/contact#find-us"
