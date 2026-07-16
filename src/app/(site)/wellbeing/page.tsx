@@ -10,7 +10,7 @@ const sidebarLinks = [
   { label: "Newsletters", href: "/newsletters" },
   { label: "Gallery", href: "/gallery" },
   { label: "Enrichment Clubs", href: "/enrichment-clubs" },
-  { label: "Well-being", href: "/wellbeing" },
+  // { label: "Well-being", href: "/wellbeing" },
 ];
 
 const fadeUp = {
