@@ -119,12 +119,12 @@ const highlights = [
 
 /* ── Gallery strip (local placeholder images) ── */
 const galleryImages = [
-  { src: "/assets/dance.jpg", alt: "Dance performance" },
-  { src: "/assets/creativenew.jpg", alt: "Art and craft session" },
-  { src: "/assets/technew.jpg", alt: "Technology lab" },
-  { src: "/assets/sports_gallery1.jpg", alt: "Sports meet" },
-  { src: "/assets/ParentWalk-in.jpg", alt: "Parent walk-in" },
-  { src: "/assets/learning_studios.jpg", alt: "Learning studios" },
+  { src: "/spotlight/2025_02_kala1.jpg", alt: "KalaMahotsav art showcase" },
+  { src: "/spotlight/2025_05_kwsdance.jpg", alt: "Dance performance" },
+  { src: "/spotlight/2025_05_runway.jpg", alt: "Student runway showcase" },
+  { src: "/spotlight/2025_05_bookspot.jpg", alt: "Reading spotlight" },
+  { src: "/spotlight/2025_07_summer2.jpg", alt: "Summer programme" },
+  { src: "/spotlight/2023_03_kalamahotsav1.jpg", alt: "KalaMahotsav celebration" },
 ];
 
 /* ── Explore more links ── */
