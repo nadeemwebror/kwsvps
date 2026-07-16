@@ -74,7 +74,7 @@ export default function LearningPrograms() {
                   />
 
                   {/* Slim maroon strip — title + class range */}
-                  <div className="absolute inset-x-0 bottom-0 bg-maroon/30 backdrop-blur-[2px] px-5 py-1.5 text-center transition-opacity duration-300 group-hover:opacity-0">
+                  <div className="absolute inset-x-0 bottom-0 bg-charcoal/40 backdrop-blur-[2px] px-5 py-1.5 text-center transition-opacity duration-300 group-hover:opacity-0">
                     <h3 className="font-heading text-base font-semibold text-white drop-shadow-lg">
                       {program.title}
                     </h3>
