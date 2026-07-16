@@ -19,7 +19,6 @@ const STATIC_ROUTES = [
   "/news",
   "/awards",
   "/achievements",
-  "/board-results",
   "/spotlight",
   "/newsletters",
   "/enrichment-clubs",

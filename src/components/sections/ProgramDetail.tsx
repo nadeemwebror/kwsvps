@@ -35,7 +35,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
   return (
     <>
       {/* Hero with Title Overlay — swap in program.heroVideo when ready */}
-      <section className="relative w-full h-[85vh] flex items-end">
+      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
         {program.heroVideo ? (
           <video
             className="absolute inset-0 w-full h-full object-cover"
@@ -68,6 +68,16 @@ export default function ProgramDetail({ program }: { program: Program }) {
           >
             {program.title}
           </motion.h1>
+          {program.classRange && (
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" as const }}
+              className="inline-block mt-4 rounded-full bg-maroon/15 border border-white/40 backdrop-blur-[1px] px-5 py-1.5 text-white text-sm font-semibold"
+            >
+              {program.classRange}
+            </motion.span>
+          )}
         </div>
       </section>
 

@@ -140,7 +140,7 @@ export const PENDING_MEDIA = {
   /* ── Academics — landing page (/academics) ────────────────────── */
   academics: {
     /** Full-bleed hero banner behind the "ACADEMICS" title */
-    heroImage: "/assets/academics-hero.jpg",
+    heroImage: "/assets/acadamic-hero.jpg",
   },
 
   /* ── Academics — wing pages (/academics/foundation-school etc.) ──
@@ -153,8 +153,7 @@ export const PENDING_MEDIA = {
     /** Portrait for the "Message from the Head" card, keyed by wing slug */
     headPortraits: {
       "foundation-school": "",
-      "preparatory-school": "",
-      "middle-school": "",
+      "junior-school": "",
       "senior-school": "",
     } as Record<string, string>,
     // Mentor photos ("Mentors Who Nurture With Heart") will be added

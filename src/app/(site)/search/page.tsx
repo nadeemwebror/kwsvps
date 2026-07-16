@@ -27,15 +27,6 @@ const searchIndex: {
     href: "/",
     category: "Home",
   },
-  {
-    title: "Strengths at a Glance",
-    description:
-      "5+ years of excellence, 15:1 student-teacher ratio, 600+ happy students, 4+ sports & activities, 10+ clubs & societies.",
-    keywords:
-      "stats strengths glance years excellence student teacher ratio happy students sports clubs societies",
-    href: "/#content",
-    category: "Home",
-  },
 
   // ── About ──
   {
@@ -131,9 +122,9 @@ const searchIndex: {
   {
     title: "Wings of Learning",
     description:
-      "Our academic journey across four stages — Early Years, Primary, Middle School, and Senior School — each designed for age-appropriate growth.",
+      "Our academic journey across three stages — Foundation School, Junior School, and Senior School — each designed for age-appropriate growth.",
     keywords:
-      "wings learning early years primary middle school senior school academic stages curriculum",
+      "wings learning foundation junior school senior school academic stages curriculum",
     href: "/academics#wings-of-learning",
     category: "Academics",
   },
@@ -174,11 +165,11 @@ const searchIndex: {
     category: "Academics",
   },
   {
-    title: "Special Education Program",
+    title: "Well-being Program",
     description:
       "Inclusive education with individualized support for students with diverse learning needs.",
     keywords:
-      "special education inclusive learning needs individualized support resource room",
+      "well-being wellbeing special education inclusive learning needs individualized support resource room",
     href: "/academics#special-education",
     category: "Academics",
   },
@@ -405,7 +396,7 @@ function SearchContent() {
             transition={{ duration: 0.5, ease: "easeOut" as const }}
             className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight mb-8"
           >
-            SEARCH
+            Search
           </motion.h1>
 
           <form onSubmit={handleSearch} className="relative">

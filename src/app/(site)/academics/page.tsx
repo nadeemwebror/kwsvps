@@ -13,9 +13,9 @@ const sectionNavItems = [
   { label: "Wings of Learning", href: "#wings-of-learning" },
   { label: "Visual Arts", href: "#visual-arts" },
   { label: "Performing Arts", href: "#performing-arts" },
-  { label: "Sports", href: "#sports" },
+  { label: "Sports & Physical Education", href: "#sports" },
   { label: "Digital Literacy", href: "#digital-literacy" },
-  { label: "Special Education", href: "#special-education" },
+  { label: "Well-being", href: "#special-education" },
 ];
 
 const fadeUp = {
@@ -25,11 +25,21 @@ const fadeUp = {
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
+function accentLastWord(text: string) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.slice(0, -1).join(" ")}{" "}
+      <span className="text-maroon">{words.at(-1)}</span>
+    </>
+  );
+}
+
 export default function AcademicsPage() {
   return (
     <>
       {/* Hero with Title Overlay — placeholder until PENDING_MEDIA.academics.heroImage is set */}
-      <section className="relative w-full h-[85vh] flex items-end">
+      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
         {PENDING_MEDIA.academics.heroImage ? (
           <div
             className="absolute inset-0 bg-cover bg-center"
@@ -51,7 +61,7 @@ export default function AcademicsPage() {
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            ACADEMICS
+            Academics
           </motion.h1>
         </div>
       </section>
@@ -63,7 +73,7 @@ export default function AcademicsPage() {
             {/* Sidebar */}
             <div className="w-full lg:w-80 shrink-0">
               <SidebarNav
-                title="Learning"
+                title="Academics"
                 links={sectionNavItems}
                 ctaLabel="Schedule a Visit"
                 ctaHref="/contact"
@@ -89,8 +99,8 @@ export default function AcademicsPage() {
                     transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
                     className="text-warm-gray text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-12"
                   >
-                    Learning unfolds through four key stages — Foundation,
-                    Preparatory, Middle, and Senior — each thoughtfully designed to
+                    Learning unfolds through three key stages — Foundation,
+                    Junior, and Senior — each thoughtfully designed to
                     nurture growth appropriate to every age and stage of development.
                   </motion.p>
                 </div>
@@ -168,7 +178,7 @@ export default function AcademicsPage() {
                     {/* Text */}
                     <div className="w-full md:w-1/2">
                       <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-3">
-                        {section.title}
+                        {accentLastWord(section.title)}
                       </h2>
                       <p className="font-bold text-charcoal text-lg mb-4">
                         {section.tagline}

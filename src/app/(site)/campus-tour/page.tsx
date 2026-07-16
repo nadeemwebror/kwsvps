@@ -16,7 +16,7 @@ export default function CampusTourPage() {
   return (
     <>
       {/* ══════ HERO — Full-width image with overlay ══════ */}
-      <section className="relative w-full h-[85vh] flex items-end overflow-hidden">
+      <section className="relative w-full h-[calc(100vh-88px)] flex items-end overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -48,7 +48,7 @@ export default function CampusTourPage() {
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            CAMPUS TOUR
+            Campus Tour
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

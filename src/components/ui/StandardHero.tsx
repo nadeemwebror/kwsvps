@@ -13,7 +13,7 @@ interface StandardHeroProps {
 /** Site-standard page hero: full-height image (or placeholder) with the title bottom-left. */
 export default function StandardHero({ title, subtitle, image }: StandardHeroProps) {
   return (
-    <section className="relative w-full h-[85vh] flex items-end">
+    <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
       {image ? (
         <div
           className="absolute inset-0 bg-cover bg-center"

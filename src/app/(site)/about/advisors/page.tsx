@@ -57,7 +57,7 @@ export default function AdvisorsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative w-full h-[85vh] flex items-end">
+      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -75,7 +75,7 @@ export default function AdvisorsPage() {
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            OUR ADVISORS
+            Our Advisors
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

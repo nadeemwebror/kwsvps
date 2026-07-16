@@ -150,7 +150,7 @@ export default function AdmissionEnquiryPage() {
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="text-white font-bold text-4xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            ADMISSION ENQUIRY
+            Admission Enquiry
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

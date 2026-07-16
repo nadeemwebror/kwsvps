@@ -5,7 +5,7 @@ import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
 
 export default function Hero() {
   return (
-    <section id="content" className="relative w-full h-screen overflow-hidden">
+    <section id="content" className="relative w-full h-[calc(100vh-88px)] overflow-hidden">
       {/* Video background — fully immersive */}
       <motion.div
         initial={{ opacity: 0 }}
@@ -43,7 +43,7 @@ export default function Hero() {
             transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" as const }}
             className="text-white font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] tracking-tight"
           >
-            GHAZIABAD'S FIRST BOUTIQUE SCHOOL
+            Ghaziabad's First Boutique School
           </motion.h1>
 
           {/* <motion.p
@@ -69,6 +69,28 @@ export default function Hero() {
               empower them with the knowledge, skills and attitude they need to
               become active, responsible and engaged citizens.
             </p>
+          </motion.div>
+
+          {/* Credential badges — pill row above the explore CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.0, duration: 0.5, ease: "easeOut" as const }}
+            className="mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+          >
+            {[
+              "CBSE affiliated",
+              "Nursery to Class X",
+              "Times School Survey #1, Innovators",
+              "Education World India ranked",
+            ].map((badge) => (
+              <span
+                key={badge}
+                className="rounded-full border border-white/50 bg-black/20 backdrop-blur-[1px] px-4 sm:px-5 py-1.5 sm:py-2 text-white text-[11px] sm:text-sm md:text-base font-medium whitespace-nowrap"
+              >
+                {badge}
+              </span>
+            ))}
           </motion.div>
 
           {/* Explore more — sits just below the mission block */}

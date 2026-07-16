@@ -83,7 +83,6 @@ const rightSections: MenuSection[] = [
     links: [
       { label: "Awards", href: "/awards" },
       { label: "Achievements", href: "/achievements" },
-      { label: "Board Results", href: "/board-results" },
     ],
   },
   {
@@ -94,7 +93,7 @@ const rightSections: MenuSection[] = [
       { label: "Newsletters", href: "/newsletters" },
       { label: "Gallery", href: "/gallery" },
       { label: "Enrichment Clubs", href: "/enrichment-clubs" },
-      { label: "Wellbeing", href: "/wellbeing" },
+      { label: "Well-being", href: "/wellbeing" },
     ],
   },
 ];
@@ -242,7 +241,7 @@ function MenuColumn({ section, onClose }: { section: MenuSection; onClose: () =>
                   aria-expanded={isOpen}
                   className="w-full flex items-center justify-between py-[9px] border-b border-white/20 text-left group"
                 >
-                  <span className="text-[13px] font-bold tracking-[0.14em] uppercase text-white/80 group-hover:text-white transition-colors">
+                  <span className="text-[14px] font-normal text-white group-hover:text-white transition-colors">
                     {group.heading}
                   </span>
                   <span
@@ -293,14 +292,6 @@ export default function Navbar() {
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
   const [featuredIndex, setFeaturedIndex] = useState(0);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (isOpen || searchOpen) {
@@ -390,11 +381,7 @@ export default function Navbar() {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled || isOpen
-            ? "bg-maroon shadow-md"
-            : "bg-gradient-to-b from-black/60 via-black/25 to-transparent"
-        }`}
+        className="fixed top-0 left-0 right-0 z-50 bg-maroon shadow-md"
         style={{ height: 88 }}
       >
         <div className="relative h-full max-w-[1560px] mx-auto px-6 md:px-12 flex items-center">
@@ -755,7 +742,7 @@ export default function Navbar() {
                                           aria-expanded={isGroupOpen}
                                           className="w-full flex items-center justify-between py-2.5 text-left"
                                         >
-                                          <span className="text-[13px] font-bold tracking-[0.14em] uppercase text-white/60">
+                                          <span className="text-[15px] font-normal text-white/70">
                                             {group.heading}
                                           </span>
                                           <span

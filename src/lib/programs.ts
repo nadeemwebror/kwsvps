@@ -39,7 +39,9 @@ export type Program = {
   gallery: string[];
   /** Grouping used on the academics overview page */
   group: "wings" | "program";
-  /** Heading for the intro section on wing pages (e.g. "What Makes Our Preparatory Years Special?") */
+  /** Class range shown as a pill on program cards (e.g. "Nursery to Class II") */
+  classRange?: string;
+  /** Heading for the intro section on wing pages (e.g. "What Makes Our Junior Years Special?") */
   introHeading?: string;
   /** Content blocks rendered right after the hero on wing pages (replaces the intro section) */
   wingBlocks?: WingBlock[];
@@ -104,6 +106,7 @@ export const PROGRAMS: Program[] = [
       "/assets/orientationthumb-min.png",
     ],
     group: "wings",
+    classRange: "Nursery to Class II",
     introHeading: "What Makes Our Foundation Years Special?",
     wingBlocks: [
       {
@@ -228,13 +231,13 @@ export const PROGRAMS: Program[] = [
     ],
   },
   {
-    slug: "preparatory-school",
-    title: "Preparatory School",
+    slug: "junior-school",
+    title: "Junior School",
     tagline: "Where Ideas Come Alive",
     cardDescription:
       "Building strong foundations for thinking, communicating, and creating with confidence.",
     intro:
-      "The Preparatory Years builds upon early learning through inquiry-based and integrated experiences. Learners engage in conceptual understanding, critical thinking, and collaboration across disciplines, reflecting the NCF's focus on competency-based learning. Guided exploration, reflection, and meaningful projects help students develop agency, responsibility, and the joy of connecting learning with real life.",
+      "The Junior Years builds upon early learning through inquiry-based and integrated experiences. Learners engage in conceptual understanding, critical thinking, and collaboration across disciplines, reflecting the NCF's focus on competency-based learning. Guided exploration, reflection, and meaningful projects help students develop agency, responsibility, and the joy of connecting learning with real life.",
     sections: [
       {
         heading: "Curiosity at the Core",
@@ -252,7 +255,7 @@ export const PROGRAMS: Program[] = [
       "Integrated arts, sports, and technology",
     ],
     heroImage: "/assets/student-_led-_conference1-1.jpg",
-    heroVideo: "/assets/video/preparatory-school.mp4",
+    heroVideo: "/assets/video/junior-school.mp4",
     gallery: [
       "/assets/student-_led-_conference1-1.jpg",
       "/assets/acadamicup1.jpg",
@@ -260,27 +263,28 @@ export const PROGRAMS: Program[] = [
       "/assets/library-1-1.jpg",
     ],
     group: "wings",
-    introHeading: "What Makes Our Preparatory Years Special?",
+    classRange: "Class III to Class VIII",
+    introHeading: "What Makes Our Junior Years Special?",
     wingBlocks: [
       {
         paragraphs: [
-          "The preparatory years play a pivotal role in a child's formative journey, deeply influencing their cognitive and emotional growth. At KWS, our aim is to guide students towards becoming independent, self-directed learners.",
+          "The junior years play a pivotal role in a child's formative journey, deeply influencing their cognitive and emotional growth. At KWS, our aim is to guide students towards becoming independent, self-directed learners.",
         ],
       },
       {
         heading: "Learning that connects to the real world",
         paragraphs: [
           "Building on their existing skills and dispositions, we employ pedagogical strategies such as the Balanced Literacy approach for literacy, the CPA (Concrete-Pictorial-Abstract) method for numeracy, and an amalgamation of inquiry-based and project-based learning for Sciences and Social Sciences.",
-          "Parallel to academic pursuits, we emphasize physical-motor training, social-emotional development and the honing of 21st-century life skills like creativity and critical thinking, all via engaging multisensory programs. At KWS, the Preparatory stage is thoroughly experiential. We prioritize real-world connections, tethering classroom instruction to practical, real-life scenarios. Our curated daily schedule ensures a holistic and well-rounded educational experience, priming students for both ongoing academic success and profound personal growth.",
+          "Parallel to academic pursuits, we emphasize physical-motor training, social-emotional development and the honing of 21st-century life skills like creativity and critical thinking, all via engaging multisensory programs. At KWS, the Junior stage is thoroughly experiential. We prioritize real-world connections, tethering classroom instruction to practical, real-life scenarios. Our curated daily schedule ensures a holistic and well-rounded educational experience, priming students for both ongoing academic success and profound personal growth.",
         ],
       },
       {
-        heading: "Inside the Preparatory School",
+        heading: "Inside the Junior School",
         subheading:
           "Project-based, real-world learning that builds confidence and independence.",
         lists: [
           {
-            title: "How we teach in the Preparatory years",
+            title: "How we teach in the Junior years",
             items: [
               "Balanced Literacy approach for literacy",
               "Concrete-Pictorial-Abstract (CPA) method for numeracy",
@@ -307,7 +311,7 @@ export const PROGRAMS: Program[] = [
     ],
     learningHeading: "Learning Designed for Deeper Understanding",
     learningSubtitle:
-      "In the Preparatory Years, learners move beyond exploration to develop conceptual understanding, critical thinking, and meaningful connections with the real world.",
+      "In the Junior Years, learners move beyond exploration to develop conceptual understanding, critical thinking, and meaningful connections with the real world.",
     curriculum: [
       {
         title: "Balanced Literacy Curriculum",
@@ -367,170 +371,6 @@ export const PROGRAMS: Program[] = [
     ],
   },
   {
-    slug: "middle-school",
-    title: "Middle School",
-    tagline: "Curiosity Meets Capability",
-    cardDescription:
-      "Nurturing independent thinkers who question, create, and lead with empathy.",
-    intro:
-      "The Middle Years nurtures independent, analytical, and compassionate thinkers. In alignment with the NEP's vision of multidisciplinary and experiential learning, this stage emphasizes skill integration, communication, digital literacy, and problem-solving. Through inquiry cycles, collaborative projects, and reflection, learners build the confidence and empathy needed to navigate complexity with purpose.",
-    sections: [
-      {
-        heading: "Deeper Understanding",
-        body: "Subjects grow richer and more challenging, with an emphasis on reasoning, analysis, and connecting ideas across disciplines. Students are guided to become reflective, self-directed learners.",
-      },
-      {
-        heading: "Leadership and Character",
-        body: "Through student councils, clubs, and community initiatives, learners build leadership, empathy, and responsibility — growing into confident individuals with strong values.",
-      },
-    ],
-    highlights: [
-      "Critical thinking and analytical skills",
-      "Cross-disciplinary, concept-based learning",
-      "Leadership and life-skills development",
-      "Guidance for academic self-direction",
-    ],
-    heroImage: "/assets/infa.jpg",
-    heroVideo: "/assets/video/middle-school.mp4",
-    gallery: [
-      "/assets/infa.jpg",
-      "/assets/infa2.jpg",
-      "/assets/student-_led-_conference1-1.jpg",
-      "/assets/physicsup1.jpg",
-    ],
-    group: "wings",
-    introHeading: "What Makes Our Middle Years Special?",
-    wingBlocks: [
-      {
-        paragraphs: [
-          "Middle school at KWS offers a broad curriculum, with Project-Based Learning as a cornerstone pedagogical tool that engages students in deep learning built around real-world problems.",
-        ],
-      },
-      {
-        heading: "Learning through Project-Based Learning",
-        paragraphs: [
-          "Project-Based Learning (PBL) actively engages students in deep learning by crafting activities centered on real-world problems. This teaching method leverages complex, real-world issues as a means to promote student understanding of concepts and principles, rather than relying solely on direct presentation of facts and concepts.",
-        ],
-      },
-      {
-        heading: "Inside the Middle School",
-        subheading:
-          "Critical thinking, collaboration and character in the middle years.",
-      },
-      {
-        heading: "Where our young adolescents are nurtured",
-        paragraphs: [
-          "At KWS our young adolescents are nurtured in a caring environment where teachers, mentors and other adults work with them to help fulfil their potential. This means supporting students both inside and outside the classroom by helping them develop their sense of self-discipline and confidence. By taking responsibility for their schoolwork and working with adult leaders, students learn how to become more independent and self-reliant with their education and everyday life. In doing so, they learn in dynamic ways and develop important life skills.",
-          "Projects also help build habits of mind and work, and personal qualities such as perseverance, growth mindset and compassion, based on what teachers, schools, parents and communities value.",
-        ],
-      },
-      {
-        heading: "Courses and spaces that spark innovation",
-        paragraphs: [
-          "Numerous course options help develop our adolescents' sense of innovation, while our Makerspace Lab gives learners a space to work on projects with their hands. Students are encouraged to collaborate with their peers, develop critical thinking skills and approach their learning in more creative ways.",
-        ],
-        lists: [
-          {
-            items: [
-              "Science",
-              "Robotics",
-              "Visual and Performing Arts",
-              "Makerspace Lab, a place to build projects by hand",
-            ],
-          },
-        ],
-        
-      },
-
-      {
-        heading: "Core competencies",
-        paragraphs: [
-          "Apart from learning in a supportive environment that nurtures their sense of self-sufficiency and responsibility, our young adolescents also learn in ways that challenge them and help cultivate a greater sense of creativity. Project-Based Learning is the high point of the curriculum in the middle years, lending an opportunity to learn through a multidisciplinary approach and to make real-world connections.",
-        ],
-      },
-    ],
-    mentorsHeading: "Mentors Who Inspire Confidence",
-    mentorsSubtitle:
-      "In Grades 6 to 8, our educators guide students through a crucial stage of transition—encouraging self-expression, building academic strength, and nurturing emotional resilience.",
-    slideshow: [
-      { caption: "Learning Beyond Classrooms" },
-      { caption: "Building Responsible Citizens" },
-      { caption: "Morning Assemblies, Meaningful Beginnings" },
-      { caption: "Strengthening socio-emotional skills." },
-      { caption: "Expert-led Cyber Safety Sessions" },
-      { caption: "Inter-House Chess Competition" },
-      { caption: "Celebrating Every Achiever" },
-      { caption: "Giving Back to Society" },
-      { caption: "Innovation Begins With Imagination" },
-      { caption: "Project Based Learning" },
-    ],
-    learningHeading: "Learning Designed for Insight",
-    learningSubtitle:
-      "At Khaitan, our Middle Wing learning ecosystem strengthens critical thinking, independence, and perspective through inquiry, collaboration, and real-world application.",
-    curriculum: [
-      {
-        title: "Gifted and Talented Programme",
-        description:
-          "We create space for advanced learners to grow. Our Gifted and Talented Programs challenge students who are ready for more, combining personalised mentoring with inquiry-based learning. The Aryabhatta Program builds deeper math skills and prepares students for top competitions. The Praveen Program supports Olympiad and national-level aspirants with focused assignments and self-paced learning that strengthens core concepts.",
-      },
-      {
-        title: "Project-Based Learning",
-        description:
-          "Our Middle School students dive into real-world challenges, work together in teams, and create meaningful solutions. Through PBL, they build problem-solving skills, collaborate confidently, and grow as young leaders all while making learning exciting and purposeful.",
-      },
-      {
-        title: "STEM, Technology and Innovation",
-        description:
-          "Technology & Innovation fuel creative problem-solving and purposeful making. Students explore coding, robotics, animation, AI, graphic design, and audio engineering through hands-on experiences. Design Thinking sits at the heart of our curriculum, empowering learners to ideate, prototype, and innovate with confidence.",
-      },
-      {
-        title: "Reading and Literary Engagement",
-        description:
-          "Our mornings begin with Drop Everything and Read, a quiet 30-minute ritual where students and teachers read together. Children bring their favourite books from home or pick novels from the school library, nurturing a joyful habit of independent reading and literary exploration.",
-      },
-      {
-        title: "Bagless Days",
-        description:
-          "Skill enrichment in Middle School focuses on developing essential life and academic skills through problem-solving tasks, collaborative learning, creative activities, and leadership experiences. Students strengthen critical thinking, communication, and social-emotional skills while engaging in hands-on, inquiry-based activities. This program helps them become confident, responsible, and future-ready learners equipped to navigate real-world challenges.",
-      },
-      {
-        title: "Student Leadership & Voice",
-        description:
-          "Leadership is more than a title—it's a mindset. Our Student Leadership Program empowers every learner to discover their voice, take initiative, and create positive change within the school and beyond. Interactive leadership camps, workshops, and mentorship sessions help them build confidence, empathy, and strategic thinking skills essential for success in life. By nurturing student voice and agency, we cultivate confident, compassionate, and future-ready leaders—young changemakers who lead with integrity, purpose, and heart.",
-      },
-      {
-        title: "Visual and Performing Arts",
-        description:
-          "At KWS, the Visual and Performing Arts program is designed to nurture creativity, expression, and aesthetic understanding in every learner. Through a structured yet exploratory approach, students engage with a wide range of artistic domains, including drawing, painting, printmaking, sculpture, dance, drama, music and instruments. The Visual and Performing Arts program aims to cultivate artistic sensibility, cultural appreciation, and creative problem-solving.",
-      },
-      {
-        title: "Physical Education",
-        description:
-          "From football and basketball to swimming, yoga, taekwondo, cricket, shooting, and more, children explore diverse sporting experiences that boost confidence and cultivate lifelong healthy habits.",
-      },
-      {
-        title: "Vocational Education",
-        description:
-          "Equipping students with practical, hands-on skills for real-life challenges and early career exposure. Learning today is about discovering passions, building abilities, and preparing for life beyond textbooks. Students in Grades 6 to 8 will choose one CBSE-designed vocational course each year, gaining confidence through projects, real-world experiences, and guidance from our parent community of professionals. Each CBSE-certified course contributes to their academic credit score, recognizing both skill development and personal growth.",
-      },
-      {
-        title: "Inclusive Education",
-        description:
-          "Ensuring inclusive education by catering to diverse learning needs with care and sensitivity. Specialised educators, targeted strategies, and individualised learning plans ensure that every student receives the support they need to succeed.",
-      },
-      {
-        title: "Learning Beyond Classrooms",
-        description:
-          "KWS's Outbound Trips Program enriches learning by taking students to culturally and historically significant places. Guided activity booklets encourage inquiry and reflection, turning travel into powerful experiential learning. These trips build confidence, teamwork, responsibility, and global awareness. Through real-world exposure, students grow into curious, independent, and well-rounded learners.",
-      },
-      {
-        title: "Financial Literacy",
-        description:
-          "Our Financial Literacy Program empowers students to understand how money works—earning, saving, investing, and spending wisely—thus builds financial confidence, critical thinking, and problem-solving skills, helping children see the impact of their decisions beyond the classroom.",
-      },
-    ],
-  },
-  {
     slug: "senior-school",
     title: "Senior School",
     tagline: "Where Purpose Takes Flight",
@@ -564,6 +404,7 @@ export const PROGRAMS: Program[] = [
       "/assets/student-_led-_conference1-1.jpg",
     ],
     group: "wings",
+    classRange: "Class IX to Class X",
     introHeading: "What Makes Our Senior Years Special?",
     wingBlocks: [
       {
@@ -679,6 +520,7 @@ export const PROGRAMS: Program[] = [
     heroImage: "/assets/creativeup1.jpg",
     gallery: [],
     group: "program",
+    classRange: "All Classes",
     introHeading: "Visual Arts",
     learningHeading: "Creative Expression in Action: Inside Our Ateliers",
     leadersHeading: "Our Leaders Speak",
@@ -784,6 +626,7 @@ export const PROGRAMS: Program[] = [
       "/assets/inaugurationceremony6.jpg",
     ],
     group: "program",
+    classRange: "All Classes",
     introHeading: "Performing Arts",
     learningHeading:
       "Creative Expression Comes Alive: Inside Our Studios & Stages",
@@ -902,6 +745,7 @@ export const PROGRAMS: Program[] = [
       "/assets/physicsup1.jpg",
     ],
     group: "program",
+    classRange: "All Classes",
     mediaCards: [
       {
         title: "Cricket",
@@ -987,6 +831,7 @@ export const PROGRAMS: Program[] = [
       "/assets/learning_studios.jpg",
     ],
     group: "program",
+    classRange: "All Classes",
     mediaCards: [
       {
         title: "Coding",
@@ -1022,12 +867,12 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "special-education",
-    title: "Special Education Program",
+    title: "Well-being Program",
     tagline: "Every Learner, Every Ability, Every Day",
     cardDescription:
       "Nurturing, individualized support for students with diverse learning needs in an inclusive environment.",
     intro:
-      "The Special Education Program provides nurturing, individualized support for students with diverse learning needs. With compassionate educators, structured interventions, and a flexible learning approach, every child is encouraged to grow at their own pace.",
+      "The Well-being Program provides nurturing, individualized support for students with diverse learning needs. With compassionate educators, structured interventions, and a flexible learning approach, every child is encouraged to grow at their own pace.",
     sections: [
       {
         heading: "Individualized Support",
@@ -1052,6 +897,7 @@ export const PROGRAMS: Program[] = [
       "/assets/citizennew.jpg",
     ],
     group: "program",
+    classRange: "All Classes",
     mediaCards: [
       {
         title: "Individualized Education Plans",

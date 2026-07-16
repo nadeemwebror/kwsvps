@@ -39,8 +39,16 @@ export default function LearningPrograms() {
           className="text-center mb-16"
         >
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
-            Our Learning <span className="text-maroon">Programs</span>
+            <span className="text-maroon">Academics</span>
           </h2>
+          <p className="font-serif text-charcoal text-xl md:text-2xl font-bold mt-4">
+            One school, every stage of the journey.
+          </p>
+          <p className="text-warm-gray text-base md:text-lg leading-relaxed max-w-2xl mx-auto mt-3">
+            From the foundational years to the senior school, each stage is
+            built around where your child is right now, held together by our
+            six pillars of excellence.
+          </p>
         </motion.div>
 
         {/* 3-column grid of image cards */}
@@ -65,6 +73,11 @@ export default function LearningPrograms() {
                     <h3 className="font-heading text-lg font-semibold text-white drop-shadow-lg">
                       {program.title}
                     </h3>
+                    {program.classRange && (
+                      <span className="inline-block mt-2 rounded-full bg-maroon/15 border border-white/30 backdrop-blur-[1px] px-4 py-1 text-white text-xs font-semibold">
+                        {program.classRange}
+                      </span>
+                    )}
                   </div>
                 </div>
               </Link>

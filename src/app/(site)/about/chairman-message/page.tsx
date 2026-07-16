@@ -22,7 +22,7 @@ export default function ChairmanMessagePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative w-full h-[85vh] flex items-end">
+      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
