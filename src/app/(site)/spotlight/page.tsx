@@ -4,6 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
+import SidebarNav from "@/components/ui/SidebarNav";
+import { SHOW_LIFE_SIDEBAR } from "@/lib/constants";
+
+/* ── Sidebar links (Life @KWS section) ── */
+const sidebarLinks = [
+  { label: "Spotlight", href: "/spotlight" },
+  { label: "PR News", href: "/news" },
+  { label: "Newsletters", href: "/newsletters" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Enrichment Clubs", href: "/enrichment-clubs" },
+  { label: "Well-being", href: "/wellbeing" },
+];
 
 /* ── Recent highlights (synced with reference site, newest first) ── */
 const highlights = [
@@ -158,10 +170,28 @@ export default function SpotlightPage() {
         </div>
       </section>
 
-      {/* ══════ INTRO ══════ */}
-      <section className="pt-20 bg-light-gray">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <motion.h2
+      {/* ══════ SIDEBAR + CONTENT LAYOUT ══════ */}
+      <section className="bg-light-gray py-16">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col lg:flex-row gap-10">
+            {/* Sidebar */}
+            {SHOW_LIFE_SIDEBAR && (
+              <div className="w-full lg:w-80 shrink-0">
+                <SidebarNav
+                  title="Life @KWS"
+                  links={sidebarLinks}
+                  ctaLabel="Schedule a Visit"
+                  ctaHref="/contact"
+                />
+              </div>
+            )}
+
+            {/* Content */}
+            <div className="flex-1 min-w-0">
+              {/* ══════ INTRO ══════ */}
+              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">
+                <div className="max-w-3xl mx-auto text-center">
+                  <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -183,92 +213,90 @@ export default function SpotlightPage() {
             it unfolds, and celebrate the students and teachers who make it
             happen.
           </motion.p>
-        </div>
-      </section>
-
-      {/* ══════ RECENT HIGHLIGHTS ══════ */}
-      <section className="py-20 bg-light-gray">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Recent <span className="text-maroon">highlights</span>
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {highlights.map((item) => (
-              <motion.div
-                key={item.title}
-                {...fadeUp}
-                className="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col"
-              >
-                <div className="p-7 flex-1 flex flex-col">
-                  <h3 className="font-heading text-xl font-bold text-charcoal mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-warm-gray text-[15px] leading-relaxed">
-                    {item.desc}
-                  </p>
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+              </div>
 
-      {/* ══════ GALLERY STRIP ══════ */}
-      <section className="py-20 bg-light-gray">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Life at KWS, <span className="text-maroon">in pictures</span>
-            </h2>
-            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              Real moments from stages, competitions and celebrations across
-              the year.
-            </p>
-          </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
-            {galleryImages.map((img) => (
-              <motion.div
-                key={img.src}
-                {...fadeUp}
-                className="relative aspect-[4/3] rounded-xl overflow-hidden img-hover-pop shadow-lg"
-              >
-                <Image src={img.src} alt={img.alt} fill className="object-cover" />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+              {/* ══════ RECENT HIGHLIGHTS ══════ */}
+              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">
+                <motion.div {...fadeUp} className="text-center mb-14">
+                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
+                    Recent <span className="text-maroon">highlights</span>
+                  </h2>
+                </motion.div>
 
-      {/* ══════ EXPLORE MORE ══════ */}
-      <section className="py-20 bg-light-gray">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
-              Explore <span className="text-maroon">more</span>
-            </h2>
-          </motion.div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {exploreLinks.map((link) => (
-              <motion.div key={link.href} {...fadeUp}>
-                <Link
-                  href={link.href}
-                  className="group bg-white rounded-2xl shadow-lg px-7 py-5 flex items-center justify-between gap-4"
-                >
-                  <span className="font-heading font-bold text-charcoal">
-                    {link.label}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="text-maroon transition-transform group-hover:translate-x-1"
-                  >
-                    &rarr;
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
+                <div className="grid md:grid-cols-2 gap-8">
+                  {highlights.map((item) => (
+                    <motion.div
+                      key={item.title}
+                      {...fadeUp}
+                      className="bg-white border border-gray-100 rounded-2xl shadow-lg overflow-hidden flex flex-col"
+                    >
+                      <div className="p-7 flex-1 flex flex-col">
+                        <h3 className="font-heading text-xl font-bold text-charcoal mb-2">
+                          {item.title}
+                        </h3>
+                        <p className="text-warm-gray text-[15px] leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              {/* ══════ GALLERY STRIP ══════ */}
+              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">
+                <motion.div {...fadeUp} className="text-center mb-14">
+                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
+                    Life at KWS, <span className="text-maroon">in pictures</span>
+                  </h2>
+                  <p className="text-warm-gray text-lg max-w-2xl mx-auto">
+                    Real moments from stages, competitions and celebrations across
+                    the year.
+                  </p>
+                </motion.div>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+                  {galleryImages.map((img) => (
+                    <motion.div
+                      key={img.src}
+                      {...fadeUp}
+                      className="relative aspect-[4/3] rounded-xl overflow-hidden img-hover-pop shadow-lg"
+                    >
+                      <Image src={img.src} alt={img.alt} fill className="object-cover" />
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+
+              {/* ══════ EXPLORE MORE ══════ */}
+              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-0">
+                <motion.div {...fadeUp} className="text-center mb-14">
+                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
+                    Explore <span className="text-maroon">more</span>
+                  </h2>
+                </motion.div>
+                <div className="grid md:grid-cols-2 gap-6">
+                  {exploreLinks.map((link) => (
+                    <motion.div key={link.href} {...fadeUp}>
+                      <Link
+                        href={link.href}
+                        className="group bg-light-gray rounded-2xl shadow-sm px-7 py-5 flex items-center justify-between gap-4"
+                      >
+                        <span className="font-heading font-bold text-charcoal">
+                          {link.label}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="text-maroon transition-transform group-hover:translate-x-1"
+                        >
+                          &rarr;
+                        </span>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

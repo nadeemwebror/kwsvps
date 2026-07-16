@@ -174,3 +174,10 @@ export const SOCIAL_LINKS = {
   linkedin: "https://linkedin.com/company/khaitanworldschool",
   youtube: "https://youtube.com/khaitanworldschool",
 };
+
+/**
+ * Toggle for the maroon "Life @KWS" sidebar menu on spotlight, news,
+ * newsletters, gallery, enrichment-clubs and wellbeing pages.
+ * Hidden pending client confirmation — flip to true to bring it back.
+ */
+export const SHOW_LIFE_SIDEBAR = false;

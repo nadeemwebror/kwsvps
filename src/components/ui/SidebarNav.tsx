@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 interface SidebarLink {
   label: string;
@@ -17,6 +18,10 @@ interface SidebarNavProps {
 
 export default function SidebarNav({ title, links, ctaLabel, ctaHref }: SidebarNavProps) {
   const [activeHash, setActiveHash] = useState("");
+  const pathname = usePathname();
+  // A link is active when its hash section is in view (same-page nav) or when
+  // it points at the page currently being viewed (cross-page nav).
+  const isActive = (href: string) => activeHash === href || pathname === href;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -50,14 +55,12 @@ export default function SidebarNav({ title, links, ctaLabel, ctaHref }: SidebarN
             <a
               href={link.href}
               className={`block py-3 text-sm font-medium transition-colors ${
-                activeHash === link.href
+                isActive(link.href)
                   ? "text-white"
                   : "text-white/70 hover:text-white"
               }`}
             >
-              {activeHash === link.href && (
-                <span className="mr-2">&#9656;</span>
-              )}
+              {isActive(link.href) && <span className="mr-2">&#9656;</span>}
               {link.label}
             </a>
             {i < links.length - 1 && (

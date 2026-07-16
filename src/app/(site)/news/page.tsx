@@ -54,7 +54,7 @@ export default async function NewsPage({
           <>
             {featured && <FeaturedPost post={featured} />}
             {gridCards.length > 0 && (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid md:grid-cols-2 gap-8">
                 {gridCards.map((post, i) => (
                   <PostCard key={post.slug} post={post} index={i} />
                 ))}
