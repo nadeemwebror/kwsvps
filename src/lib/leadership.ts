@@ -23,6 +23,7 @@ export const people: Person[] = [
     role: "Chairman",
     image: "/images/leadership/anirudh.png",
     featured: true,
+    
     bio: [
       "Mr. Anirudh Khaitan is an educationist and entrepreneur with a deep commitment to building institutions that prepare young people for a rapidly changing world. As the Chairman of Khaitan Public School and Khaitan World School, he has been actively involved in shaping the vision, culture, and long-term development of the schools.",
       "With a strong belief that education must go beyond academic achievement, Mr. Khaitan focuses on creating learning environments that nurture curiosity, character, and global awareness. Under his leadership, the schools emphasize strong academic foundations, innovative teaching practices, and the holistic development of students through sports, arts, leadership, and experiential learning.",
