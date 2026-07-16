@@ -15,7 +15,7 @@ const sectionNavItems = [
   { label: "Performing Arts", href: "#performing-arts" },
   { label: "Sports & Physical Education", href: "#sports" },
   { label: "Digital Literacy & Innovation", href: "#digital-literacy" },
-  { label: "Well-being", href: "#special-education" },
+  { label: "Well-being Program", href: "#special-education" },
 ];
 
 const fadeUp = {
