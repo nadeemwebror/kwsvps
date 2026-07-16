@@ -219,7 +219,7 @@ export const PROGRAMS: Program[] = [
           "Parents at Khaitan are not passive observers; they are active partners in their child's learning journey. Through workshops, showcases, and open communication, we build a shared understanding that helps every child learn, grow, and flourish.",
       },
       {
-        title: "Creativo",
+        title: "Khelo Room",
         description:
           "A joyful space designed on the principles of Reggio and Montessori based learning, it's a space where curiosity meets craftsmanship, and every child discovers the joy of turning 'I wonder' into 'I can.'",
       },
@@ -415,7 +415,7 @@ export const PROGRAMS: Program[] = [
       {
         heading: "Learning with depth and direction",
         paragraphs: [
-          "Our senior curriculum balances genuine subject mastery with focused exam preparation. Data-driven learning strategies, research projects and critical inquiry push students to reason, analyse and connect ideas across disciplines, while integrated support for JEE, NEET, CUET and other national examinations keeps every aspiration within reach.",
+          "Our senior curriculum balances genuine subject mastery with focused exam preparation. Data-driven learning strategies, research projects and critical inquiry push students to reason, analyse and connect ideas across disciplines.",
         ],
       },
       {
@@ -429,8 +429,6 @@ export const PROGRAMS: Program[] = [
               "Rigorous, exam-focused academics with expert faculty",
               "Integrated competitive-exam preparation within the school day",
               "One-on-one mentorship for goals, well-being and growth",
-              "360-degree career guidance and counselling",
-              "Internships and real-world industry exposure",
               "Leadership, service and entrepreneurship opportunities",
             ],
           },
