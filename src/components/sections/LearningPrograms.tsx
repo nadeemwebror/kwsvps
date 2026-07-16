@@ -57,32 +57,54 @@ export default function LearningPrograms() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="flex flex-wrap gap-6"
         >
           {programs.filter((value)=> value.isHomeVisible != false).map((program) => (
-            <motion.div key={program.slug} variants={itemVariants}>
-              <Link href={`/academics/${program.slug}`}>
-                <div className="group relative rounded-xl overflow-hidden img-hover-pop cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300">
+            <motion.div
+              key={program.slug}
+              variants={itemVariants}
+              className="min-w-0 [flex:1_1_100%] md:[flex:1_1_40%] lg:[flex:1_1_28%] lg:hover:[flex:3.2_1_28%] transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
+            >
+              <Link href={`/academics/${program.slug}`} className="block h-full">
+                <div className="group relative rounded-xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300">
                   {/* Image area */}
                   <div
-                    className="h-52 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                    className="h-72 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                     style={{ backgroundImage: `url(${program.heroImage})` }}
                   />
-                  {/* Title overlay — bottom center with drop shadow */}
-                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-5 py-5 text-center">
-                    <h3 className="font-heading text-lg font-semibold text-white drop-shadow-lg">
+
+                  {/* Slim maroon strip — title + class range */}
+                  <div className="absolute inset-x-0 bottom-0 bg-maroon/30 backdrop-blur-[2px] px-5 py-1.5 text-center transition-opacity duration-300 group-hover:opacity-0">
+                    <h3 className="font-heading text-base font-semibold text-white drop-shadow-lg">
                       {program.title}
                     </h3>
                     {program.classRange && (
-                      <span className="inline-block mt-2 rounded-full bg-maroon/15 border border-white/30 backdrop-blur-[1px] px-4 py-1 text-white text-xs font-semibold">
+                      <p className="text-white/90 text-[11px] font-semibold leading-tight">
                         {program.classRange}
-                      </span>
+                      </p>
                     )}
+                  </div>
+
+                  {/* Hover state — darkened image with centered content:
+                      title drops in from the top, the program's
+                      cardDescription (same copy as the academics page cards)
+                      rises in from the bottom */}
+                  <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <h3 className="font-heading text-white text-2xl font-semibold drop-shadow-lg -translate-y-6 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                      {program.title}
+                    </h3>
+                    <p className="text-white/90 text-sm leading-relaxed drop-shadow mt-3 translate-y-6 opacity-0 transition-all duration-500 delay-100 group-hover:translate-y-0 group-hover:opacity-100">
+                      {program.cardDescription}
+                    </p>
                   </div>
                 </div>
               </Link>
             </motion.div>
           ))}
+          {/* Invisible spacer — keeps the two cards in the last lg row at
+              one-third width so they match the grid above */}
+          <div aria-hidden className="hidden lg:block min-w-0 [flex:1_1_28%]" />
         </motion.div>
       </div>
     </section>
