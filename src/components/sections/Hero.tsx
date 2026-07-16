@@ -43,7 +43,8 @@ export default function Hero() {
             transition={{ delay: 0.4, duration: 0.7, ease: "easeOut" as const }}
             className="text-white font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-[0.95] tracking-tight"
           >
-            Ghaziabad's First Boutique School
+            <span className="text-maroon">Ghaziabad's</span> First{" "}
+            <span className="text-maroon">Boutique</span> School
           </motion.h1>
 
           {/* <motion.p
