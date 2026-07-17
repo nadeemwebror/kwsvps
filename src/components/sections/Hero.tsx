@@ -93,7 +93,7 @@ export default function Hero() {
           {...fadeUp(0.5)}
           className="mt-6 max-w-[34rem] text-[1.05rem] md:text-[1.2rem] leading-[1.6] text-[#faf6f2]/92"
         >
-          Be more. Be better. At Khaitan World School we follow a flexible,
+          At Khaitan World School we follow a flexible,
           dynamic and outcome-driven approach, so every child learns with joy
           and grows into a whole, future-ready human being.
         </motion.p>

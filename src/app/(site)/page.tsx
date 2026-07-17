@@ -2,7 +2,6 @@ import Hero from "@/components/sections/Hero";
 import Legacy from "@/components/sections/Legacy";
 import LearningPrograms from "@/components/sections/LearningPrograms";
 import OurApproach from "@/components/sections/OurApproach";
-import OurCommitment from "@/components/sections/OurCommitment";
 import WalkThroughCampus from "@/components/sections/WalkThroughCampus";
 import WhyFamiliesChooseKws from "@/components/sections/WhyFamiliesChooseKws";
 import FamiliesWhoChoseKhaitan from "@/components/sections/FamiliesWhoChoseKhaitan";
@@ -17,13 +16,12 @@ export default function Home() {
       {/* <Legacy /> */}
       <LearningPrograms />
       <OurApproach />
-      <OurCommitment />
-      <WalkThroughCampus />
       <WhyFamiliesChooseKws />
+      <WalkThroughCampus />
+      <AdmissionEnquiry />
       <FamiliesWhoChoseKhaitan />
       <PeopleBehindSchool />
       <Recognitions />
-      <AdmissionEnquiry />
     </>
   );
 }

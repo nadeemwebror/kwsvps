@@ -15,7 +15,7 @@ const features = [
   {
     icon: Layers,
     title: "The six pillars of excellence",
-    body: "Academic excellence, citizen leaders, creative expression, physical wellness, technology and innovation, and emotional resilience.",
+    body: "Academic excellence, citizen leaders, creative expression, sports & physical education, technology and innovation, and social-emotional well-being.",
   },
   {
     icon: Rocket,
