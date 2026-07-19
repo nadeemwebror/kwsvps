@@ -32,7 +32,7 @@ const stats = [
   {
     icon: GraduationCap,
     tint: "gold",
-    value: "Nursery to IX",
+    value: "Nursery to X",
     label: "one continuous CBSE journey",
   },
 ];
@@ -47,7 +47,7 @@ const fadeUp = {
 export default function WhyFamiliesChooseKws() {
   return (
     <section
-      className="py-24 bg-[#f2ece2]"
+      className="py-24 bg-[#faf7f2]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
       <div className="max-w-7xl mx-auto px-6">
