@@ -64,30 +64,48 @@ const searchIndex: {
     category: "About",
   },
   {
-    title: "Our Purpose",
+    title: "Our Guiding Principles",
     description:
-      "Our vision to nurture resilient, responsible learners and our mission to provide quality learning in a caring environment.",
+      "Our purpose, school values and six pillars of commitment — the vision, mission and principles that drive everything we do.",
     keywords:
-      "vision mission purpose values global citizens compassionate innovative excellence",
-    href: "/about/our-purpose",
-    category: "About",
-  },
-  {
-    title: "Our Commitment",
-    description:
-      "Six pillars of excellence — academic excellence, emotional resilience, technology, physical wellness, creative expression, citizen leaders.",
-    keywords:
-      "commitment pillars academic excellence emotional resilience technology innovation wellness creative citizen leaders",
-    href: "/about/our-commitment",
+      "guiding principles vision mission purpose values commitment pillars academic excellence emotional resilience wellness creative citizen leaders",
+    href: "/about/guiding-principles",
     category: "About",
   },
   {
     title: "Our Community",
     description:
-      "Meet the passionate educators and leadership team shaping the future at KWS.",
+      "Mentor empowerment, parents as partners, and the didis and bhaiyas who keep our school running.",
     keywords:
-      "community team faculty teachers leadership educators staff",
+      "community mentor empowerment teachers parents as partners didis bhaiyas unsung heroes staff",
     href: "/about/our-community",
+    category: "About",
+  },
+  {
+    title: "Mentor Empowerment",
+    description:
+      "Induction, an integrated teaching framework, collective teacher efficacy, and continuous professional development workshops.",
+    keywords:
+      "mentor empowerment teacher training induction professional development workshops efficacy educators",
+    href: "/about/our-community/mentor-empowerment",
+    category: "About",
+  },
+  {
+    title: "Parents as Partners",
+    description:
+      "Parent teacher meetings, workshops and seminars, the Parent School Association, parent walk-ins and Parent Seva.",
+    keywords:
+      "parents as partners parent engagement psa parent school association walk-ins seva meetings workshops",
+    href: "/about/our-community/parents-as-partners",
+    category: "About",
+  },
+  {
+    title: "Didi's and Bhaiyas",
+    description:
+      "Our unsung heroes — the support staff whose care and dedication keep every day at school running, celebrated through Umang Utsav.",
+    keywords:
+      "didis bhaiyas unsung heroes support staff umang utsav inclusive community",
+    href: "/about/our-community/didis-and-bhaiyas",
     category: "About",
   },
   {
@@ -120,11 +138,11 @@ const searchIndex: {
 
   // ── Academics ──
   {
-    title: "Wings of Learning",
+    title: "Learning Programmes",
     description:
       "Our academic journey across three stages — Foundation School, Junior School, and Senior School — each designed for age-appropriate growth.",
     keywords:
-      "wings learning foundation junior school senior school academic stages curriculum",
+      "learning programmes wings foundation junior school senior school academic stages curriculum",
     href: "/academics#wings-of-learning",
     category: "Academics",
   },
@@ -134,7 +152,7 @@ const searchIndex: {
       "Music, dance, drama, and theatre programs nurturing creative expression and stage confidence.",
     keywords:
       "performing arts music dance drama theatre creative expression stage",
-    href: "/academics#performing-arts",
+    href: "/academics/performing-arts",
     category: "Academics",
   },
   {
@@ -143,16 +161,16 @@ const searchIndex: {
       "Painting, sculpture, pottery, photography, and digital art fostering artistic talent and visual literacy.",
     keywords:
       "visual arts painting sculpture pottery photography digital art artistic talent",
-    href: "/academics#visual-arts",
+    href: "/academics/visual-arts",
     category: "Academics",
   },
   {
-    title: "Digital Literacy & Innovation",
+    title: "Innovation",
     description:
-      "Coding, robotics, AI fundamentals, and digital design from an early age in our innovation labs and maker spaces.",
+      "Coding, robotics, AI fundamentals, and digital design from an early age in our Innovation Hub and maker spaces.",
     keywords:
-      "digital literacy innovation coding robotics ai artificial intelligence maker space technology",
-    href: "/academics#digital-literacy",
+      "innovation hub coding robotics ai artificial intelligence maker space technology digital literacy",
+    href: "/academics/digital-literacy",
     category: "Academics",
   },
   {

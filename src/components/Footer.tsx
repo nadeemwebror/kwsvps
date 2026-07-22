@@ -68,7 +68,7 @@ export default function Footer() {
               </h4>
               <div className="space-y-6">
                 <div>
-                  <p className="text-white/60 text-base">Wings of Learning</p>
+                  <p className="text-white/60 text-base">Learning Programmes</p>
                   <Link href="/academics#wings-of-learning" className="text-white text-base font-bold hover:text-white/80 transition-colors">
                     Explore Programs
                   </Link>
@@ -81,7 +81,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Visual &amp; Performing Arts</p>
-                  <Link href="/academics#visual-arts" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/academics/visual-arts" className="text-white text-base font-bold hover:text-white/80 transition-colors">
                     Discover More
                   </Link>
                 </div>
@@ -108,7 +108,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Vision &amp; Mission</p>
-                  <Link href="/about/our-purpose" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/about/guiding-principles" className="text-white text-base font-bold hover:text-white/80 transition-colors">
                     Learn More
                   </Link>
                 </div>

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PROGRAMS } from "@/lib/programs";
+import { COMMUNITY_SECTIONS } from "@/lib/community";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -31,12 +32,13 @@ const SECTIONS: ExploreSection[] = [
       { label: "Chairman's Message", href: "/about/chairman-message" },
       { label: "Executive Director's Message", href: "/about/directors-message" },
       { label: "Our Advisors", href: "/about/advisors" },
-      { label: "Our Purpose", href: "/about/our-purpose" },
-      { label: "Our Values", href: "/about/our-values" },
-      { label: "Our Commitment", href: "/about/our-commitment" },
-      { label: "Our Mentors", href: "/about/leadership" },
+      { label: "Our Guiding Principles", href: "/about/guiding-principles" },
       { label: "Our Spaces", href: "/about/our-spaces" },
       { label: "Our Community", href: "/about/our-community" },
+      ...COMMUNITY_SECTIONS.map((s) => ({
+        label: s.title,
+        href: `/about/our-community/${s.slug}`,
+      })),
       { label: "FAQs", href: "/about/faqs" },
       { label: "Disclosure", href: "/about/statutory-compliances" },
     ],

@@ -5,17 +5,6 @@ import { motion } from "framer-motion";
 import { Mail, CheckCircle2, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
-import SidebarNav from "@/components/ui/SidebarNav";
-import { SHOW_LIFE_SIDEBAR } from "@/lib/constants";
-
-const sidebarLinks = [
-  { label: "Spotlight", href: "/spotlight" },
-  { label: "PR News", href: "/news" },
-  { label: "Newsletters", href: "/newsletters" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Enrichment Clubs", href: "/enrichment-clubs" },
-  { label: "Well-being", href: "/wellbeing" },
-];
 
 /* ── Buzz@KWS monthly editions (reference lists no PDF links) ── */
 const monthlyEditions = [
@@ -101,20 +90,7 @@ export default function NewslettersPage() {
       {/* ══════ SIDEBAR + CONTENT LAYOUT ══════ */}
       <section className="bg-light-gray py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-10">
-            {/* Sidebar */}
-            {SHOW_LIFE_SIDEBAR && (
-              <div className="w-full lg:w-80 shrink-0">
-                <SidebarNav
-                  title="Life @KWS"
-                  links={sidebarLinks}
-                  ctaLabel="Schedule a Visit"
-                  ctaHref="/contact"
-                />
-              </div>
-            )}
-
-            {/* Content */}
+          <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               {/* Intro */}
               <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">

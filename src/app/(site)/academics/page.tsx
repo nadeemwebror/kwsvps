@@ -4,19 +4,17 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ImagePlus } from "lucide-react";
-import { REGISTRATION_URL, PENDING_MEDIA } from "@/lib/constants";
-import { WINGS_PROGRAMS, PROGRAM_SECTIONS, PLACEHOLDER_IMAGE } from "@/lib/programs";
-import SidebarNav from "@/components/ui/SidebarNav";
-import WingsAccordion from "@/components/WingsAccordion";
+import { PENDING_MEDIA } from "@/lib/constants";
+import {
+  WINGS_PROGRAMS,
+  PROGRAM_SECTIONS,
+  PLACEHOLDER_IMAGE,
+  WING_HOVER_CONTENT,
+} from "@/lib/programs";
 
-const sectionNavItems = [
-  { label: "Wings of Learning", href: "#wings-of-learning" },
-  { label: "Visual Arts", href: "#visual-arts" },
-  { label: "Performing Arts", href: "#performing-arts" },
-  { label: "Sports & Physical Education", href: "#sports" },
-  { label: "Digital Literacy & Innovation", href: "#digital-literacy" },
-  { label: "Well-being", href: "#special-education" },
-];
+/* Visual Arts, Performing Arts and Innovation now live on their own pages and
+   are linked directly from the menu, so they are not repeated here. */
+const HIDDEN_SECTION_SLUGS = ["visual-arts", "performing-arts", "digital-literacy"];
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -69,20 +67,10 @@ export default function AcademicsPage() {
       {/* Sidebar + Content Layout */}
       <section className="bg-light-gray py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-10">
-            {/* Sidebar */}
-            <div className="w-full lg:w-80 shrink-0">
-              <SidebarNav
-                title="Academics"
-                links={sectionNavItems}
-                ctaLabel="Schedule a Visit"
-                ctaHref="/contact"
-              />
-            </div>
-
+          <div className="flex flex-col gap-10">
             {/* Content */}
             <div className="flex-1 min-w-0">
-              {/* Wings of Learning */}
+              {/* Learning Programmes */}
               <div
                 id="wings-of-learning"
                 className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12 scroll-mt-24"
@@ -92,7 +80,7 @@ export default function AcademicsPage() {
                     {...fadeUp}
                     className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4"
                   >
-                    Wings of <span className="text-maroon">Learning</span>
+                    Learning <span className="text-maroon">Programmes</span>
                   </motion.h2>
                   <motion.p
                     {...fadeUp}
@@ -130,14 +118,51 @@ export default function AcademicsPage() {
                           fill
                           className="object-cover"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-                        <div className="absolute bottom-0 left-0 right-0 p-5 text-center">
-                          <h3 className="font-heading text-white text-lg lg:group-hover:text-2xl font-semibold drop-shadow-lg transition-all duration-500 whitespace-nowrap">
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-opacity duration-500 group-hover:opacity-0" />
+                        <div className="absolute bottom-0 left-0 right-0 p-5 text-center transition-opacity duration-300 group-hover:opacity-0">
+                          <h3 className="font-heading text-white text-lg font-semibold drop-shadow-lg">
                             {card.title}
                           </h3>
-                          <p className="text-white/90 text-sm leading-relaxed drop-shadow max-h-0 opacity-0 overflow-hidden lg:group-hover:max-h-24 lg:group-hover:opacity-100 lg:group-hover:mt-2 transition-all duration-500 delay-100">
-                            {card.cardDescription}
-                          </p>
+                        </div>
+
+                        {/* Hover state — same reveal as the home page cards */}
+                        <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                          <h3 className="font-heading text-white text-2xl font-bold drop-shadow-lg -translate-y-6 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                            {card.title}
+                          </h3>
+                          <div className="translate-y-6 opacity-0 transition-all duration-500 delay-100 group-hover:translate-y-0 group-hover:opacity-100">
+                            <p className="text-white/90 text-sm leading-relaxed drop-shadow mt-3">
+                              {WING_HOVER_CONTENT[card.slug]?.description ??
+                                card.cardDescription}
+                            </p>
+                            {WING_HOVER_CONTENT[card.slug] && (
+                              <ul className="mt-3 space-y-1.5 inline-block text-left">
+                                {WING_HOVER_CONTENT[card.slug].points.map((point) => (
+                                  <li
+                                    key={point}
+                                    className="flex items-center gap-2 text-white/90 text-sm drop-shadow"
+                                  >
+                                    <svg
+                                      width="14"
+                                      height="14"
+                                      viewBox="0 0 24 24"
+                                      fill="none"
+                                      stroke="#f87171"
+                                      strokeWidth="3"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      aria-hidden="true"
+                                      className="shrink-0"
+                                    >
+                                      <path d="m5 13 4 4L19 7" />
+                                    </svg>
+                                    {point}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
                         </div>
                       </Link>
                     </motion.div>
@@ -146,7 +171,9 @@ export default function AcademicsPage() {
               </div>
 
               {/* Program Sections — alternating layout */}
-              {PROGRAM_SECTIONS.map((section, i) => (
+              {PROGRAM_SECTIONS.filter(
+                (section) => !HIDDEN_SECTION_SLUGS.includes(section.slug)
+              ).map((section, i) => (
                 <div
                   key={section.slug}
                   id={section.slug}

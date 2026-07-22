@@ -12,7 +12,6 @@ import {
   Baby,
   GraduationCap,
 } from "lucide-react";
-import AdmissionsSidebar from "@/components/ui/AdmissionsSidebar";
 
 const commonSteps = [
   {
@@ -102,13 +101,7 @@ export default function ProcedurePage() {
       {/* ── Sidebar + Content ── */}
       <section className="bg-light-gray py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-10">
-            {/* Sidebar */}
-            <div className="w-full lg:w-80 shrink-0">
-              <AdmissionsSidebar />
-            </div>
-
-            {/* Content */}
+          <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               <motion.h2
                 {...fadeUp}

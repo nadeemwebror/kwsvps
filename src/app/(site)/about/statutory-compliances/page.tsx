@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import AboutSidebar from "@/components/ui/AboutSidebar";
 
 /* ------------------------------------------------------------------ */
 /*  Compliance Data — numbered as per CBSE mandatory disclosure        */
@@ -385,13 +384,7 @@ export default function StatutoryCompliancesPage() {
       {/* Sidebar + Content */}
       <section className="bg-light-gray py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-10">
-            {/* Sidebar */}
-            <div className="w-full lg:w-80 shrink-0">
-              <AboutSidebar />
-            </div>
-
-            {/* Content */}
+          <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               {/* ── Section 1 — School Information ── */}
               <motion.h2

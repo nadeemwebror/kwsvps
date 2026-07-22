@@ -10,7 +10,13 @@ import { SCHOOL_NAME, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS, REGISTRATION_URL
    MENU DATA — Brentwood-style columns
    Order: About · Academics · Campus · Admission · Awards · Life@KWS
    ═══════════════════════════════════════════════════════ */
-type MenuLinkItem = { label: string; href: string; hasArrow?: boolean };
+type MenuLinkItem = {
+  label: string;
+  href: string;
+  hasArrow?: boolean;
+  /** When present the row becomes an accordion instead of a link */
+  children?: MenuLinkItem[];
+};
 type MenuGroup = { heading: string; links: MenuLinkItem[] };
 type MenuSection = { title: string; links?: MenuLinkItem[]; groups?: MenuGroup[] };
 
@@ -22,10 +28,25 @@ const leftSections: MenuSection[] = [
       { label: "Chairman's Message", href: "/about/chairman-message" },
       { label: "Executive Director's Message", href: "/about/directors-message" },
       { label: "Our Advisors", href: "/about/advisors" },
-      { label: "Our Purpose", href: "/about/our-purpose" },
-      { label: "Our Values", href: "/about/our-values" },
-      { label: "Our Commitment", href: "/about/our-commitment" },
-      { label: "Our Mentors", href: "/about/leadership" },
+      { label: "Our Guiding Principles", href: "/about/guiding-principles" },
+      {
+        label: "Our Community",
+        href: "/about/our-community",
+        children: [
+          {
+            label: "Mentor Empowerment",
+            href: "/about/our-community/mentor-empowerment",
+          },
+          {
+            label: "Parents as Partners",
+            href: "/about/our-community/parents-as-partners",
+          },
+          {
+            label: "Didi's and Bhaiyas",
+            href: "/about/our-community/didis-and-bhaiyas",
+          },
+        ],
+      },
       { label: "Disclosure", href: "/about/statutory-compliances" },
     ],
   },
@@ -41,16 +62,16 @@ const leftSections: MenuSection[] = [
       {
         heading: "Mind",
         links: [
-          { label: "Wings of Learning", href: "/academics#wings-of-learning" },
-          { label: "Performing Arts", href: "/academics#performing-arts" },
-          { label: "Visual Arts", href: "/academics#visual-arts" },
-          { label: "Digital Literacy & Innovation", href: "/academics#digital-literacy" },
+          { label: "Learning Programmes", href: "/academics#wings-of-learning" },
+          { label: "Performing Arts", href: "/academics/performing-arts" },
+          { label: "Visual Arts", href: "/academics/visual-arts" },
+          { label: "Innovation", href: "/academics/digital-literacy" },
         ],
       },
       {
         heading: "Spirit",
         links: [
-          { label: "SEWA", href: "/about/our-commitment" },
+          { label: "SEWA", href: "/about/guiding-principles#our-commitment" },
           { label: "Student Support", href: "/academics#special-education" },
         ],
       },
@@ -223,6 +244,56 @@ function MenuLink({ label, href, hasArrow, onClose }: { label: string; href: str
 /* ═══════════════════════════════════════════════════════
    MENU COLUMN — a section title + links
    ═══════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════
+   NESTED MENU LINK — a link row that expands into sub-links,
+   styled exactly like the ACADEMICS group headings ("Mind" etc.)
+   ═══════════════════════════════════════════════════════ */
+function NestedMenuLink({
+  item,
+  isOpen,
+  onToggle,
+  onClose,
+}: {
+  item: MenuLinkItem;
+  isOpen: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+}) {
+  return (
+    <div>
+      <button
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        className="w-full flex items-center justify-between py-[9px] border-b border-white/20 text-left group"
+      >
+        <span className="text-[14px] font-normal text-white">{item.label}</span>
+        <span
+          className={`text-white/40 group-hover:text-white transition-transform duration-200 ${
+            isOpen ? "rotate-90" : ""
+          }`}
+        >
+          <ChevronRightSmall />
+        </span>
+      </button>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" as const }}
+            className="overflow-hidden pl-3"
+          >
+            {(item.children ?? []).map((child) => (
+              <MenuLink key={child.label} {...child} onClose={onClose} />
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 function MenuColumn({ section, onClose }: { section: MenuSection; onClose: () => void }) {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   return (
@@ -273,9 +344,21 @@ function MenuColumn({ section, onClose }: { section: MenuSection; onClose: () =>
         </div>
       ) : (
         <div>
-          {(section.links ?? []).map((link) => (
-            <MenuLink key={link.label} {...link} onClose={onClose} />
-          ))}
+          {(section.links ?? []).map((link) =>
+            link.children ? (
+              <NestedMenuLink
+                key={link.label}
+                item={link}
+                isOpen={openGroup === link.label}
+                onToggle={() =>
+                  setOpenGroup(openGroup === link.label ? null : link.label)
+                }
+                onClose={onClose}
+              />
+            ) : (
+              <MenuLink key={link.label} {...link} onClose={onClose} />
+            )
+          )}
         </div>
       )}
     </div>
@@ -561,15 +644,11 @@ export default function Navbar() {
               <img
                 src="/assets/kws-school.jpeg"
                 alt=""
-                className="absolute inset-0 w-full h-full object-cover"
-                
+                className="absolute inset-0 w-full h-full object-cover grayscale"
               />
               <div
                 className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(to right, rgba(191, 29, 38, 0.60) 50%, rgba(191, 29, 38, 0.80) 50%)",
-                }}
+                style={{ background: "rgba(191, 29, 38, 0.60)" }}
               />
 
               {/* Menu content — natural flow, scrolls if taller than the panel */}
@@ -778,16 +857,67 @@ export default function Navbar() {
                                       </div>
                                     );
                                   })
-                                : (section.links ?? []).map((link) => (
-                                    <Link
-                                      key={link.label}
-                                      href={link.href}
-                                      onClick={closeMenu}
-                                      className="block py-2 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
-                                    >
-                                      {link.label}
-                                    </Link>
-                                  ))}
+                                : (section.links ?? []).map((link) => {
+                                    if (!link.children) {
+                                      return (
+                                        <Link
+                                          key={link.label}
+                                          href={link.href}
+                                          onClick={closeMenu}
+                                          className="block py-2 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
+                                        >
+                                          {link.label}
+                                        </Link>
+                                      );
+                                    }
+                                    const isLinkOpen = expandedGroup === link.label;
+                                    return (
+                                      <div key={link.label}>
+                                        <button
+                                          onClick={() =>
+                                            setExpandedGroup(
+                                              isLinkOpen ? null : link.label
+                                            )
+                                          }
+                                          aria-expanded={isLinkOpen}
+                                          className="w-full flex items-center justify-between py-2.5 text-left"
+                                        >
+                                          <span className="text-[15px] font-normal text-white/70">
+                                            {link.label}
+                                          </span>
+                                          <span
+                                            className={`text-white/40 transition-transform duration-200 ${
+                                              isLinkOpen ? "rotate-90" : ""
+                                            }`}
+                                          >
+                                            <ChevronRightSmall />
+                                          </span>
+                                        </button>
+                                        <AnimatePresence>
+                                          {isLinkOpen && (
+                                            <motion.div
+                                              initial={{ opacity: 0, height: 0 }}
+                                              animate={{ opacity: 1, height: "auto" }}
+                                              exit={{ opacity: 0, height: 0 }}
+                                              transition={{ duration: 0.2, ease: "easeOut" as const }}
+                                              className="overflow-hidden"
+                                            >
+                                              {link.children.map((child) => (
+                                                <Link
+                                                  key={child.label}
+                                                  href={child.href}
+                                                  onClick={closeMenu}
+                                                  className="block py-2 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
+                                                >
+                                                  {child.label}
+                                                </Link>
+                                              ))}
+                                            </motion.div>
+                                          )}
+                                        </AnimatePresence>
+                                      </div>
+                                    );
+                                  })}
                             </div>
                           </motion.div>
                         )}

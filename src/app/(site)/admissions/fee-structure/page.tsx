@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { BadgePercent, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import AdmissionsSidebar from "@/components/ui/AdmissionsSidebar";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -27,7 +26,7 @@ const feeTable = [
     fee: "₹13,800",
   },
   {
-    particulars: "Innovation Hub / TechZone (Class III onwards) — monthly",
+    particulars: "Innovation Hub (Class III onwards) — monthly",
     fee: "₹618",
   },
 ];
@@ -121,13 +120,7 @@ export default function FeeStructurePage() {
       {/* ── Sidebar + Content ── */}
       <section className="bg-light-gray py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-10">
-            {/* Sidebar */}
-            <div className="w-full lg:w-80 shrink-0">
-              <AdmissionsSidebar />
-            </div>
-
-            {/* Content */}
+          <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               {/* ── Fee table (new students) ── */}
               <motion.div {...fadeUp} className="mb-16">

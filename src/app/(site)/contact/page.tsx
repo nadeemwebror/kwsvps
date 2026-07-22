@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, ArrowRight } from "lucide-react";
-import SidebarNav from "@/components/ui/SidebarNav";
 
 const contactInfo = [
   {
@@ -79,18 +78,7 @@ export default function ContactPage() {
       {/* Sidebar + Content Layout */}
       <section className="bg-light-gray py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-10">
-            {/* Sidebar */}
-            <div className="w-full lg:w-80 shrink-0">
-              <SidebarNav
-                title="Contact Us"
-                links={sectionLinks}
-                ctaLabel="Schedule a Meeting"
-                ctaHref="#schedule-meeting"
-              />
-            </div>
-
-            {/* Content */}
+          <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               {/* Contact Info Cards */}
               <div id="contact-info" className="pb-20">

@@ -25,12 +25,12 @@ export const EXTRA_NAV_LINKS = [
   { label: "Online Registration", href: "/admissions/online-registration" },
   { label: "Fee Structure", href: "/admissions/fee-structure" },
   { label: "Admission Procedure", href: "/admissions/procedure" },
-  { label: "Wings of Learning", href: "/academics#wings-of-learning" },
-  { label: "Visual Arts", href: "/academics#visual-arts" },
+  { label: "Learning Programmes", href: "/academics#wings-of-learning" },
+  { label: "Visual Arts", href: "/academics/visual-arts" },
   { label: "Sports", href: "/academics#sports" },
   { label: "Who We Are", href: "/about/who-we-are" },
   { label: "Chairman's Message", href: "/about/chairman-message" },
-  { label: "Core Values", href: "/about/our-purpose" },
+  { label: "Core Values", href: "/about/guiding-principles" },
   { label: "Parent Zone", href: "#", external: true },
 ];
 
@@ -160,7 +160,7 @@ export const PENDING_MEDIA = {
     // together with real mentor names/designations in WingDetail.tsx.
   },
 
-  /* ── About — School Values (/about/our-values) ────────────────── */
+  /* ── About — Our Guiding Principles (/about/guiding-principles) ── */
   ourValues: {
     /** Portrait next to the Principal's Message */
     principalPortrait: "",

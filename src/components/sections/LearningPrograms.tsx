@@ -3,43 +3,12 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ImagePlus } from "lucide-react";
-import { PROGRAMS, PLACEHOLDER_IMAGE } from "@/lib/programs";
+import { PROGRAMS, PLACEHOLDER_IMAGE, WING_HOVER_CONTENT } from "@/lib/programs";
 import MarkerWord from "@/components/ui/MarkerWord";
 
 const programs = PROGRAMS;
 
-/* Hover content lifted from the reference site's academics cards
-   (khaitan-world-ghaziabad.vercel.app) — replaces the default tagline +
-   description on hover for the mapped wings. */
-const hoverContent: Record<string, { description: string; points: string[] }> = {
-  "foundation-school": {
-    description:
-      "The early years, where curiosity is nurtured through play, inquiry and a balanced literacy programme.",
-    points: [
-      "Play and inquiry based",
-      "Balanced literacy programme",
-      "Strong early numeracy",
-    ],
-  },
-  "junior-school": {
-    description:
-      "Learners build confidence and independence through project-based, real-world learning.",
-    points: [
-      "Project-based learning",
-      "Techzone from Class III",
-      "Reading and research skills",
-    ],
-  },
-  "senior-school": {
-    description:
-      "Critical thinking, collaboration and character, preparing students for the years ahead.",
-    points: [
-      "Critical thinking",
-      "Collaborative projects",
-      "Future-ready skills",
-    ],
-  },
-};
+const hoverContent = WING_HOVER_CONTENT;
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -123,7 +92,7 @@ export default function LearningPrograms() {
                     />
                   )}
 
-                  {/* Slim maroon strip — title + class range */}
+                  {/* Slim maroon strip — title only */}
                   <div className="absolute inset-x-0 bottom-0 bg-charcoal/40 backdrop-blur-[2px] px-5 py-1.5 text-center transition-opacity duration-300 group-hover:opacity-0">
                     <h3
                       className="text-base font-bold text-white drop-shadow-lg"
@@ -131,11 +100,6 @@ export default function LearningPrograms() {
                     >
                       {program.title}
                     </h3>
-                    {program.classRange && (
-                      <p className="text-white/90 text-[11px] font-semibold leading-tight">
-                        {program.classRange}
-                      </p>
-                    )}
                   </div>
 
                   {/* Hover state — darkened image with centered content:

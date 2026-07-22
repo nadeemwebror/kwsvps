@@ -14,7 +14,6 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { SCHOOL_EMAIL, SCHOOL_PHONE } from "@/lib/constants";
-import AdmissionsSidebar from "@/components/ui/AdmissionsSidebar";
 
 const subPages = [
   {
@@ -111,13 +110,7 @@ export default function AdmissionsPage() {
       {/* ── Sidebar + Content Layout ── */}
       <section className="bg-light-gray py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-10">
-            {/* Sidebar */}
-            <div className="w-full lg:w-80 shrink-0">
-              <AdmissionsSidebar />
-            </div>
-
-            {/* Content */}
+          <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               <motion.h2
                 {...fadeUp}

@@ -56,22 +56,6 @@ export default function WalkThroughCampus() {
         <source src={WALKTHROUGH_VIDEO} type="video/mp4" />
       </video>
 
-      {/* Readability overlays — same treatment as the hero */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(rgba(33,28,33,0.46) 0%, rgba(33,28,33,0) 20%, rgba(33,28,33,0) 42%, rgba(33,28,33,0.86) 100%)",
-        }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(33,28,33,0.52) 0%, rgba(33,28,33,0.12) 42%, rgba(33,28,33,0) 66%)",
-        }}
-      />
-
       {/* Copy — left aligned, vertically centered */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex flex-col justify-center">
         <motion.p

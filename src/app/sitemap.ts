@@ -5,6 +5,11 @@ import { absoluteUrl } from "@/lib/site";
 const STATIC_ROUTES = [
   "/",
   "/about/who-we-are",
+  "/about/guiding-principles",
+  "/about/our-community",
+  "/about/our-community/mentor-empowerment",
+  "/about/our-community/parents-as-partners",
+  "/about/our-community/didis-and-bhaiyas",
   "/academics",
   "/admissions",
   "/admissions/enquiry",

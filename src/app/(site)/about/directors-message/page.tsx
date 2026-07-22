@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import AboutSidebar from "@/components/ui/AboutSidebar";
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
@@ -82,13 +81,7 @@ export default function DirectorsMessagePage() {
       {/* Sidebar + Content */}
       <section className="bg-light-gray py-16">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col lg:flex-row gap-10">
-            {/* Sidebar */}
-            <div className="w-full lg:w-80 shrink-0">
-              <AboutSidebar />
-            </div>
-
-            {/* Content */}
+          <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0 space-y-16">
               {directors.map((director, idx) => (
                 <motion.div

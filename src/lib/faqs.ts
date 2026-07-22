@@ -19,7 +19,7 @@ export const FAQS: FAQ[] = [
     question:
       "How does the school prepare students for AI and emerging technologies?",
     answer:
-      "KWS prepares students for the future through TechZone. Students gain hands-on experience in Artificial Intelligence, Coding, Robotics, Animation, Sound Engineering, and Prompt Engineering. The structured curriculum helps learners become creators, innovators, and problem-solvers.",
+      "KWS prepares students for the future through the Innovation Hub. Students gain hands-on experience in Artificial Intelligence, Coding, Robotics, Animation, Sound Engineering, and Prompt Engineering. The structured curriculum helps learners become creators, innovators, and problem-solvers.",
   },
   {
     question: "What are the school timings?",

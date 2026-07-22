@@ -3,10 +3,8 @@ export const aboutSidebarLinks = [
   { label: "Chairman's Message", href: "/about/chairman-message" },
   { label: "Executive Director's Message", href: "/about/directors-message" },
   { label: "Our Advisors", href: "/about/advisors" },
-  { label: "Leadership", href: "/about/leadership" },
-  { label: "Our Purpose", href: "/about/our-purpose" },
-  { label: "Our Values", href: "/about/our-values" },
-  { label: "Our Commitment", href: "/about/our-commitment" },
+  { label: "Our Guiding Principles", href: "/about/guiding-principles" },
+  { label: "Our Community", href: "/about/our-community" },
   { label: "Our Spaces", href: "/about/our-spaces" },
   { label: "Disclosure", href: "/about/statutory-compliances" },
 ];

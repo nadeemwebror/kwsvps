@@ -32,6 +32,28 @@ const nextConfig: NextConfig = {
         destination: "/admissions/fee-structure",
         permanent: true,
       },
+      // Purpose, Values and Commitment are now one "Our Guiding Principles" page.
+      {
+        source: "/about/our-purpose",
+        destination: "/about/guiding-principles",
+        permanent: true,
+      },
+      {
+        source: "/about/our-values",
+        destination: "/about/guiding-principles",
+        permanent: true,
+      },
+      {
+        source: "/about/our-commitment",
+        destination: "/about/guiding-principles",
+        permanent: true,
+      },
+      // "Our Mentors" is now part of "Our Community".
+      {
+        source: "/about/leadership",
+        destination: "/about/our-community",
+        permanent: true,
+      },
     ];
   },
 };

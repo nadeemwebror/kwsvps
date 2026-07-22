@@ -55,8 +55,12 @@ export type Program = {
   mentorsSubtitle?: string;
   /** Captioned photo slideshow — placeholders until images are set */
   slideshow?: { caption: string; image?: string }[];
+  /** Carousel shown in place of the gallery grid — placeholders until images are set */
+  gallerySlides?: { caption: string; image?: string }[];
   /** Heading for the head/leaders message section on program pages (e.g. "Our Leaders Speak") */
   leadersHeading?: string;
+  /** Message from the head of the program — falls back to a placeholder card */
+  leader?: { name: string; designation: string; message: string; image?: string };
   /** Heading for the student-gains section on program pages */
   gainsHeading?: string;
   /** Subtitle line under the gains heading */
@@ -76,7 +80,7 @@ export type Program = {
 export const PLACEHOLDER_IMAGE = "/assets/placeholder-gray.png";
 
 export const PROGRAMS: Program[] = [
-  // ————————————————————————— Wings of Learning —————————————————————————
+  // ————————————————————————— Learning Programmes —————————————————————————
   {
     slug: "foundation-school",
     title: "Foundation School",
@@ -559,44 +563,23 @@ export const PROGRAMS: Program[] = [
       },
     ],
     showTestimonials: true,
-    slideshow: [
-      { caption: "From sketch to expression - every stroke has a purpose." },
-      { caption: "Kala Parv prep - art, effort, and endless imagination." },
-      { caption: "Outdoor sketching - where real spaces become real subjects." },
-      { caption: "Creating structures from simple materials — learning by doing." },
-      { caption: "Kala Parv - where our campus turns into an open-air art gallery." },
-      { caption: "From concept to installation - our students turn imagination into immersive art." },
-      { caption: "Clay to character - imagination in 3D." },
-      { caption: "Identity on canvas - where every silhouette tells a story." },
-      { caption: "Creativity without walls." },
-      { caption: "Learning the language of art - where every stroke carries meaning." },
+    gallerySlides: [
+      { caption: "From sketch to expression — every stroke has a purpose." },
+      { caption: "Kala Parv — where our campus turns into an open-air art gallery." },
+      { caption: "Clay to character — imagination in 3D." },
       { caption: "Sculpting ideas into tangible form." },
-      { caption: "Directed practice that refines technique and deepens artistic intent." },
-      { caption: "Focused practice that strengthens foundational drawing skills." },
       { caption: "Collaborative projects that teach teamwork beyond the canvas." },
-      { caption: "Sculpting ideas into reality." },
-      { caption: "A gallery visit that opens minds and expands imagination." },
     ],
     mediaCards: [
       {
-        title: "Drawing & Painting",
+        title: "Art & Design",
         description:
-          "In Drawing and Painting, students build foundational art skills through pencil, charcoal, ink, watercolour, acrylics, and mixed media. They learn key techniques such as shading, blending, layering, perspective, and colour theory while developing observation and composition skills. This discipline encourages creativity, expression, and confidence as students explore both realistic and imaginative approaches to visual storytelling.",
+          "Art and Design brings together drawing, painting, printmaking, and design thinking. Students build foundational skills through pencil, charcoal, ink, watercolour, acrylics, and mixed media, learning shading, blending, layering, perspective, and colour theory while developing observation and composition. Alongside this, techniques such as linocut, woodcut, drypoint, monotype, and screen printing let them experiment with texture, repetition, and positive–negative space. The discipline encourages creativity, precision, and confidence as students explore both realistic and imaginative approaches to visual storytelling.",
       },
       {
-        title: "Printmaking (Graphic Art)",
+        title: "Pottery",
         description:
-          "In Printmaking, students explore techniques such as linocut, woodcut, drypoint, monotype, and screen printing to create original artwork through carved or prepared surfaces. The process encourages experimentation with texture, repetition, and positive–negative space. Through hands-on practice, students develop precision, patience, design thinking, and confidence while experiencing the joy of creating multiple prints from their own handcrafted plates.",
-      },
-      {
-        title: "Sculpture & Clay Modelling",
-        description:
-          "In Sculpture and Clay Modelling, students create three-dimensional artworks using clay, wire, plaster, paper pulp, and mixed media. They explore additive, subtractive, and constructive techniques through modelling, carving, assemblage, and mould-making. The process strengthens spatial understanding, tactile awareness, and craftsmanship, while encouraging imagination, problem-solving, and hands-on creative expression.",
-      },
-      {
-        title: "Ceramic Pottery",
-        description:
-          "In Ceramic Pottery, students learn to shape functional and decorative clay forms through hand-building, slab work, and wheel throwing. They explore surface treatments such as slip decoration, sgraffito, and glazing to enhance texture and design. Pieces are then kiln-fired through bisque and glaze cycles, allowing students to experience the complete ceramic process. This discipline builds patience, precision, control over form, and an understanding of clay behaviour and glaze interaction resulting in meaningful, tactile, and expressive craftsmanship.",
+          "In Pottery, students learn to shape functional and decorative clay forms through hand-building, slab work, and wheel throwing. They explore surface treatments such as slip decoration, sgraffito, and glazing to enhance texture and design. Pieces are then kiln-fired through bisque and glaze cycles, allowing students to experience the complete ceramic process. This discipline builds patience, precision, control over form, and an understanding of clay behaviour and glaze interaction — resulting in meaningful, tactile, and expressive craftsmanship.",
       },
     ],
   },
@@ -656,6 +639,13 @@ export const PROGRAMS: Program[] = [
       },
     ],
     showTestimonials: true,
+    gallerySlides: [
+      { caption: "Every child shines on stage." },
+      { caption: "Rehearsals that turn practice into performance." },
+      { caption: "Classical traditions, kept alive by young dancers." },
+      { caption: "Ensembles that teach listening as much as playing." },
+      { caption: "Theatre — where confidence finds its voice." },
+    ],
     mediaCards: [
       {
         title: "Hindustani Vocal",
@@ -764,6 +754,13 @@ export const PROGRAMS: Program[] = [
       },
     ],
     showTestimonials: true,
+    gallerySlides: [
+      { caption: "Sportsmanship starts early at KWS." },
+      { caption: "Training that builds strength and stamina." },
+      { caption: "Team play — strategy, trust, and teamwork." },
+      { caption: "Inter-school meets that test every bit of preparation." },
+      { caption: "Celebrating effort as much as every victory." },
+    ],
     mediaCards: [
       {
         title: "Team Sports",
@@ -789,62 +786,116 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "digital-literacy",
-    title: "Digital Literacy & Innovation",
-    tagline: "Where Imagination Transforms Into Innovation",
+    title: "Innovation",
+    tagline: "Innovation Hub — where imagination transforms into innovation.",
     cardDescription:
-      "TechZone — a creative playground for thinkers, tinkerers, and trailblazers to code, build, and innovate.",
+      "Innovation Hub — a creative playground for thinkers, tinkerers, and trailblazers to code, build, and innovate.",
     intro:
-      "TechZone is where curiosity meets creativity, and ideas come alive through hands-on exploration and design thinking — a creative playground for thinkers, tinkerers, and trailblazers. Equipped with interactive flat panels, robotics kits, a 3D printer, design workstations, and audio-visual studios, it supports authentic learning that moves beyond theory to creation.",
-    sections: [
-      {
-        heading: "A Skill-Based Digital Curriculum",
-        body: "Students progress from foundational ICT concepts in the early grades to specialised domains including coding, app development, AI, robotics, animation, audio engineering, and graphic design. Beyond technical skills, the program emphasises digital citizenship, ethical technology use, and real-world problem-solving.",
-      },
-      {
-        heading: "Code, Build & Innovate",
-        body: "In Coding, students develop logic, sequencing, and problem-solving while writing real programs. Robotics builds an engineering mindset, teamwork, and innovation through hands-on building and programming. In Artificial Intelligence, learners explore machine learning, image recognition, and chatbots, while Design Thinking mirrors real-world innovation through empathy, observation, and iterative prototyping.",
-      },
-    ],
+      "Innovation Hub is where curiosity meets creativity, and ideas come alive through hands-on exploration and design thinking.\n\nA creative playground for thinkers, tinkerers, and trailblazers of tomorrow, this dedicated learning space gives students the freedom to explore, experiment, and innovate. Equipped with interactive flat panels, robotics kits, a 3D printer, design workstations, and audio-visual studios, it provides an authentic setting where learning moves from theory to creation.\n\nOur skill-based digital curriculum is designed to nurture curiosity, creativity, and confidence through real-world applications of technology. From the early grades, students begin their journey with foundational ICT concepts and progressively advance into specialised domains such as Coding, App Development, Artificial Intelligence, Robotics, Animation, Audio Engineering, and Graphic Design.\n\nBeyond technical fluency, the programme emphasises digital citizenship, ethical technology use, and real-world problem-solving. Students are encouraged to explore how technology can make a positive difference — from building assistive apps for their communities to designing awareness campaigns on sustainability or digital well-being.\n\nFrom consumers to creators at Khaitan, children don't just learn the future, they build it.",
+    sections: [],
     highlights: [],
     heroImage: "/assets/technew.jpg",
-    gallery: [
-      "/assets/technew.jpg",
-      "/assets/technolgyup1.jpg",
-      "/assets/technology_thumbnail.jpg",
-      "/assets/learning_studios.jpg",
-    ],
+    gallery: [],
     group: "program",
     classRange: "All Classes",
+    introHeading: "Innovation",
+    learningHeading: "Innovation in Motion: Turning Curiosity Into Real Innovation",
+    learningSubtitle:
+      "Hover over each domain to see how students move from using technology to creating with it.",
+    leadersHeading: "Our Leaders Speak",
+    leader: {
+      name: "Monika Sharma",
+      designation: "Associate Director – Technology & Innovation",
+      message:
+        "The Department of Innovation at Khaitan is transforming how students engage with technology. The Innovation Hub is more than a lab; it's a thinking space where curiosity becomes problem-solving and learners move from merely consuming technology to creating it. Rooted in Design Thinking, every learning journey begins with empathy, observation, and questioning. Students do not memorise tools; they identify real problems, ideate solutions, prototype, and iterate — just like real-world innovators.\n\nOur focus goes beyond teaching concepts and skills; we embed them into hands-on, purpose-driven projects. Whether students are building sensor-based robots, developing AI chatbots, designing brand identities, producing multi-track audio, or coding apps that solve daily challenges, they apply computational thinking to create tangible outcomes. This approach ensures that every learner evolves from a passive user to an active creator — someone who understands how technology works, why it works, and how it can be redesigned to improve lives. At Khaitan, innovation is not an extracurricular activity; it is a mindset we cultivate.",
+    },
+    mentorsHeading: "Mentors Behind the Makers",
+    mentorsSubtitle:
+      "The catalysts who turn ideas into innovations and learners into future-ready creators.",
+    gainsHeading: "What Students Gain Through Innovation",
+    gainsSubtitle:
+      "Students gain real-world skills, a maker mindset, and the confidence to create solutions — not just consume technology.",
+    gains: [
+      {
+        title: "Future-Ready Skills",
+        image: "/assets/icons/innov-gain-future-ready.png",
+        description:
+          "Students learn coding, AI, robotics, and digital design, equipping them with skills aligned to emerging careers and global technology trends.",
+      },
+      {
+        title: "Creative Confidence",
+        image: "/assets/icons/innov-gain-creative-confidence.png",
+        description:
+          "From animations to apps and audio projects, learners express ideas fearlessly, experiment with tools, and discover their unique digital identities.",
+      },
+      {
+        title: "Problem-Solving Mindset",
+        image: "/assets/icons/innov-gain-problem-solving.png",
+        description:
+          "Design Thinking helps students empathise, ideate, prototype, and iterate — turning challenges into solutions using logic, innovation, and technology.",
+      },
+      {
+        title: "Real-World Application",
+        image: "/assets/icons/innov-gain-real-world.png",
+        description:
+          "Projects go beyond theory; students build apps, robots, digital art, and engineered audio outputs that serve real users and solve authentic problems.",
+      },
+    ],
+    gallerySlides: [
+      { caption: "Inside the Innovation Hub — where ideas take shape." },
+      { caption: "Robotics builds — from first circuit to working machine." },
+      { caption: "Coding sessions that turn logic into living projects." },
+      { caption: "The audio studio — recording, mixing, producing." },
+      { caption: "Design workstations where imagination becomes visual." },
+    ],
     mediaCards: [
       {
         title: "Coding",
+        image: "/assets/innov-coding.jpg",
         description:
-          "Logic, sequencing, and problem-solving grow as students write real programs from the early grades onward.",
+          "Students learn logic, sequencing, and problem-solving while writing real programs. Coding helps them think like creators — designing solutions, building applications, and understanding how technology works behind the scenes.",
       },
       {
-        title: "Robotics",
+        title: "App Development",
+        image: "/assets/innov-app-development.jpg",
         description:
-          "Hands-on building and programming develop an engineering mindset, teamwork, and innovation.",
+          "Learners design mobile apps from idea to prototype using intuitive tools. They solve real problems, explore UI/UX basics, and create functional apps ready for testing and use.",
       },
       {
         title: "Artificial Intelligence",
+        image: "/assets/innov-ai.jpg",
         description:
-          "Machine learning, image recognition, and chatbots introduce learners to the technology shaping their future.",
+          "Students are introduced to AI concepts like machine learning, image recognition, and chatbots. They experiment with real-world tools and understand how intelligent systems think, predict, and act.",
       },
       {
-        title: "Design Thinking",
+        title: "Robotics",
+        image: "/assets/innov-robotics.jpg",
         description:
-          "Empathy, observation, and iterative prototyping mirror how real-world innovation happens.",
+          "Through hands-on building and programming, students bring machines to life. Robotics develops an engineering mindset, teamwork, and innovation — transforming imagination into functioning robots that respond and move.",
       },
       {
-        title: "Animation & Graphic Design",
+        title: "Animation",
+        image: "/assets/innov-animation.jpg",
         description:
-          "Visual storytelling tools turn imagination into polished digital creations.",
+          "Students blend art and technology to create digital characters, stories, and motion graphics. Animation nurtures creativity, visual storytelling, and design thinking while turning ideas into dynamic visuals.",
       },
       {
         title: "Audio Engineering",
+        image: "/assets/innov-audio-engineering.jpg",
         description:
-          "Recording, mixing, and sound design give students a studio-grade creative outlet.",
+          "Learners explore sound recording, editing, and music production using professional tools. They experiment with effects, voice modulation, and mixing — turning raw audio into powerful, polished outcomes.",
+      },
+      {
+        title: "Graphic Design",
+        image: "/assets/innov-graphic-design.jpg",
+        description:
+          "Students learn visual communication through colour, typography, and layout. Using digital tools, they design posters, logos, and brand elements that express ideas with clarity and aesthetic impact.",
+      },
+      {
+        title: "ICT",
+        image: "/assets/innov-ict.jpg",
+        description:
+          "ICT at Khaitan builds confident, responsible digital users from the early years. Beginning with basic computer operations and safe online habits in the primary grades, students gradually advance to typing skills, productivity tools, coding fundamentals, and creative digital projects. By Grade 8, they are not just using technology; they are applying it to think critically, present ideas, analyse information, and solve real-life problems.",
       },
     ],
   },
@@ -891,6 +942,41 @@ export const PROGRAMS: Program[] = [
 ];
 
 
+
+/** Hover copy for the three wing cards — shared by the home page and the
+ *  Learning Programmes section so both reveal exactly the same text. */
+export const WING_HOVER_CONTENT: Record<
+  string,
+  { description: string; points: string[] }
+> = {
+  "foundation-school": {
+    description:
+      "The early years, where curiosity is nurtured through play, inquiry and a balanced literacy programme.",
+    points: [
+      "Play and inquiry based",
+      "Balanced literacy programme",
+      "Strong early numeracy",
+    ],
+  },
+  "junior-school": {
+    description:
+      "Learners build confidence and independence through project-based, real-world learning.",
+    points: [
+      "Project-based learning",
+      "Innovation Hub from Class III",
+      "Reading and research skills",
+    ],
+  },
+  "senior-school": {
+    description:
+      "Critical thinking, collaboration and character, preparing students for the years ahead.",
+    points: [
+      "Critical thinking",
+      "Collaborative projects",
+      "Future-ready skills",
+    ],
+  },
+};
 
 export function getProgramBySlug(slug: string): Program | undefined {
   return PROGRAMS.find((p) => p.slug === slug);

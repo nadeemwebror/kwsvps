@@ -81,13 +81,6 @@ export default function ProgramDetail({ program }: { program: Program }) {
         </div>
       </section>
 
-      {/* Slideshow — captioned photos, placeholders until images are set */}
-      {program.slideshow && (
-        <section className="bg-light-gray py-16 md:py-20">
-          <ImageSlideshow slides={program.slideshow} />
-        </section>
-      )}
-
       {/* Intro + content */}
       <section className="bg-light-gray py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-6">
@@ -163,6 +156,13 @@ export default function ProgramDetail({ program }: { program: Program }) {
         </div>
       </section>
 
+      {/* Slideshow — captioned photos, placeholders until images are set */}
+      {program.slideshow && (
+        <section className="bg-light-gray py-16 md:py-20">
+          <ImageSlideshow slides={program.slideshow} />
+        </section>
+      )}
+
       {/* Explore tiles — hover reveals each area's description */}
       {program.mediaCards && (
         <section className="bg-white py-16 md:py-20">
@@ -217,23 +217,55 @@ export default function ProgramDetail({ program }: { program: Program }) {
               className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center"
             >
               <div className="w-48 shrink-0">
-                <div className="aspect-[3/4] w-full border-2 border-dashed border-warm-gray/40 bg-light-gray rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80">
-                  <span className="text-xs font-medium">Image Placeholder</span>
-                </div>
+                {program.leader?.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={program.leader.image}
+                    alt={program.leader.name}
+                    className="aspect-[3/4] w-full object-cover rounded-2xl shadow-md"
+                  />
+                ) : (
+                  <div className="aspect-[3/4] w-full border-2 border-dashed border-warm-gray/40 bg-light-gray rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80">
+                    <span className="text-xs font-medium">Image Placeholder</span>
+                  </div>
+                )}
               </div>
               <div className="flex-1">
                 <Quote size={32} className="text-maroon/30 mb-4" />
-                <p className="text-warm-gray leading-relaxed italic mb-6">
-                  Add a message from the Head of {program.title} here — their
-                  vision for the program, what students experience, and why it
-                  matters.
-                </p>
-                <p className="font-serif text-lg font-bold text-charcoal">
-                  Name of the Head
-                </p>
-                <p className="text-warm-gray text-sm">
-                  Head of {program.title}, Khaitan World School
-                </p>
+                {program.leader ? (
+                  <>
+                    <div className="space-y-4 mb-6">
+                      {program.leader.message.split("\n\n").map((para) => (
+                        <p
+                          key={para.slice(0, 32)}
+                          className="text-warm-gray leading-relaxed italic"
+                        >
+                          {para}
+                        </p>
+                      ))}
+                    </div>
+                    <p className="font-serif text-lg font-bold text-charcoal">
+                      {program.leader.name}
+                    </p>
+                    <p className="text-warm-gray text-sm">
+                      {program.leader.designation}, Khaitan World School
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-warm-gray leading-relaxed italic mb-6">
+                      Add a message from the Head of {program.title} here — their
+                      vision for the program, what students experience, and why it
+                      matters.
+                    </p>
+                    <p className="font-serif text-lg font-bold text-charcoal">
+                      Name of the Head
+                    </p>
+                    <p className="text-warm-gray text-sm">
+                      Head of {program.title}, Khaitan World School
+                    </p>
+                  </>
+                )}
               </div>
             </motion.div>
           </div>
@@ -336,6 +368,21 @@ export default function ProgramDetail({ program }: { program: Program }) {
               ))}
             </div>
           </div>
+        </section>
+      )}
+
+      {/* Gallery carousel — five slides, placeholders until photos are set */}
+      {program.gallerySlides && program.gallerySlides.length > 0 && (
+        <section className="bg-light-gray py-16 md:py-20">
+          <div className="max-w-7xl mx-auto px-6 mb-10">
+            <motion.h2
+              {...fadeUp}
+              className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight text-center"
+            >
+              {program.title} <span className="text-maroon">Gallery</span>
+            </motion.h2>
+          </div>
+          <ImageSlideshow slides={program.gallerySlides} />
         </section>
       )}
 

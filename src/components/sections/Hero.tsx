@@ -48,22 +48,6 @@ export default function Hero() {
         </video>
       </motion.div>
 
-      {/* Overlays — vertical and left-side gradients, exactly as the reference */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(rgba(33,28,33,0.46) 0%, rgba(33,28,33,0) 20%, rgba(33,28,33,0) 42%, rgba(33,28,33,0.86) 100%)",
-        }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(33,28,33,0.52) 0%, rgba(33,28,33,0.12) 42%, rgba(33,28,33,0) 66%)",
-        }}
-      />
-
       {/* Content — left-aligned, nudged up toward center with slight left padding */}
       <div className="relative z-10 h-full max-w-7xl mx-auto pl-14 pr-6 md:pl-20 flex flex-col justify-end pb-20 md:pb-24">
         <motion.h1
