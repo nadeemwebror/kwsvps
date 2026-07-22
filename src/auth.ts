@@ -5,6 +5,7 @@ import { z } from "zod";
 import { authConfig } from "@/auth.config";
 import { prisma } from "@/lib/prisma";
 
+
 const credentialsSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1),
