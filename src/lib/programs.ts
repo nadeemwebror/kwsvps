@@ -806,6 +806,7 @@ export const PROGRAMS: Program[] = [
     leader: {
       name: "Monika Sharma",
       designation: "Associate Director – Technology & Innovation",
+      image: "/assets/leaders/monika_kec.png",
       message:
         "The Department of Innovation at Khaitan is transforming how students engage with technology. The Innovation Hub is more than a lab; it's a thinking space where curiosity becomes problem-solving and learners move from merely consuming technology to creating it. Rooted in Design Thinking, every learning journey begins with empathy, observation, and questioning. Students do not memorise tools; they identify real problems, ideate solutions, prototype, and iterate — just like real-world innovators.\n\nOur focus goes beyond teaching concepts and skills; we embed them into hands-on, purpose-driven projects. Whether students are building sensor-based robots, developing AI chatbots, designing brand identities, producing multi-track audio, or coding apps that solve daily challenges, they apply computational thinking to create tangible outcomes. This approach ensures that every learner evolves from a passive user to an active creator — someone who understands how technology works, why it works, and how it can be redesigned to improve lives. At Khaitan, innovation is not an extracurricular activity; it is a mindset we cultivate.",
     },
