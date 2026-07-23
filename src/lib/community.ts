@@ -10,6 +10,7 @@ export type CommunitySection = {
   cardDescription: string;
   /** Hero background image */
   heroImage: string;
+  
   intro: string;
   blocks: { title: string; body: string }[];
   /** Carousel slides — placeholders until photos are set */
