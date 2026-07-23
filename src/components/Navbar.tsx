@@ -62,7 +62,7 @@ const leftSections: MenuSection[] = [
       {
         heading: "Mind",
         links: [
-          { label: "Learning Programmes", href: "/academics#wings-of-learning" },
+          { label: "Learning Programmes", href: "/academics" },
           { label: "Performing Arts", href: "/academics/performing-arts" },
           { label: "Visual Arts", href: "/academics/visual-arts" },
           { label: "Innovation", href: "/academics/digital-literacy" },

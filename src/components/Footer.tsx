@@ -69,7 +69,7 @@ export default function Footer() {
               <div className="space-y-6">
                 <div>
                   <p className="text-white/60 text-base">Learning Programmes</p>
-                  <Link href="/academics#wings-of-learning" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/academics" className="text-white text-base font-bold hover:text-white/80 transition-colors">
                     Explore Programs
                   </Link>
                 </div>

@@ -143,7 +143,7 @@ const searchIndex: {
       "Our academic journey across three stages — Foundation School, Junior School, and Senior School — each designed for age-appropriate growth.",
     keywords:
       "learning programmes wings foundation junior school senior school academic stages curriculum",
-    href: "/academics#wings-of-learning",
+    href: "/academics",
     category: "Academics",
   },
   {

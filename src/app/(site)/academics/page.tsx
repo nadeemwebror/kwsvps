@@ -12,9 +12,17 @@ import {
   WING_HOVER_CONTENT,
 } from "@/lib/programs";
 
-/* Visual Arts, Performing Arts and Innovation now live on their own pages and
-   are linked directly from the menu, so they are not repeated here. */
-const HIDDEN_SECTION_SLUGS = ["visual-arts", "performing-arts", "digital-literacy"];
+/* Visual Arts, Performing Arts, Innovation, Sports, Well-being and Inclusion
+   now live on their own pages and are linked directly from the menu, so they
+   are not repeated here. */
+const HIDDEN_SECTION_SLUGS = [
+  "visual-arts",
+  "performing-arts",
+  "digital-literacy",
+  "sports",
+  "special-education",
+  "inclusion",
+];
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -59,7 +67,7 @@ export default function AcademicsPage() {
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            Academics
+            Learning Programmes
           </motion.h1>
         </div>
       </section>

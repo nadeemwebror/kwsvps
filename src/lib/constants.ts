@@ -25,7 +25,7 @@ export const EXTRA_NAV_LINKS = [
   { label: "Online Registration", href: "/admissions/online-registration" },
   { label: "Fee Structure", href: "/admissions/fee-structure" },
   { label: "Admission Procedure", href: "/admissions/procedure" },
-  { label: "Learning Programmes", href: "/academics#wings-of-learning" },
+  { label: "Learning Programmes", href: "/academics" },
   { label: "Visual Arts", href: "/academics/visual-arts" },
   { label: "Sports", href: "/academics#sports" },
   { label: "Who We Are", href: "/about/who-we-are" },

@@ -14,6 +14,8 @@
   --color-light-gray: #F2EFEF;
   --color-taupe: #78726F;
   --color-taupe-dark: #635E5B;
+  --color-terracotta: #DE7355;
+  --color-cream: #FAF3E3;
   --color-background: #F2EFEF;
   --color-foreground: #1a1a1a;
   --font-sans: var(--font-geist-sans);
@@ -22,6 +24,15 @@
   --font-cursive: var(--font-caveat), cursive;
   --font-lobster: var(--font-lobster-src), "Lobster", cursive;
   --animate-marquee: marquee 25s linear infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes marquee {

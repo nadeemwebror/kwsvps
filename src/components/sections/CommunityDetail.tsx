@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Video as VideoIcon } from "lucide-react";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
+import SplitSlideshow from "@/components/ui/SplitSlideshow";
 import type { CommunitySection } from "@/lib/community";
 
 const fadeUp = {
@@ -97,9 +98,14 @@ export default function CommunityDetail({
           </motion.div>
         </div>
 
-        {/* Carousel — five slides, placeholders until photos are set */}
+        {/* Carousel — five slides, placeholders until photos are set.
+            Mentor Empowerment uses the full-width split design. */}
         <div className="mt-14">
-          <ImageSlideshow slides={section.slides} />
+          {section.slug === "mentor-empowerment" ? (
+            <SplitSlideshow slides={section.slides} />
+          ) : (
+            <ImageSlideshow slides={section.slides} />
+          )}
         </div>
       </section>
     </>
