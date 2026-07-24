@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft, Video, Quote } from "lucide-react";
+import { ArrowLeft, CheckCircle, Video } from "lucide-react";
 import { type Program } from "@/lib/programs";
-import { PENDING_MEDIA } from "@/lib/constants";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
+import NewsCorner from "@/components/sections/NewsCorner";
+import UpcomingEvents from "@/components/sections/UpcomingEvents";
 import Testimonials from "@/components/sections/Testimonials";
 
 const fadeUp = {
@@ -16,7 +17,11 @@ const fadeUp = {
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
-const mentorSlots = [1, 2, 3, 4];
+/** Shown when a wing has no named mentors yet — four blank cards. */
+const MENTOR_PLACEHOLDERS: NonNullable<Program["mentors"]> = Array.from(
+  { length: 4 },
+  () => ({ name: "", designation: "" })
+);
 
 function accentLastWord(text: string) {
   const words = text.split(" ");
@@ -30,6 +35,7 @@ function accentLastWord(text: string) {
 
 export default function WingDetail({ program }: { program: Program }) {
   const shortName = program.title.replace(/\s*School$/i, "");
+  const mentors = program.mentors ?? MENTOR_PLACEHOLDERS;
 
   return (
     <>
@@ -118,29 +124,24 @@ export default function WingDetail({ program }: { program: Program }) {
                 </motion.div>
               )}
               {block.lists && (
-                <div
-                  className={`mt-8 grid grid-cols-1 gap-6 max-w-4xl mx-auto ${
-                    block.lists.length > 1 ? "sm:grid-cols-2" : ""
-                  }`}
-                >
+                <div className="mt-8 max-w-4xl mx-auto space-y-10 md:space-y-12">
                   {block.lists.map((list, listIndex) => (
-                    <motion.div
-                      key={list.title ?? listIndex}
-                      {...fadeUp}
-                      className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8"
-                    >
+                    <motion.div key={list.title ?? listIndex} {...fadeUp}>
                       {list.title && (
-                        <h3 className="font-serif text-lg font-bold text-charcoal mb-4">
+                        <h3 className="font-serif text-charcoal text-2xl md:text-[1.9rem] font-bold tracking-tight mb-5">
                           {list.title}
                         </h3>
                       )}
-                      <ul className="space-y-3">
+                      <ul className="rounded-2xl border border-charcoal/12 p-6 md:p-8 grid sm:grid-cols-2 gap-x-8 gap-y-5">
                         {list.items.map((item) => (
                           <li
                             key={item}
                             className="flex items-start gap-3 text-warm-gray"
                           >
-                            <span className="mt-2 w-1.5 h-1.5 rounded-full bg-maroon shrink-0" />
+                            <CheckCircle
+                              size={20}
+                              className="text-maroon mt-0.5 shrink-0"
+                            />
                             {item}
                           </li>
                         ))}
@@ -259,58 +260,6 @@ export default function WingDetail({ program }: { program: Program }) {
         </section>
       )}
 
-      {/* ── Message from the Head ── */}
-      <section className="bg-light-gray py-16 md:py-20">
-        <div className="max-w-5xl mx-auto px-6">
-          <motion.h2
-            {...fadeUp}
-            className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-12"
-          >
-            Message from the <span className="text-maroon">Head</span>
-          </motion.h2>
-          <motion.div
-            {...fadeUp}
-            className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center"
-          >
-            <div className="w-48 shrink-0">
-              {PENDING_MEDIA.wings.headPortraits[program.slug] ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={PENDING_MEDIA.wings.headPortraits[program.slug]}
-                  alt={`Head of ${program.title}`}
-                  className="aspect-[3/4] w-full object-cover rounded-2xl shadow-md"
-                />
-              ) : (
-                <div className="aspect-[3/4] w-full border-2 border-dashed border-warm-gray/40 bg-light-gray rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80">
-                  <span className="text-xs font-medium">Image Placeholder</span>
-                </div>
-              )}
-            </div>
-            <div className="flex-1">
-              <Quote size={32} className="text-maroon/30 mb-4" />
-              <p className="text-warm-gray leading-relaxed italic mb-6">
-                Add a message from the Head of the {program.title} here — their
-                vision for this stage of learning, what families can expect,
-                and what makes these years matter.
-              </p>
-              <p className="font-serif text-lg font-bold text-charcoal">
-                Name of the Head
-              </p>
-              <p className="text-warm-gray text-sm">
-                Head of {program.title}, Khaitan World School
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── Slideshow — captioned photos, placeholders until images are set ── */}
-      {program.slideshow && (
-        <section className="bg-light-gray pb-16 md:pb-20">
-          <ImageSlideshow slides={program.slideshow} />
-        </section>
-      )}
-
       {/* ── Mentors ── */}
       <section className="bg-light-gray py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-6">
@@ -329,36 +278,61 @@ export default function WingDetail({ program }: { program: Program }) {
             {program.mentorsSubtitle ??
               `Meet the educators who guide our ${shortName.toLowerCase()} learners every day.`}
           </motion.p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {mentorSlots.map((n) => (
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 gap-6 ${
+              mentors.length > 2 ? "lg:grid-cols-4" : "max-w-3xl mx-auto"
+            }`}
+          >
+            {mentors.map((mentor, i) => (
               <motion.div
-                key={n}
+                key={mentor.name || i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: n * 0.08, ease: "easeOut" as const }}
+                transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" as const }}
                 className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center"
               >
-                <div className="aspect-square w-32 mx-auto mb-5 rounded-full border-2 border-dashed border-warm-gray/40 bg-light-gray flex items-center justify-center text-warm-gray/80">
-                  <span className="text-[10px] font-medium px-2">
-                    Image Placeholder
-                  </span>
+                <div className="aspect-square w-32 mx-auto mb-5 rounded-full overflow-hidden border-2 border-dashed border-warm-gray/40 bg-light-gray flex items-center justify-center text-warm-gray/80">
+                  {mentor.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={mentor.image}
+                      alt={mentor.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-[10px] font-medium px-2">
+                      Image Placeholder
+                    </span>
+                  )}
                 </div>
                 <p className="font-serif font-bold text-charcoal">
-                  Educator Name
+                  {mentor.name || "Educator Name"}
                 </p>
                 <p className="text-maroon text-xs font-semibold uppercase tracking-wide mb-3">
-                  Designation / Subject
+                  {mentor.designation || "Designation / Subject"}
                 </p>
-                <p className="text-warm-gray text-sm leading-relaxed italic">
-                  Add a short quote from this educator about teaching and
-                  learning at KWS.
-                </p>
+                {mentor.quote && (
+                  <p className="text-warm-gray text-sm leading-relaxed italic">
+                    {mentor.quote}
+                  </p>
+                )}
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* ── Slideshow — captioned photos, placeholders until images are set ── */}
+      {program.slideshow && (
+        <section className="bg-light-gray pb-16 md:pb-20">
+          <ImageSlideshow slides={program.slideshow} />
+        </section>
+      )}
+
+      <NewsCorner />
+
+      <UpcomingEvents />
 
       {/* ── Community Voices — the home page "Voices of Trust" ── */}
       <Testimonials tabs={["Parents"]} />

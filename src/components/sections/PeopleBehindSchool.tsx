@@ -4,9 +4,10 @@ import { motion } from "framer-motion";
 import MarkerWord from "@/components/ui/MarkerWord";
 
 /*
- * Replica of the reference "In their words — The people behind the school."
- * section (khaitan-world-ghaziabad.vercel.app): three quote cards with red
- * star rows, initials avatars, the middle card highlighted in cream.
+ * Based on the reference "In their words — The people behind the school."
+ * section (khaitan-world-ghaziabad.vercel.app): quote cards with red star
+ * rows and initials avatars, the centre card highlighted in cream. Widened
+ * to a full-width five-card row.
  */
 
 const quotes = [
@@ -16,25 +17,42 @@ const quotes = [
     initials: "AK",
     name: "Anirudh Khaitan",
     role: "Chairman and Founder",
-    highlight: false,
   },
   {
     quote:
       "“For our children to adapt to a fast-changing world, knowledge alone is not going to be enough. Skills and attitudes, where unlearning and relearning are a regular feature, will play the key role.”",
     initials: "MK",
     name: "Mamta Kapoor",
-    role: "Executive Director, Academic",
-    highlight: true,
+    role: "Executive Director",
   },
   {
+    // TODO: replace with Anshu Sharma's own words
     quote:
       "“वसुधैव कुटुम्बकम्. The school is one close-knit family where parents, teachers and students are valued, involved and equal partners in raising our children.”",
-    initials: "KWS",
-    name: "Khaitan World School",
-    role: "Our founding belief",
-    highlight: false,
+    initials: "AS",
+    name: "Anshu Sharma",
+    role: "Principal",
+  },
+  {
+    // TODO: sample copy — replace with a real founder parent's words
+    quote:
+      "“We joined in the very first session, and what stayed with us is how quickly it stopped feeling like a new school. The teachers knew our child as a person before they knew her as a student.”",
+    initials: "FP",
+    name: "A Founder Parent",
+    role: "Parent, founding batch",
+  },
+  {
+    // TODO: sample copy — replace with a real founder teacher's words
+    quote:
+      "“Being here from the first day meant building something rather than joining it. Every classroom, every routine, every celebration was shaped by the people who care about these children.”",
+    initials: "FT",
+    name: "A Founder Teacher",
+    role: "Teacher, founding batch",
   },
 ];
+
+/** The centre card of the row carries the cream highlight. */
+const HIGHLIGHT_INDEX = Math.floor(quotes.length / 2);
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -68,7 +86,7 @@ export default function PeopleBehindSchool() {
       className="py-24 bg-[#faf7f2]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-[1560px] mx-auto px-6">
         <motion.div {...fadeUp} className="text-center mb-14">
           <p className="text-[#815b1f] text-[11.5px] font-bold uppercase tracking-[0.18em] mb-4">
             In their words
@@ -84,11 +102,12 @@ export default function PeopleBehindSchool() {
           </h2>
           <p className="text-[#221d22]/70 text-[1.05rem] md:text-[1.2rem] leading-[1.6] max-w-xl mx-auto">
             The vision that shapes every classroom at Khaitan World School, in
-            the words of its founder and leadership.
+            the words of its founder, its leadership, and the families and
+            teachers who have been here since the first day.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-5 items-start max-w-[1060px] mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
           {quotes.map((q, i) => (
             <motion.figure
               key={q.name}
@@ -98,14 +117,14 @@ export default function PeopleBehindSchool() {
                 delay: i * 0.08,
                 ease: "easeOut" as const,
               }}
-              className={`rounded-[20px] p-[1.6rem] ${
-                q.highlight
+              className={`flex h-full flex-col rounded-[20px] p-[1.6rem] xl:p-[1.35rem] ${
+                i === HIGHLIGHT_INDEX
                   ? "bg-[#f0e9dc]"
                   : "bg-[#faf7f2] border border-[#211921]/12"
               }`}
             >
               <Stars />
-              <blockquote className="text-[#221d22]/80 text-[0.97rem] leading-[1.6] mb-6">
+              <blockquote className="flex-1 text-[#221d22]/80 text-[0.97rem] xl:text-[0.92rem] leading-[1.6] mb-6">
                 {q.quote}
               </blockquote>
               <figcaption className="flex items-center gap-3">

@@ -10,6 +10,11 @@ const programs = PROGRAMS;
 
 const hoverContent = WING_HOVER_CONTENT;
 
+/* Only show the range line when it names actual classes — the blanket
+   "All Classes" / "All School" label is left off the cards. */
+const hasClassRange = (range?: string) =>
+  Boolean(range) && !/^all\b/i.test(range!.trim());
+
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -92,7 +97,8 @@ export default function LearningPrograms() {
                     />
                   )}
 
-                  {/* Slim maroon strip — title only */}
+                  {/* Slim maroon strip — title + class range (the generic
+                      "All Classes"/"All School" line is skipped) */}
                   <div className="absolute inset-x-0 bottom-0 bg-charcoal/40 backdrop-blur-[2px] px-5 py-1.5 text-center transition-opacity duration-300 group-hover:opacity-0">
                     <h3
                       className="text-base font-bold text-white drop-shadow-lg"
@@ -100,6 +106,11 @@ export default function LearningPrograms() {
                     >
                       {program.title}
                     </h3>
+                    {hasClassRange(program.classRange) && (
+                      <p className="text-white/90 text-[11px] font-semibold leading-tight">
+                        {program.classRange}
+                      </p>
+                    )}
                   </div>
 
                   {/* Hover state — darkened image with centered content:

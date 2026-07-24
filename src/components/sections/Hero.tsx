@@ -48,6 +48,13 @@ export default function Hero() {
         </video>
       </motion.div>
 
+      {/* Light scrim — darkest at the bottom-left where the copy sits, so the
+          headline and buttons stay legible over any frame of the video */}
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-gradient-to-tr from-black/50 via-black/20 to-black/5"
+      />
+
       {/* Content — left-aligned, nudged up toward center with slight left padding */}
       <div className="relative z-10 h-full max-w-7xl mx-auto pl-14 pr-6 md:pl-20 flex flex-col justify-end pb-20 md:pb-24">
         <motion.h1

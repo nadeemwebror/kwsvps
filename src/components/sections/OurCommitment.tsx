@@ -60,7 +60,7 @@ const fadeUp = {
 export default function OurCommitment() {
   return (
     <section
-      className="py-24 bg-[#faf7f2]"
+      className="py-24 bg-[#f2ece2]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
       <div className="max-w-7xl mx-auto px-6">

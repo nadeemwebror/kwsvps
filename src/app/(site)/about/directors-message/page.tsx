@@ -10,7 +10,7 @@ import { motion } from "framer-motion";
 const directors = [
   {
     name: "Mamta Kapoor",
-    role: "Executive Director, Academic",
+    role: "Executive Director",
     image:
       "/assets/mamta_founder_new.jpg",
     paragraphs: [

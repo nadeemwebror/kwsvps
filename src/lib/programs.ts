@@ -53,6 +53,13 @@ export type Program = {
   mentorsHeading?: string;
   /** Subtitle line under the mentors heading */
   mentorsSubtitle?: string;
+  /** Named mentor cards — falls back to four placeholder slots when unset */
+  mentors?: {
+    name: string;
+    designation: string;
+    quote?: string;
+    image?: string;
+  }[];
   /** Captioned photo slideshow — placeholders until images are set */
   slideshow?: { caption: string; image?: string }[];
   /** Carousel shown in place of the gallery grid — placeholders until images are set */
@@ -150,6 +157,29 @@ export const PROGRAMS: Program[] = [
         ],
       },
       {
+        heading: "Our Pre-Primary Pillars",
+        subheading:
+          "The three ideas that shape every day in the early years at KWS.",
+        // TODO: sample copy — replace with the final descriptions
+        tiles: [
+          {
+            title: "Nature and Nurture",
+            description:
+              "Children learn outdoors as much as indoors — tending plants, watching seasons change, and caring for the spaces they share. Warm, responsive adults make the classroom feel as safe as home.",
+          },
+          {
+            title: "Play and Participation",
+            description:
+              "Play is the work of the early years. Through sand and water, blocks, role play and group games, children negotiate, take turns, and discover that their voice matters in a room full of others.",
+          },
+          {
+            title: "Curiosity and Creativity",
+            description:
+              "Questions are welcomed before answers are taught. Open-ended materials, stories and studio time let every child follow a wondering wherever it leads, and express what they find in their own way.",
+          },
+        ],
+      },
+      {
         heading: "Upper Foundation Programme (Grades 1 to 2)",
         paragraphs: [
           "KWS's Upper Foundation fosters an immersive learning experience through hands-on exploration. The curriculum centers on holistic language development, covering listening, speaking, reading and writing. Our mathematics module uses the CPA method, ensuring comprehensive understanding.",
@@ -160,26 +190,31 @@ export const PROGRAMS: Program[] = [
     mentorsHeading: "Mentors Who Nurture With Heart",
     mentorsSubtitle:
       "At Khaitan, our Foundation Years are guided by trained early childhood educators who understand the unique needs of young learners. With warmth, patience, and expertise, they create safe, engaging spaces where children feel seen, heard, and supported.",
+    mentors: [
+      {
+        name: "Kavita Guglani",
+        designation: "Head of Foundation School",
+      },
+      {
+        name: "Suruchi Sharma",
+        designation: "Academic Coordinator",
+      },
+    ],
     slideshow: [
       { caption: "Little creators bringing their stories to life on screen" },
       { caption: "Every child shines on stage." },
       { caption: "Creativo: Where ideas take shape." },
       { caption: "Sportsmanship starts early at KWS." },
       { caption: "Foundational Literacy in Action" },
-      { caption: "Every child is a star." },
-      { caption: "Parents as partners in education." },
-      { caption: "Learning through care." },
-      { caption: "Empowering educators through hands-on training." },
-      { caption: "When Teachers Become Storytellers" },
     ],
     learningHeading: "Learning Designed for Discovery",
     learningSubtitle:
       "At Khaitan, our Foundation Years learning spaces are thoughtfully crafted to spark curiosity, imagination, and joy.",
     curriculum: [
       {
-        title: "Balanced Literacy Curriculum",
+        title: "Balanced Literacy",
         description:
-          "At its heart, Balanced Literacy Curriculum recognizes that the true purpose of language is to communicate ideas freely, express oneself with confidence, and connect meaningfully with others. Through read-alouds, shared reading, guided instruction, and independent practice children learn to think deeply, speak clearly and confidently, read with understanding, and write while discovering the joy of meaningful expressions.",
+          "At its heart, Balanced Literacy recognizes that the true purpose of language is to communicate ideas freely, express oneself with confidence, and connect meaningfully with others. Through read-alouds, shared reading, guided instruction, and independent practice children learn to think deeply, speak clearly and confidently, read with understanding, and write while discovering the joy of meaningful expressions.",
       },
       {
         title: "Numeracy",
@@ -187,54 +222,22 @@ export const PROGRAMS: Program[] = [
           "At Khaitan, children build a real sense of numbers through exploration, play, and discovery. They count, sort, compare, and measure using objects from everyday life, making math a part of what they see and do. Gradually, ideas take shape; from concrete experiences to pictures and symbols; helping every child understand, not memorise, and see math as something they can enjoy and use with confidence.",
       },
       {
-        title: "Value and Character Building",
+        // TODO: sample copy — replace with the final description
+        title: "The World Around Us",
         description:
-          "At Khaitan, values are nurtured through everyday experiences; circle time, read-aloud, journaling, and reflection help children understand themselves and others. Each day offers moments to practise empathy, gratitude, and respect; shaping character from the inside out.",
+          "Children make sense of the world by looking closely at their own — the people, places, seasons and living things they meet every day. Through observation, questions, walks and hands-on exploration, they begin to notice patterns, care for their surroundings, and see themselves as part of a wider community.",
       },
       {
-        title: "Socio-Emotional Learning",
+        // TODO: sample copy — replace with the final description
+        title: "Collaboration and Community Building",
         description:
-          "Socio-emotional learning is not an add-on at our school; it is at the very heart of our philosophy. Through conversations, stories, art, and play, children are gently guided to recognise, name, and express their emotions in safe, supportive spaces. Our dedicated Socio-emotional learning curriculum, inspired by global best practices, helps teachers design experiences that build self-awareness of managing and responding to emotions with care and understanding.",
+          "Learning here is rarely a solo act. Group projects, classroom responsibilities and shared celebrations teach children to listen, take turns, resolve small differences on their own, and understand that a class works best when everyone contributes.",
       },
       {
-        title: "Performing Arts",
+        // TODO: sample copy — replace with the final description
+        title: "Communication and Expression",
         description:
-          "Music, movement, and drama bring energy and emotion to learning in the early years. Integrated across the curriculum, children learn to listen, observe, and respond to one another through singing rhymes, storytelling, role play, or rhythm-based activities thus building language fluency, coordination, and confidence. Every performance, however small, becomes an act of courage; helping children discover their voice and the joy of sharing it with others.",
-      },
-      {
-        title: "Visual Arts",
-        description:
-          "At Khaitan, art is used as the language through which children make sense of their world. Through drawing, painting, collage, and clay modelling they observe, imagine, and express ideas freely, build focus and confidence, and discover that creativity is about expression, not perfection.",
-      },
-      {
-        title: "Physical Education",
-        description:
-          "Physical education in the early years is not just about movement; it is about building the foundation for a healthy body, a focused mind, and a confident self. Through structured play, guided movement, and joyful exploration children develop fine and gross motor skills and build stamina, coordination, and spatial awareness that prepare them for both learning and life.",
-      },
-      {
-        title: "Inclusive Education",
-        description:
-          "Our team of special educators, counsellors, and therapists works closely with classroom teachers and parents to design Individualized Education Plans (IEPs) tailored to each child's unique learning profile, strengths, and developmental needs. Depending on the nature and intensity of the need, children receive in-class support, pull-out or full learning support, or targeted interventions such as one-on-one remediation, speech and language therapy, or occupational therapy. The goal is integration, not isolation.",
-      },
-      {
-        title: "Play Based Learning",
-        description:
-          "At the Foundation Stage, play is not a break from learning; it is learning. In thoughtfully designed environments; both indoors and outdoors; children explore, build, imagine, and role-play developing essential skills in communication, problem-solving, and self-regulation while building strong social-emotional foundations.",
-      },
-      {
-        title: "Parents as Partners",
-        description:
-          "Parents at Khaitan are not passive observers; they are active partners in their child's learning journey. Through workshops, showcases, and open communication, we build a shared understanding that helps every child learn, grow, and flourish.",
-      },
-      {
-        title: "Khelo Room",
-        description:
-          "A joyful space designed on the principles of Reggio and Montessori based learning, it's a space where curiosity meets craftsmanship, and every child discovers the joy of turning 'I wonder' into 'I can.'",
-      },
-      {
-        title: "Library",
-        description:
-          "The Khaitan library is a world of stories and discovery, with over 4,000 books across genres. From picture books and classics to science, art, and adventure it's where children read, imagine, question, and fall in love with words and builds a lifelong habit of joyful reading.",
+          "Every child is given the words, and the confidence, to be heard. Through conversation, storytelling, art, movement and performance, children learn to share what they think and feel clearly, and to listen when someone else does the same.",
       },
     ],
   },
@@ -308,6 +311,10 @@ export const PROGRAMS: Program[] = [
     mentorsHeading: "Mentors Who Inspire Confidence",
     mentorsSubtitle:
       "Our educators encourage curiosity and collaboration; helping students explore new ideas, build independence, and express themselves with confidence.",
+    mentors: [
+      { name: "Pooja Babbar", designation: "Head of School" },
+      { name: "Rashmi Tyagi", designation: "Academic Coordinator" },
+    ],
     slideshow: [
       { caption: "Celebrating culture through music." },
       { caption: "Building numeracy through play." },
@@ -322,7 +329,7 @@ export const PROGRAMS: Program[] = [
       "In the Junior Years, learners move beyond exploration to develop conceptual understanding, critical thinking, and meaningful connections with the real world.",
     curriculum: [
       {
-        title: "Balanced Literacy Curriculum",
+        title: "Balanced Literacy",
         description:
           "As children transition from learning to read to reading to learn, they move from simple readers to engaging novels, explore rich texts that spark imagination and deepen understanding.",
       },
@@ -332,39 +339,10 @@ export const PROGRAMS: Program[] = [
           "Learners move beyond numbers to explore patterns, relationships, and real-world applications of math. They reason, estimate, and problem-solve through hands-on tasks, projects, and games.",
       },
       {
-        title: "Value and Character Building",
+        // TODO: sample copy — replace with the final description
+        title: "The World Around Us",
         description:
-          "Children begin to understand values in action - through teamwork, classroom discussions, stories, and daily reflection. They learn to recognise feelings, make thoughtful choices.",
-      },
-      {
-        title: "Socio-Emotional Learning",
-        description:
-          "Through Social Emotional Learning children continue to grow more aware of themselves and others as they begin to connect their emotions to real-life experiences.",
-      },
-      {
-        title: "Performing Arts",
-        description:
-          "Through music, dance, theatre, and movement-based activities, learners explore rhythm, storytelling, and expression in age-appropriate ways.",
-      },
-      {
-        title: "Visual Arts",
-        description:
-          "Visual Arts invite children to explore their creativity through drawing, painting, and simple sculpture work. Learners experiment with colours, shapes, textures, and materials.",
-      },
-      {
-        title: "Physical Education",
-        description:
-          "Students begin to explore and choose the sports they love, discovering their interests and talents along the way. This growing sense of autonomy nurtures confidence.",
-      },
-      {
-        title: "Inclusion",
-        description:
-          "Our Learning Support Programme offers just the right balance of care and challenge from in-class assistance and small-group sessions to focused remediation.",
-      },
-      {
-        title: "Digital Learning",
-        description:
-          "Children explore storytelling through Scratch 3.0, experiment with graphic design, and learn the basics of app and game development using block-based programming.",
+          "Science and the social sciences meet here. Children investigate their environment, their city and their history through questions, fieldwork and discussion, learning to look for evidence before they draw a conclusion.",
       },
       {
         title: "Project Based Learning",
@@ -372,9 +350,15 @@ export const PROGRAMS: Program[] = [
           "Through inquiry and hands-on projects, they connect concepts from science, art, language and technology to make learning purposeful and relevant.",
       },
       {
-        title: "STEM",
+        title: "STEAM",
         description:
           "From simple circuits and models to creative prototypes, they learn to think like designers, innovators, and engineers.",
+      },
+      {
+        // TODO: sample copy — replace with the final description
+        title: "Life Skills",
+        description:
+          "Collaboration, time management, digital responsibility and speaking up for oneself — the everyday competencies that turn knowledge into independence, practised through classroom routines and responsibilities.",
       },
     ],
   },
@@ -446,17 +430,16 @@ export const PROGRAMS: Program[] = [
     mentorsHeading: "Mentors Who Inspire Futures",
     mentorsSubtitle:
       "In Grades 9 to 12, our mentors become academic guides and life coaches; supporting students in self-discovery, goal-setting, and navigating the path towards higher education and careers with clarity and confidence.",
+    mentors: [
+      { name: "Anshu Sharma", designation: "Head of Senior School" },
+      { name: "Dr. Nidhi Yadav", designation: "Academic Coordinator" },
+    ],
     slideshow: [
       { caption: "Exploring technology through practice and real skills." },
       { caption: "TEDx: A signature event that connects students with thought leaders." },
       { caption: "Campus visits that turn aspirations into informed choices." },
       { caption: "Experiments that make concepts stick." },
       { caption: "Model United Nations: where students learn diplomacy, debate, and informed perspectives." },
-      { caption: "Where creativity meets love for the nation." },
-      { caption: "Where reading becomes a habit." },
-      { caption: "Service Before Self - serving meals to the less privileged with dignity and care." },
-      { caption: "CPR Training: skills that save lives." },
-      { caption: "Celebrating Excellence — recognising our toppers and trailblazers." },
     ],
     learningHeading: "Learning Designed for Purpose",
     learningSubtitle:
@@ -468,44 +451,29 @@ export const PROGRAMS: Program[] = [
           "We believe that true excellence nurtures confidence, self-belief, and a deep sense of achievement. At Senior School, excellence is not just about high score, it is the pursuit of one's highest potential with discipline, determination, and purpose. Through personalized mentoring, data-driven learning strategies, and consistent academic support, we empower students to aim higher and achieve more. This commitment to excellence is reflected in our outstanding board results and the remarkable success of our students in IIT, NEET, CUET, and other competitive examinations which is a testament to their hard work, perseverance, and the culture of high aspiration that defines KWS.",
       },
       {
-        title: "SIDDHI – Our School Integrated Program (SIP)",
-        description:
-          "Our School Integrated Program (SIP) is a uniquely designed initiative that blends competitive exam preparation seamlessly into the regular school schedule. It offers a highly personalized learning pathway that equips students to excel in JEE, NEET, CUET and other national-level entrance examinations without compromising on their holistic school experience. The SIP ensures that learners are not only well-prepared for competitive success but also develops the discipline, resilience, and confidence to thrive in every challenge beyond school.",
-      },
-      {
-        title: "Prerna: Guiding Every Learner's Journey",
+        title: "Prerna",
         description:
           "Prerna, our Mentorship Program pairs each student with a trained mentor who provides personalized guidance, emotional support, and academic direction through the most crucial years of school. Led by teachers who have been meticulously trained in mentoring practices, the program creates a safe, nurturing space for students to reflect, set goals, and navigate the challenges of adolescence, expectations, and aspirations with confidence. Through regular one-on-one conversations, progress check-ins, and growth reflections, the mentor–mentee bond becomes a cornerstone of well-being and success.",
       },
       {
-        title: "Margdarshan - Our Guidance and Counselling Program",
+        title: "Experiential Learning",
+        description:
+          "Experiential learning involves active participation and hands-on engagement to foster a deeper comprehension of concepts. This approach facilitates a connection between theoretical knowledge and real-world applications. Through hands-on experiences, students immerse themselves in the subject matter, enhancing their understanding beyond textbooks. Rather than passively receiving information, they actively explore and experiment, which strengthens retention and critical thinking skills. Experiential learning cultivates curiosity and problem-solving abilities by encouraging students to apply what they've learned in practical scenarios.",
+      },
+      {
+        title: "Margdarshan",
         description:
           "Our Guidance and Counselling Program, follows a 360-degree approach that engages students, parents, and teachers in helping each learner discover their strengths and aspirations. Through aptitude assessments, career festivals, expert talks, and personalised counselling, guidance becomes a continuous journey rather than a one-time intervention. Margdarshan empowers every student to make confident, well-informed choices, building the foundation for a purposeful and fulfilling future.",
       },
       {
-        title: "Anubhav - Our Internship Program",
-        description:
-          "Anubhav our internship program embodies this belief by offering students meaningful opportunities to explore career pathways through hands-on internships and industry interactions. Through this program, students engage with professionals across diverse fields, attend expert-led workshops, and experience real workplace environments. These experiences help them understand the expectations, skills, and mindsets required in their chosen domains while reflecting on their own strengths, interests, and aspirations.",
-      },
-      {
-        title: "Udyam: Creating the Changemakers of Tomorrow",
-        description:
-          "The Khaitan Entrepreneurship Program is a forward-thinking initiative that empowers students to think innovatively, act decisively, and lead with purpose. Through experiential projects, business simulations, and problem-solving challenges, students learn to transform ideas into impact. At its core, Udyam nurtures the entrepreneurial spirit that values creativity, ethics, and social responsibility. With mentorship from industry experts and opportunities to design and launch ventures, students gain the confidence to take risks, adapt, and persevere.",
-      },
-      {
-        title: "Khaitan Old School Association (KOSA) - Forever Khaitanians",
-        description:
-          "The Khaitan Old School Association (KOSA) is a vibrant and ever-growing community that celebrates the enduring bond between the school and its alumni. KOSA serves as a bridge between the past and the present, where former students return as mentors, guest speakers, and collaborators, guiding current learners with their experience and wisdom. Through reunions, mentorship sessions, and outreach initiatives, KOSA members keep alive the legacy of learning, friendship, and purpose that defines the Khaitan journey. More than an association, KOSA is a family, rooted in shared memories and united by pride.",
-      },
-      {
-        title: "Pravinya - Skills for Life, Confidence for the Future",
+        title: "Pravinya",
         description:
           "In alignment with the National Education Policy (NEP 2020) and the National Credit Framework (NCrF), our Vocational Education Program integrates skill development as a core part of the curriculum, ensuring every child gains real-world readiness from an early stage. Through diverse, hands-on modules spanning technology, entrepreneurship, design, culinary arts, health and wellness, robotics, and sustainable living, students explore their interests and discover potential career pathways. Expert-led workshops, project-based learning, and experiential training bridge classroom concepts with practical application, building creativity, problem-solving, and self-reliance.",
       },
       {
-        title: "National Cadet Corps (NCC) – Discipline. Service. Leadership.",
+        title: "Udyam",
         description:
-          "The National Cadet Corps (NCC) is a proud platform that nurtures discipline, leadership, and a deep sense of patriotism among students. Through regular drills, leadership camps, adventure expeditions, and community service, students develop teamwork, resilience, and civic responsibility. Participation in parades, social initiatives, and national camps instills pride and a spirit of service. At KWS, the NCC is more than a co-curricular activity it's a journey that transforms young learners into responsible citizens and future leaders of the nation.",
+          "The Khaitan Entrepreneurship Program is a forward-thinking initiative that empowers students to think innovatively, act decisively, and lead with purpose. Through experiential projects, business simulations, and problem-solving challenges, students learn to transform ideas into impact. At its core, Udyam nurtures the entrepreneurial spirit that values creativity, ethics, and social responsibility. With mentorship from industry experts and opportunities to design and launch ventures, students gain the confidence to take risks, adapt, and persevere.",
       },
    
   

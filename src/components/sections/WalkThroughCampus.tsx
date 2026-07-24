@@ -56,6 +56,12 @@ export default function WalkThroughCampus() {
         <source src={WALKTHROUGH_VIDEO} type="video/mp4" />
       </video>
 
+      {/* Light scrim — darkest on the left where the copy sits */}
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-black/5"
+      />
+
       {/* Copy — left aligned, vertically centered */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex flex-col justify-center">
         <motion.p

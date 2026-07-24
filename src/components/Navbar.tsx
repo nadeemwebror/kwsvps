@@ -62,7 +62,17 @@ const leftSections: MenuSection[] = [
       {
         heading: "Mind",
         links: [
-          { label: "Learning Programmes", href: "/academics" },
+          {
+            // Accordion — the wings are linked directly, there is no
+            // programmes overview page in the menu.
+            label: "Learning Programmes",
+            href: "/academics/foundation-school",
+            children: [
+              { label: "Foundation School", href: "/academics/foundation-school" },
+              { label: "Junior School", href: "/academics/junior-school" },
+              { label: "Senior School", href: "/academics/senior-school" },
+            ],
+          },
           { label: "Performing Arts", href: "/academics/performing-arts" },
           { label: "Visual Arts", href: "/academics/visual-arts" },
           { label: "Innovation", href: "/academics/digital-literacy" },
@@ -296,6 +306,7 @@ function NestedMenuLink({
 
 function MenuColumn({ section, onClose }: { section: MenuSection; onClose: () => void }) {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [openNested, setOpenNested] = useState<string | null>(null);
   return (
     <div>
       <h3 className="text-[16px] md:text-[18px] font-extrabold tracking-[0.06em] uppercase text-white mb-3 font-heading">
@@ -332,9 +343,23 @@ function MenuColumn({ section, onClose }: { section: MenuSection; onClose: () =>
                       transition={{ duration: 0.25, ease: "easeOut" as const }}
                       className="overflow-hidden pl-3"
                     >
-                      {group.links.map((link) => (
-                        <MenuLink key={link.label} {...link} onClose={onClose} />
-                      ))}
+                      {group.links.map((link) =>
+                        link.children ? (
+                          <NestedMenuLink
+                            key={link.label}
+                            item={link}
+                            isOpen={openNested === link.label}
+                            onToggle={() =>
+                              setOpenNested(
+                                openNested === link.label ? null : link.label
+                              )
+                            }
+                            onClose={onClose}
+                          />
+                        ) : (
+                          <MenuLink key={link.label} {...link} onClose={onClose} />
+                        )
+                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -374,6 +399,7 @@ export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+  const [expandedSubLink, setExpandedSubLink] = useState<string | null>(null);
   const [featuredIndex, setFeaturedIndex] = useState(0);
 
   useEffect(() => {
@@ -841,16 +867,68 @@ export default function Navbar() {
                                               transition={{ duration: 0.2, ease: "easeOut" as const }}
                                               className="overflow-hidden"
                                             >
-                                              {group.links.map((link) => (
-                                                <Link
-                                                  key={link.label}
-                                                  href={link.href}
-                                                  onClick={closeMenu}
-                                                  className="block py-2 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
-                                                >
-                                                  {link.label}
-                                                </Link>
-                                              ))}
+                                              {group.links.map((link) => {
+                                                if (!link.children) {
+                                                  return (
+                                                    <Link
+                                                      key={link.label}
+                                                      href={link.href}
+                                                      onClick={closeMenu}
+                                                      className="block py-2 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
+                                                    >
+                                                      {link.label}
+                                                    </Link>
+                                                  );
+                                                }
+                                                const isSubOpen =
+                                                  expandedSubLink === link.label;
+                                                return (
+                                                  <div key={link.label} className="pl-3">
+                                                    <button
+                                                      onClick={() =>
+                                                        setExpandedSubLink(
+                                                          isSubOpen ? null : link.label
+                                                        )
+                                                      }
+                                                      aria-expanded={isSubOpen}
+                                                      className="w-full flex items-center justify-between py-2 text-left"
+                                                    >
+                                                      <span className="text-[15px] font-normal text-white/70">
+                                                        {link.label}
+                                                      </span>
+                                                      <span
+                                                        className={`text-white/40 transition-transform duration-200 ${
+                                                          isSubOpen ? "rotate-90" : ""
+                                                        }`}
+                                                      >
+                                                        <ChevronRightSmall />
+                                                      </span>
+                                                    </button>
+                                                    <AnimatePresence>
+                                                      {isSubOpen && (
+                                                        <motion.div
+                                                          initial={{ opacity: 0, height: 0 }}
+                                                          animate={{ opacity: 1, height: "auto" }}
+                                                          exit={{ opacity: 0, height: 0 }}
+                                                          transition={{ duration: 0.2, ease: "easeOut" as const }}
+                                                          className="overflow-hidden"
+                                                        >
+                                                          {link.children.map((child) => (
+                                                            <Link
+                                                              key={child.label}
+                                                              href={child.href}
+                                                              onClick={closeMenu}
+                                                              className="block py-2 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
+                                                            >
+                                                              {child.label}
+                                                            </Link>
+                                                          ))}
+                                                        </motion.div>
+                                                      )}
+                                                    </AnimatePresence>
+                                                  </div>
+                                                );
+                                              })}
                                             </motion.div>
                                           )}
                                         </AnimatePresence>
