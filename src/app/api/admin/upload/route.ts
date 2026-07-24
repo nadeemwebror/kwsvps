@@ -5,6 +5,7 @@ import { uploadBuffer } from "@/lib/azure-blob";
 export const runtime = "nodejs";
 
 const ALLOWED_TYPES = new Set([
+  
   "image/jpeg",
   "image/png",
   "image/webp",
