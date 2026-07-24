@@ -2,14 +2,21 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import PostCard, { type PostCardItem } from "@/components/ui/PostCard";
+import { ImagePlus } from "lucide-react";
 
 /*
- * "Upcoming Events" — same section chrome, card shell and white background
- * as NewsCorner, so the two rows read as one system.
+ * "Upcoming Events" — same card and grid as NewsCorner (so the cards are the
+ * same size in both rows); only the label and the date differ.
  */
 
-export type EventItem = PostCardItem;
+export type EventItem = {
+  title: string;
+  excerpt: string;
+  /** Written out in full, e.g. "8 August, 2026" */
+  date: string;
+  href?: string;
+  image?: string;
+};
 
 // TODO: sample copy — replace with the real event calendar
 const SAMPLE_EVENTS: EventItem[] = [
@@ -17,29 +24,25 @@ const SAMPLE_EVENTS: EventItem[] = [
     title: "Grandparents' Day",
     excerpt:
       "A morning of songs, stories and shared memories, as our youngest learners welcome their grandparents into the classroom for...",
-    day: "08",
-    month: "AUG 2026",
+    date: "8 August, 2026",
   },
   {
     title: "Foundation Sports Carnival",
     excerpt:
       "Races, relays and plenty of cheering — a whole day built around movement, teamwork and the joy of taking part for...",
-    day: "22",
-    month: "AUG 2026",
+    date: "22 August, 2026",
   },
   {
     title: "Open House for Parents",
     excerpt:
       "A guided walk through the campus and a conversation with our educators about how learning is planned across...",
-    day: "05",
-    month: "SEP 2026",
+    date: "5 September, 2026",
   },
   {
     title: "Annual Day: Rangmanch",
     excerpt:
       "The whole school takes the stage for an evening of music, dance and theatre, with every child part of the...",
-    day: "19",
-    month: "SEP 2026",
+    date: "19 September, 2026",
   },
 ];
 
@@ -77,15 +80,56 @@ export default function UpcomingEvents({
           </Link>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Four-column grid like the news row, so the cards match in size */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
           {items.map((item, i) => (
-            <PostCard
+            <motion.article
               key={item.title}
-              item={item}
-              label="Event"
-              index={i}
-              fallbackHref={viewAllHref}
-            />
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{
+                duration: 0.5,
+                delay: i * 0.08,
+                ease: "easeOut" as const,
+              }}
+              className="group"
+            >
+              <Link href={item.href ?? viewAllHref} className="block">
+                <div className="relative aspect-[4/3] overflow-hidden bg-light-gray">
+                  {item.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-warm-gray/70">
+                      <ImagePlus size={32} className="opacity-70" />
+                      <span className="text-xs font-medium">
+                        Image Placeholder
+                      </span>
+                    </div>
+                  )}
+                  {/* Scrim so the label stays legible over any photo */}
+                  <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/45 to-transparent" />
+                  <span className="absolute top-4 left-4 text-white text-[11px] font-medium tracking-[0.28em] uppercase">
+                    Event
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-gold text-xl leading-snug mt-6 group-hover:text-maroon transition-colors">
+                  {item.title}
+                </h3>
+                <p className="font-serif text-charcoal text-[0.95rem] leading-relaxed mt-6">
+                  {item.excerpt}
+                </p>
+                <p className="font-serif text-charcoal text-[0.95rem] mt-6">
+                  {item.date}
+                </p>
+              </Link>
+            </motion.article>
           ))}
         </div>
       </div>
