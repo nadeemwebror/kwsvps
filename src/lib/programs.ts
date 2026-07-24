@@ -227,18 +227,6 @@ export const PROGRAMS: Program[] = [
         description:
           "Children make sense of the world by looking closely at their own — the people, places, seasons and living things they meet every day. Through observation, questions, walks and hands-on exploration, they begin to notice patterns, care for their surroundings, and see themselves as part of a wider community.",
       },
-      {
-        // TODO: sample copy — replace with the final description
-        title: "Collaboration and Community Building",
-        description:
-          "Learning here is rarely a solo act. Group projects, classroom responsibilities and shared celebrations teach children to listen, take turns, resolve small differences on their own, and understand that a class works best when everyone contributes.",
-      },
-      {
-        // TODO: sample copy — replace with the final description
-        title: "Communication and Expression",
-        description:
-          "Every child is given the words, and the confidence, to be heard. Through conversation, storytelling, art, movement and performance, children learn to share what they think and feel clearly, and to listen when someone else does the same.",
-      },
     ],
   },
   {
