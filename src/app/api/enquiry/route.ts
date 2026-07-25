@@ -8,7 +8,6 @@ const ZOHO_FUNCTION_URL =
 
 const enquirySchema = z.object({
   academicYear: z.string().min(1, "Academic year is required"),
-  
   selectClass: z.string().min(1, "Class is required"),
   firstName: z.string().min(1, "First name is required").max(100),
   lastName: z.string().min(1, "Last name is required").max(100),
