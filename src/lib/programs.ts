@@ -67,7 +67,14 @@ export type Program = {
   /** Heading for the head/leaders message section on program pages (e.g. "Our Leaders Speak") */
   leadersHeading?: string;
   /** Message from the head of the program — falls back to a placeholder card */
-  leader?: { name: string; designation: string; message: string; image?: string };
+  leader?: {
+    name: string;
+    designation: string;
+    message: string;
+    image?: string;
+    /** Organisation shown after the designation — defaults to "Khaitan World School" */
+    organisation?: string;
+  };
   /** Heading for the student-gains section on program pages */
   gainsHeading?: string;
   /** Subtitle line under the gains heading */
@@ -550,12 +557,7 @@ export const PROGRAMS: Program[] = [
     sections: [],
     highlights: [],
     heroImage: "/assets/dance.jpg",
-    gallery: [
-      "/assets/dance.jpg",
-      "/assets/amphitheatre.jpg",
-      "/assets/christmas1.jpg",
-      "/assets/inaugurationceremony6.jpg",
-    ],
+    gallery: [],
     group: "program",
     classRange: "All Classes",
     introHeading: "Performing Arts",
@@ -666,12 +668,7 @@ export const PROGRAMS: Program[] = [
     sections: [],
     highlights: [],
     heroImage: "/assets/sports_new.jpg",
-    gallery: [
-      "/assets/sports_new.jpg",
-      "/assets/sports_gallery1.jpg",
-      "/assets/phsycalnew.jpg",
-      "/assets/physicsup1.jpg",
-    ],
+    gallery: [],
     group: "program",
     classRange: "All Classes",
     introHeading: "Sports and Physical Education",
@@ -762,9 +759,10 @@ export const PROGRAMS: Program[] = [
     leader: {
       name: "Monika Sharma",
       designation: "Associate Director – Technology & Innovation",
+      organisation: "Khaitan Education Centre",
       image: "/assets/leaders/monika_kec.png",
       message:
-        "The Department of Innovation at Khaitan is transforming how students engage with technology. The Innovation Hub is more than a lab; it's a thinking space where curiosity becomes problem-solving and learners move from merely consuming technology to creating it. Rooted in Design Thinking, every learning journey begins with empathy, observation, and questioning. Students do not memorise tools; they identify real problems, ideate solutions, prototype, and iterate — just like real-world innovators.\n\nOur focus goes beyond teaching concepts and skills; we embed them into hands-on, purpose-driven projects. Whether students are building sensor-based robots, developing AI chatbots, designing brand identities, producing multi-track audio, or coding apps that solve daily challenges, they apply computational thinking to create tangible outcomes. This approach ensures that every learner evolves from a passive user to an active creator — someone who understands how technology works, why it works, and how it can be redesigned to improve lives. At Khaitan, innovation is not an extracurricular activity; it is a mindset we cultivate.",
+        "The Department of Digital Learning & Innovation at Khaitan is transforming how students engage with technology. TechZone is more than a lab; it's a thinking space where curiosity becomes problem-solving and learners move from merely consuming technology to creating it. Rooted in Design Thinking, every learning journey begins with empathy, observation, and questioning. Students do not memorize tools; they identify real problems, ideate solutions, prototype, and iterate just like real-world innovators.\n\nOur focus goes beyond teaching concepts and skills; we embed them into hands-on, purpose-driven projects. Whether students are building sensor-based robots, developing AI chatbots, designing brand identities, producing multi-track audio, or coding apps that solve daily challenges, they apply computational thinking to create tangible outcomes. This approach ensures that every learner evolves from a passive user to an active creator someone who understands how technology works, why it works, and how it can be redesigned to improve lives. At Khaitan, innovation is not an extracurricular activity; it is a mindset we cultivate.",
     },
     mentorsHeading: "Mentors Behind the Makers",
     mentorsSubtitle:

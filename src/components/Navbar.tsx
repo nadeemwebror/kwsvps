@@ -56,7 +56,7 @@ const leftSections: MenuSection[] = [
       {
         heading: "Body",
         links: [
-          { label: "Sports & Physical Education", href: "/academics#sports" },
+          { label: "Sports & Physical Education", href: "/academics/sports" },
         ],
       },
       {

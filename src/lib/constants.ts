@@ -27,7 +27,7 @@ export const EXTRA_NAV_LINKS = [
   { label: "Admission Procedure", href: "/admissions/procedure" },
   { label: "Learning Programmes", href: "/academics" },
   { label: "Visual Arts", href: "/academics/visual-arts" },
-  { label: "Sports", href: "/academics#sports" },
+  { label: "Sports", href: "/academics/sports" },
   { label: "Who We Are", href: "/about/who-we-are" },
   { label: "Chairman's Message", href: "/about/chairman-message" },
   { label: "Core Values", href: "/about/guiding-principles" },

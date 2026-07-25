@@ -248,7 +248,8 @@ export default function ProgramDetail({ program }: { program: Program }) {
                       {program.leader.name}
                     </p>
                     <p className="text-warm-gray text-sm">
-                      {program.leader.designation}, Khaitan World School
+                      {program.leader.designation},{" "}
+                      {program.leader.organisation ?? "Khaitan World School"}
                     </p>
                   </>
                 ) : (

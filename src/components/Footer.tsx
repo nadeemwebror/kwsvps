@@ -75,7 +75,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Sports &amp; Physical Ed</p>
-                  <Link href="/academics#sports" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/academics/sports" className="text-white text-base font-bold hover:text-white/80 transition-colors">
                     View Activities
                   </Link>
                 </div>

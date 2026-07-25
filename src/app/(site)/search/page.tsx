@@ -179,7 +179,7 @@ const searchIndex: {
       "Cricket, football, basketball, swimming, athletics, and yoga with professional coaches and modern facilities.",
     keywords:
       "sports physical education cricket football basketball swimming athletics yoga coaches",
-    href: "/academics#sports",
+    href: "/academics/sports",
     category: "Academics",
   },
   {

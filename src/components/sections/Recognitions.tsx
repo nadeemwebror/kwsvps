@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BadgeCheck } from "lucide-react";
+import { Award } from "lucide-react";
 import MarkerWord from "@/components/ui/MarkerWord";
 
 /*
@@ -75,7 +75,7 @@ export default function Recognitions() {
               className="bg-[#faf7f2] border border-[#211921]/12 rounded-[20px] p-[1.6rem] text-center"
             >
               <span className="inline-flex w-[52px] h-[52px] rounded-full bg-[#9c712a]/14 items-center justify-center mb-5">
-                <BadgeCheck size={22} className="text-[#815b1f]" />
+                <Award size={22} className="text-[#815b1f]" />
               </span>
               <h3
                 className="text-[#221d22] font-bold text-[1.35rem] leading-snug mb-3"
