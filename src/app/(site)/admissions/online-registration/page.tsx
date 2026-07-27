@@ -76,14 +76,14 @@ export default function OnlineRegistrationPage() {
       </section>
 
       {/* ── Sidebar + Content ── */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               {/* Registration CTA */}
               <motion.div
                 {...fadeUp}
-                className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-12 text-center mb-10"
+                className="bg-[#faf7f2] rounded-3xl shadow-sm border border-gray-100 px-8 py-6 md:px-12 md:py-8 text-center mb-10"
               >
                 <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4">
                   Registration for Academic Session{" "}
@@ -107,7 +107,7 @@ export default function OnlineRegistrationPage() {
               {/* Documents checklist */}
               <motion.div
                 {...fadeUp}
-                className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-10 mb-10"
+                className="bg-[#faf7f2] rounded-3xl shadow-sm border border-gray-100 px-8 py-6 md:px-10 md:py-7 mb-10"
               >
                 <h3 className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight mb-3">
                   Important Information Regarding Online Registration
@@ -142,7 +142,7 @@ export default function OnlineRegistrationPage() {
                       delay: i * 0.08,
                       ease: "easeOut" as const,
                     }}
-                    className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100"
+                    className="bg-[#faf7f2] rounded-2xl px-7 py-5 shadow-sm border border-gray-100"
                   >
                     <div className="w-11 h-11 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center mb-4">
                       <note.icon size={22} />

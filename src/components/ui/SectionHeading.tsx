@@ -25,7 +25,7 @@ export default function SectionHeading({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6 }}
-      className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""} mb-16`}
+      className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""} mb-10`}
     >
       {subtitle && (
         <span className="inline-block text-gold font-semibold text-sm tracking-[0.2em] uppercase mb-3">

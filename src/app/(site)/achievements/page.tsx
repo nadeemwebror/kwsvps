@@ -144,7 +144,7 @@ export default function AchievementsPage() {
       </section>
 
       {/* ══════ INTRO ══════ */}
-      <section className="pt-20 bg-light-gray">
+      <section className="pt-12 bg-light-gray">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
@@ -172,9 +172,9 @@ export default function AchievementsPage() {
       </section>
 
       {/* ══════ WHERE OUR STUDENTS EXCEL ══════ */}
-      <section className="py-20 bg-light-gray">
+      <section className="py-12 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
               Where our students <span className="text-maroon">excel</span>
             </h2>
@@ -188,7 +188,7 @@ export default function AchievementsPage() {
               <motion.div
                 key={item.title}
                 {...fadeUp}
-                className="bg-white rounded-2xl shadow-lg p-7 flex flex-col"
+                className="bg-[#faf7f2] rounded-2xl shadow-lg px-7 py-5 flex flex-col"
               >
                 <div className="w-12 h-12 rounded-full bg-maroon/10 flex items-center justify-center mb-5">
                   <item.icon className="w-6 h-6 text-maroon" />
@@ -206,9 +206,9 @@ export default function AchievementsPage() {
       </section>
 
       {/* ══════ RECOGNITION FOR THE SCHOOL ══════ */}
-      <section className="py-20 bg-white">
+      <section className="py-12 bg-[#faf7f2]">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
               Recognition for the <span className="text-maroon">school</span>
             </h2>
@@ -219,7 +219,7 @@ export default function AchievementsPage() {
               <motion.div
                 key={item.label}
                 {...fadeUp}
-                className="bg-light-gray rounded-2xl p-8 text-center"
+                className="bg-light-gray rounded-2xl px-8 py-6 text-center"
               >
                 <p className="font-heading text-4xl md:text-5xl font-bold text-maroon mb-3">
                   {item.value}
@@ -234,9 +234,9 @@ export default function AchievementsPage() {
       </section>
 
       {/* ══════ ACHIEVEMENT WALL ══════ */}
-      <section className="py-20 bg-light-gray">
+      <section className="py-12 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
               From our <span className="text-maroon">achievement wall</span>
             </h2>
@@ -266,9 +266,9 @@ export default function AchievementsPage() {
       </section>
 
       {/* ══════ EXPLORE MORE ══════ */}
-      <section className="py-20 bg-white">
+      <section className="py-12 bg-[#faf7f2]">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
               Explore <span className="text-maroon">more</span>
             </h2>
@@ -279,7 +279,7 @@ export default function AchievementsPage() {
               <motion.div key={link.href} {...fadeUp}>
                 <Link
                   href={link.href}
-                  className="bg-light-gray rounded-2xl p-6 flex items-center gap-4 hover:shadow-lg transition-shadow group"
+                  className="bg-light-gray rounded-2xl px-6 py-4 flex items-center gap-4 hover:shadow-lg transition-shadow group"
                 >
                   <span className="w-10 h-10 rounded-full bg-maroon/10 flex items-center justify-center flex-shrink-0">
                     <ArrowRight className="w-5 h-5 text-maroon" />

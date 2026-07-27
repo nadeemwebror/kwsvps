@@ -79,7 +79,7 @@ export default function StudentsSpotlight() {
   };
 
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <motion.div
@@ -157,7 +157,7 @@ export default function StudentsSpotlight() {
                 {visibleStudents.map((student) => (
                   <div
                     key={student.name}
-                    className="bg-white rounded-xl overflow-hidden shadow-md border border-gray-100 text-center"
+                    className="bg-[#faf7f2] rounded-xl overflow-hidden shadow-md border border-gray-100 text-center"
                   >
                     {/* Placeholder photo */}
                     <div className="h-44 bg-gradient-to-br from-maroon/80 to-maroon-light/60 flex items-center justify-center">
@@ -179,7 +179,7 @@ export default function StudentsSpotlight() {
                 ))}
 
                 {/* Result at a Glance card */}
-                <div className="bg-gradient-to-br from-maroon to-maroon-light rounded-xl p-6 text-white flex flex-col justify-center shadow-md">
+                <div className="bg-gradient-to-br from-maroon to-maroon-light rounded-xl px-6 py-4 text-white flex flex-col justify-center shadow-md">
                   <h3 className="font-serif text-xl font-bold mb-2 italic">
                     Result at a Glance
                   </h3>

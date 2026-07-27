@@ -99,13 +99,13 @@ export default function ProcedurePage() {
       </section>
 
       {/* ── Sidebar + Content ── */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               <motion.h2
                 {...fadeUp}
-                className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-12"
+                className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-8"
               >
                 How Admission <span className="text-maroon">Works</span>
               </motion.h2>
@@ -130,7 +130,7 @@ export default function ProcedurePage() {
                       <div className="relative z-10 w-12 h-12 shrink-0 rounded-full bg-maroon text-white flex items-center justify-center font-bold">
                         {String(i + 1).padStart(2, "0")}
                       </div>
-                      <div className="flex-1 bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                      <div className="flex-1 bg-[#faf7f2] rounded-2xl px-6 py-4 shadow-sm border border-gray-100">
                         <div className="flex items-center gap-3 mb-2">
                           <step.icon size={20} className="text-maroon" />
                           <h3 className="font-heading text-charcoal text-lg font-bold">
@@ -175,7 +175,7 @@ export default function ProcedurePage() {
                       delay: b * 0.1,
                       ease: "easeOut" as const,
                     }}
-                    className="bg-white rounded-2xl p-8 shadow-sm border-2 border-maroon/15"
+                    className="bg-[#faf7f2] rounded-2xl px-8 py-6 shadow-sm border-2 border-maroon/15"
                   >
                     <div className="flex items-center gap-3 mb-6">
                       <div className="w-11 h-11 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center">
@@ -212,7 +212,7 @@ export default function ProcedurePage() {
               {/* Final note */}
               <motion.div
                 {...fadeUp}
-                className="mt-10 bg-gradient-to-r from-maroon to-maroon-dark text-white rounded-2xl px-8 py-10 text-center"
+                className="mt-10 bg-gradient-to-r from-maroon to-maroon-dark text-white rounded-2xl px-8 py-7 text-center"
               >
                 <CheckCircle size={32} className="mx-auto mb-4 text-white/90" />
                 <p className="text-lg leading-relaxed max-w-2xl mx-auto">

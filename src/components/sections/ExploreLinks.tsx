@@ -33,6 +33,7 @@ const SECTIONS: ExploreSection[] = [
       { label: "Executive Director's Message", href: "/about/directors-message" },
       { label: "Our Advisors", href: "/about/advisors" },
       { label: "Our Guiding Principles", href: "/about/guiding-principles" },
+      { label: "Our Leadership", href: "/about/leadership" },
       { label: "Our Spaces", href: "/about/our-spaces" },
       { label: "Our Community", href: "/about/our-community" },
       ...COMMUNITY_SECTIONS.map((s) => ({
@@ -85,15 +86,25 @@ const SECTIONS: ExploreSection[] = [
       "gallery",
       "enrichment-clubs",
       "wellbeing",
+      "house-system",
+      "student-leadership",
+      "outbound-adventures",
+      "socio-emotional-ethical-learning",
+      "community-outreach",
     ],
     title: "Explore Life @KWS",
     links: [
       { label: "Spotlight", href: "/spotlight" },
+      { label: "House System", href: "/house-system" },
+      { label: "Student Leadership", href: "/student-leadership" },
+      { label: "Outbound Adventures", href: "/outbound-adventures" },
       { label: "PR News", href: "/news" },
       { label: "Newsletters", href: "/newsletters" },
       { label: "Gallery", href: "/gallery" },
-      { label: "Enrichment Clubs", href: "/enrichment-clubs" },
-      { label: "Well-being", href: "/wellbeing" },
+      { label: "Kautukam", href: "/enrichment-clubs" },
+      { label: "Community Outreach", href: "/community-outreach" },
+      { label: "Well-being & Counselling", href: "/wellbeing" },
+      { label: "Socio-emotional Ethical Learning", href: "/socio-emotional-ethical-learning" },
     ],
   },
 ];
@@ -104,20 +115,35 @@ const SECTIONS: ExploreSection[] = [
  * hides the link for the page currently being viewed. Renders nothing on
  * pages outside the configured sections (home, search, contact, …).
  */
-export default function ExploreLinks() {
-  const pathname = usePathname();
+function linksFor(pathname: string) {
   const segment = pathname.split("/").filter(Boolean)[0] ?? "";
   const section = SECTIONS.find((s) => s.segments.includes(segment));
-
   if (!section) return null;
 
   const links = section.links.filter((l) => l.href !== pathname);
-  if (links.length === 0) return null;
+  return links.length > 0 ? { section, links } : null;
+}
+
+/**
+ * True when this strip renders for the given path. The closing EnquiryCTA uses
+ * it to pick the opposite background tone, so the bands keep alternating.
+ */
+export function hasExploreLinks(pathname: string) {
+  return linksFor(pathname) !== null;
+}
+
+export default function ExploreLinks() {
+  const pathname = usePathname();
+  const resolved = linksFor(pathname);
+
+  if (!resolved) return null;
+
+  const { section, links } = resolved;
 
   const [lead, ...rest] = section.title.split(" ");
 
   return (
-    <section className="bg-light-gray py-14 md:py-20">
+    <section className="bg-[#faf7f2] py-9 md:py-12">
       <div className="max-w-7xl mx-auto px-6">
         <motion.h2
           {...fadeUp}
@@ -131,7 +157,7 @@ export default function ExploreLinks() {
             <Link
               key={l.href}
               href={l.href}
-              className="group inline-flex items-center gap-2 rounded-full border border-maroon/25 bg-white px-5 py-2.5 text-[15px] font-medium text-charcoal transition-all duration-300 hover:border-maroon hover:bg-maroon hover:text-white hover:shadow-md"
+              className="group inline-flex items-center gap-2 rounded-full border border-maroon/25 bg-light-gray px-5 py-2.5 text-[15px] font-medium text-charcoal transition-all duration-300 hover:border-maroon hover:bg-maroon hover:text-white hover:shadow-md"
             >
               {l.label}
               <ArrowUpRight

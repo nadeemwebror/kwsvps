@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, CheckCircle, Quote, X, Video as VideoIcon } from "lucide-react";
+import { ArrowLeft, CheckCircle, X, Video as VideoIcon } from "lucide-react";
 import type { Program } from "@/lib/programs";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
@@ -17,8 +17,6 @@ const fadeUp = {
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
-const mentorSlots = [1, 2, 3, 4];
-
 function accentLastWord(text: string) {
   const words = text.split(" ");
   return (
@@ -29,8 +27,32 @@ function accentLastWord(text: string) {
   );
 }
 
+const CREAM = "bg-[#faf7f2]";
+const BEIGE = "bg-light-gray";
+
 export default function ProgramDetail({ program }: { program: Program }) {
   const [lightbox, setLightbox] = useState<string | null>(null);
+
+  // Bands alternate cream/beige like the home page. Which sections render is
+  // data-driven, so tones are assigned backwards from the end: the last band
+  // has to contrast with whatever follows it — the beige Testimonials strip
+  // when it renders, otherwise the cream Explore strip from the site layout.
+  const bands = [
+    "intro",
+    program.slideshow && "slideshow",
+    program.mediaCards && "mediaCards",
+    program.gains && "gains",
+    program.gallerySlides?.length ? "gallerySlides" : null,
+    program.gallery.length > 0 ? "gallery" : null,
+  ].filter(Boolean) as string[];
+
+  const lastIsCream = Boolean(program.showTestimonials);
+  const bandTone = (name: string) => {
+    const fromEnd = bands.length - 1 - bands.indexOf(name);
+    return (fromEnd % 2 === 0) === lastIsCream ? CREAM : BEIGE;
+  };
+  /** Cards sit on the opposite tone to their band, so they always read. */
+  const cardTone = (name: string) => (bandTone(name) === CREAM ? BEIGE : CREAM);
 
   return (
     <>
@@ -82,7 +104,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
       </section>
 
       {/* Intro + content */}
-      <section className="bg-light-gray py-16 md:py-20">
+      <section className={`${bandTone("intro")} py-10 md:py-12`}>
         <div className="max-w-4xl mx-auto px-6">
           {program.introHeading ? (
             <motion.div {...fadeUp}>
@@ -139,7 +161,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
 
           {/* Highlights */}
           {program.highlights.length > 0 && (
-            <motion.div {...fadeUp} className="mt-14 bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+            <motion.div {...fadeUp} className={`mt-14 ${cardTone("intro")} rounded-2xl shadow-sm border border-gray-100 px-8 py-6`}>
               <h3 className="font-heading text-xl font-bold text-charcoal mb-6">
                 Program Highlights
               </h3>
@@ -158,14 +180,14 @@ export default function ProgramDetail({ program }: { program: Program }) {
 
       {/* Slideshow — captioned photos, placeholders until images are set */}
       {program.slideshow && (
-        <section className="bg-light-gray py-16 md:py-20">
+        <section className={`${bandTone("slideshow")} py-10 md:py-12`}>
           <ImageSlideshow slides={program.slideshow} />
         </section>
       )}
 
       {/* Explore tiles — hover reveals each area's description */}
       {program.mediaCards && (
-        <section className="bg-white py-16 md:py-20">
+        <section className={`${bandTone("mediaCards")} py-10 md:py-12`}>
           <div className="max-w-7xl mx-auto px-6">
             <motion.h2
               {...fadeUp}
@@ -182,7 +204,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
             </motion.h2>
             <motion.p
               {...fadeUp}
-              className="text-warm-gray text-center max-w-2xl mx-auto mb-12"
+              className="text-warm-gray text-center max-w-2xl mx-auto mb-8"
             >
               {program.learningSubtitle ??
                 "Hover over each card to learn more. Photos coming soon."}
@@ -202,129 +224,9 @@ export default function ProgramDetail({ program }: { program: Program }) {
         </section>
       )}
 
-      {/* Leaders Speak — placeholder portrait and message until provided */}
-      {program.leadersHeading && (
-        <section className="bg-light-gray py-16 md:py-20">
-          <div className="max-w-5xl mx-auto px-6">
-            <motion.h2
-              {...fadeUp}
-              className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-12"
-            >
-              {accentLastWord(program.leadersHeading)}
-            </motion.h2>
-            <motion.div
-              {...fadeUp}
-              className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center"
-            >
-              <div className="w-48 shrink-0">
-                {program.leader?.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={program.leader.image}
-                    alt={program.leader.name}
-                    className="aspect-[3/4] w-full object-cover rounded-2xl shadow-md"
-                  />
-                ) : (
-                  <div className="aspect-[3/4] w-full border-2 border-dashed border-warm-gray/40 bg-light-gray rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80">
-                    <span className="text-xs font-medium">Image Placeholder</span>
-                  </div>
-                )}
-              </div>
-              <div className="flex-1">
-                <Quote size={32} className="text-maroon/30 mb-4" />
-                {program.leader ? (
-                  <>
-                    <div className="space-y-4 mb-6">
-                      {program.leader.message.split("\n\n").map((para) => (
-                        <p
-                          key={para.slice(0, 32)}
-                          className="text-warm-gray leading-relaxed italic"
-                        >
-                          {para}
-                        </p>
-                      ))}
-                    </div>
-                    <p className="font-serif text-lg font-bold text-charcoal">
-                      {program.leader.name}
-                    </p>
-                    <p className="text-warm-gray text-sm">
-                      {program.leader.designation},{" "}
-                      {program.leader.organisation ?? "Khaitan World School"}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="text-warm-gray leading-relaxed italic mb-6">
-                      Add a message from the Head of {program.title} here — their
-                      vision for the program, what students experience, and why it
-                      matters.
-                    </p>
-                    <p className="font-serif text-lg font-bold text-charcoal">
-                      Name of the Head
-                    </p>
-                    <p className="text-warm-gray text-sm">
-                      Head of {program.title}, Khaitan World School
-                    </p>
-                  </>
-                )}
-              </div>
-            </motion.div>
-          </div>
-        </section>
-      )}
-
-      {/* Mentors */}
-      {program.mentorsHeading && (
-        <section className="bg-light-gray py-16 md:py-20">
-          <div className="max-w-7xl mx-auto px-6">
-            <motion.h2
-              {...fadeUp}
-              className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-4"
-            >
-              {accentLastWord(program.mentorsHeading)}
-            </motion.h2>
-            <motion.p
-              {...fadeUp}
-              className="text-warm-gray text-center max-w-2xl mx-auto mb-12"
-            >
-              {program.mentorsSubtitle ??
-                `Meet the educators who guide our ${program.title.toLowerCase()} learners every day.`}
-            </motion.p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {mentorSlots.map((n) => (
-                <motion.div
-                  key={n}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: n * 0.08, ease: "easeOut" as const }}
-                  className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center"
-                >
-                  <div className="aspect-square w-32 mx-auto mb-5 rounded-full border-2 border-dashed border-warm-gray/40 bg-light-gray flex items-center justify-center text-warm-gray/80">
-                    <span className="text-[10px] font-medium px-2">
-                      Image Placeholder
-                    </span>
-                  </div>
-                  <p className="font-serif font-bold text-charcoal">
-                    Educator Name
-                  </p>
-                  <p className="text-maroon text-xs font-semibold uppercase tracking-wide mb-3">
-                    Designation / Subject
-                  </p>
-                  <p className="text-warm-gray text-sm leading-relaxed italic">
-                    Add a short quote from this educator about teaching and
-                    learning at KWS.
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* What Students Gain */}
       {program.gains && (
-        <section className="bg-white py-16 md:py-20">
+        <section className={`${bandTone("gains")} py-10 md:py-12`}>
           <div className="max-w-7xl mx-auto px-6">
             <motion.h2
               {...fadeUp}
@@ -335,7 +237,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
             {program.gainsSubtitle && (
               <motion.p
                 {...fadeUp}
-                className="text-warm-gray text-center max-w-2xl mx-auto mb-12"
+                className="text-warm-gray text-center max-w-2xl mx-auto mb-8"
               >
                 {program.gainsSubtitle}
               </motion.p>
@@ -348,7 +250,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" as const }}
-                  className="bg-light-gray rounded-2xl p-6 text-center"
+                  className={`${cardTone("gains")} rounded-2xl px-6 py-4 text-center`}
                 >
                   {item.image && (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -374,7 +276,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
 
       {/* Gallery carousel — five slides, placeholders until photos are set */}
       {program.gallerySlides && program.gallerySlides.length > 0 && (
-        <section className="bg-light-gray py-16 md:py-20">
+        <section className={`${bandTone("gallerySlides")} py-10 md:py-12`}>
           <div className="max-w-7xl mx-auto px-6 mb-10">
             <motion.h2
               {...fadeUp}
@@ -389,11 +291,11 @@ export default function ProgramDetail({ program }: { program: Program }) {
 
       {/* Gallery */}
       {program.gallery.length > 0 && (
-        <section className="bg-light-gray py-16 md:py-20">
+        <section className={`${bandTone("gallery")} py-10 md:py-12`}>
           <div className="max-w-7xl mx-auto px-6">
             <motion.h2
               {...fadeUp}
-              className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight text-center mb-12"
+              className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight text-center mb-8"
             >
               {program.title} <span className="text-maroon">Gallery</span>
             </motion.h2>

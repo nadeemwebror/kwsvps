@@ -44,7 +44,7 @@ function FAQItem({
     >
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between px-6 py-5 text-left bg-white hover:bg-gray-50 transition-colors"
+        className="w-full flex items-center justify-between px-6 py-5 text-left bg-[#faf7f2] hover:bg-[#f2ece2] transition-colors"
         aria-expanded={isOpen}
       >
         <span className="font-semibold text-charcoal text-base pr-4">
@@ -136,7 +136,7 @@ export default function FAQsPage() {
       </section>
 
       {/* Sidebar + Content */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
@@ -148,7 +148,7 @@ export default function FAQsPage() {
               </motion.h2>
               <motion.p
                 {...fadeUp}
-                className="text-warm-gray leading-relaxed mb-12 max-w-3xl"
+                className="text-warm-gray leading-relaxed mb-8 max-w-3xl"
               >
                 Find answers to the most common questions about admissions,
                 curriculum, facilities, and life at Khaitan World School.

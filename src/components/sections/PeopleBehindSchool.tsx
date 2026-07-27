@@ -83,11 +83,11 @@ function Stars() {
 export default function PeopleBehindSchool() {
   return (
     <section
-      className="py-24 bg-[#faf7f2]"
+      className="py-14 bg-[#faf7f2]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
       <div className="max-w-[1560px] mx-auto px-6">
-        <motion.div {...fadeUp} className="text-center mb-14">
+        <motion.div {...fadeUp} className="text-center mb-10">
           <p className="text-[#815b1f] text-[11.5px] font-bold uppercase tracking-[0.18em] mb-4">
             In their words
           </p>
@@ -117,7 +117,7 @@ export default function PeopleBehindSchool() {
                 delay: i * 0.08,
                 ease: "easeOut" as const,
               }}
-              className={`flex h-full flex-col rounded-[20px] p-[1.6rem] xl:p-[1.35rem] ${
+              className={`flex h-full flex-col rounded-[20px] px-[1.6rem] py-[1.15rem] xl:px-[1.35rem] xl:py-[0.95rem] ${
                 i === HIGHLIGHT_INDEX
                   ? "bg-[#f0e9dc]"
                   : "bg-[#faf7f2] border border-[#211921]/12"

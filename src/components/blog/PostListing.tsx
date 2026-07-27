@@ -35,10 +35,10 @@ export default function PostListing({
     <>
       <StandardHero title={heroTitle} subtitle={heroSubtitle} image={heroImage} />
 
-      <section className="py-24 bg-light-gray">
+      <section className="py-14 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
           {cards.length === 0 ? (
-            <p className="text-center text-warm-gray text-lg py-16">{emptyMessage}</p>
+            <p className="text-center text-warm-gray text-lg py-10">{emptyMessage}</p>
           ) : (
             <>
               {featured && <FeaturedPost post={featured} />}

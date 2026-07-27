@@ -95,7 +95,7 @@ export default function PostDetail({
       )}
 
       {/* Body */}
-      <div className="max-w-3xl mx-auto px-6 py-16">
+      <div className="max-w-3xl mx-auto px-6 py-10">
         <div
           className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-charcoal prose-a:text-maroon prose-img:rounded-2xl"
           dangerouslySetInnerHTML={{ __html: post.content }}

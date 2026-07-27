@@ -54,7 +54,7 @@ export default function CommunityDetail({
       </section>
 
       {/* Content */}
-      <section className="bg-light-gray py-16 md:py-20">
+      <section className="bg-light-gray py-10 md:py-12">
         <div className="max-w-5xl mx-auto px-6">
           <motion.h2
             {...fadeUp}
@@ -72,7 +72,7 @@ export default function CommunityDetail({
           )}
           <motion.p
             {...fadeUp}
-            className="text-warm-gray leading-relaxed text-base md:text-lg mb-12"
+            className="text-warm-gray leading-relaxed text-base md:text-lg mb-8"
           >
             {section.intro}
           </motion.p>

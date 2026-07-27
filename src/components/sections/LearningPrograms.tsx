@@ -38,7 +38,9 @@ const itemVariants = {
 export default function LearningPrograms() {
   return (
     <section
-      className="py-24 bg-[#faf7f2]"
+      id="academics"
+      /* scroll-mt clears the fixed 88px header when linked to as /#academics */
+      className="py-14 bg-[#faf7f2] scroll-mt-[88px]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
       <div className="max-w-7xl mx-auto px-6">
@@ -48,7 +50,7 @@ export default function LearningPrograms() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <p className="text-[#815b1f] text-[11.5px] font-bold uppercase tracking-[0.18em] mb-4">
             Academics

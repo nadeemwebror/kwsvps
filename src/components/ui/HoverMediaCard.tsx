@@ -47,7 +47,7 @@ export default function HoverMediaCard({
 
       {/* Title bar — always visible */}
       <div className="absolute bottom-0 inset-x-0 bg-charcoal/85 text-white px-4 py-3">
-        <h4 className="font-serif text-sm md:text-base font-bold leading-snug">
+        <h4 className="font-serif text-sm md:text-base font-bold leading-snug text-center">
           {title}
         </h4>
       </div>
@@ -55,7 +55,7 @@ export default function HoverMediaCard({
       {/* Description panel — slides up from the bottom on hover. Long content
           scrolls inside the panel; once it reaches the end the scroll chains to
           the page (no overscroll-contain, so the wheel is never trapped). */}
-      <div className="absolute inset-x-0 bottom-0 h-full bg-maroon/95 text-white p-5 md:p-6 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out overflow-y-auto flex flex-col">
+      <div className="absolute inset-x-0 bottom-0 h-full bg-maroon/95 text-white px-5 py-4 md:px-6 md:py-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out overflow-y-auto flex flex-col">
         {/* my-auto centers short content and still lets long content scroll from the top */}
         <div className="my-auto">
           <h4 className="font-serif text-lg font-bold mb-3">{title}</h4>

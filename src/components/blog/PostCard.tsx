@@ -14,7 +14,7 @@ export function PostCard({ post, index = 0 }: { post: CardPost; index?: number }
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1, duration: 0.5 }}
-      className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100"
+      className="group bg-[#faf7f2] rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100"
     >
       <Link href={href}>
         <div className="h-48 relative overflow-hidden">
@@ -32,7 +32,7 @@ export function PostCard({ post, index = 0 }: { post: CardPost; index?: number }
         </div>
       </Link>
 
-      <div className="p-6">
+      <div className="px-6 py-4">
         <div className="flex items-center gap-3 text-xs text-warm-gray mb-3">
           {post.date && (
             <span className="flex items-center gap-1">
@@ -67,7 +67,7 @@ export function FeaturedPost({ post }: { post: CardPost }) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="grid md:grid-cols-2 gap-0 bg-white rounded-3xl overflow-hidden mb-16 group"
+      className="grid md:grid-cols-2 gap-0 bg-[#faf7f2] rounded-3xl overflow-hidden mb-10 group"
     >
       <Link href={href} className="h-64 md:h-auto relative overflow-hidden block">
         <Image
@@ -77,7 +77,7 @@ export function FeaturedPost({ post }: { post: CardPost }) {
           className="object-cover group-hover:scale-105 transition-transform duration-700"
         />
       </Link>
-      <div className="p-8 md:p-12 flex flex-col justify-center">
+      <div className="px-8 py-6 md:px-12 md:py-8 flex flex-col justify-center">
         <span className="text-maroon text-xs font-semibold tracking-wider uppercase">
           {post.category}
         </span>

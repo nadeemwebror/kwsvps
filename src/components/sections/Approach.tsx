@@ -15,7 +15,7 @@ const highlights = [
 
 export default function Approach() {
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Image side */}
@@ -61,7 +61,7 @@ export default function Approach() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.4 }}
-                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-white transition-colors"
+                  className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#faf7f2] transition-colors"
                 >
                   <CheckCircle size={20} className="text-maroon mt-0.5 shrink-0" />
                   <p className="text-charcoal">{item}</p>

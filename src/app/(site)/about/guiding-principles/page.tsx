@@ -228,17 +228,17 @@ export default function GuidingPrinciplesPage() {
       </section>
 
       {/* ── Our Purpose ─────────────────────────────────────────────── */}
-      <section id="our-purpose" className="bg-light-gray py-16 md:py-20 scroll-mt-24">
+      <section id="our-purpose" className="bg-light-gray py-10 md:py-12 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6">
           <motion.h2
             {...fadeUp}
-            className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-12 text-center"
+            className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-8 text-center"
           >
             Our <span className="text-maroon">Purpose</span>
           </motion.h2>
 
           {/* Vision — image left, text right */}
-          <div className="flex flex-col md:flex-row gap-10 items-center mb-20">
+          <div className="flex flex-col md:flex-row gap-10 items-center mb-12">
             <motion.div {...fadeLeft} className="w-full md:w-1/2">
               <div className="rounded-2xl overflow-hidden shadow-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -294,9 +294,9 @@ export default function GuidingPrinciplesPage() {
       </section>
 
       {/* ── Our Values ──────────────────────────────────────────────── */}
-      <section id="our-values" className="bg-white py-16 md:py-20 scroll-mt-24">
+      <section id="our-values" className="bg-[#faf7f2] py-10 md:py-12 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-12">
+          <motion.div {...fadeUp} className="text-center mb-8">
             <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4">
               School <span className="text-maroon">Values</span>
             </h2>
@@ -306,7 +306,7 @@ export default function GuidingPrinciplesPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             {VALUES_GRID.map((title, index) => {
               const value = title
                 ? values.find((v) => v.title === title)
@@ -325,7 +325,7 @@ export default function GuidingPrinciplesPage() {
                   }}
                   className={
                     value
-                      ? "bg-light-gray rounded-2xl p-8 shadow-sm border border-gray-100"
+                      ? "bg-light-gray rounded-2xl px-8 py-6 shadow-sm border border-gray-100"
                       : "border-2 border-dashed border-warm-gray/40 bg-light-gray/60 rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80 min-h-[220px]"
                   }
                 >
@@ -412,7 +412,7 @@ export default function GuidingPrinciplesPage() {
       {/* ── Our Commitment ──────────────────────────────────────────── */}
       <section
         id="our-commitment"
-        className="bg-light-gray py-16 md:py-20 scroll-mt-24"
+        className="bg-light-gray py-10 md:py-12 scroll-mt-24"
       >
         <div className="max-w-7xl mx-auto px-6">
           <motion.h2
@@ -423,7 +423,7 @@ export default function GuidingPrinciplesPage() {
           </motion.h2>
           <motion.p
             {...fadeUp}
-            className="text-warm-gray leading-relaxed mb-14 max-w-3xl mx-auto text-center"
+            className="text-warm-gray leading-relaxed mb-10 max-w-3xl mx-auto text-center"
           >
             At Khaitan World School, our commitment to holistic education is
             built on six interconnected pillars. Each one plays a vital role in

@@ -16,19 +16,26 @@ type MenuLinkItem = {
   hasArrow?: boolean;
   /** When present the row becomes an accordion instead of a link */
   children?: MenuLinkItem[];
+  /**
+   * Listed in the menu but its page does not exist yet — rendered as plain
+   * text so it never navigates anywhere broken. Drop this flag once `href`
+   * points at a real route.
+   */
+  pending?: boolean;
 };
 type MenuGroup = { heading: string; links: MenuLinkItem[] };
 type MenuSection = { title: string; links?: MenuLinkItem[]; groups?: MenuGroup[] };
 
 const leftSections: MenuSection[] = [
   {
-    title: "ABOUT",
+    title: "ABOUT US",
     links: [
       { label: "Who We Are", href: "/about/who-we-are" },
       { label: "Chairman's Message", href: "/about/chairman-message" },
       { label: "Executive Director's Message", href: "/about/directors-message" },
       { label: "Our Advisors", href: "/about/advisors" },
       { label: "Our Guiding Principles", href: "/about/guiding-principles" },
+      { label: "Our Leadership", href: "/about/leadership" },
       {
         label: "Our Community",
         href: "/about/our-community",
@@ -75,14 +82,13 @@ const leftSections: MenuSection[] = [
           },
           { label: "Performing Arts", href: "/academics/performing-arts" },
           { label: "Visual Arts", href: "/academics/visual-arts" },
-          { label: "Innovation", href: "/academics/digital-literacy" },
+          { label: "Technology & Innovation", href: "/academics/digital-literacy" },
         ],
       },
       {
         heading: "Spirit",
         links: [
           { label: "SEWA", href: "/about/guiding-principles#our-commitment" },
-          { label: "Student Support", href: "/academics#special-education" },
         ],
       },
     ],
@@ -120,11 +126,15 @@ const rightSections: MenuSection[] = [
     title: "LIFE @KWS",
     links: [
       { label: "Spotlight", href: "/spotlight" },
-      { label: "PR News", href: "/news" },
       { label: "Newsletters", href: "/newsletters" },
-      { label: "Gallery", href: "/gallery" },
-      { label: "Enrichment Clubs", href: "/enrichment-clubs" },
-      // { label: "Well-being", href: "/wellbeing" },
+      { label: "House System", href: "/house-system" },
+      { label: "Student Leadership", href: "/student-leadership" },
+      { label: "Outbound Adventures", href: "/outbound-adventures" },
+      { label: "Well-being & Counselling", href: "/wellbeing" },
+      { label: "Community Outreach", href: "/community-outreach" },
+      { label: "Socio-emotional Ethical Learning", href: "/socio-emotional-ethical-learning" },
+      // Kautukam is the new name for the existing Enrichment Clubs page.
+      { label: "Kautukam", href: "/enrichment-clubs" },
     ],
   },
 ];
@@ -234,7 +244,14 @@ const WhatsAppIcon = ({ size = 28 }: { size?: number }) => (
 /* ═══════════════════════════════════════════════════════
    MENU LINK ITEM — shared between desktop columns
    ═══════════════════════════════════════════════════════ */
-function MenuLink({ label, href, hasArrow, onClose }: { label: string; href: string; hasArrow?: boolean; onClose: () => void }) {
+function MenuLink({ label, href, hasArrow, pending, onClose }: { label: string; href: string; hasArrow?: boolean; pending?: boolean; onClose: () => void }) {
+  if (pending) {
+    return (
+      <span className="flex items-center justify-between py-[9px] border-b border-white/20 text-white/45 text-[14px] font-normal cursor-default">
+        <span>{label}</span>
+      </span>
+    );
+  }
   return (
     <Link
       href={href}
@@ -529,6 +546,9 @@ export default function Navbar() {
           <div className="ml-auto flex items-center gap-1 md:gap-2 z-10">
             <Link
               href="/"
+              /* Dismiss the menu/search overlay too, otherwise it stays open
+                 over the home page — and does nothing at all when already on it. */
+              onClick={() => { closeMenu(); setSearchOpen(false); }}
               className="hidden lg:flex w-9 h-9 items-center justify-center text-white hover:text-white/70 transition-colors"
               aria-label="Home"
             >
@@ -869,6 +889,16 @@ export default function Navbar() {
                                             >
                                               {group.links.map((link) => {
                                                 if (!link.children) {
+                                                  if (link.pending) {
+                                                    return (
+                                                      <span
+                                                        key={link.label}
+                                                        className="block py-2 text-white/40 text-[15px] font-normal"
+                                                      >
+                                                        {link.label}
+                                                      </span>
+                                                    );
+                                                  }
                                                   return (
                                                     <Link
                                                       key={link.label}
@@ -937,6 +967,16 @@ export default function Navbar() {
                                   })
                                 : (section.links ?? []).map((link) => {
                                     if (!link.children) {
+                                      if (link.pending) {
+                                        return (
+                                          <span
+                                            key={link.label}
+                                            className="block py-2 text-white/40 text-[15px] font-normal"
+                                          >
+                                            {link.label}
+                                          </span>
+                                        );
+                                      }
                                       return (
                                         <Link
                                           key={link.label}

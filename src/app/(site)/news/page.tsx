@@ -47,7 +47,7 @@ export default async function NewsPage({
     <NewsContent
       postsSection={
         cards.length === 0 ? (
-          <p className="text-center text-warm-gray text-lg py-16">
+          <p className="text-center text-warm-gray text-lg py-10">
             No news yet. Check back soon!
           </p>
         ) : (

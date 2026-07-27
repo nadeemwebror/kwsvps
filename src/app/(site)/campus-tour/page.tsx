@@ -63,9 +63,9 @@ export default function CampusTourPage() {
       </section>
 
       {/* ══════ VIRTUAL TOUR — Video walkthrough ══════ */}
-      <section className="py-20 bg-light-gray">
+      <section className="py-12 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-12">
+          <motion.div {...fadeUp} className="text-center mb-8">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
               Virtual <span className="text-maroon">Walkthrough</span>
             </h2>
@@ -95,7 +95,7 @@ export default function CampusTourPage() {
       </section>
 
       {/* ══════ INTRO — Why visit KWS ══════ */}
-      <section className="py-20 bg-light-gray">
+      <section className="py-12 bg-[#faf7f2]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row items-center gap-14">
             {/* Text */}
@@ -145,9 +145,9 @@ export default function CampusTourPage() {
       </section>
 
       {/* ══════ SCHEDULE A VISIT — CTA section ══════ */}
-      <section id="schedule" className="py-20 bg-light-gray">
+      <section id="schedule" className="py-12 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
               Schedule a <span className="text-maroon">Visit</span>
             </h2>
@@ -164,7 +164,7 @@ export default function CampusTourPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: "easeOut" as const }}
-              className="flex-1 bg-white rounded-2xl shadow-lg p-10 md:p-12"
+              className="flex-1 bg-[#faf7f2] rounded-2xl shadow-lg px-10 py-7 md:px-12 md:py-8"
             >
               <h3 className="font-heading text-2xl font-bold text-charcoal mb-8">
                 Tour Details

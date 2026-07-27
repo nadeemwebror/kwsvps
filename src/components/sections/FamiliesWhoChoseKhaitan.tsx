@@ -62,11 +62,11 @@ export default function FamiliesWhoChoseKhaitan() {
 
   return (
     <section
-      className="py-24 bg-[#f2ece2]"
+      className="py-14 bg-[#f2ece2]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div {...fadeUp} className="text-center mb-14">
+        <motion.div {...fadeUp} className="text-center mb-10">
           <p className="text-[#815b1f] text-[11.5px] font-bold uppercase tracking-[0.18em] mb-4">
             Hear from our parents
           </p>

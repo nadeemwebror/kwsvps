@@ -46,7 +46,7 @@ export default function OurCommunityPage() {
       </section>
 
       {/* Three sections */}
-      <section className="bg-light-gray py-16 md:py-20">
+      <section className="bg-light-gray py-10 md:py-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-3 gap-8">
             {COMMUNITY_SECTIONS.map((section, i) => (
@@ -61,7 +61,7 @@ export default function OurCommunityPage() {
               >
                 <Link
                   href={`/about/our-community/${section.slug}`}
-                  className="group block h-full rounded-2xl overflow-hidden bg-white shadow-sm border border-gray-100 hover:shadow-lg transition-shadow"
+                  className="group block h-full rounded-2xl overflow-hidden bg-[#faf7f2] shadow-sm border border-gray-100 hover:shadow-lg transition-shadow"
                 >
                   <div className="relative h-56 overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -71,7 +71,7 @@ export default function OurCommunityPage() {
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
-                  <div className="p-7">
+                  <div className="px-7 py-5">
                     <h2 className="font-heading text-charcoal text-xl md:text-2xl font-bold tracking-tight mb-3">
                       {section.title}
                     </h2>

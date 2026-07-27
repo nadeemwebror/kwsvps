@@ -13,7 +13,7 @@ const fadeUp = {
 
 export default function AdmissionCTA() {
   return (
-    <section className="bg-light-gray py-24">
+    <section className="bg-light-gray py-14">
       <div className="max-w-4xl mx-auto px-6 text-center">
         <motion.h2
           {...fadeUp}

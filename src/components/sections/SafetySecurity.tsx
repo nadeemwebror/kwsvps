@@ -5,14 +5,14 @@ import { Play, ShieldCheck } from "lucide-react";
 
 export default function SafetySecurity() {
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-5xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="text-center mb-12"
+          className="text-center mb-8"
         >
           {/* Heading */}
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight mb-6">

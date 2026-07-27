@@ -120,14 +120,14 @@ export default function AdmissionGuidelinesPage() {
       </section>
 
       {/* ── Sidebar + Content ── */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               {/* Intro note */}
               <motion.div
                 {...fadeUp}
-                className="bg-maroon/5 border border-maroon/20 rounded-2xl p-6 md:p-8 mb-12 flex items-start gap-4"
+                className="bg-maroon/5 border border-maroon/20 rounded-2xl px-6 py-4 md:px-8 md:py-6 mb-8 flex items-start gap-4"
               >
                 <FileCheck size={24} className="text-maroon shrink-0 mt-0.5" />
                 <p className="text-charcoal leading-relaxed">
@@ -138,7 +138,7 @@ export default function AdmissionGuidelinesPage() {
               </motion.div>
 
               {/* Age criteria */}
-              <motion.div {...fadeUp} className="mb-12">
+              <motion.div {...fadeUp} className="mb-8">
                 <h2 className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight mb-3">
                   Age <span className="text-maroon">Criteria</span>
                 </h2>
@@ -146,7 +146,7 @@ export default function AdmissionGuidelinesPage() {
                   The child should have met the criteria below on 31st July of
                   the calendar year in which admission is sought.
                 </p>
-                <div className="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100">
+                <div className="bg-[#faf7f2] rounded-3xl shadow-lg overflow-hidden border border-gray-100">
                   <div className="grid grid-cols-[1fr_1fr] bg-maroon text-white px-6 py-4 font-semibold gap-4">
                     <span>Class</span>
                     <span>Age as on 31st July</span>
@@ -172,9 +172,9 @@ export default function AdmissionGuidelinesPage() {
               {/* Interaction / assessment */}
               <motion.div
                 {...fadeUp}
-                className="grid md:grid-cols-2 gap-6 mb-12"
+                className="grid md:grid-cols-2 gap-6 mb-8"
               >
-                <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                <div className="bg-[#faf7f2] rounded-2xl px-8 py-6 shadow-sm border border-gray-100">
                   <h3 className="font-heading text-charcoal text-xl font-bold mb-3">
                     Nursery, LKG &amp; UKG
                   </h3>
@@ -184,7 +184,7 @@ export default function AdmissionGuidelinesPage() {
                     milestones, and special needs, if any.
                   </p>
                 </div>
-                <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                <div className="bg-[#faf7f2] rounded-2xl px-8 py-6 shadow-sm border border-gray-100">
                   <h3 className="font-heading text-charcoal text-xl font-bold mb-3">
                     Grade 1 Onwards
                   </h3>
@@ -199,7 +199,7 @@ export default function AdmissionGuidelinesPage() {
               {/* CBSE Class X clause */}
               <motion.div
                 {...fadeUp}
-                className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-10 mb-12"
+                className="bg-[#faf7f2] rounded-3xl shadow-sm border border-gray-100 px-8 py-6 md:px-10 md:py-7 mb-8"
               >
                 <h2 className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight mb-3">
                   CBSE Clause — Class X Admission
@@ -226,7 +226,7 @@ export default function AdmissionGuidelinesPage() {
               {/* Documents required */}
               <motion.div
                 {...fadeUp}
-                className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-10 mb-12"
+                className="bg-[#faf7f2] rounded-3xl shadow-sm border border-gray-100 px-8 py-6 md:px-10 md:py-7 mb-8"
               >
                 <h2 className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight mb-6">
                   Documents Required at the Time of Admission
@@ -249,7 +249,7 @@ export default function AdmissionGuidelinesPage() {
               {/* No-donations warning */}
               <motion.div
                 {...fadeUp}
-                className="bg-maroon text-white rounded-2xl p-8 md:p-10 mb-12"
+                className="bg-maroon text-white rounded-2xl px-8 py-6 md:px-10 md:py-7 mb-8"
               >
                 <div className="flex items-start gap-4">
                   <ShieldAlert size={28} className="shrink-0 mt-1 text-gold" />
@@ -270,7 +270,7 @@ export default function AdmissionGuidelinesPage() {
               </motion.div>
 
               {/* General notices */}
-              <div className="grid sm:grid-cols-2 gap-6 mb-12">
+              <div className="grid sm:grid-cols-2 gap-6 mb-8">
                 {generalNotices.map((notice, i) => (
                   <motion.div
                     key={notice.title}
@@ -282,7 +282,7 @@ export default function AdmissionGuidelinesPage() {
                       delay: i * 0.08,
                       ease: "easeOut" as const,
                     }}
-                    className="bg-white rounded-2xl p-7 shadow-sm border border-gray-100"
+                    className="bg-[#faf7f2] rounded-2xl px-7 py-5 shadow-sm border border-gray-100"
                   >
                     <div className="w-11 h-11 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center mb-4">
                       <notice.icon size={22} />
@@ -300,7 +300,7 @@ export default function AdmissionGuidelinesPage() {
               {/* Fee payment procedure */}
               <motion.div
                 {...fadeUp}
-                className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-10 mb-12"
+                className="bg-[#faf7f2] rounded-3xl shadow-sm border border-gray-100 px-8 py-6 md:px-10 md:py-7 mb-8"
               >
                 <h2 className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight mb-6">
                   Procedure for <span className="text-maroon">Fee Payment</span>
@@ -321,7 +321,7 @@ export default function AdmissionGuidelinesPage() {
               {/* Transfer Certificate rules */}
               <motion.div
                 {...fadeUp}
-                className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-10"
+                className="bg-[#faf7f2] rounded-3xl shadow-sm border border-gray-100 px-8 py-6 md:px-10 md:py-7"
               >
                 <h2 className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight mb-6">
                   Rules &amp; Regulations for{" "}

@@ -76,7 +76,7 @@ export default function ContactPage() {
       </section>
 
       {/* Sidebar + Content Layout */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
@@ -94,7 +94,7 @@ export default function ContactPage() {
                         duration: 0.5,
                         ease: "easeOut" as const,
                       }}
-                      className="bg-white rounded-xl p-8 text-center shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
+                      className="bg-[#faf7f2] rounded-xl px-8 py-6 text-center shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
                     >
                       <div className="w-14 h-14 bg-maroon/10 rounded-full flex items-center justify-center mx-auto mb-5">
                         <info.icon size={24} className="text-maroon" />
@@ -113,7 +113,7 @@ export default function ContactPage() {
               </div>
 
               {/* Schedule a Meeting */}
-              <div id="schedule-meeting" className="pb-20 bg-white rounded-2xl p-8">
+              <div id="schedule-meeting" className="pb-8 bg-[#faf7f2] rounded-2xl px-8 py-6">
                 <motion.h2
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -140,7 +140,7 @@ export default function ContactPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-                  className="rounded-xl overflow-hidden bg-white"
+                  className="rounded-xl overflow-hidden bg-[#faf7f2]"
                 >
                   <iframe
                     src={CALENDLY_URL}
@@ -163,13 +163,13 @@ export default function ContactPage() {
               </div>
 
               {/* Find Us / Map */}
-              <div id="find-us" className="py-20">
+              <div id="find-us" className="py-12">
                 <motion.h2
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, ease: "easeOut" as const }}
-                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-12"
+                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-8"
                 >
                   Find <span className="text-maroon">Us</span>
                 </motion.h2>
@@ -179,9 +179,9 @@ export default function ContactPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-                  className="rounded-xl overflow-hidden bg-white min-h-[350px] flex items-center justify-center"
+                  className="rounded-xl overflow-hidden bg-[#faf7f2] min-h-[350px] flex items-center justify-center"
                 >
-                  <div className="text-center p-8">
+                  <div className="text-center px-8 py-6">
                     <MapPin size={48} className="text-maroon/30 mx-auto mb-4" />
                     <p className="font-serif italic text-xl text-charcoal mb-2">
                       Khaitan World School

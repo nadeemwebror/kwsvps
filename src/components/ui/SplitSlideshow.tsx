@@ -43,7 +43,7 @@ export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
         </div>
 
         {/* Caption panel — right third */}
-        <div className="relative w-full md:w-[35%] bg-terracotta flex flex-col p-8 md:p-12 lg:p-14 min-h-[260px] md:min-h-0">
+        <div className="relative w-full md:w-[35%] bg-terracotta flex flex-col px-8 py-6 md:px-12 md:py-8 lg:px-14 lg:py-9 min-h-[260px] md:min-h-0">
           <p
             key={index}
             className="text-cream font-serif font-medium text-3xl md:text-4xl lg:text-5xl leading-snug md:leading-snug lg:leading-snug animate-[fadeIn_0.5s_ease]"

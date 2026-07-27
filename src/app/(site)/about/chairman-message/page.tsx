@@ -53,13 +53,13 @@ export default function ChairmanMessagePage() {
       </section>
 
       {/* Sidebar + Content */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               <motion.div
                 {...fadeUp}
-                className="bg-white rounded-2xl p-8 md:p-12"
+                className="bg-[#faf7f2] rounded-2xl px-8 py-6 md:px-12 md:py-8"
               >
                 <div className="flex flex-col md:flex-row gap-10">
                   {/* Portrait */}

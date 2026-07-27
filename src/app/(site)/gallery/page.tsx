@@ -76,13 +76,13 @@ export default function GalleryPage() {
       </section>
 
       {/* ── Sidebar + Content Layout ── */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               {/* Intro + Masonry Grid */}
-              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">
-                <div className="max-w-3xl mx-auto text-center mb-12">
+              <div className="bg-[#faf7f2] rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
+                <div className="max-w-3xl mx-auto text-center mb-8">
                   <motion.h2
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}

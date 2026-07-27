@@ -5,7 +5,7 @@ import { Calendar } from "lucide-react";
 
 export default function CampusTour() {
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <motion.div
@@ -13,7 +13,7 @@ export default function CampusTour() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="text-center mb-12"
+          className="text-center mb-8"
         >
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
             Infra &ndash; The Third <span className="text-maroon">Teacher</span>
@@ -26,7 +26,7 @@ export default function CampusTour() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="rounded-2xl overflow-hidden shadow-lg mb-16"
+          className="rounded-2xl overflow-hidden shadow-lg mb-10"
         >
           <iframe
             src="https://www.youtube.com/embed/5IrjLq04KFM"
@@ -43,7 +43,7 @@ export default function CampusTour() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" as const }}
-          className="bg-white rounded-2xl p-10 md:p-14 text-center"
+          className="bg-[#faf7f2] rounded-2xl px-10 py-7 md:px-14 md:py-9 text-center"
         >
           <Calendar size={40} className="text-maroon mx-auto mb-4" />
           <h3 className="font-heading text-3xl md:text-4xl font-bold text-charcoal mb-3">

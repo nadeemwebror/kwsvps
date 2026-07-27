@@ -87,7 +87,7 @@ export default function WhoWeArePage() {
       </section>
 
       {/* Sidebar + Content */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
@@ -99,7 +99,7 @@ export default function WhoWeArePage() {
               </motion.h2>
               <motion.p
                 {...fadeUp}
-                className="text-warm-gray leading-relaxed mb-12 max-w-3xl"
+                className="text-warm-gray leading-relaxed mb-8 max-w-3xl"
               >
                 For over five decades the Khaitan family has been shaping the
                 future of education across India. What began as a single
@@ -113,7 +113,7 @@ export default function WhoWeArePage() {
                   <motion.div
                     key={school.name}
                     {...stagger(i * 0.1)}
-                    className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow bg-white"
+                    className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow bg-[#faf7f2]"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -123,7 +123,7 @@ export default function WhoWeArePage() {
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <div className="p-6">
+                    <div className="px-6 py-4">
                       <h3 className="font-serif text-xl font-bold text-charcoal mb-2">
                         {school.name}
                       </h3>

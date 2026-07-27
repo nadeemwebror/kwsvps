@@ -17,7 +17,7 @@ const iconMap: Record<string, React.ElementType> = {
 
 export default function Commitments() {
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
           subtitle="What We Stand For"
@@ -36,7 +36,7 @@ export default function Commitments() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-30px" }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100 hover:border-maroon/20 hover:-translate-y-1"
+                className="group bg-[#faf7f2] rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100 hover:border-maroon/20 hover:-translate-y-1"
               >
                 {/* Image */}
                 <div className="h-48 relative overflow-hidden">
@@ -53,7 +53,7 @@ export default function Commitments() {
                 </div>
 
                 {/* Content */}
-                <div className="p-6">
+                <div className="px-6 py-4">
                   <h3 className="font-serif text-xl font-bold text-charcoal mb-3 group-hover:text-maroon transition-colors">
                     {item.title}
                   </h3>

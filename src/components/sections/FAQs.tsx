@@ -16,7 +16,7 @@ export default function FAQs() {
   };
 
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-4xl mx-auto px-6">
         {/* Heading */}
         <motion.div
@@ -24,7 +24,7 @@ export default function FAQs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
             Frequently Asked <span className="text-maroon">Questions</span>
@@ -50,7 +50,7 @@ export default function FAQs() {
                   className={`w-full text-left px-6 py-5 flex items-center justify-between gap-4 transition-colors duration-300 ${
                     isOpen
                       ? "bg-maroon text-white"
-                      : "bg-white text-charcoal hover:bg-gray-50"
+                      : "bg-[#faf7f2] text-charcoal hover:bg-[#f2ece2]"
                   }`}
                 >
                   <h3 className="font-serif text-lg font-semibold flex-1">
@@ -75,7 +75,7 @@ export default function FAQs() {
                       transition={{ duration: 0.3, ease: "easeOut" as const }}
                       className="overflow-hidden"
                     >
-                      <div className="bg-white px-6 py-5">
+                      <div className="bg-[#faf7f2] px-6 py-5">
                         <p className="text-warm-gray leading-relaxed">
                           {faq.answer}
                         </p>

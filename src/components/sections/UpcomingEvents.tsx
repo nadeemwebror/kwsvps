@@ -63,7 +63,7 @@ export default function UpcomingEvents({
   if (items.length === 0) return null;
 
   return (
-    <section className="bg-white py-16 md:py-20">
+    <section className="bg-[#faf7f2] py-10 md:py-12">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           {...fadeUp}

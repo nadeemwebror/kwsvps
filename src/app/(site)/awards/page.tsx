@@ -132,7 +132,7 @@ export default function AwardsPage() {
       </section>
 
       {/* ══════ INTRO ══════ */}
-      <section className="pt-20 bg-light-gray">
+      <section className="pt-12 bg-[#faf7f2]">
         <div className="max-w-3xl mx-auto px-6 text-center">
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
@@ -160,9 +160,9 @@ export default function AwardsPage() {
       </section>
 
       {/* ══════ HOW THE SCHOOL IS RECOGNISED ══════ */}
-      <section className="py-20 bg-light-gray">
+      <section className="py-12 bg-[#faf7f2]">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
               How the school is <span className="text-maroon">recognised</span>
             </h2>
@@ -173,7 +173,7 @@ export default function AwardsPage() {
               <motion.div
                 key={award.label}
                 {...fadeUp}
-                className="bg-white rounded-2xl shadow-lg p-8 text-center"
+                className="bg-light-gray rounded-2xl shadow-lg px-8 py-6 text-center"
               >
                 <div className="font-heading text-2xl md:text-3xl font-bold text-maroon mb-3">
                   {award.value}
@@ -189,9 +189,9 @@ export default function AwardsPage() {
       </section>
 
       {/* ══════ STUDENT HONOURS ══════ */}
-      <section className="py-20 bg-light-gray">
+      <section className="py-12 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
               Honours our students have{" "}
               <span className="text-maroon">earned</span>
@@ -208,7 +208,7 @@ export default function AwardsPage() {
               <motion.div
                 key={title}
                 {...fadeUp}
-                className="bg-white rounded-2xl shadow-lg p-8"
+                className="bg-[#faf7f2] rounded-2xl shadow-lg px-8 py-6"
               >
                 <div className="w-12 h-12 rounded-full bg-maroon/10 flex items-center justify-center mb-5">
                   <Icon size={22} className="text-maroon" />
@@ -226,9 +226,9 @@ export default function AwardsPage() {
       </section>
 
       {/* ══════ PHOTO GALLERY ══════ */}
-      <section className="py-20 bg-light-gray">
+      <section className="py-12 bg-[#faf7f2]">
         <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-14">
+          <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
               The moments behind the{" "}
               <span className="text-maroon">medals</span>

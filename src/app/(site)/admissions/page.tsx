@@ -108,7 +108,7 @@ export default function AdmissionsPage() {
       </section>
 
       {/* ── Sidebar + Content Layout ── */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
@@ -120,7 +120,7 @@ export default function AdmissionsPage() {
               </motion.h2>
               <motion.p
                 {...fadeUp}
-                className="text-warm-gray leading-relaxed mb-12 max-w-3xl"
+                className="text-warm-gray leading-relaxed mb-8 max-w-3xl"
               >
                 Everything you need for the admission process — enquire,
                 register, understand the procedure, review the fee structure,
@@ -143,7 +143,7 @@ export default function AdmissionsPage() {
                   >
                     <Link
                       href={page.href}
-                      className="group flex flex-col h-full bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow"
+                      className="group flex flex-col h-full bg-[#faf7f2] rounded-2xl px-8 py-6 shadow-sm border border-gray-100 hover:shadow-lg transition-shadow"
                     >
                       <div className="w-12 h-12 rounded-xl bg-maroon/10 text-maroon flex items-center justify-center mb-5">
                         <page.icon size={24} />
@@ -165,7 +165,7 @@ export default function AdmissionsPage() {
               {/* Schedule a Visit CTA */}
               <motion.div
                 {...fadeUp}
-                className="bg-gradient-to-r from-maroon to-maroon-dark text-white rounded-2xl px-8 py-12 text-center"
+                className="bg-gradient-to-r from-maroon to-maroon-dark text-white rounded-2xl px-8 py-8 text-center"
               >
                 <h2 className="font-heading text-2xl md:text-3xl font-bold mb-3">
                   Visit Us Before You Decide

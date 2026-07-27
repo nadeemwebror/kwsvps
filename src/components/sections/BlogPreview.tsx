@@ -12,7 +12,7 @@ export default async function BlogPreview() {
   const cards = posts.map(toCardPost);
 
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
           subtitle="Insights & Stories"

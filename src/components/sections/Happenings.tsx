@@ -54,7 +54,7 @@ function HappeningsCard({ emoji, title, items, showViewAll = false }: Happenings
   return (
     <motion.div
       variants={itemVariants}
-      className="bg-white rounded-xl p-8 shadow-md border border-gray-100 hover:shadow-lg transition-shadow duration-300"
+      className="bg-[#faf7f2] rounded-xl px-8 py-6 shadow-md border border-gray-100 hover:shadow-lg transition-shadow duration-300"
     >
       {/* Emoji icon */}
       <div className="text-4xl mb-4">{emoji}</div>
@@ -94,7 +94,7 @@ function HappeningsCard({ emoji, title, items, showViewAll = false }: Happenings
 
 export default function Happenings() {
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <motion.div
@@ -102,7 +102,7 @@ export default function Happenings() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
             Events &amp; <span className="text-maroon">Achievements</span>

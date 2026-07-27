@@ -12,9 +12,9 @@ import {
   WING_HOVER_CONTENT,
 } from "@/lib/programs";
 
-/* Visual Arts, Performing Arts, Innovation, Sports, Well-being and Inclusion
-   now live on their own pages and are linked directly from the menu, so they
-   are not repeated here. */
+/* Visual Arts, Performing Arts, Technology & Innovation, Sports, Well-being
+   and Inclusion now live on their own pages and are linked directly from the
+   menu, so they are not repeated here. */
 const HIDDEN_SECTION_SLUGS = [
   "visual-arts",
   "performing-arts",
@@ -73,7 +73,7 @@ export default function AcademicsPage() {
       </section>
 
       {/* Sidebar + Content Layout */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             {/* Content */}
@@ -81,7 +81,7 @@ export default function AcademicsPage() {
               {/* Learning Programmes */}
               <div
                 id="wings-of-learning"
-                className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12 scroll-mt-24"
+                className="bg-[#faf7f2] rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8 scroll-mt-24"
               >
                 <div className="text-center">
                   <motion.h2
@@ -93,7 +93,7 @@ export default function AcademicsPage() {
                   <motion.p
                     {...fadeUp}
                     transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-                    className="text-warm-gray text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-12"
+                    className="text-warm-gray text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8"
                   >
                     Learning unfolds through three key stages — Foundation,
                     Junior, and Senior — each thoughtfully designed to
@@ -127,7 +127,7 @@ export default function AcademicsPage() {
                           className="object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-opacity duration-500 group-hover:opacity-0" />
-                        <div className="absolute bottom-0 left-0 right-0 p-5 text-center transition-opacity duration-300 group-hover:opacity-0">
+                        <div className="absolute bottom-0 left-0 right-0 px-5 py-4 text-center transition-opacity duration-300 group-hover:opacity-0">
                           <h3 className="font-heading text-white text-lg font-semibold drop-shadow-lg">
                             {card.title}
                           </h3>
@@ -185,7 +185,7 @@ export default function AcademicsPage() {
                 <div
                   key={section.slug}
                   id={section.slug}
-                  className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12 scroll-mt-24"
+                  className="bg-[#faf7f2] rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8 scroll-mt-24"
                 >
                   <motion.div
                     initial={{ opacity: 0, y: 40 }}
@@ -244,7 +244,7 @@ export default function AcademicsPage() {
               ))}
 
               {/* CTA */}
-              {/* <div className="py-20 bg-gradient-to-r from-maroon to-maroon-dark text-white text-center rounded-2xl px-8">
+              {/* <div className="py-12 bg-gradient-to-r from-maroon to-maroon-dark text-white text-center rounded-2xl px-8">
                 <motion.h2
                   {...fadeUp}
                   className="font-serif text-3xl md:text-4xl font-bold mb-4"

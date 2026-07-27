@@ -88,12 +88,12 @@ export default function NewslettersPage() {
       </section>
 
       {/* ══════ SIDEBAR + CONTENT LAYOUT ══════ */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-[#faf7f2] py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               {/* Intro */}
-              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">
+              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
                 <div className="max-w-3xl mx-auto text-center">
                   <motion.h2
                     initial={{ opacity: 0, y: 30 }}
@@ -120,7 +120,7 @@ export default function NewslettersPage() {
               </div>
 
               {/* Buzz@KWS, the monthly edition */}
-              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">
+              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
                 <motion.div {...fadeUp} className="text-center mb-10">
                   <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
                     Buzz<span className="text-maroon">@KWS</span>, the monthly
@@ -133,7 +133,7 @@ export default function NewslettersPage() {
                     <motion.div
                       key={edition.title}
                       {...fadeUp}
-                      className="bg-light-gray rounded-2xl p-8"
+                      className="bg-[#faf7f2] rounded-2xl px-8 py-6"
                     >
                       <div className="w-12 h-12 rounded-full bg-maroon/10 flex items-center justify-center mb-5">
                         <Mail size={22} className="text-maroon" />
@@ -150,7 +150,7 @@ export default function NewslettersPage() {
               </div>
 
               {/* Khaitan World Weekly bulletins */}
-              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">
+              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
                 <motion.div {...fadeUp} className="text-center mb-10">
                   <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
                     Khaitan World Weekly{" "}
@@ -180,7 +180,7 @@ export default function NewslettersPage() {
               </div>
 
               {/* Recent Buzz@KWS covers */}
-              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">
+              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
                 <motion.div {...fadeUp} className="text-center mb-10">
                   <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
                     Recent Buzz<span className="text-maroon">@KWS</span> covers
@@ -212,7 +212,7 @@ export default function NewslettersPage() {
               </div>
 
               {/* Explore more */}
-              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm">
+              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm">
                 <motion.div {...fadeUp} className="text-center mb-10">
                   <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
                     Explore <span className="text-maroon">more</span>
@@ -224,7 +224,7 @@ export default function NewslettersPage() {
                     <motion.div key={item.href} {...fadeUp}>
                       <Link
                         href={item.href}
-                        className="group bg-light-gray rounded-2xl p-6 flex items-center gap-4"
+                        className="group bg-[#faf7f2] rounded-2xl px-6 py-4 flex items-center gap-4"
                       >
                         <span className="w-10 h-10 rounded-full bg-maroon/10 flex items-center justify-center shrink-0">
                           <ArrowRight size={18} className="text-maroon" />

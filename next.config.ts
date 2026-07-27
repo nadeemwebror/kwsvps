@@ -48,12 +48,6 @@ const nextConfig: NextConfig = {
         destination: "/about/guiding-principles",
         permanent: true,
       },
-      // "Our Mentors" is now part of "Our Community".
-      {
-        source: "/about/leadership",
-        destination: "/about/our-community",
-        permanent: true,
-      },
     ];
   },
 };

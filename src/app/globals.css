@@ -11,12 +11,14 @@
   --color-teal-dark: #2E8B7C;
   --color-charcoal: #2D2D2D;
   --color-warm-gray: #6B6B6B;
-  --color-light-gray: #F2EFEF;
+  /* Warm beige tint used by the home page sections (was #F2EFEF) so every
+     page shares the same background system. */
+  --color-light-gray: #F2ECE2;
   --color-taupe: #78726F;
   --color-taupe-dark: #635E5B;
   --color-terracotta: #DE7355;
   --color-cream: #FAF3E3;
-  --color-background: #F2EFEF;
+  --color-background: #FAF7F2;
   --color-foreground: #1a1a1a;
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-playfair), Georgia, serif;

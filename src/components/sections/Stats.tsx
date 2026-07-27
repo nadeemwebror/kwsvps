@@ -259,7 +259,7 @@ export default function Stats() {
   };
 
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-[1500px] mx-auto px-4 md:px-8 lg:px-12">
         {/* Heading */}
         <motion.div
@@ -267,7 +267,7 @@ export default function Stats() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-20"
+          className="text-center mb-12"
         >
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
             Strengths at a <span className="text-maroon">Glance</span>
@@ -280,7 +280,7 @@ export default function Stats() {
           {canScrollLeft && (
             <button
               onClick={() => scroll("left")}
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 border border-maroon/30 bg-white flex items-center justify-center text-maroon hover:bg-maroon hover:text-white transition-colors shadow-sm"
+              className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 border border-maroon/30 bg-[#faf7f2] flex items-center justify-center text-maroon hover:bg-maroon hover:text-white transition-colors shadow-sm"
               aria-label="Scroll left"
             >
               <ChevronLeft size={20} />
@@ -291,7 +291,7 @@ export default function Stats() {
           {canScrollRight && (
             <button
               onClick={() => scroll("right")}
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 border border-maroon/30 bg-white flex items-center justify-center text-maroon hover:bg-maroon hover:text-white transition-colors shadow-sm"
+              className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-10 h-10 border border-maroon/30 bg-[#faf7f2] flex items-center justify-center text-maroon hover:bg-maroon hover:text-white transition-colors shadow-sm"
               aria-label="Scroll right"
             >
               <ChevronRight size={20} />

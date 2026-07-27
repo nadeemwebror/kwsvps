@@ -61,32 +61,34 @@ export default function Footer() {
         {/* 4-column contact info grid — Brentwood style: large, clear typography */}
         <div className="px-6 md:px-12 lg:px-20 pb-20">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-14">
-            {/* Learning */}
+            {/* Academics — one row per real programme page, named as the
+                menu and the pages name them. */}
             <div>
               <h4 className="text-xl md:text-2xl font-extrabold tracking-wide uppercase mb-8 text-white">
-                Learning
+                Academics
               </h4>
               <div className="space-y-6">
                 <div>
-                  <p className="text-white/60 text-base">Learning Programmes</p>
-                  <Link href="/academics" className="text-white text-base font-bold hover:text-white/80 transition-colors">
-                    Explore Programs
+                  <p className="text-white/60 text-base">Nursery to Class II</p>
+                  <Link href="/academics/foundation-school" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                    Foundation School
                   </Link>
                 </div>
                 <div>
-                  <p className="text-white/60 text-base">Sports &amp; Physical Ed</p>
-                  <Link href="/academics/sports" className="text-white text-base font-bold hover:text-white/80 transition-colors">
-                    View Activities
+                  <p className="text-white/60 text-base">Class III to Class VII</p>
+                  <Link href="/academics/junior-school" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                    Junior School
                   </Link>
                 </div>
                 <div>
-                  <p className="text-white/60 text-base">Visual &amp; Performing Arts</p>
-                  <Link href="/academics/visual-arts" className="text-white text-base font-bold hover:text-white/80 transition-colors">
-                    Discover More
+                  <p className="text-white/60 text-base">Class VIII to Class XII</p>
+                  <Link href="/academics/senior-school" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                    Senior School
                   </Link>
                 </div>
+                {/* Lands on the home page's programmes section and scrolls to it. */}
                 <Link
-                  href="/academics"
+                  href="/#academics"
                   className="inline-block text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-4"
                 >
                   VIEW ALL PROGRAMS
@@ -94,10 +96,10 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* About */}
+            {/* About Us */}
             <div>
               <h4 className="text-xl md:text-2xl font-extrabold tracking-wide uppercase mb-8 text-white">
-                About
+                About Us
               </h4>
               <div className="space-y-6">
                 <div>
@@ -119,10 +121,10 @@ export default function Footer() {
                   </Link>
                 </div>
                 <Link
-                  href="/gallery"
+                  href="/about/leadership"
                   className="inline-block text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-4"
                 >
-                  VISIT GALLERY
+                  OUR LEADERSHIP
                 </Link>
               </div>
             </div>

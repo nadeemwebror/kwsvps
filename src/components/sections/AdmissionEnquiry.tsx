@@ -25,7 +25,7 @@ const fadeUp = {
 export default function AdmissionEnquiry() {
   return (
     <section
-      className="py-24 bg-[#faf7f2]"
+      className="py-14 bg-[#faf7f2]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
       <div className="max-w-7xl mx-auto px-6">

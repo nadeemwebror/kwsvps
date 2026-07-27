@@ -28,7 +28,7 @@ const awardImages = GALLERY_ITEMS.slice(0, 6);
 
 export default function AwardsBar() {
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <motion.div
@@ -36,7 +36,7 @@ export default function AwardsBar() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight">
             Awards and <span className="text-maroon">Accolades</span>
@@ -52,7 +52,7 @@ export default function AwardsBar() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8"
         >
           {awardImages.map((item) => (
             <motion.div

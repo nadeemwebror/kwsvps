@@ -118,19 +118,19 @@ export default function FeeStructurePage() {
       </section>
 
       {/* ── Sidebar + Content ── */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
               {/* ── Fee table (new students) ── */}
-              <motion.div {...fadeUp} className="mb-16">
+              <motion.div {...fadeUp} className="mb-10">
                 <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4">
                   Fee <span className="text-maroon">Structure</span>
                 </h2>
                 <p className="text-warm-gray mb-10">
                   For new students — session 2026-27
                 </p>
-                <div className="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100">
+                <div className="bg-[#faf7f2] rounded-3xl shadow-lg overflow-hidden border border-gray-100">
                   <div className="grid grid-cols-[1fr_auto] bg-maroon text-white px-6 py-4 font-semibold gap-4">
                     <span>Particulars</span>
                     <span>Fee</span>
@@ -154,11 +154,11 @@ export default function FeeStructurePage() {
               </motion.div>
 
               {/* ── Sibling concession banners ── */}
-              <motion.div {...fadeUp} className="grid sm:grid-cols-2 gap-6 mb-16">
+              <motion.div {...fadeUp} className="grid sm:grid-cols-2 gap-6 mb-10">
                 {siblingConcessions.map((item) => (
                   <div
                     key={item}
-                    className="bg-maroon text-white rounded-2xl p-6 text-center shadow-md flex flex-col items-center gap-3"
+                    className="bg-maroon text-white rounded-2xl px-6 py-4 text-center shadow-md flex flex-col items-center gap-3"
                   >
                     <BadgePercent size={28} className="text-gold" />
                     <p className="font-bold">{item}</p>
@@ -169,7 +169,7 @@ export default function FeeStructurePage() {
               {/* ── Note ── */}
               <motion.div
                 {...fadeUp}
-                className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-10 mb-16"
+                className="bg-[#faf7f2] rounded-3xl shadow-sm border border-gray-100 px-8 py-6 md:px-10 md:py-7 mb-10"
               >
                 <h2 className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight mb-6">
                   Note
@@ -192,7 +192,7 @@ export default function FeeStructurePage() {
               {/* ── Exclusions ── */}
               <motion.div
                 {...fadeUp}
-                className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-10 mb-16"
+                className="bg-[#faf7f2] rounded-3xl shadow-sm border border-gray-100 px-8 py-6 md:px-10 md:py-7 mb-10"
               >
                 <h2 className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight mb-4">
                   Exclusions
@@ -213,12 +213,12 @@ export default function FeeStructurePage() {
               </motion.div>
 
               {/* ── Transport Charges ── */}
-              <motion.div {...fadeUp} className="mb-16">
+              <motion.div {...fadeUp} className="mb-10">
                 <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-10">
                   Transport Charges{" "}
                   <span className="text-maroon">(as per location)</span>
                 </h2>
-                <div className="bg-white rounded-3xl shadow-lg overflow-hidden border border-gray-100">
+                <div className="bg-[#faf7f2] rounded-3xl shadow-lg overflow-hidden border border-gray-100">
                   <div className="grid grid-cols-[3rem_1fr_auto] bg-maroon text-white px-6 py-4 font-semibold gap-4">
                     <span>Sr No.</span>
                     <span>Area Covered</span>
@@ -246,7 +246,7 @@ export default function FeeStructurePage() {
               {/* ── CTA ── */}
               <motion.div
                 {...fadeUp}
-                className="bg-gradient-to-r from-maroon to-maroon-dark text-white text-center rounded-2xl px-8 py-14"
+                className="bg-gradient-to-r from-maroon to-maroon-dark text-white text-center rounded-2xl px-8 py-9"
               >
                 <h2 className="font-heading text-2xl md:text-3xl font-bold mb-3">
                   Questions about fees?

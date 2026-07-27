@@ -278,13 +278,6 @@ export const PROGRAMS: Program[] = [
         ],
       },
       {
-        heading: "Learning that connects to the real world",
-        paragraphs: [
-          "Building on their existing skills and dispositions, we employ pedagogical strategies such as the Balanced Literacy approach for literacy, the CPA (Concrete-Pictorial-Abstract) method for numeracy, and an amalgamation of inquiry-based and project-based learning for Sciences and Social Sciences.",
-          "Parallel to academic pursuits, we emphasize physical-motor training, social-emotional development and the honing of 21st-century life skills like creativity and critical thinking, all via engaging multisensory programs. At KWS, the Junior stage is thoroughly experiential. We prioritize real-world connections, tethering classroom instruction to practical, real-life scenarios. Our curated daily schedule ensures a holistic and well-rounded educational experience, priming students for both ongoing academic success and profound personal growth.",
-        ],
-      },
-      {
         heading: "Inside the Junior School",
         subheading:
           "Project-based, real-world learning that builds confidence and independence.",
@@ -739,7 +732,7 @@ export const PROGRAMS: Program[] = [
   },
   {
     slug: "digital-literacy",
-    title: "Innovation",
+    title: "Technology & Innovation",
     tagline: "Innovation Hub — where imagination transforms into innovation.",
     cardDescription:
       "Innovation Hub — a creative playground for thinkers, tinkerers, and trailblazers to code, build, and innovate.",
@@ -751,7 +744,7 @@ export const PROGRAMS: Program[] = [
     gallery: [],
     group: "program",
     classRange: "All Classes",
-    introHeading: "Innovation",
+    introHeading: "Technology & Innovation",
     learningHeading: "Innovation in Motion: Turning Curiosity Into Real Innovation",
     learningSubtitle:
       "Hover over each domain to see how students move from using technology to creating with it.",
@@ -767,7 +760,7 @@ export const PROGRAMS: Program[] = [
     mentorsHeading: "Mentors Behind the Makers",
     mentorsSubtitle:
       "The catalysts who turn ideas into innovations and learners into future-ready creators.",
-    gainsHeading: "What Students Gain Through Innovation",
+    gainsHeading: "What Students Gain Through Technology & Innovation",
     gainsSubtitle:
       "Students gain real-world skills, a maker mindset, and the confidence to create solutions — not just consume technology.",
     gains: [

@@ -1,6 +1,34 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { HeartHandshake, Sparkles, Wind, Users } from "lucide-react";
+
+/* ------------------------------------------------------------------ */
+/*  Data                                                               */
+/* ------------------------------------------------------------------ */
+
+const pillars = [
+  {
+    icon: HeartHandshake,
+    title: "In-School Counsellors",
+    body: "Always available for one-on-one and group support.",
+  },
+  {
+    icon: Sparkles,
+    title: "Emotional Wellness Initiatives",
+    body: "Including journaling, circle time, and safe space discussions.",
+  },
+  {
+    icon: Wind,
+    title: "Mindfulness in Daily Routine",
+    body: "Integrated breathing exercises and reflective moments.",
+  },
+  {
+    icon: Users,
+    title: "Parent-Teacher Support Bridge",
+    body: "Regular check-ins and workshops on mental health.",
+  },
+];
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -8,6 +36,10 @@ const fadeUp = {
   viewport: { once: true },
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
+
+/* ------------------------------------------------------------------ */
+/*  Page                                                               */
+/* ------------------------------------------------------------------ */
 
 export default function WellbeingPage() {
   return (
@@ -18,7 +50,7 @@ export default function WellbeingPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url(/assets/emotionalup1.jpg)" }}
           role="img"
-          aria-label="Special Education Program at Khaitan World School"
+          aria-label="Well-being and Counselling at Khaitan World School"
         />
         <div
           className="absolute inset-0"
@@ -34,84 +66,55 @@ export default function WellbeingPage() {
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            Well-being
+            Well-being &amp; Counselling
           </motion.h1>
         </div>
       </section>
 
-      {/* ══════ SIDEBAR + CONTENT LAYOUT ══════ */}
-      <section className="bg-light-gray py-16">
+      {/* ══════ HOW WE SUPPORT STUDENTS ══════ */}
+      <section className="bg-light-gray py-10 md:py-12">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex flex-col gap-10">
-            <div className="flex-1 min-w-0">
-              {/* Special Education Program */}
-              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">
-                <motion.div
-                  {...fadeUp}
-                  className="space-y-6 text-warm-gray text-lg leading-relaxed"
-                >
-                  <p className="font-bold text-charcoal">
-                    Karuna School – The Khaitan Legacy of Inclusive Education: A safe,
-                    inclusive, and joyful learning space where every child feels
-                    respected, inspired, and loved for who they are.
-                  </p>
-                  <p>
-                    As a proud part of the Khaitan legacy, Karuna is a specialized
-                    learning space that celebrates diversity and champions potential.
-                    From occupational and behavioural therapy to creative arts,
-                    sports, and cultural experiences, every program is designed to
-                    build confidence, communication, and essential life skills.
-                  </p>
-                  <p>
-                    Designed for children with Autism, ADHD, Dyslexia, and other
-                    learning differences, it offers a nurturing ecosystem that blends
-                    compassion, expertise, and innovation.
-                  </p>
-                  <p>
-                    With a student–teacher ratio of 1:7, a team of passionate and
-                    highly skilled special educators, therapists, and counsellors
-                    combine academics with therapies, life skills, and emotional
-                    development.
-                  </p>
-                  <p>
-                    At Karuna, we believe every child is exceptional; not in spite of
-                    their differences, but because of them.
-                  </p>
-                </motion.div>
-              </div>
+          <motion.div {...fadeUp} className="text-center mb-10">
+            <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4">
+              A commitment, not an{" "}
+              <span className="text-maroon">initiative</span>
+            </h2>
+            <p className="text-warm-gray leading-relaxed max-w-3xl mx-auto">
+              At Khaitan, student wellbeing isn&apos;t just an initiative; it&apos;s a
+              commitment. Through dedicated counselling support and holistic
+              wellness practices, we nurture emotionally strong, confident
+              individuals.
+            </p>
+          </motion.div>
 
-              {/* SEN and Guidance Cell */}
-              <div className="bg-white rounded-2xl p-8 md:p-10 shadow-sm mb-12">
-                <motion.h2
-                  {...fadeUp}
-                  className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-8"
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {pillars.map((p, i) => (
+              <motion.div
+                key={p.title}
+                {...fadeUp}
+                transition={{
+                  duration: 0.6,
+                  delay: (i % 4) * 0.08,
+                  ease: "easeOut" as const,
+                }}
+                className="bg-[#faf7f2] border border-[#211921]/12 rounded-[20px] px-[1.6rem] py-[1.4rem]"
+              >
+                <span
+                  className={`inline-flex w-[52px] h-[52px] rounded-full items-center justify-center ${
+                    i % 2 === 0 ? "bg-[#bf1c23]/14" : "bg-[#9c712a]/14"
+                  }`}
                 >
-                  SEN and Guidance Cell
-                </motion.h2>
-                <motion.div
-                  {...fadeUp}
-                  className="space-y-6 text-warm-gray text-lg leading-relaxed"
-                >
-                  <p>
-                    Education is all about inclusion and personal growth of a child.
-                    As the top school in Ghaziabad, we have taken this as a noble
-                    mission and cater to children with special needs. We have formed
-                    Karuna – a special school for children wherein we collaborate with
-                    professionals in their respective fields to achieve this noble
-                    mission.
-                  </p>
-                  <p>
-                    Karuna – A Special School for Children has been formed to deliver
-                    appropriate, inclusive services and to develop a plan of action to
-                    strengthen the capacity of the children with special needs. The
-                    purpose is ‘to promote and support children with special needs’.
-                    The Special Education Department is an integral part of the school
-                    and works in consultation and collaboration with administrators,
-                    coordinators, counselors and mainstream teachers.
-                  </p>
-                </motion.div>
-              </div>
-            </div>
+                  <p.icon
+                    size={22}
+                    className={i % 2 === 0 ? "text-[#8f151a]" : "text-[#815b1f]"}
+                  />
+                </span>
+                <h3 className="font-heading text-charcoal text-xl font-bold mt-4">
+                  {p.title}
+                </h3>
+                <p className="text-warm-gray leading-relaxed mt-2">{p.body}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

@@ -164,7 +164,7 @@ export default function AdmissionEnquiryPage() {
         </div>
       </section>
 
-    <section className="bg-light-gray py-16 md:py-24">
+    <section className="bg-light-gray py-10 md:py-14">
       <div className="max-w-4xl mx-auto px-6">
         <Link
           href="/admissions"
@@ -176,7 +176,7 @@ export default function AdmissionEnquiryPage() {
 
         <motion.form
           {...fadeUp}
-          className="bg-white rounded-3xl p-8 md:p-12 shadow-sm"
+          className="bg-[#faf7f2] rounded-3xl px-8 py-6 md:px-12 md:py-8 shadow-sm"
           onSubmit={handleEnquirySubmit}
         >
           {/* Student Information */}
@@ -467,7 +467,7 @@ export default function AdmissionEnquiryPage() {
 
         {/* Contact shortcuts */}
         <div className="grid md:grid-cols-2 gap-6 mt-12">
-          <div className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm">
+          <div className="flex items-center gap-4 bg-[#faf7f2] rounded-2xl px-6 py-4 shadow-sm">
             <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
               <Phone size={20} className="text-maroon" />
             </div>
@@ -476,7 +476,7 @@ export default function AdmissionEnquiryPage() {
               <p className="font-semibold text-charcoal">+91-9289121401</p>
             </div>
           </div>
-          <div className="flex items-center gap-4 bg-white rounded-2xl p-6 shadow-sm">
+          <div className="flex items-center gap-4 bg-[#faf7f2] rounded-2xl px-6 py-4 shadow-sm">
             <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
               <Mail size={20} className="text-maroon" />
             </div>

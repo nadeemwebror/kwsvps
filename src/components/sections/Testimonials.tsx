@@ -92,7 +92,7 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
       .substring(0, 2);
 
   return (
-    <section className="py-24 bg-light-gray">
+    <section className="py-14 bg-light-gray">
       <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
         <motion.div
@@ -100,7 +100,7 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="text-center mb-12"
+          className="text-center mb-8"
         >
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-charcoal tracking-tight mb-4">
             Voices of <span className="text-maroon">Trust</span>
@@ -112,7 +112,7 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
         </motion.div>
 
         {/* Tab pills — always shown, so a single tab still labels whose voices these are */}
-        <div className="flex justify-center gap-3 mb-14">
+        <div className="flex justify-center gap-3 mb-10">
           {tabs.map((tab) => (
             <button
               key={tab}
@@ -154,7 +154,7 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
                 className="flex-1"
               >
                 {/* Background card */}
-                <div className="bg-white rounded-2xl shadow-lg px-8 md:px-14 py-10 md:py-14 flex flex-col md:flex-row items-center gap-10 md:gap-14 overflow-hidden">
+                <div className="bg-[#faf7f2] rounded-2xl shadow-lg px-8 md:px-14 py-7 md:py-9 flex flex-col md:flex-row items-center gap-10 md:gap-14 overflow-hidden">
                   {/* Circular photo — slides in from left */}
                   <motion.div
                     key={`img-${activeTab}-${index}`}

@@ -94,7 +94,7 @@ export default function Hero() {
           {CHIPS.map((chip) => (
             <li
               key={chip}
-              className="rounded-full border border-white/30 bg-white/16 px-[11px] py-[5px] text-[0.8rem] font-semibold leading-[1.5] text-[#faf7f2]"
+              className="rounded-full border border-white/25 bg-maroon px-[11px] py-[5px] text-[0.8rem] font-semibold leading-[1.5] text-[#faf7f2]"
             >
               {chip}
             </li>

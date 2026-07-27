@@ -88,7 +88,7 @@ export default function AdvisorsPage() {
       </section>
 
       {/* Sidebar + Content */}
-      <section className="bg-light-gray py-16">
+      <section className="bg-light-gray py-10">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col gap-10">
             <div className="flex-1 min-w-0">
@@ -100,7 +100,7 @@ export default function AdvisorsPage() {
               </motion.h2>
               <motion.p
                 {...fadeUp}
-                className="text-warm-gray leading-relaxed mb-12 max-w-3xl"
+                className="text-warm-gray leading-relaxed mb-8 max-w-3xl"
               >
                 We are deeply grateful for the distinguished members of our
                 advisory board whose wisdom, experience, and dedication
@@ -115,7 +115,7 @@ export default function AdvisorsPage() {
                   <motion.div
                     key={advisor.name}
                     {...stagger(i * 0.12)}
-                    className="rounded-2xl bg-white p-8 text-center hover:shadow-md transition-shadow"
+                    className="rounded-2xl bg-[#faf7f2] px-8 py-6 text-center hover:shadow-md transition-shadow"
                   >
                     <div className="w-40 h-40 mx-auto rounded-full overflow-hidden shadow-lg mb-6">
                       {/* eslint-disable-next-line @next/next/no-img-element */}

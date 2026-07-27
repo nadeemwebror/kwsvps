@@ -17,12 +17,6 @@ const fadeUp = {
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
-/** Shown when a wing has no named mentors yet — four blank cards. */
-const MENTOR_PLACEHOLDERS: NonNullable<Program["mentors"]> = Array.from(
-  { length: 4 },
-  () => ({ name: "", designation: "" })
-);
-
 function accentLastWord(text: string) {
   const words = text.split(" ");
   return (
@@ -33,9 +27,25 @@ function accentLastWord(text: string) {
   );
 }
 
+const CREAM = "bg-[#faf7f2]";
+const BEIGE = "bg-light-gray";
+
 export default function WingDetail({ program }: { program: Program }) {
   const shortName = program.title.replace(/\s*School$/i, "");
-  const mentors = program.mentors ?? MENTOR_PLACEHOLDERS;
+
+  // Bands alternate cream/beige like the home page. Content blocks are
+  // data-driven, so tones are assigned backwards from the end — the closing
+  // News/Events/Testimonials strips start beige, so the last band is cream.
+  const bands = [
+    ...(program.wingBlocks
+      ? program.wingBlocks.map((_, i) => `block-${i}`)
+      : ["intro"]),
+    program.curriculum && "curriculum",
+    program.slideshow && "slideshow",
+  ].filter(Boolean) as string[];
+
+  const bandTone = (name: string) =>
+    (bands.length - 1 - bands.indexOf(name)) % 2 === 0 ? CREAM : BEIGE;
 
   return (
     <>
@@ -91,10 +101,12 @@ export default function WingDetail({ program }: { program: Program }) {
         program.wingBlocks.map((block, blockIndex) => (
           <section
             key={block.heading ?? blockIndex}
-            className={`bg-light-gray ${blockIndex === 0 ? "pt-16 md:pt-20" : "pt-12 md:pt-14"} ${
+            className={`${bandTone(`block-${blockIndex}`)} ${
+              blockIndex === 0 ? "pt-14 md:pt-16" : "pt-12 md:pt-14"
+            } ${
               blockIndex === program.wingBlocks!.length - 1
-                ? "pb-16 md:pb-20"
-                : "pb-4"
+                ? "pb-14 md:pb-16"
+                : "pb-12 md:pb-14"
             }`}
           >
             <div className="max-w-7xl mx-auto px-6">
@@ -132,7 +144,7 @@ export default function WingDetail({ program }: { program: Program }) {
                           {list.title}
                         </h3>
                       )}
-                      <ul className="rounded-2xl border border-charcoal/12 p-6 md:p-8 grid sm:grid-cols-2 gap-x-8 gap-y-5">
+                      <ul className="rounded-2xl border border-charcoal/12 px-6 py-4 md:px-8 md:py-6 grid sm:grid-cols-2 gap-x-8 gap-y-5">
                         {list.items.map((item) => (
                           <li
                             key={item}
@@ -169,7 +181,7 @@ export default function WingDetail({ program }: { program: Program }) {
                             className="aspect-[4/3] w-full object-cover rounded-2xl shadow-md"
                           />
                         ) : (
-                          <div className="aspect-[4/3] w-full border-2 border-dashed border-warm-gray/40 bg-white rounded-2xl flex items-center justify-center text-warm-gray/80">
+                          <div className="aspect-[4/3] w-full border-2 border-dashed border-warm-gray/40 bg-[#faf7f2] rounded-2xl flex items-center justify-center text-warm-gray/80">
                             <span className="text-xs font-medium">
                               Image Placeholder
                             </span>
@@ -205,7 +217,7 @@ export default function WingDetail({ program }: { program: Program }) {
           </section>
         ))
       ) : (
-        <section className="bg-light-gray py-16 md:py-20">
+        <section className={`${bandTone("intro")} py-10 md:py-12`}>
           <div className="max-w-4xl mx-auto px-6">
             <motion.div {...fadeUp}>
               <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4 text-center">
@@ -224,7 +236,7 @@ export default function WingDetail({ program }: { program: Program }) {
 
       {/* ── Curriculum as hover tiles — hover reveals the description ── */}
       {program.curriculum && (
-        <section className="bg-light-gray py-16 md:py-20">
+        <section className={`${bandTone("curriculum")} py-10 md:py-12`}>
           <div className="max-w-7xl mx-auto px-6">
             <motion.h2
               {...fadeUp}
@@ -240,7 +252,7 @@ export default function WingDetail({ program }: { program: Program }) {
             </motion.h2>
             <motion.p
               {...fadeUp}
-              className="text-warm-gray text-center max-w-2xl mx-auto mb-12"
+              className="text-warm-gray text-center max-w-2xl mx-auto mb-8"
             >
               {program.learningSubtitle ??
                 "Hover over each card to learn more. Photos coming soon."}
@@ -260,72 +272,9 @@ export default function WingDetail({ program }: { program: Program }) {
         </section>
       )}
 
-      {/* ── Mentors ── */}
-      <section className="bg-light-gray py-16 md:py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.h2
-            {...fadeUp}
-            className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-4"
-          >
-            {accentLastWord(
-              program.mentorsHeading ?? "Mentors Who Nurture With Heart"
-            )}
-          </motion.h2>
-          <motion.p
-            {...fadeUp}
-            className="text-warm-gray text-center max-w-2xl mx-auto mb-12"
-          >
-            {program.mentorsSubtitle ??
-              `Meet the educators who guide our ${shortName.toLowerCase()} learners every day.`}
-          </motion.p>
-          <div
-            className={`grid grid-cols-1 sm:grid-cols-2 gap-6 ${
-              mentors.length > 2 ? "lg:grid-cols-4" : "max-w-3xl mx-auto"
-            }`}
-          >
-            {mentors.map((mentor, i) => (
-              <motion.div
-                key={mentor.name || i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" as const }}
-                className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 text-center"
-              >
-                <div className="aspect-square w-32 mx-auto mb-5 rounded-full overflow-hidden border-2 border-dashed border-warm-gray/40 bg-light-gray flex items-center justify-center text-warm-gray/80">
-                  {mentor.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={mentor.image}
-                      alt={mentor.name}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-[10px] font-medium px-2">
-                      Image Placeholder
-                    </span>
-                  )}
-                </div>
-                <p className="font-serif font-bold text-charcoal">
-                  {mentor.name || "Educator Name"}
-                </p>
-                <p className="text-maroon text-xs font-semibold uppercase tracking-wide mb-3">
-                  {mentor.designation || "Designation / Subject"}
-                </p>
-                {mentor.quote && (
-                  <p className="text-warm-gray text-sm leading-relaxed italic">
-                    {mentor.quote}
-                  </p>
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── Slideshow — captioned photos, placeholders until images are set ── */}
       {program.slideshow && (
-        <section className="bg-light-gray pb-16 md:pb-20">
+        <section className={`${bandTone("slideshow")} py-10 md:py-12`}>
           <ImageSlideshow slides={program.slideshow} />
         </section>
       )}

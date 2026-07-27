@@ -39,11 +39,11 @@ const fadeUp = {
 export default function Recognitions() {
   return (
     <section
-      className="py-24 bg-[#faf7f2]"
+      className="py-14 bg-[#f2ece2]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div {...fadeUp} className="text-center mb-14">
+        <motion.div {...fadeUp} className="text-center mb-10">
           <p className="text-[#815b1f] text-[11.5px] font-bold uppercase tracking-[0.18em] mb-4">
             Recognitions
           </p>
@@ -72,7 +72,7 @@ export default function Recognitions() {
                 delay: i * 0.08,
                 ease: "easeOut" as const,
               }}
-              className="bg-[#faf7f2] border border-[#211921]/12 rounded-[20px] p-[1.6rem] text-center"
+              className="bg-[#faf7f2] border border-[#211921]/12 rounded-[20px] px-[1.6rem] py-[1.15rem] text-center"
             >
               <span className="inline-flex w-[52px] h-[52px] rounded-full bg-[#9c712a]/14 items-center justify-center mb-5">
                 <Award size={22} className="text-[#815b1f]" />

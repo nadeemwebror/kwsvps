@@ -36,7 +36,7 @@ const searchIndex: {
     keywords:
       "about who we are khaitan world school kps bdm family legacy schools india",
     href: "/about/who-we-are",
-    category: "About",
+    category: "About Us",
   },
   {
     title: "Chairman's Message",
@@ -44,7 +44,7 @@ const searchIndex: {
       "A message from Chairman Anirudh Khaitan on building holistic education and emotionally resilient children.",
     keywords: "chairman message anirudh khaitan leadership commitment education founder",
     href: "/about/chairman-message",
-    category: "About",
+    category: "About Us",
   },
   {
     title: "Directors' Message",
@@ -53,7 +53,7 @@ const searchIndex: {
     keywords:
       "director message asheesh mamta pedagogy character building curriculum future",
     href: "/about/directors-message",
-    category: "About",
+    category: "About Us",
   },
   {
     title: "Our Advisors",
@@ -61,7 +61,7 @@ const searchIndex: {
       "Embellished advisory board including Kapil Dev, Ira Trivedi, and Manit Jain guiding our pursuit of excellence.",
     keywords: "advisors advisory board kapil dev ira trivedi manit jain",
     href: "/about/advisors",
-    category: "About",
+    category: "About Us",
   },
   {
     title: "Our Guiding Principles",
@@ -70,7 +70,16 @@ const searchIndex: {
     keywords:
       "guiding principles vision mission purpose values commitment pillars academic excellence emotional resilience wellness creative citizen leaders",
     href: "/about/guiding-principles",
-    category: "About",
+    category: "About Us",
+  },
+  {
+    title: "Our Leadership",
+    description:
+      "The chairman, directors, principals and heads of department who lead Khaitan World School.",
+    keywords:
+      "leadership team chairman director principal heads of department mentors leaders management",
+    href: "/about/leadership",
+    category: "About Us",
   },
   {
     title: "Our Community",
@@ -79,7 +88,7 @@ const searchIndex: {
     keywords:
       "community mentor empowerment teachers parents as partners didis bhaiyas unsung heroes staff",
     href: "/about/our-community",
-    category: "About",
+    category: "About Us",
   },
   {
     title: "Mentor Empowerment",
@@ -88,7 +97,7 @@ const searchIndex: {
     keywords:
       "mentor empowerment teacher training induction professional development workshops efficacy educators",
     href: "/about/our-community/mentor-empowerment",
-    category: "About",
+    category: "About Us",
   },
   {
     title: "Parents as Partners",
@@ -97,7 +106,7 @@ const searchIndex: {
     keywords:
       "parents as partners parent engagement psa parent school association walk-ins seva meetings workshops",
     href: "/about/our-community/parents-as-partners",
-    category: "About",
+    category: "About Us",
   },
   {
     title: "Didi's and Bhaiyas",
@@ -106,7 +115,7 @@ const searchIndex: {
     keywords:
       "didis bhaiyas unsung heroes support staff umang utsav inclusive community",
     href: "/about/our-community/didis-and-bhaiyas",
-    category: "About",
+    category: "About Us",
   },
   {
     title: "Our Spaces",
@@ -115,7 +124,7 @@ const searchIndex: {
     keywords:
       "spaces facilities infrastructure building classroom studio library hall",
     href: "/about/our-spaces",
-    category: "About",
+    category: "About Us",
   },
   {
     title: "Statutory Compliances",
@@ -124,7 +133,7 @@ const searchIndex: {
     keywords:
       "statutory compliances cbse affiliation noc disclosure documents mandatory",
     href: "/about/statutory-compliances",
-    category: "About",
+    category: "About Us",
   },
   {
     title: "FAQs — About",
@@ -133,7 +142,7 @@ const searchIndex: {
     keywords:
       "faq frequently asked questions about school curriculum timings transport",
     href: "/about/faqs",
-    category: "About",
+    category: "About Us",
   },
 
   // ── Academics ──
@@ -165,7 +174,7 @@ const searchIndex: {
     category: "Academics",
   },
   {
-    title: "Innovation",
+    title: "Technology & Innovation",
     description:
       "Coding, robotics, AI fundamentals, and digital design from an early age in our Innovation Hub and maker spaces.",
     keywords:
@@ -318,6 +327,60 @@ const searchIndex: {
     category: "Student Life",
   },
   {
+    title: "Community Outreach",
+    description:
+      "NGO collaborations, student-led donation drives, village school engagements and eco initiatives — outreach that builds responsible citizens.",
+    keywords:
+      "community outreach social impact ngo collaboration donation drive village school eco initiative plantation clean-up volunteering",
+    href: "/community-outreach",
+    category: "Student Life",
+  },
+  {
+    title: "Well-being & Counselling",
+    description:
+      "In-school counsellors, emotional wellness initiatives, mindfulness in the daily routine and a parent-teacher support bridge.",
+    keywords:
+      "wellbeing well-being counselling counsellor mental health mindfulness emotional wellness journaling circle time safe space",
+    href: "/wellbeing",
+    category: "Student Life",
+  },
+  {
+    title: "Socio-Emotional Ethical Learning",
+    description:
+      "Social and ethical values, emotional intelligence and empathy taught deliberately, to cultivate responsible and accountable citizens.",
+    keywords:
+      "socio emotional ethical learning sel values empathy emotional intelligence responsible citizenship sustainability inclusivity",
+    href: "/socio-emotional-ethical-learning",
+    category: "Student Life",
+  },
+  {
+    title: "Student Leadership",
+    description:
+      "Kechnovation, the Khaitan MUN Conference, Leadership Camp and #WalkTheTalk — the platforms where students learn to lead.",
+    keywords:
+      "student leadership kechnovation mun model united nations leadership camp walkthetalk debate student council",
+    href: "/student-leadership",
+    category: "Student Life",
+  },
+  {
+    title: "Outbound Adventures",
+    description:
+      "Outdoor expeditions, team-building challenges and field trips that build character, collaboration and resilience.",
+    keywords:
+      "outbound adventures outdoor expedition trip camp team building rafting zipline field trip excursion",
+    href: "/outbound-adventures",
+    category: "Student Life",
+  },
+  {
+    title: "House System",
+    description:
+      "Four houses named for the sun — Bhanu, Bhaskar, Surya and Tejas — and the inter-house sport, culture and leadership that run through the year.",
+    keywords:
+      "house system houses bhanu bhaskar surya tejas inter-house sports day house captain investiture",
+    href: "/house-system",
+    category: "Student Life",
+  },
+  {
     title: "Student Support & Counselling",
     description:
       "Dedicated student support services including academic counselling, career guidance, and emotional wellbeing programs.",
@@ -406,7 +469,7 @@ function SearchContent() {
   return (
     <>
       {/* Hero — dark maroon search bar */}
-      <section className="bg-maroon pt-40 pb-16">
+      <section className="bg-maroon pt-40 pb-10">
         <div className="max-w-4xl mx-auto px-6">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -449,10 +512,10 @@ function SearchContent() {
       </section>
 
       {/* Results */}
-      <section className="bg-light-gray py-16 min-h-[50vh]">
+      <section className="bg-light-gray py-10 min-h-[50vh]">
         <div className="max-w-4xl mx-auto px-6">
           {!query.trim() && (
-            <div className="text-center py-20">
+            <div className="text-center py-12">
               <Search
                 size={48}
                 className="text-warm-gray/30 mx-auto mb-4"
@@ -464,7 +527,7 @@ function SearchContent() {
           )}
 
           {query.trim() && results.length === 0 && (
-            <div className="text-center py-20">
+            <div className="text-center py-12">
               <p className="text-charcoal text-xl font-heading font-bold mb-3">
                 No results found
               </p>
@@ -472,7 +535,7 @@ function SearchContent() {
                 Try different keywords or browse our pages below.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                {["About", "Academics", "Admissions", "Campus Tour", "Contact"].map(
+                {["About Us", "Academics", "Admissions", "Campus Tour", "Contact"].map(
                   (page) => (
                     <Link
                       key={page}
@@ -507,7 +570,7 @@ function SearchContent() {
                       >
                         <Link
                           href={item.href}
-                          className="group block py-5 border-b border-gray-100 hover:bg-gray-50 -mx-4 px-4 rounded-lg transition-colors"
+                          className="group block py-5 border-b border-gray-100 hover:bg-[#f2ece2] -mx-4 px-4 rounded-lg transition-colors"
                         >
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex-1">
