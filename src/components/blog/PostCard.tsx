@@ -8,6 +8,7 @@ import type { CardPost } from "@/lib/posts";
 
 export function PostCard({ post, index = 0 }: { post: CardPost; index?: number }) {
   const href = `${post.basePath}/${post.slug}`;
+  
   return (
     <motion.article
       initial={{ opacity: 0, y: 30 }}
