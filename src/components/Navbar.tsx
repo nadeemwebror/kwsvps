@@ -656,7 +656,7 @@ export default function Navbar() {
               {/* Background image + gray wash */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/menu-bnw.jpg"
+                src="/assets/menu-bg.jpg"
                 alt=""
                 className="absolute inset-0 w-full h-full object-cover grayscale"
               />
