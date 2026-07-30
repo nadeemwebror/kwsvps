@@ -74,37 +74,37 @@ export const people: Person[] = [
       "Passionate about creating meaningful learning experiences, Rashmi works closely with teachers, students, and parents to foster an inclusive, engaging, and supportive learning environment.",
     ],
   },
-  {
-    name: "Nidhi Yadav",
-    role: "Academic Coordinator – Senior Wing",
-    image: "/images/leadership/nidhi-yadav.png",
-    bio: [
-      "With nearly two decades of experience in education, academic administration, and institutional leadership, Dr. Nidhi Yadav serves as the Academic Coordinator – Senior Wing at Khaitan World School. Recognized for her strategic vision, collaborative leadership style, and commitment to educational excellence, she plays a pivotal role in driving academic quality, fostering innovation, and building high-performing learning communities.",
-      "She holds a Ph.D. in Life Sciences (Microbiology) and is a Gold Medalist in Microbiology. Her academic qualifications include a PGDM, B.Ed. (Science), M.Sc. Microbiology, and B.Sc. Microbiology. She is also CTET-qualified, has successfully cleared the Graduate Aptitude Test in Engineering (GATE), and holds certifications in GCP-ICH, Leadership Education & Abilities Development (LEAD), and Six Sigma (White Belt). This strong academic foundation, combined with her extensive professional experience, enables her to bring both scholarly depth and strategic insight to educational leadership.",
-      "Throughout her career, she has successfully led multidisciplinary teams, mentored educators, streamlined academic processes, and implemented data-driven strategies that have enhanced student achievement and institutional effectiveness. Her expertise spans curriculum planning, faculty development, assessment management, school operations, and organizational excellence.",
-      "Beyond academics, she is known for her ability to build strong stakeholder partnerships, foster a positive school culture, and lead change with clarity and purpose. Her experience across both educational institutions and healthcare organizations has equipped her with a unique blend of strategic management, quality assurance, organizational development, and leadership skills.",
-      "A published researcher, mentor, and lifelong learner, she is passionate about shaping future-ready educational ecosystems where innovation, excellence, and holistic development thrive. Through her leadership, she continues to inspire educators and students alike to achieve their highest potential while contributing meaningfully to the broader educational landscape.",
-    ],
-  },
-  {
-    name: "Akancha Priyadarshini",
-    role: "Performing Arts & Event Coordinator",
-    image: "/images/leadership/akancha-priyadarshini.png",
-    bio: [
-      "Akancha Priyadarshini is an acclaimed performing artist, choreographer, researcher, and arts educator with over 15 years of professional experience in the fields of dance, performance, and cultural engagement. Trained under eminent gurus of Mayurbhanj Chhau and Indian Contemporary Dance, she has performed at more than 250 national and international festivals and represented Indian performing arts across seven countries.",
-      "A recipient of the prestigious Junior Fellowship from the Centre for Cultural Resources and Training (CCRT), Ministry of Culture, Government of India, Akancha became the first woman from Jharkhand to receive this distinction for Mayurbhanj Chhau. She was also recognized by WASME on International Women's Day for her significant contribution to the field of Art and Culture.",
-      "Over the years, she has curated numerous dance festivals, devised interdisciplinary productions, and contributed as a choreographer to large-scale cultural spectacles, including productions for Parliament House and the landmark Kevadia performance featuring over 900 artists. Having performed extensively with the renowned Sadhya Dance Company, Akancha specializes in integrating movement, social causes, and arts-based learning, creating meaningful artistic experiences that connect communities, education, and culture.",
-    ],
-  },
-  {
-    name: "Deependra Parihar",
-    role: "PE & Sports Coordinator",
-    image: "/images/leadership/deependra-parihar.png",
-    bio: [
-      "With over 13 years of experience in physical education, sports coaching, and athlete development, Deependra Parihar serves as the Sports Coordinator at Khaitan World School. He holds Bachelor's and Master's Degrees in Physical Education and is currently pursuing a Ph.D. in the field. His professional credentials include a Post Graduate Diploma in Sports Coaching (Basketball), Post Graduate Certification in Yoga, Sports Management Certification, NBA India Coaches Education Program Certification, and qualifications such as CTET and MP TET.",
-      "A former National Basketball Player and former Head Coach of the NBA Basketball School Program India, Deependra has played a pivotal role in promoting grassroots sports and nurturing young athletes. As the Founder of Sportzyogi.com, a platform recognized by Khelo India and Fit India, he contributes to the advancement of sports education and professional development. Honoured with the MVP Award by the Government of Madhya Pradesh, he is committed to fostering excellence, leadership, and holistic growth through sports.",
-    ],
-  },
+  // {
+  //   name: "Nidhi Yadav",
+  //   role: "Academic Coordinator – Senior Wing",
+  //   image: "/images/leadership/nidhi-yadav.png",
+  //   bio: [
+  //     "With nearly two decades of experience in education, academic administration, and institutional leadership, Dr. Nidhi Yadav serves as the Academic Coordinator – Senior Wing at Khaitan World School. Recognized for her strategic vision, collaborative leadership style, and commitment to educational excellence, she plays a pivotal role in driving academic quality, fostering innovation, and building high-performing learning communities.",
+  //     "She holds a Ph.D. in Life Sciences (Microbiology) and is a Gold Medalist in Microbiology. Her academic qualifications include a PGDM, B.Ed. (Science), M.Sc. Microbiology, and B.Sc. Microbiology. She is also CTET-qualified, has successfully cleared the Graduate Aptitude Test in Engineering (GATE), and holds certifications in GCP-ICH, Leadership Education & Abilities Development (LEAD), and Six Sigma (White Belt). This strong academic foundation, combined with her extensive professional experience, enables her to bring both scholarly depth and strategic insight to educational leadership.",
+  //     "Throughout her career, she has successfully led multidisciplinary teams, mentored educators, streamlined academic processes, and implemented data-driven strategies that have enhanced student achievement and institutional effectiveness. Her expertise spans curriculum planning, faculty development, assessment management, school operations, and organizational excellence.",
+  //     "Beyond academics, she is known for her ability to build strong stakeholder partnerships, foster a positive school culture, and lead change with clarity and purpose. Her experience across both educational institutions and healthcare organizations has equipped her with a unique blend of strategic management, quality assurance, organizational development, and leadership skills.",
+  //     "A published researcher, mentor, and lifelong learner, she is passionate about shaping future-ready educational ecosystems where innovation, excellence, and holistic development thrive. Through her leadership, she continues to inspire educators and students alike to achieve their highest potential while contributing meaningfully to the broader educational landscape.",
+  //   ],
+  // },
+  // {
+  //   name: "Akancha Priyadarshini",
+  //   role: "Performing Arts & Event Coordinator",
+  //   image: "/images/leadership/akancha-priyadarshini.png",
+  //   bio: [
+  //     "Akancha Priyadarshini is an acclaimed performing artist, choreographer, researcher, and arts educator with over 15 years of professional experience in the fields of dance, performance, and cultural engagement. Trained under eminent gurus of Mayurbhanj Chhau and Indian Contemporary Dance, she has performed at more than 250 national and international festivals and represented Indian performing arts across seven countries.",
+  //     "A recipient of the prestigious Junior Fellowship from the Centre for Cultural Resources and Training (CCRT), Ministry of Culture, Government of India, Akancha became the first woman from Jharkhand to receive this distinction for Mayurbhanj Chhau. She was also recognized by WASME on International Women's Day for her significant contribution to the field of Art and Culture.",
+  //     "Over the years, she has curated numerous dance festivals, devised interdisciplinary productions, and contributed as a choreographer to large-scale cultural spectacles, including productions for Parliament House and the landmark Kevadia performance featuring over 900 artists. Having performed extensively with the renowned Sadhya Dance Company, Akancha specializes in integrating movement, social causes, and arts-based learning, creating meaningful artistic experiences that connect communities, education, and culture.",
+  //   ],
+  // },
+  // {
+  //   name: "Deependra Parihar",
+  //   role: "PE & Sports Coordinator",
+  //   image: "/images/leadership/deependra-parihar.png",
+  //   bio: [
+  //     "With over 13 years of experience in physical education, sports coaching, and athlete development, Deependra Parihar serves as the Sports Coordinator at Khaitan World School. He holds Bachelor's and Master's Degrees in Physical Education and is currently pursuing a Ph.D. in the field. His professional credentials include a Post Graduate Diploma in Sports Coaching (Basketball), Post Graduate Certification in Yoga, Sports Management Certification, NBA India Coaches Education Program Certification, and qualifications such as CTET and MP TET.",
+  //     "A former National Basketball Player and former Head Coach of the NBA Basketball School Program India, Deependra has played a pivotal role in promoting grassroots sports and nurturing young athletes. As the Founder of Sportzyogi.com, a platform recognized by Khelo India and Fit India, he contributes to the advancement of sports education and professional development. Honoured with the MVP Award by the Government of Madhya Pradesh, he is committed to fostering excellence, leadership, and holistic growth through sports.",
+  //   ],
+  // },
   {
     name: "Raman Kochhar",
     role: "Head of Administration",

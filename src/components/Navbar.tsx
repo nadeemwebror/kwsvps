@@ -142,28 +142,6 @@ const rightSections: MenuSection[] = [
 /* All sections combined for mobile accordion */
 const allSections = [...leftSections, ...rightSections];
 
-/* ── Featured card for bottom-left of menu ── */
-const featuredCards = [
-  {
-    title: "Virtual Campus Tour",
-    description: "Experience our world-class facilities from anywhere.",
-    image: "/assets/openday7.jpg",
-    href: "/campus-tour",
-  },
-  {
-    title: "Admissions Open",
-    description: "Begin your child's journey at KWS. Limited seats available.",
-    image: "/assets/ParentWalk-in.jpg",
-    href: "/admissions",
-  },
-  {
-    title: "Academic Excellence",
-    description: "Discover our holistic approach to education.",
-    image: "/assets/acadamicup1.jpg",
-    href: "/academics",
-  },
-];
-
 /* ── Social icons ── */
 const FacebookIcon = () => (
   <svg viewBox="0 0 24 24" className="w-[16px] h-[16px]" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -417,7 +395,6 @@ export default function Navbar() {
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
   const [expandedSubLink, setExpandedSubLink] = useState<string | null>(null);
-  const [featuredIndex, setFeaturedIndex] = useState(0);
 
   useEffect(() => {
     if (isOpen || searchOpen) {
@@ -428,15 +405,6 @@ export default function Navbar() {
     }
     return () => { document.body.style.overflow = ""; };
   }, [isOpen, searchOpen]);
-
-  /* Auto-rotate featured cards when menu is open */
-  useEffect(() => {
-    if (!isOpen) return;
-    const id = setInterval(() => {
-      setFeaturedIndex((i) => (i + 1) % featuredCards.length);
-    }, 4000);
-    return () => clearInterval(id);
-  }, [isOpen]);
 
   const toggleSection = (title: string) => {
     setExpandedSection(expandedSection === title ? null : title);
@@ -726,42 +694,8 @@ export default function Navbar() {
                   </div>
                 </form>
 
-                {/* Bottom — featured card (left) + career / social / register (right) */}
-                <div className="mt-10 pt-8 flex flex-col xl:flex-row xl:items-end xl:justify-between gap-8 border-t border-white/15">
-                  {/* Featured card slideshow */}
-                  <div className="flex items-center gap-5">
-                    <div className="w-32 aspect-[4/3] overflow-hidden shrink-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={featuredCards[featuredIndex].image}
-                        alt={featuredCards[featuredIndex].title}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div>
-                      <h4 className="text-[18px] font-extrabold uppercase tracking-[0.05em] text-white mb-1 font-heading leading-tight">
-                        {featuredCards[featuredIndex].title}
-                      </h4>
-                      <p className="text-white/60 text-[13px] leading-snug mb-2 max-w-xs">
-                        {featuredCards[featuredIndex].description}
-                      </p>
-                      <div className="flex gap-2">
-                        {featuredCards.map((_, i) => (
-                          <button
-                            key={i}
-                            onClick={() => setFeaturedIndex(i)}
-                            className={`w-2.5 h-2.5 rounded-full border-2 transition-all duration-300 ${
-                              i === featuredIndex
-                                ? "bg-white border-white"
-                                : "bg-transparent border-white/40 hover:border-white/70"
-                            }`}
-                            aria-label={`Show featured ${i + 1}`}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
+                {/* Bottom — career / social / register */}
+                <div className="mt-10 pt-8 flex flex-col xl:flex-row xl:items-end xl:justify-end gap-8 border-t border-white/15">
                   {/* Career + social + register */}
                   <div className="flex items-center gap-5 shrink-0">
                     <a
@@ -1045,40 +979,8 @@ export default function Navbar() {
                 })}
               </div>
 
-              {/* Featured card slideshow */}
-              <div className="px-5 pt-10 pb-8">
-                <div className="max-w-sm">
-                  <div className="w-[80%] aspect-[4/3] overflow-hidden mb-5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={featuredCards[featuredIndex].image}
-                      alt={featuredCards[featuredIndex].title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <h3 className="text-[22px] font-bold mb-3 uppercase tracking-wide font-heading">
-                    {featuredCards[featuredIndex].title}
-                  </h3>
-                  <p className="text-white/60 text-[14px] leading-relaxed mb-5">
-                    {featuredCards[featuredIndex].description}
-                  </p>
-                  <div className="flex gap-2.5">
-                    {featuredCards.map((_, i) => (
-                      <button
-                        key={i}
-                        onClick={() => setFeaturedIndex(i)}
-                        className={`w-3 h-3 rounded-full border-2 transition-all duration-300 ${
-                          i === featuredIndex ? "bg-white border-white" : "bg-transparent border-white/40 hover:border-white/70"
-                        }`}
-                        aria-label={`Show featured ${i + 1}`}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-
               {/* Bottom — social + CTA */}
-              <div className="px-5 pb-8">
+              <div className="px-5 pt-10 pb-8">
                 <div className="flex items-center gap-3 mb-6">
                   <span className="text-[12px] font-bold tracking-[0.15em] uppercase text-white/70 mr-1">Follow Us</span>
                   {socialIcons.map(({ Icon, href, label }) => (

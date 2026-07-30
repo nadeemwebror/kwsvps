@@ -32,7 +32,7 @@ export default function LeadershipPage() {
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            Our Leadership
+            Our Life Lines
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
