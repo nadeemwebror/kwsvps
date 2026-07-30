@@ -653,16 +653,16 @@ export default function Navbar() {
               transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
               className="hidden lg:block fixed left-0 right-0 bottom-0 top-[88px] z-40 overflow-y-auto bg-maroon"
             >
-              {/* Background image + maroon wash */}
+              {/* Background image + gray wash */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/assets/kws-school.jpeg"
+                src="/assets/menu-bnw.jpg"
                 alt=""
                 className="absolute inset-0 w-full h-full object-cover grayscale"
               />
               <div
                 className="absolute inset-0"
-                style={{ background: "rgba(191, 29, 38, 0.60)" }}
+                style={{ background: "rgba(45, 45, 45, 0.55)" }}
               />
 
               {/* Menu content — natural flow, scrolls if taller than the panel */}
