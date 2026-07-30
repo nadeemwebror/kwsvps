@@ -143,7 +143,7 @@ export default function SpotlightPage() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.5) 70%, rgba(0,0,0,0.7) 100%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.32) 70%, rgba(0,0,0,0.5) 100%)",
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">

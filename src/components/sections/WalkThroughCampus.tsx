@@ -59,7 +59,7 @@ export default function WalkThroughCampus() {
       {/* Light scrim — darkest on the left where the copy sits */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-black/5"
+        className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/12 to-black/0"
       />
 
       {/* Copy — left aligned, vertically centered */}

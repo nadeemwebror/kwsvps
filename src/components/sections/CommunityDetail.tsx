@@ -32,7 +32,7 @@ export default function CommunityDetail({
           role="img"
           aria-label={`${section.title} — Khaitan World School`}
         />
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-black/20" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.p
             initial={{ opacity: 0, y: 16 }}

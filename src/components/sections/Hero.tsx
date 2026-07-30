@@ -12,7 +12,7 @@ import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
 
 const CHIPS = [
   "CBSE affiliated",
-  "Nursery to Class IX",
+  "Nursery to Class X",
   "Times School Survey #1, Innovators",
   "Education World India ranked",
 ];
@@ -52,7 +52,7 @@ export default function Hero() {
           headline and buttons stay legible over any frame of the video */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-gradient-to-tr from-black/50 via-black/20 to-black/5"
+        className="absolute inset-0 bg-gradient-to-tr from-black/35 via-black/12 to-black/0"
       />
 
       {/* Content — left-aligned, nudged up toward center with slight left padding */}
