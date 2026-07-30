@@ -114,7 +114,7 @@ export default function FAQsPage() {
           role="img"
           aria-label="FAQs — Khaitan World School"
         />
-        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-black/8" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

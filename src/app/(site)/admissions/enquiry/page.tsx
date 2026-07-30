@@ -142,7 +142,7 @@ export default function AdmissionEnquiryPage() {
               "url('/assets/ParentWalk-in.jpg')",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/25 to-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/38 via-black/18 to-black/12" />
         <div className="relative z-10 max-w-4xl mx-auto px-6 pb-16 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

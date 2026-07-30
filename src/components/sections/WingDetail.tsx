@@ -67,7 +67,7 @@ export default function WingDetail({ program }: { program: Program }) {
             <span className="text-sm font-medium">Video Placeholder</span>
           </div>
         )}
-        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-black/8" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <Link
             href="/academics"
