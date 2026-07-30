@@ -1,47 +1,40 @@
 "use client";
 
-import Image from "next/image";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, CheckCircle2, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
+import PdfThumbnail from "@/components/ui/PdfThumbnail";
+import PdfFlipbook from "@/components/ui/PdfFlipbook";
 
-/* ── Buzz@KWS monthly editions (reference lists no PDF links) ── */
-const monthlyEditions = [
-  { date: "October 2024", title: "Buzz@KWS, October 2024" },
-  { date: "June 2024", title: "Buzz@KWS, June 2024" },
-  { date: "April 2024", title: "Buzz@KWS, April 2024" },
-  { date: "January 2024", title: "Buzz@KWS, January 2024" },
-];
-
-/* ── Khaitan World Weekly bulletins ── */
-const weeklyBulletins = [
-  "Khaitan World Weekly, Grade 3",
-  "Khaitan World Weekly, Grade 4",
-  "Khaitan World Weekly, Grade 5",
-  "Khaitan World Weekly, Grade 6",
-  "Kindergarten Weekly",
-  "All About Me",
-];
-
-/* ── Recent Buzz@KWS covers ── */
+/* ── Buzz@KWS editions ──
+   `pdf` is the file dropped into public/newsletters/ — the card thumbnail is
+   page 1 of that file and clicking it opens the reader. Until the PDF is in
+   place the card shows a "coming soon" placeholder and stays un-clickable, so
+   publishing an edition is just a matter of copying the PDF in under the name
+   below. */
 const recentCovers = [
   {
-    src: "/newsletters/2024_10_kwsoct.jpg",
-    alt: "Cover of the Buzz@KWS October 2024 edition",
-  },
-  {
-    src: "/newsletters/2024_06_newsjune.jpg",
+    title: "Buzz@KWS, June 2024",
+    pdf: "/newsletters/Buzz-@KWS-June2024.pdf",
     alt: "Cover of the Buzz@KWS June 2024 edition",
   },
   {
-    src: "/newsletters/2024_04_kws_buzz.jpg",
-    alt: "Cover of the Buzz@KWS April 2024 edition",
-  },
-  {
-    src: "/newsletters/2024_02_kwsnewsletter.jpg",
-    alt: "Cover of the Buzz@KWS January 2024 edition",
-  },
+  title: "Buzz@KWS, August 2025",
+  pdf: "/newsletters/Buzz-@KWS-AUG 2025.pdf",
+  alt: "Cover of the Buzz@KWS August 2025 edition",
+},
+  // {
+  //   title: "Buzz@KWS, April 2024",
+  //   pdf: "/newsletters/2024_04_kws_buzz.pdf",
+  //   alt: "Cover of the Buzz@KWS April 2024 edition",
+  // },
+  // {
+  //   title: "Buzz@KWS, January 2024",
+  //   pdf: "/newsletters/2024_02_kwsnewsletter.pdf",
+  //   alt: "Cover of the Buzz@KWS January 2024 edition",
+  // },
 ];
 
 /* ── Explore more ── */
@@ -58,6 +51,12 @@ const fadeUp = {
 };
 
 export default function NewslettersPage() {
+  /* Which edition the reader is showing, and which PDFs actually exist. */
+  const [openPdf, setOpenPdf] = useState<{ file: string; title: string } | null>(
+    null
+  );
+  const [readablePdfs, setReadablePdfs] = useState<Record<string, boolean>>({});
+
   return (
     <>
       {/* ══════ HERO ══════ */}
@@ -119,95 +118,61 @@ export default function NewslettersPage() {
                 </div>
               </div>
 
-              {/* Buzz@KWS, the monthly edition */}
-              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
-                <motion.div {...fadeUp} className="text-center mb-10">
-                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
-                    Buzz<span className="text-maroon">@KWS</span>, the monthly
-                    edition
-                  </h2>
-                </motion.div>
-
-                <div className="grid sm:grid-cols-2 gap-6">
-                  {monthlyEditions.map((edition) => (
-                    <motion.div
-                      key={edition.title}
-                      {...fadeUp}
-                      className="bg-[#faf7f2] rounded-2xl px-8 py-6"
-                    >
-                      <div className="w-12 h-12 rounded-full bg-maroon/10 flex items-center justify-center mb-5">
-                        <Mail size={22} className="text-maroon" />
-                      </div>
-                      <p className="text-xs font-bold tracking-widest uppercase text-maroon mb-2">
-                        {edition.date}
-                      </p>
-                      <h3 className="font-heading text-lg font-bold text-charcoal">
-                        {edition.title}
-                      </h3>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Khaitan World Weekly bulletins */}
+              {/* Buzz@KWS editions */}
               <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
                 <motion.div {...fadeUp} className="text-center mb-10">
                   <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-                    Khaitan World Weekly{" "}
-                    <span className="text-maroon">bulletins</span>
+                    Buzz<span className="text-maroon">@KWS</span>
                   </h2>
                   <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-                    Grade-level and early years bulletins from the archive.
+                    Our recent editions. Open any cover to read the full
+                    newsletter here on the site.
                   </p>
                 </motion.div>
 
-                <motion.ul
-                  {...fadeUp}
-                  className="grid sm:grid-cols-2 gap-x-10 gap-y-5 max-w-4xl mx-auto"
-                >
-                  {weeklyBulletins.map((bulletin) => (
-                    <li key={bulletin} className="flex items-start gap-3">
-                      <CheckCircle2
-                        size={20}
-                        className="text-maroon shrink-0 mt-0.5"
-                      />
-                      <span className="text-warm-gray text-[16px] leading-relaxed">
-                        {bulletin}
-                      </span>
-                    </li>
-                  ))}
-                </motion.ul>
-              </div>
+                {/* auto-fit keeps the row centred however many editions are live */}
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(140px,270px))] justify-center gap-6">
+                  {recentCovers.map((cover) => {
+                    const isReadable = readablePdfs[cover.pdf];
 
-              {/* Recent Buzz@KWS covers */}
-              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
-                <motion.div {...fadeUp} className="text-center mb-10">
-                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-                    Recent Buzz<span className="text-maroon">@KWS</span> covers
-                  </h2>
-                  <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-                    The covers of our recent monthly editions, each led by a
-                    photograph from campus life.
-                  </p>
-                </motion.div>
-
-                <div className="grid grid-cols-2 gap-6">
-                  {recentCovers.map((cover) => (
-                    <motion.div
-                      key={cover.src}
-                      {...fadeUp}
-                      className="rounded-2xl shadow-lg overflow-hidden"
-                    >
-                      <div className="relative aspect-[4/3] img-hover-pop">
-                        <Image
-                          src={cover.src}
-                          alt={cover.alt}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                    </motion.div>
-                  ))}
+                    return (
+                      <motion.div key={cover.pdf} {...fadeUp}>
+                        <button
+                          type="button"
+                          disabled={!isReadable}
+                          onClick={() =>
+                            setOpenPdf({ file: cover.pdf, title: cover.title })
+                          }
+                          aria-label={
+                            isReadable ? `Read ${cover.title}` : cover.alt
+                          }
+                          className="group block w-full text-left rounded-2xl shadow-lg overflow-hidden transition-transform duration-300 enabled:hover:-translate-y-1 enabled:cursor-pointer disabled:cursor-default"
+                        >
+                          <PdfThumbnail
+                            file={cover.pdf}
+                            alt={cover.alt}
+                            className="aspect-[3/4]"
+                            onStatusChange={(ok) =>
+                              setReadablePdfs((prev) =>
+                                prev[cover.pdf] === ok
+                                  ? prev
+                                  : { ...prev, [cover.pdf]: ok }
+                              )
+                            }
+                          />
+                          <span
+                            className={`block bg-white px-4 py-3 text-[13px] font-semibold transition-colors ${
+                              isReadable
+                                ? "text-charcoal group-hover:text-maroon"
+                                : "text-warm-gray/70"
+                            }`}
+                          >
+                            {cover.title}
+                          </span>
+                        </button>
+                      </motion.div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -247,6 +212,12 @@ export default function NewslettersPage() {
       </section>
 
       <AdmissionCTA />
+
+      <PdfFlipbook
+        file={openPdf?.file ?? null}
+        title={openPdf?.title}
+        onClose={() => setOpenPdf(null)}
+      />
     </>
   );
 }
