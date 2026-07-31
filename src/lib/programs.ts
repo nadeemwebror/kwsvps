@@ -35,6 +35,12 @@ export type Program = {
   heroImage: string;
   /** Optional hero video — when set, plays in the hero instead of heroImage */
   heroVideo?: string;
+  /**
+   * Optional hero photograph, used only where there is no film yet. Without
+   * either, the hero keeps the video placeholder — heroImage is the card image
+   * and the video poster, and is not a stand-in for the hero on its own.
+   */
+  heroBanner?: string;
   /** Images shown in the detail-page gallery */
   gallery: string[];
   /** Grouping used on the academics overview page */
@@ -661,6 +667,7 @@ export const PROGRAMS: Program[] = [
     sections: [],
     highlights: [],
     heroImage: "/assets/sports_new.jpg",
+    heroBanner: "/assets/sports/pe-hero-basketball.jpg",
     gallery: [],
     group: "program",
     classRange: "All Classes",
@@ -701,11 +708,24 @@ export const PROGRAMS: Program[] = [
     ],
     showTestimonials: true,
     gallerySlides: [
-      { caption: "Sportsmanship starts early at KWS." },
-      { caption: "Training that builds strength and stamina." },
-      { caption: "Team play — strategy, trust, and teamwork." },
-      { caption: "Inter-school meets that test every bit of preparation." },
-      { caption: "Celebrating effort as much as every victory." },
+      {
+        caption: "Close control under pressure on the football pitch.",
+        image: "/assets/sports/pe-football-strike.jpg",
+      },
+      {
+        caption: "A full-sided game — space, movement and teamwork.",
+        image: "/assets/sports/pe-football-match.jpg",
+      },
+      {
+        caption: "Tug of war, and the pull of a whole team together.",
+        image: "/assets/sports/pe-tug-of-war.jpg",
+      },
+      /* PE 4 was missing from the shoot — this slot holds its place */
+      { caption: "Photograph to follow." },
+      {
+        caption: "Taekwondo practice — balance, focus and a clean strike.",
+        image: "/assets/sports/pe-taekwondo.jpg",
+      },
     ],
     mediaCards: [
       {

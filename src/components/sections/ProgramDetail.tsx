@@ -54,6 +54,9 @@ export default function ProgramDetail({ program }: { program: Program }) {
   /** Cards sit on the opposite tone to their band, so they always read. */
   const cardTone = (name: string) => (bandTone(name) === CREAM ? BEIGE : CREAM);
 
+  /** A photo hero needs a deeper scrim than a film to keep the title legible. */
+  const photoHero = !program.heroVideo && Boolean(program.heroBanner);
+
   return (
     <>
       {/* Hero with Title Overlay — swap in program.heroVideo when ready */}
@@ -68,13 +71,31 @@ export default function ProgramDetail({ program }: { program: Program }) {
             loop
             playsInline
           />
+        ) : program.heroBanner ? (
+          /* no film yet — this programme has a banner photo to stand in */
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url('${program.heroBanner}')` }}
+            role="img"
+            aria-label={`${program.title} — Khaitan World School`}
+          />
         ) : (
           <div className="absolute inset-0 bg-charcoal flex flex-col items-center justify-center gap-2 text-white/50">
             <VideoIcon size={40} className="opacity-70" />
             <span className="text-sm font-medium">Video Placeholder</span>
           </div>
         )}
-        <div className="absolute inset-0 bg-black/8" />
+        {photoHero ? (
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0.72) 100%)",
+            }}
+          />
+        ) : (
+          <div className="absolute inset-0 bg-black/8" />
+        )}
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <Link
             href="/academics"
@@ -86,7 +107,9 @@ export default function ProgramDetail({ program }: { program: Program }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+            className={`text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight ${
+              photoHero ? "drop-shadow-lg" : ""
+            }`}
           >
             {program.title}
           </motion.h1>
