@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/blog", destination: "/news", permanent: true },
       { source: "/blog/:slug", destination: "/news/:slug", permanent: true },
+      // Spotlight has been folded into Achievements.
+      { source: "/spotlight", destination: "/achievements", permanent: false },
       // News now surfaces as "PR News" under Life@KWS.
       { source: "/pr-news", destination: "/news", permanent: false },
       { source: "/pr-news/:slug", destination: "/news/:slug", permanent: false },

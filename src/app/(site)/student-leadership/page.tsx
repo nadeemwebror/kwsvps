@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import StandardHero from "@/components/ui/StandardHero";
+import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 
 /* ------------------------------------------------------------------ */
@@ -32,6 +33,33 @@ const initiatives = [
   },
 ];
 
+const slides: Slide[] = [
+  {
+    caption: "Student council in session with the leadership team.",
+    image: "/assets/student-leadership/council-table.jpg",
+  },
+  {
+    caption: "Around the table, where every voice gets heard.",
+    image: "/assets/student-leadership/council-meeting.jpg",
+  },
+  {
+    caption: "A student-run newspaper fashion show in the library.",
+    image: "/assets/student-leadership/newspaper-show.jpg",
+  },
+  {
+    caption: "Scouts raising a pioneering project, pole by pole.",
+    image: "/assets/student-leadership/scouts-pioneering.jpg",
+  },
+  {
+    caption: "Learning a lashing from the Scout master.",
+    image: "/assets/student-leadership/scouts-lashing.jpg",
+  },
+  {
+    caption: "Recording an episode of the student podcast.",
+    image: "/assets/student-leadership/podcast.jpg",
+  },
+];
+
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
@@ -49,6 +77,8 @@ export default function StudentLeadershipPage() {
       <StandardHero
         title="Student Leadership"
         subtitle="Leadership is not just taught here — it is experienced, on stage, in debate rooms and out in the real world."
+        image="/assets/student-leadership/banner.jpg"
+        scrim="gradient"
       />
 
       {/* Leadership initiative events */}
@@ -79,6 +109,16 @@ export default function StudentLeadershipPage() {
             ))}
           </div>
         </div>
+      </section>
+      {/* Photo gallery */}
+      <section className="bg-[#faf7f2] py-10 md:py-12">
+        <motion.h2
+          {...fadeUp}
+          className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-8"
+        >
+          Leadership in <span className="text-maroon">action</span>
+        </motion.h2>
+        <ImageSlideshow slides={slides} />
       </section>
     </>
   );

@@ -125,7 +125,6 @@ const rightSections: MenuSection[] = [
   {
     title: "LIFE @KWS",
     links: [
-      { label: "Spotlight", href: "/spotlight" },
       { label: "Newsletters", href: "/newsletters" },
       { label: "House System", href: "/house-system" },
       { label: "Student Leadership", href: "/student-leadership" },

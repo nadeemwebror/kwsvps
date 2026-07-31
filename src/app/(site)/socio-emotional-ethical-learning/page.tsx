@@ -10,11 +10,26 @@ import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
 
 /** Placeholder captions — swap for the real ones when the photos arrive. */
 const slides: Slide[] = [
-  { caption: "Slide one — caption to follow." },
-  { caption: "Slide two — caption to follow." },
-  { caption: "Slide three — caption to follow." },
-  { caption: "Slide four — caption to follow." },
-  { caption: "Slide five — caption to follow." },
+  {
+    caption: "Circle time, stretching into the day together.",
+    image: "/assets/seel/circle-time.jpg",
+  },
+  {
+    caption: "The SEEL Week board, one hand at a time.",
+    image: "/assets/seel/seel-week-board.jpg",
+  },
+  {
+    caption: "A class pins up its SEEL Week reflections.",
+    image: "/assets/seel/seel-week-reflections.jpg",
+  },
+  {
+    caption: "Grade 5: compliment cards and a friendship pledge.",
+    image: "/assets/seel/seel-week-grade5.jpg",
+  },
+  {
+    caption: "Grade 3: a week of pledges, cards and reflections.",
+    image: "/assets/seel/seel-week-grade3.jpg",
+  },
 ];
 
 const fadeUp = {
@@ -34,6 +49,8 @@ export default function SocioEmotionalEthicalLearningPage() {
       <StandardHero
         title="Socio-Emotional Ethical Learning"
         subtitle="Values, empathy and accountability, taught as deliberately as any subject on the timetable."
+        image="/assets/seel/banner.jpg"
+        scrim="gradient"
       />
 
       {/* Programme intro */}

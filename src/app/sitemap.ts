@@ -24,7 +24,6 @@ const STATIC_ROUTES = [
   "/news",
   "/awards",
   "/achievements",
-  "/spotlight",
   "/newsletters",
   "/enrichment-clubs",
   "/wellbeing",

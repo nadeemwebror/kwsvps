@@ -3,107 +3,122 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  Award,
-  Brain,
-  PersonStanding,
-  Palette,
-  Recycle,
-  Target,
-  ArrowRight,
-} from "lucide-react";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 
-/* ── Arenas where students excel ── */
-const excelAreas = [
+/* ── Recent highlights (synced with reference site, newest first) ── */
+const highlights = [
   {
-    title: "Olympiad gold",
-    body: "Our young achievers have won gold medals across the Science Olympiad (9 students), the Math Olympiad (14 students), and the Hindi, English and GK Olympiads.",
-    icon: Award,
+    title: "Mathematical excellence",
+    desc: "We recognised the outstanding performances of our students in Round 1 of the Aryabhatta National Maths Competition, reflecting their aptitude, perseverance and critical thinking.",
   },
   {
-    title: "Chess",
-    body: "Punyashrvan Sharma secured 2nd Runner-Up in the Under-14 category at the 9th Maharathi Inter-School Chess Tournament.",
-    icon: Brain,
+    title: "Inter-House Football Championship 2026-27",
+    desc: "The whole school turned into a football arena, promoting teamwork, discipline, leadership, healthy competition and the true essence of sportsmanship.",
   },
   {
-    title: "Martial arts",
-    body: "Taekwondo silver for Punyashrvan Sharma and Vihan Bedwal at the 41st Ghaziabad District Championship, plus karate honours for Ojas Koul.",
-    icon: PersonStanding,
+    title: "LC1 Culmination",
+    desc: "LC1 learners became proud storytellers of their own growth as classrooms transformed into galleries of children's work, with parents joining in as co-learners.",
   },
   {
-    title: "Art and design",
-    body: "Sanaaya Shahi won the Excellence Award at the Kiran Nadar Museum Art Battle, and our students swept painting, poetry and broadcasting at CREO International 2025.",
-    icon: Palette,
+    title: "Microsoft Showcase School 2025-26",
+    desc: "A Microsoft Elevate certificate recognises Khaitan World School as a Microsoft Showcase School for 2025-26.",
   },
   {
-    title: "Sustainability",
-    body: "Aadavya Trivedi and Aayansh Pachori won the Trash to Treasure Inter-School Competition, reflecting our Unit for Nature ethos.",
-    icon: Recycle,
+    title: "Education World India Rankings 2025-26",
+    desc: "A testament to the rigorous and holistic learning ecosystem at KWS, and our commitment to assessment methods that truly measure understanding.",
   },
   {
-    title: "Shooting",
-    body: "Aradhya Teotia was selected for the prestigious National Shooting Championship, a standout achievement for our sharpshooting star.",
-    icon: Target,
+    title: "Times School Survey, number one Innovators",
+    desc: "Ranked first in the Innovators Category, reflecting our commitment to innovation, excellence and future-ready education. Thank you to our educators, learners and parents.",
+  },
+  {
+    title: "CREO International 2025",
+    desc: "Our artists and innovators left us spellbound at the 13th CREO International inter-school competition at Nehru World School, Ghaziabad, across painting, poetry and broadcasting.",
+  },
+  {
+    title: "Kiran Nadar Museum Art Battle",
+    desc: "Sanaaya Shahi of Grade 8A won the Excellence Award and secured a spot in the national finals at the Art Battle, Season 5.",
+  },
+  {
+    title: "National Sports Day",
+    desc: "We commemorated National Sports Day honouring hockey legend Major Dhyan Chand, bringing together students from Grades 5 to 9 at the school Skating Rink.",
+  },
+  {
+    title: "Lynkube Young Leadership Summit 2026",
+    desc: "Our Student Council joined a two-day summit, building leadership, communication, teamwork, creativity and critical thinking through interactive workshops.",
+  },
+  {
+    title: "National Shooting Championship",
+    desc: "Aradhya Teotia, our sharpshooting star, was officially selected for the prestigious National Shooting Championship.",
+  },
+  {
+    title: "Utsav 2026",
+    desc: "Our Foundation students dazzled with graceful dances, a colourful ramp walk showcasing states, and a powerful skit bringing our freedom fighters to life.",
+  },
+  {
+    title: "Once Upon Our Time, Annual Day 2026",
+    desc: "An evening of nostalgia, storytelling, music and dance, from Vikram and Betal to Malgudi Days, celebrating values that connect generations.",
+  },
+  {
+    title: "KalaMahotsav 2025-26",
+    desc: "Grades 3 to 8 transformed the stage into a celebration of colour, confidence and creativity, from powerful performances to seamless production and media handling.",
+  },
+  {
+    title: "JEE Mains 2025-26",
+    desc: "Our students delivered an exceptional performance in JEE Mains Session 2025-26, with Tarun Kumar securing the 99.99 percentile, Yash Arora 99.42, Nitya Sindhu 99.23 and Avni Aggarwal 99.03.",
+  },
+  {
+    title: "Class XII Stars of 2026",
+    desc: "Manvika Arora, Yashika Kaushik, Samridhi Kumari and Nitya Sindhu led a Class XII cohort that achieved a school average of 88.19 per cent and a median of 89 per cent.",
+  },
+  {
+    title: "School Youth Ideathon 2025",
+    desc: "Class 7 students Reet Sachdeva, Pearl Kumar, Anvi Manglam and Aaradhya Maheshwari secured places among the Top 2000 National Finalists of the School Youth Ideathon 2025.",
+  },
+  {
+    title: "Sangam 2025 in the press",
+    desc: "Our inter-school fest, Sangam: Confluence of Talent 2025, was spotlighted in Hindustan Times and Times of India NIE, honouring over 120 young participants.",
+  },
+  {
+    title: "The Big Gig",
+    desc: "Our first-ever Big Gig workshop and concert saw the school band Symphonia open the show, with rock band Meter Down leading an immersive workshop.",
+  },
+  {
+    title: "Cyber Safety Awareness",
+    desc: "Mr. Tandon, who has trained officers across police academies in India, led an engaging session on online safety, cyber ethics and responsible digital behaviour.",
+  },
+  {
+    title: "Math Week and Math-O-Bola",
+    desc: "Day one of Math Week, held in honour of Ramanujan's birthday, saw students dive into Math-O-Bola, combining quick calculations, number sense and teamwork.",
+  },
+  {
+    title: "Prajwal Diwali Mela 2025",
+    desc: "Stalls showcasing student creativity, along with food and games, brought the KWS family together for a lively Diwali mela.",
+  },
+  {
+    title: "Investiture Ceremony 2024-25",
+    desc: "The school held its Investiture Ceremony for the Prefectorial Board of the academic year 2024-25, marking a new era of student leadership.",
+  },
+  {
+    title: "A new chapter in sport",
+    desc: "Asheesh Kumar Sharma, Director Projects at Khaitan Education Centre, was appointed Vice President of the District Olympic Association, Gautam Buddha Nagar.",
   },
 ];
 
-/* ── Recognition for the school ── */
-const schoolRecognition = [
-  {
-    value: "#1",
-    label: "Times School Survey, Ghaziabad Innovators Category, 2024 and 2025",
-  },
-  {
-    value: "2025-26",
-    label: "Ranked in the Education World India Rankings",
-  },
-  {
-    value: "2025-26",
-    label: "Selected as a Microsoft Showcase School",
-  },
-];
-
-/* ── Achievement wall gallery ── */
-const wallImages = [
-  {
-    src: "/images/achievements/achievement1.jpg",
-    alt: "Achievement board with photographs of the Grade 3 to 6 students who won gold at the Science Olympiad and qualified for Level 2",
-  },
-  {
-    src: "/images/achievements/achievement2.jpg",
-    alt: "Achievement board featuring the young mathematicians who won gold at the Maths Olympiad",
-  },
-  {
-    src: "/images/achievements/achievement3.jpg",
-    alt: "Achievement board celebrating the students who won the Gold Medal of Excellence at the English Olympiad",
-  },
-  {
-    src: "/images/achievements/achievement4.jpg",
-    alt: "Achievement cards for Shristi Sharma's badminton bronze and Vihaan Bedwal's gold at the NCR Seiko Kai Karate Championship",
-  },
-  {
-    src: "/images/achievements/achievement5.jpg",
-    alt: "Achievement cards for a sub-junior taekwondo bronze and Punyashrvan Sharma's shooting gold, with students receiving their certificates",
-  },
-  {
-    src: "/images/achievements/achievement6.jpg",
-    alt: "Achievement board with the students recognised for their performances at the CREO 2024 International Inter-School Festival",
-  },
-  {
-    src: "/images/achievements/achievement7.jpg",
-    alt: "Achievement cards for the CREO creative arts win and the Grade VI top honours in brand design on stage",
-  },
-  {
-    src: "/images/achievements/achievement8.jpg",
-    alt: "Achievement cards for Vihaan Bedwal's state karate silver and the Manthan debate winners being felicitated on stage",
-  },
+/* ── Gallery strip (local placeholder images) ── */
+const galleryImages = [
+  { src: "/spotlight/2025_02_kala1.jpg", alt: "KalaMahotsav art showcase" },
+  { src: "/spotlight/2025_05_kwsdance.jpg", alt: "Dance performance" },
+  { src: "/spotlight/2025_05_runway.jpg", alt: "Student runway showcase" },
+  { src: "/spotlight/2025_05_bookspot.jpg", alt: "Reading spotlight" },
+  { src: "/spotlight/2025_07_summer2.jpg", alt: "Summer programme" },
+  { src: "/spotlight/2023_03_kalamahotsav1.jpg", alt: "KalaMahotsav celebration" },
 ];
 
 /* ── Explore more links ── */
 const exploreLinks = [
   { label: "See our awards and recognition", href: "/awards" },
-  { label: "Read the latest happenings in Spotlight", href: "/spotlight" },
+  { label: "Read school news and press", href: "/news" },
 ];
 
 const fadeUp = {
@@ -120,9 +135,9 @@ export default function AchievementsPage() {
       <section className="relative w-full h-[calc(100vh-88px)] flex items-end overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/sports_gallery1.jpg)" }}
+          style={{ backgroundImage: "url(/assets/inaugurationceremony6.jpg)" }}
           role="img"
-          aria-label="Khaitan World School students performing a dance on stage at KalaMahotsav"
+          aria-label="Khaitan World School students singing on stage at a cultural evening"
         />
         <div
           className="absolute inset-0"
@@ -143,18 +158,23 @@ export default function AchievementsPage() {
         </div>
       </section>
 
-      {/* ══════ INTRO ══════ */}
-      <section className="pt-12 bg-light-gray">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <motion.h2
+      {/* ══════ SIDEBAR + CONTENT LAYOUT ══════ */}
+      <section className="bg-[#faf7f2] py-10">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col gap-10">
+            <div className="flex-1 min-w-0">
+              {/* ══════ INTRO ══════ */}
+              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
+                <div className="max-w-3xl mx-auto text-center">
+                  <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4"
           >
-            Every child has a chance to{" "}
-            <span className="text-maroon">shine.</span>
+            The everyday happenings at{" "}
+            <span className="text-maroon">KWS.</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
@@ -163,134 +183,95 @@ export default function AchievementsPage() {
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
             className="text-warm-gray text-base md:text-lg leading-relaxed"
           >
-            Achievement at Khaitan World School is not reserved for a handful
-            of toppers. Across olympiads, the sports field, the art studio and
-            the innovation lab, our students keep bringing home medals, titles
-            and honours.
+            Assemblies, competitions, festivals, field trips and quiet moments
+            of growth. This is where we capture the life of the school as it
+            unfolds, and celebrate the students and teachers who make it
+            happen.
           </motion.p>
-        </div>
-      </section>
-
-      {/* ══════ WHERE OUR STUDENTS EXCEL ══════ */}
-      <section className="py-12 bg-light-gray">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-10">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Where our students <span className="text-maroon">excel</span>
-            </h2>
-            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              A snapshot of the arenas where KWS children compete and win.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {excelAreas.map((item) => (
-              <motion.div
-                key={item.title}
-                {...fadeUp}
-                className="bg-[#faf7f2] rounded-2xl shadow-lg px-7 py-5 flex flex-col"
-              >
-                <div className="w-12 h-12 rounded-full bg-maroon/10 flex items-center justify-center mb-5">
-                  <item.icon className="w-6 h-6 text-maroon" />
                 </div>
-                <h3 className="font-heading text-xl font-bold text-charcoal mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-warm-gray text-[15px] leading-relaxed">
-                  {item.body}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+              </div>
 
-      {/* ══════ RECOGNITION FOR THE SCHOOL ══════ */}
-      <section className="py-12 bg-[#faf7f2]">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-10">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
-              Recognition for the <span className="text-maroon">school</span>
-            </h2>
-          </motion.div>
+              {/* ══════ RECENT HIGHLIGHTS ══════ */}
+              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
+                <motion.div {...fadeUp} className="text-center mb-10">
+                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
+                    Recent <span className="text-maroon">highlights</span>
+                  </h2>
+                </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {schoolRecognition.map((item) => (
-              <motion.div
-                key={item.label}
-                {...fadeUp}
-                className="bg-light-gray rounded-2xl px-8 py-6 text-center"
-              >
-                <p className="font-heading text-4xl md:text-5xl font-bold text-maroon mb-3">
-                  {item.value}
-                </p>
-                <p className="text-warm-gray text-[15px] leading-relaxed">
-                  {item.label}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+                <div className="grid md:grid-cols-2 gap-8">
+                  {highlights.map((item) => (
+                    <motion.div
+                      key={item.title}
+                      {...fadeUp}
+                      className="bg-[#faf7f2] border border-gray-100 rounded-2xl shadow-lg overflow-hidden flex flex-col"
+                    >
+                      <div className="px-7 py-5 flex-1 flex flex-col">
+                        <h3 className="font-heading text-xl font-bold text-charcoal mb-2">
+                          {item.title}
+                        </h3>
+                        <p className="text-warm-gray text-[15px] leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
 
-      {/* ══════ ACHIEVEMENT WALL ══════ */}
-      <section className="py-12 bg-light-gray">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-10">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              From our <span className="text-maroon">achievement wall</span>
-            </h2>
-            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              A look at the students behind the medals, ranks and certificates,
-              straight from our achievement board.
-            </p>
-          </motion.div>
+              {/* ══════ GALLERY STRIP ══════ */}
+              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-8">
+                <motion.div {...fadeUp} className="text-center mb-10">
+                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
+                    Life at KWS, <span className="text-maroon">in pictures</span>
+                  </h2>
+                  <p className="text-warm-gray text-lg max-w-2xl mx-auto">
+                    Real moments from stages, competitions and celebrations across
+                    the year.
+                  </p>
+                </motion.div>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+                  {galleryImages.map((img) => (
+                    <motion.div
+                      key={img.src}
+                      {...fadeUp}
+                      className="relative aspect-[4/3] rounded-xl overflow-hidden img-hover-pop shadow-lg"
+                    >
+                      <Image src={img.src} alt={img.alt} fill className="object-cover" />
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {wallImages.map((img) => (
-              <motion.div
-                key={img.src}
-                {...fadeUp}
-                className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg img-hover-pop"
-              >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  className="object-cover"
-                />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ══════ EXPLORE MORE ══════ */}
-      <section className="py-12 bg-[#faf7f2]">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-10">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
-              Explore <span className="text-maroon">more</span>
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {exploreLinks.map((link) => (
-              <motion.div key={link.href} {...fadeUp}>
-                <Link
-                  href={link.href}
-                  className="bg-light-gray rounded-2xl px-6 py-4 flex items-center gap-4 hover:shadow-lg transition-shadow group"
-                >
-                  <span className="w-10 h-10 rounded-full bg-maroon/10 flex items-center justify-center flex-shrink-0">
-                    <ArrowRight className="w-5 h-5 text-maroon" />
-                  </span>
-                  <span className="font-semibold text-charcoal group-hover:text-maroon transition-colors">
-                    {link.label}
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-maroon ml-auto flex-shrink-0" />
-                </Link>
-              </motion.div>
-            ))}
+              {/* ══════ EXPLORE MORE ══════ */}
+              <div className="bg-light-gray rounded-2xl px-8 py-6 md:px-10 md:py-7 shadow-sm mb-0">
+                <motion.div {...fadeUp} className="text-center mb-10">
+                  <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
+                    Explore <span className="text-maroon">more</span>
+                  </h2>
+                </motion.div>
+                <div className="grid md:grid-cols-2 gap-6">
+                  {exploreLinks.map((link) => (
+                    <motion.div key={link.href} {...fadeUp}>
+                      <Link
+                        href={link.href}
+                        className="group bg-[#faf7f2] rounded-2xl shadow-sm px-7 py-5 flex items-center justify-between gap-4"
+                      >
+                        <span className="font-heading font-bold text-charcoal">
+                          {link.label}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="text-maroon transition-transform group-hover:translate-x-1"
+                        >
+                          &rarr;
+                        </span>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

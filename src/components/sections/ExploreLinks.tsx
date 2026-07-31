@@ -80,7 +80,6 @@ const SECTIONS: ExploreSection[] = [
   },
   {
     segments: [
-      "spotlight",
       "news",
       "newsletters",
       "gallery",
@@ -94,7 +93,6 @@ const SECTIONS: ExploreSection[] = [
     ],
     title: "Explore Life @KWS",
     links: [
-      { label: "Spotlight", href: "/spotlight" },
       { label: "House System", href: "/house-system" },
       { label: "Student Leadership", href: "/student-leadership" },
       { label: "Outbound Adventures", href: "/outbound-adventures" },

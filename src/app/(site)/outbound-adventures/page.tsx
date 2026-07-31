@@ -13,16 +13,46 @@ import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
  * every slide falls back to the standard image placeholder until set.
  */
 const slides: Slide[] = [
-  { caption: "Knot-tying on a hill-station expedition." },
-  { caption: "Students painting a brighter tomorrow for another school." },
-  { caption: "Exploring the wilderness on a national park trail." },
-  { caption: "Collaborating on a raft-building challenge." },
-  { caption: "Meeting gentle giants at a wildlife sanctuary." },
-  { caption: "Little adventurers discovering the world outside." },
-  { caption: "The thrill of ziplining across a river valley." },
-  { caption: "Younger students meeting their farm buddy." },
-  { caption: "Representing the school at an inter-school meet." },
-  { caption: "Connecting classroom concepts to real life on a field trip." },
+  {
+    caption: "Harnessed up, learning to trust the rope.",
+    image: "/assets/outbound-adventures/rope-belay.jpg",
+  },
+  {
+    caption: "Up among the branches on the high ropes.",
+    image: "/assets/outbound-adventures/high-ropes.jpg",
+  },
+  {
+    caption: "Finding the next hold on the climbing wall.",
+    image: "/assets/outbound-adventures/climbing-wall.jpg",
+  },
+  {
+    caption: "Threading a teammate through the rope web.",
+    image: "/assets/outbound-adventures/rope-web.jpg",
+  },
+  {
+    caption: "Working a numbered-grid challenge as a team.",
+    image: "/assets/outbound-adventures/grid-challenge.jpg",
+  },
+  {
+    caption: "The whole group circles the same problem.",
+    image: "/assets/outbound-adventures/grid-challenge-wide.jpg",
+  },
+  {
+    caption: "First light on the riverbed at Jim Corbett.",
+    image: "/assets/outbound-adventures/riverbed-group.jpg",
+  },
+  {
+    caption: "A briefing on the rocks before the day begins.",
+    image: "/assets/outbound-adventures/riverbed-briefing.jpg",
+  },
+  {
+    caption: "A hand-drawn record of the village they visited.",
+    image: "/assets/outbound-adventures/corbett-poster.jpg",
+  },
+  {
+    caption: "A night at the telescope, hunting for planets.",
+    image: "/assets/outbound-adventures/stargazing.jpg",
+  },
 ];
 
 const fadeUp = {
@@ -42,6 +72,8 @@ export default function OutboundAdventuresPage() {
       <StandardHero
         title="Outbound Adventures"
         subtitle="Expeditions, team challenges and time outdoors — the part of the year students remember longest."
+        image="/assets/outbound-adventures/banner.jpg"
+        scrim="gradient"
       />
 
       {/* Programme intro */}

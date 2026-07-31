@@ -124,8 +124,10 @@ export const GALLERY_ITEMS = [
 
 export const CAMPUS_IMAGE = `/assets/bhoomi_poojan.jpg`;
 export const PRINCIPAL_IMAGE = `/assets/priyali.jpg`;
-export const HERO_VIDEO_DESKTOP = `/assets/kwsdesktopnew.mov`;
-export const HERO_VIDEO_MOBILE = `/assets/kwsmobilenew.mov`;
+/* Same footage at two sizes — the hero plays muted and looping, so both are
+   encoded without an audio track. */
+export const HERO_VIDEO_DESKTOP = `/assets/kws-hero-desktop.mp4`;
+export const HERO_VIDEO_MOBILE = `/assets/kws-hero-mobile.mp4`;
 
 /* ------------------------------------------------------------------ */
 /*  PENDING MEDIA — image / video placeholders across the site         */

@@ -1,9 +1,22 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Trophy, Medal, Star } from "lucide-react";
+import {
+  Trophy,
+  Medal,
+  Star,
+  Award,
+  Palette,
+  Recycle,
+  Target,
+  ArrowRight,
+} from "lucide-react";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
+import PhotoLightbox from "@/components/ui/PhotoLightbox";
+import { medalMomentCount } from "@/lib/medal-moments";
 
 /* ── How the school is recognised ── */
 const schoolRecognition = [
@@ -25,7 +38,8 @@ const schoolRecognition = [
   },
 ];
 
-/* ── Honours our students have earned ── */
+/* ── Honours our students have earned ──
+   The last four came across from the old Achievements page. */
 const studentHonours = [
   {
     title: "Chess podium",
@@ -82,6 +96,26 @@ const studentHonours = [
     body: "Khaitan World School received a Certificate of Participation from MyGov and the Ministry of Education.",
     icon: Medal,
   },
+  {
+    title: "Olympiad gold",
+    body: "Our young achievers have won gold medals across the Science Olympiad (9 students), the Math Olympiad (14 students), and the Hindi, English and GK Olympiads.",
+    icon: Award,
+  },
+  {
+    title: "Art and design",
+    body: "Sanaaya Shahi won the Excellence Award at the Kiran Nadar Museum Art Battle, and our students swept painting, poetry and broadcasting at CREO International 2025.",
+    icon: Palette,
+  },
+  {
+    title: "Sustainability",
+    body: "Aadavya Trivedi and Aayansh Pachori won the Trash to Treasure Inter-School Competition, reflecting our Unit for Nature ethos.",
+    icon: Recycle,
+  },
+  {
+    title: "Shooting",
+    body: "Aradhya Teotia was selected for the prestigious National Shooting Championship, a standout achievement for our sharpshooting star.",
+    icon: Target,
+  },
 ];
 
 /* ── Photo gallery ── */
@@ -102,6 +136,8 @@ const fadeUp = {
 };
 
 export default function AwardsPage() {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
   return (
     <>
       {/* ══════ HERO ══════ */}
@@ -239,18 +275,53 @@ export default function AwardsPage() {
             </p>
           </motion.div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
-            {galleryImages.map((img) => (
+            {galleryImages.map((img, i) => (
               <motion.div
                 key={img.src}
                 {...fadeUp}
-                className="relative aspect-[4/3] rounded-xl overflow-hidden img-hover-pop shadow-lg"
+                role="button"
+                tabIndex={0}
+                aria-label={`View ${img.alt}`}
+                onClick={() => setLightboxIndex(i)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setLightboxIndex(i);
+                  }
+                }}
+                className="relative aspect-square rounded-xl overflow-hidden img-hover-pop shadow-lg cursor-pointer group"
               >
-                <Image src={img.src} alt={img.alt} fill className="object-cover" />
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
               </motion.div>
             ))}
           </div>
+
+          <motion.div {...fadeUp} className="mt-10 text-center">
+            <Link
+              href="/awards/moments"
+              className="group inline-flex items-center gap-2 rounded-full bg-maroon hover:bg-maroon-dark text-white text-xs font-bold tracking-[0.18em] uppercase px-8 py-4 transition-colors"
+            >
+              View all {medalMomentCount} photographs
+              <ArrowRight
+                size={16}
+                className="transition-transform group-hover:translate-x-1"
+              />
+            </Link>
+          </motion.div>
         </div>
       </section>
+
+      <PhotoLightbox
+        photos={galleryImages}
+        index={lightboxIndex}
+        onIndexChange={setLightboxIndex}
+      />
 
       <AdmissionCTA />
     </>

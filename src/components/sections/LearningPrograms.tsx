@@ -169,41 +169,6 @@ export default function LearningPrograms() {
           <div aria-hidden className="hidden lg:block min-w-0 [flex:1_1_28%]" />
         </motion.div>
 
-        {/* Beyond the classroom — reference-style row; plain text (not links)
-            with lorem titles until the sections are finalised */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 bg-[#f2ece2] rounded-full px-7 py-4"
-        >
-          <span className="text-[#815b1f] text-[10.9px] font-bold uppercase tracking-[0.18em]">
-            Beyond the classroom
-          </span>
-          {["Lorem ipsum", "Dolor sit amet", "Consectetur elit"].map((t) => (
-            <span
-              key={t}
-              className="flex items-center gap-1.5 text-[#8f151a] text-[0.92rem] font-semibold cursor-default"
-            >
-              {t}
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </span>
-          ))}
-        </motion.div>
       </div>
     </section>
   );
