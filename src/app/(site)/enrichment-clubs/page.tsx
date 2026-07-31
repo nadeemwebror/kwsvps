@@ -4,26 +4,44 @@ import { motion } from "framer-motion";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
 
-/* ── The clubs on offer ── */
+/* ── The clubs on offer — one per photo in the gallery below ── */
 const clubs = [
-  { name: "Music Maestro", kind: "The Music Club" },
-  { name: "Awaaz", kind: "The Theatre Club" },
-  { name: "Nritya Natya", kind: "The Dance Club" },
-  { name: "Bake topia", kind: "The Cook And Bake Club" },
-  { name: "Kaarigari", kind: "The Textile Design Club" },
-  { name: "Grow Getters", kind: "The Gardening Club" },
-  { name: "Yuj", kind: "The Yoga Club" },
-  { name: "Budding Basketballers", kind: "The Basket Ball Club" },
-  { name: "5r's", kind: "The Environment Club" },
+  { name: "Chess", kind: "The Strategy And Board Games Club" },
+  { name: "Debate", kind: "The Public Speaking Club" },
+  { name: "Digital Story Telling", kind: "The Animation And Media Club" },
+  { name: "Eco Warrior", kind: "The Environment Club" },
+  { name: "Fireless Cooking", kind: "The Cook And Bake Club" },
+  { name: "Mini Business Fair", kind: "The Entrepreneurship Club" },
+  { name: "Photography", kind: "The Photography Club" },
+  { name: "Theatre & Storytelling", kind: "The Theatre Club" },
+  { name: "Weaving Threads", kind: "The Textile Design Club" },
+  { name: "Young Engineers", kind: "The Engineering And Innovation Club" },
 ];
 
-/* Photos coming soon — each slide shows the standard image placeholder. */
+/* Club photos — captions match the photo filenames in /public/assets/kotukam */
 const slides: Slide[] = [
-  { caption: "Slide one — caption to follow." },
-  { caption: "Slide two — caption to follow." },
-  { caption: "Slide three — caption to follow." },
-  { caption: "Slide four — caption to follow." },
-  { caption: "Slide five — caption to follow." },
+  { caption: "Chess", image: "/assets/kotukam/chess.jpg" },
+  { caption: "Debate", image: "/assets/kotukam/debate.jpeg" },
+  {
+    caption: "Digital Story Telling",
+    image: "/assets/kotukam/digital-story-telling.jpeg",
+  },
+  { caption: "Eco Warrior", image: "/assets/kotukam/eco-warrior.jpg" },
+  {
+    caption: "Fireless Cooking",
+    image: "/assets/kotukam/fireless-cooking.jpg",
+  },
+  {
+    caption: "Mini Business Fair",
+    image: "/assets/kotukam/mini-business-fair.jpeg",
+  },
+  { caption: "Photography", image: "/assets/kotukam/photography.jpg" },
+  {
+    caption: "Theatre & Storytelling",
+    image: "/assets/kotukam/theatre-and-storytelling.jpeg",
+  },
+  { caption: "Weaving Threads", image: "/assets/kotukam/weaving-threads.jpeg" },
+  { caption: "Young Engineers", image: "/assets/kotukam/young-engineers.jpeg" },
 ];
 
 const fadeUp = {
