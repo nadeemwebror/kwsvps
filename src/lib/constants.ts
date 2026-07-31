@@ -12,6 +12,7 @@ export const REGISTRATION_URL =
 export const NAV_LINKS = [
   { label: "Admissions", href: "/admissions" },
   { label: "Mission and Values", href: "/about/who-we-are" },
+  
   { label: "Learning", href: "/academics" },
   { label: "Life @KWS", href: "/gallery" },
 ];
