@@ -4,44 +4,171 @@ import { motion } from "framer-motion";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
 
-/* ── The clubs on offer — one per photo in the gallery below ── */
-const clubs = [
-  { name: "Chess", kind: "The Strategy And Board Games Club" },
-  { name: "Debate", kind: "The Public Speaking Club" },
-  { name: "Digital Story Telling", kind: "The Animation And Media Club" },
-  { name: "Eco Warrior", kind: "The Environment Club" },
-  { name: "Fireless Cooking", kind: "The Cook And Bake Club" },
-  { name: "Mini Business Fair", kind: "The Entrepreneurship Club" },
-  { name: "Photography", kind: "The Photography Club" },
-  { name: "Theatre & Storytelling", kind: "The Theatre Club" },
-  { name: "Weaving Threads", kind: "The Textile Design Club" },
-  { name: "Young Engineers", kind: "The Engineering And Innovation Club" },
+/* ── The clubs on offer, split by the grades they run for ── */
+const clubGroups = [
+  {
+    grades: "Classes 1 & 2",
+    clubs: [
+      {
+        name: "Chess Club",
+        blurb: "First openings, and the patience to think a move ahead.",
+      },
+      {
+        name: "Fitness First Club",
+        blurb: "Games, drills and stretches that build everyday stamina.",
+      },
+      {
+        name: "Self Defence Club",
+        blurb: "Simple techniques for staying alert, safe and confident.",
+      },
+      {
+        name: "Table Tennis Club",
+        blurb: "Grip, serve and footwork, one rally at a time.",
+      },
+      {
+        name: "Jewellery Making",
+        blurb: "Beads, threads and clasps turned into wearable pieces.",
+      },
+      {
+        name: "Fireless Cooking",
+        blurb: "No-flame recipes that build kitchen sense and teamwork.",
+      },
+      {
+        name: "Paper Craft",
+        blurb: "Folding, cutting and layering paper into shapes and scenes.",
+      },
+      {
+        name: "Nature Nurture",
+        blurb: "Time outdoors with plants, soil and the changing seasons.",
+      },
+      {
+        name: "Classical Dance Club",
+        blurb: "Posture, rhythm and expression in classical form.",
+      },
+      {
+        name: "Western Dance Club",
+        blurb: "Contemporary routines built on beat and coordination.",
+      },
+      {
+        name: "Singing Club",
+        blurb: "Pitch, breath and the pleasure of singing together.",
+      },
+      {
+        name: "STEM Club",
+        blurb: "Hands-on experiments across science, maths and design.",
+      },
+      {
+        name: "Block-Based Coding Club",
+        blurb: "First programs built by snapping logic blocks together.",
+      },
+      {
+        name: "Theatre",
+        blurb: "Stage games that grow voice, movement and confidence.",
+      },
+    ],
+  },
+  {
+    grades: "Grades 3 to 10",
+    clubs: [
+      {
+        name: "Public Speaking Club",
+        blurb: "Structuring a talk and delivering it with poise.",
+      },
+      {
+        name: "Debate Club",
+        blurb: "Researching both sides and arguing a case on the clock.",
+      },
+      {
+        name: "Mind Master Club",
+        blurb: "Puzzles, logic and memory games that stretch thinking.",
+      },
+      {
+        name: "Mini Business Club",
+        blurb: "Planning, pricing and running a small enterprise.",
+      },
+      {
+        name: "Weaving Threads Club",
+        blurb: "Crochet, weaving and textile work done by hand.",
+      },
+      {
+        name: "Checkmate Champion Club",
+        blurb: "Tactics, endgames and the discipline of tournament play.",
+      },
+      {
+        name: "Young Engineers Club",
+        blurb: "Circuits, models and working machines built from scratch.",
+      },
+      {
+        name: "Fireless Cooking Club",
+        blurb: "Recipes, prep and plating that need no flame.",
+      },
+      {
+        name: "Theatre and Storytelling Club",
+        blurb: "Script, character and narrative brought to the stage.",
+      },
+      {
+        name: "Gardening Club",
+        blurb: "Sowing, tending and harvesting the school garden.",
+      },
+      {
+        name: "Eco Warriors Club",
+        blurb: "Waste, water and green habits turned into action.",
+      },
+      {
+        name: "Photography Club",
+        blurb: "Framing, light and telling a story in a single image.",
+      },
+      {
+        name: "Digital Storytelling Club",
+        blurb: "Animation, audio and video shaped into a story.",
+      },
+    ],
+  },
 ];
 
-/* Club photos — captions match the photo filenames in /public/assets/kotukam */
+/* Club photos, shared across both grade bands — each caption describes what the
+   photograph shows rather than naming the club. */
 const slides: Slide[] = [
-  { caption: "Chess", image: "/assets/kotukam/chess.jpg" },
-  { caption: "Debate", image: "/assets/kotukam/debate.jpeg" },
   {
-    caption: "Digital Story Telling",
+    caption: "A hall of quiet concentration, board after board.",
+    image: "/assets/kotukam/chess.jpg",
+  },
+  {
+    caption: "Teams making their case as the debate timer runs.",
+    image: "/assets/kotukam/debate.jpeg",
+  },
+  {
+    caption: "Building an animated story frame by frame.",
     image: "/assets/kotukam/digital-story-telling.jpeg",
   },
-  { caption: "Eco Warrior", image: "/assets/kotukam/eco-warrior.jpg" },
   {
-    caption: "Fireless Cooking",
+    caption: "Turning a discarded bottle into a garden planter.",
+    image: "/assets/kotukam/eco-warrior.jpg",
+  },
+  {
+    caption: "Putting a recipe together without lighting a flame.",
     image: "/assets/kotukam/fireless-cooking.jpg",
   },
   {
-    caption: "Mini Business Fair",
+    caption: "Presenting what it really takes to run a business.",
     image: "/assets/kotukam/mini-business-fair.jpeg",
   },
-  { caption: "Photography", image: "/assets/kotukam/photography.jpg" },
   {
-    caption: "Theatre & Storytelling",
+    caption: "Learning to find the frame through the viewfinder.",
+    image: "/assets/kotukam/photography.jpg",
+  },
+  {
+    caption: "A story told with voice, face and full expression.",
     image: "/assets/kotukam/theatre-and-storytelling.jpeg",
   },
-  { caption: "Weaving Threads", image: "/assets/kotukam/weaving-threads.jpeg" },
-  { caption: "Young Engineers", image: "/assets/kotukam/young-engineers.jpeg" },
+  {
+    caption: "Yarn and crochet hooks in patient young hands.",
+    image: "/assets/kotukam/weaving-threads.jpeg",
+  },
+  {
+    caption: "Heads together over a breadboard and a first circuit.",
+    image: "/assets/kotukam/young-engineers.jpeg",
+  },
 ];
 
 const fadeUp = {
@@ -81,7 +208,11 @@ export default function KautukamPage() {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" as const }}
+            transition={{
+              duration: 0.6,
+              delay: 0.15,
+              ease: "easeOut" as const,
+            }}
             className="text-white/90 text-lg max-w-2xl mt-4"
           >
             Hobby Clubs
@@ -107,24 +238,47 @@ export default function KautukamPage() {
             </p>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {clubs.map((club, i) => (
-              <motion.div
-                key={club.name}
-                {...fadeUp}
-                transition={{
-                  duration: 0.6,
-                  delay: (i % 3) * 0.08,
-                  ease: "easeOut" as const,
-                }}
-                className="bg-[#faf7f2] rounded-2xl px-7 py-5"
+          {/* the two grade bands sit side by side, split by a rule */}
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-0">
+            {clubGroups.map((group, g) => (
+              <div
+                key={group.grades}
+                className={
+                  g > 0
+                    ? "border-t border-charcoal/10 pt-10 lg:border-t-0 lg:pt-0 lg:border-l lg:pl-10 xl:pl-12"
+                    : "lg:pr-10 xl:pr-12"
+                }
               >
-                <h3 className="font-heading text-lg font-bold text-charcoal mb-1">
-                  {club.name}
-                </h3>
-                <p className="text-warm-gray text-sm mb-3">{club.kind}</p>
-                <div className="w-10 h-[3px] bg-gradient-to-r from-maroon to-gold" />
-              </motion.div>
+                <motion.h3
+                  {...fadeUp}
+                  className="font-heading text-2xl md:text-3xl font-bold text-charcoal tracking-tight text-center mb-8"
+                >
+                  {group.grades}
+                </motion.h3>
+
+                <div className="grid sm:grid-cols-2 gap-5">
+                  {group.clubs.map((club, i) => (
+                    <motion.div
+                      key={club.name}
+                      {...fadeUp}
+                      transition={{
+                        duration: 0.6,
+                        delay: (i % 2) * 0.08,
+                        ease: "easeOut" as const,
+                      }}
+                      className="bg-[#faf7f2] rounded-2xl px-7 py-5"
+                    >
+                      <h4 className="font-heading text-lg font-bold text-charcoal mb-1">
+                        {club.name}
+                      </h4>
+                      <p className="text-warm-gray text-sm mb-3 leading-relaxed">
+                        {club.blurb}
+                      </p>
+                      <div className="w-10 h-[3px] bg-gradient-to-r from-maroon to-gold" />
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>
