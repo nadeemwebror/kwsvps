@@ -9,6 +9,7 @@ const geist = Geist({
 });
 
 
+
 const playfair = Playfair_Display({
   
   variable: "--font-playfair",
