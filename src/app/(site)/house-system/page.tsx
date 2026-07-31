@@ -44,13 +44,11 @@ const houses = [
   },
 ];
 
-/* Photos coming soon — each slide shows the standard image placeholder. */
 const slides: Slide[] = [
-  { caption: "March past on Sports Day." },
-  { caption: "House captains take the oath at the Investiture Ceremony." },
-  { caption: "Inter-house athletics in full flow." },
-  { caption: "The stands, four colours deep." },
-  { caption: "Inter-house cultural showcase." },
+  {
+    caption: "House office-bearers take their oath at the Investiture Ceremony.",
+    image: "/assets/houses/house-life-at-kws.jpg",
+  },
 ];
 
 const fadeUp = {

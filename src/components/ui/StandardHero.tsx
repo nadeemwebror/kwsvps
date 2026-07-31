@@ -43,7 +43,7 @@ export default function StandardHero({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.32) 60%, rgba(0,0,0,0.62) 100%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.38) 55%, rgba(0,0,0,0.72) 100%)",
           }}
         />
       ) : (

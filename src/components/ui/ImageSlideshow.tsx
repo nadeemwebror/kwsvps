@@ -12,6 +12,9 @@ export type Slide = {
 
 export default function ImageSlideshow({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
+  /* A lone photo has nothing to page through — arrows and a "1 / 1" would
+     only read as broken controls. */
+  const hasControls = slides.length > 1;
 
   return (
     <div className="max-w-7xl mx-auto px-6">
@@ -44,28 +47,32 @@ export default function ImageSlideshow({ slides }: { slides: Slide[] }) {
           </div>
         ))}
 
-        <button
-          type="button"
-          onClick={() =>
-            setIndex((index - 1 + slides.length) % slides.length)
-          }
-          aria-label="Previous slide"
-          className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/20 hover:bg-white/40 text-white p-2 backdrop-blur-sm transition-colors"
-        >
-          <ChevronLeft size={24} />
-        </button>
-        <button
-          type="button"
-          onClick={() => setIndex((index + 1) % slides.length)}
-          aria-label="Next slide"
-          className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/20 hover:bg-white/40 text-white p-2 backdrop-blur-sm transition-colors"
-        >
-          <ChevronRight size={24} />
-        </button>
+        {hasControls && (
+          <>
+            <button
+              type="button"
+              onClick={() =>
+                setIndex((index - 1 + slides.length) % slides.length)
+              }
+              aria-label="Previous slide"
+              className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/20 hover:bg-white/40 text-white p-2 backdrop-blur-sm transition-colors"
+            >
+              <ChevronLeft size={24} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIndex((index + 1) % slides.length)}
+              aria-label="Next slide"
+              className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/20 hover:bg-white/40 text-white p-2 backdrop-blur-sm transition-colors"
+            >
+              <ChevronRight size={24} />
+            </button>
 
-        <div className="absolute bottom-4 right-5 z-10 text-white/80 text-xs font-medium bg-black/30 rounded-full px-3 py-1 backdrop-blur-sm">
-          {index + 1} / {slides.length}
-        </div>
+            <div className="absolute bottom-4 right-5 z-10 text-white/80 text-xs font-medium bg-black/30 rounded-full px-3 py-1 backdrop-blur-sm">
+              {index + 1} / {slides.length}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
