@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import StandardHero from "@/components/ui/StandardHero";
 import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
 
@@ -9,34 +10,42 @@ import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
 /* ------------------------------------------------------------------ */
 
 /**
- * The four houses, all named for the sun. `accent` tints the name and the
- * rule under it so each house reads as its own colour, the way the house
- * flags do.
+ * The four houses. `flag` is the colour of the house flag and backs the crest
+ * exactly as it appears on the flag; `ink` is a darkened version of it that
+ * stays legible as text on the cream card.
  */
 const houses = [
   {
-    name: "भानु",
-    roman: "Bhanu",
-    accent: "#BF1D26",
-    body: "The radiant one. Bhanu stands for brilliance earned through courage and strength — and for carrying that light into everything we do, so our name shines wherever we go.",
+    name: "Freedom",
+    motto: "Curious Minds, Limitless Horizons",
+    flag: "#F4D011",
+    ink: "#8A7400",
+    crest: "/assets/houses/freedom.png",
+    body: "A kite on the crest, flying because it is tethered. Freedom is for the ones who ask the next question, follow an idea past the obvious answer, and find how far a thought can travel.",
   },
   {
-    name: "भास्कर",
-    roman: "Bhaskar",
-    accent: "#9A6F2E",
-    body: "The light-maker. Bhaskar's rays show us the difference between right and wrong, driving out what is unworthy in us and leaving a better person behind.",
+    name: "Resilience",
+    motto: "Every Challenge, A New Beginning",
+    flag: "#1B4721",
+    ink: "#1B4721",
+    crest: "/assets/houses/resilience.png",
+    body: "A tree drawn with its roots showing. Resilience is for the ones who hold on through a hard term, treat a setback as a starting point, and grow steadier for having weathered it.",
   },
   {
-    name: "सूर्य",
-    roman: "Surya",
-    accent: "#DE7355",
-    body: "The one who wakes the world. Surya stands for discipline and purpose — rising early, finishing what we start, and meeting each day with fresh energy.",
+    name: "Endurance",
+    motto: "Patience Shapes Greatness",
+    flag: "#3A7DC1",
+    ink: "#2C5F94",
+    crest: "/assets/houses/endurance.png",
+    body: "An hourglass carried on wings. Endurance is for the ones who keep going when the finish is still out of sight, and who know that the slow work is usually the work that lasts.",
   },
   {
-    name: "तेजस",
-    roman: "Tejas",
-    accent: "#C9A84C",
-    body: "Brilliance and spirit. Tejas stands for the strength to stand up for others, to help without being asked, and to leave the world happier than we found it.",
+    name: "Endeavour",
+    motto: "Effort Today, Excellence Tomorrow",
+    flag: "#D52027",
+    ink: "#B01A20",
+    crest: "/assets/houses/endeavour.png",
+    body: "A lit torch held high. Endeavour is for the ones who put the hours in before anyone is watching, and who carry that effort forward until the result speaks for itself.",
   },
 ];
 
@@ -66,6 +75,8 @@ export default function HouseSystemPage() {
       <StandardHero
         title="House System"
         subtitle="Four houses, one spirit — where every student finds a team to belong to, a mentor to look up to, and a stage to step onto."
+        image="/assets/houses/house-flags-hero.jpg"
+        scrim="gradient"
       />
 
       {/* The four houses */}
@@ -77,39 +88,56 @@ export default function HouseSystemPage() {
             </h2>
             <p className="text-warm-gray leading-relaxed max-w-2xl mx-auto">
               Every student joins a house on the day they join the school, and
-              stays with it until they leave. Each one is named for the sun, and
-              each carries a quality we want our students to grow into.
+              stays with it until they leave. Each one is named for a quality we
+              want our students to grow into, and carries its own crest, colour
+              and motto onto the field.
             </p>
           </motion.div>
 
           <div className="grid sm:grid-cols-2 gap-5">
             {houses.map((house, i) => (
               <motion.div
-                key={house.roman}
+                key={house.name}
                 {...fadeUp}
                 transition={{
                   duration: 0.6,
                   delay: (i % 2) * 0.08,
                   ease: "easeOut" as const,
                 }}
-                className="bg-[#faf7f2] border border-[#211921]/12 rounded-[20px] px-[1.6rem] py-[1.4rem]"
+                className="bg-[#faf7f2] border border-[#211921]/12 rounded-[20px] overflow-hidden flex flex-col"
               >
-                <h3
-                  className="font-serif text-[2rem] font-bold leading-none"
-                  style={{ color: house.accent }}
+                {/* the crest on its own flag colour, as it flies on the field */}
+                <div
+                  className="flex items-center justify-center py-7"
+                  style={{ backgroundColor: house.flag }}
                 >
-                  {house.name}
-                </h3>
-                <p className="text-charcoal text-sm font-bold uppercase tracking-[0.18em] mt-2">
-                  {house.roman}
-                </p>
-                <span
-                  className="block w-12 h-1 rounded-full mt-4"
-                  style={{ backgroundColor: house.accent }}
-                />
-                <p className="text-warm-gray leading-relaxed mt-4">
-                  {house.body}
-                </p>
+                  <Image
+                    src={house.crest}
+                    alt={`${house.name} house crest`}
+                    width={300}
+                    height={350}
+                    className="h-28 md:h-32 w-auto"
+                  />
+                </div>
+
+                <div className="px-[1.6rem] py-[1.4rem]">
+                  <h3
+                    className="font-serif text-[2rem] font-bold leading-none"
+                    style={{ color: house.ink }}
+                  >
+                    {house.name}
+                  </h3>
+                  <p className="text-charcoal text-sm font-bold uppercase tracking-[0.18em] mt-2">
+                    {house.motto}
+                  </p>
+                  <span
+                    className="block w-12 h-1 rounded-full mt-4"
+                    style={{ backgroundColor: house.flag }}
+                  />
+                  <p className="text-warm-gray leading-relaxed mt-4">
+                    {house.body}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>

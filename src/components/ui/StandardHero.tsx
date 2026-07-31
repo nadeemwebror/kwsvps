@@ -8,10 +8,21 @@ interface StandardHeroProps {
   subtitle?: string;
   /** Background photo — shows the standard image placeholder until set */
   image?: string;
+  /**
+   * How much to darken the photo. "flat" is the light wash every hero uses;
+   * "gradient" deepens towards the bottom and is for photos that are bright
+   * where the title sits, which would otherwise wash the text out.
+   */
+  scrim?: "flat" | "gradient";
 }
 
 /** Site-standard page hero: full-height image (or placeholder) with the title bottom-left. */
-export default function StandardHero({ title, subtitle, image }: StandardHeroProps) {
+export default function StandardHero({
+  title,
+  subtitle,
+  image,
+  scrim = "flat",
+}: StandardHeroProps) {
   return (
     <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
       {image ? (
@@ -27,13 +38,25 @@ export default function StandardHero({ title, subtitle, image }: StandardHeroPro
           <span className="text-sm font-medium">Image Placeholder</span>
         </div>
       )}
-      <div className="absolute inset-0 bg-black/8" />
+      {scrim === "gradient" ? (
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.32) 60%, rgba(0,0,0,0.62) 100%)",
+          }}
+        />
+      ) : (
+        <div className="absolute inset-0 bg-black/8" />
+      )}
       <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+          className={`text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight ${
+            scrim === "gradient" ? "drop-shadow-lg" : ""
+          }`}
         >
           {title}
         </motion.h1>
