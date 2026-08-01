@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import Link from "next/link";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 import PdfThumbnail from "@/components/ui/PdfThumbnail";
@@ -148,18 +148,36 @@ export default function NewslettersPage() {
                           }
                           className="group block w-full text-left rounded-2xl shadow-lg overflow-hidden transition-transform duration-300 enabled:hover:-translate-y-1 enabled:cursor-pointer disabled:cursor-default"
                         >
-                          <PdfThumbnail
-                            file={cover.pdf}
-                            alt={cover.alt}
-                            className="aspect-[3/4]"
-                            onStatusChange={(ok) =>
-                              setReadablePdfs((prev) =>
-                                prev[cover.pdf] === ok
-                                  ? prev
-                                  : { ...prev, [cover.pdf]: ok }
-                              )
-                            }
-                          />
+                          {/* Cover + play badge — the badge only appears once
+                              the PDF has rendered, so a "coming soon" card
+                              never looks openable */}
+                          <span className="relative block">
+                            <PdfThumbnail
+                              file={cover.pdf}
+                              alt={cover.alt}
+                              className="aspect-[3/4]"
+                              onStatusChange={(ok) =>
+                                setReadablePdfs((prev) =>
+                                  prev[cover.pdf] === ok
+                                    ? prev
+                                    : { ...prev, [cover.pdf]: ok }
+                                )
+                              }
+                            />
+                            {isReadable && (
+                              <span
+                                aria-hidden
+                                className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/25"
+                              >
+                                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/85 shadow-lg ring-1 ring-black/5 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 group-hover:bg-white">
+                                  <Play
+                                    size={22}
+                                    className="ml-0.5 text-maroon fill-maroon"
+                                  />
+                                </span>
+                              </span>
+                            )}
+                          </span>
                           <span
                             className={`block bg-white px-4 py-3 text-[13px] font-semibold transition-colors ${
                               isReadable

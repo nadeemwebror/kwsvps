@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft, CheckCircle, Video } from "lucide-react";
+import { CheckCircle, Video } from "lucide-react";
 import { type Program } from "@/lib/programs";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
@@ -69,12 +68,6 @@ export default function WingDetail({ program }: { program: Program }) {
         )}
         <div className="absolute inset-0 bg-black/8" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
-          <Link
-            href="/academics"
-            className="inline-flex items-center gap-2 text-white/80 hover:text-white text-sm font-medium mb-5 transition-colors"
-          >
-            <ArrowLeft size={16} /> Back to Academics
-          </Link>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
