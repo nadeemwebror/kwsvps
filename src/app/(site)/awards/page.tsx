@@ -18,23 +18,39 @@ import AdmissionCTA from "@/components/sections/AdmissionCTA";
 import PhotoLightbox from "@/components/ui/PhotoLightbox";
 import { medalMomentCount } from "@/lib/medal-moments";
 
-/* ── How the school is recognised ── */
+/* ── How the school is recognised ──
+   `image` is the photo/creative for the card; entries without one fall back
+   to a branded panel with the icon. */
 const schoolRecognition = [
   {
     value: "#1",
     label: "Times School Survey, Ghaziabad Innovators Category, 2024 and 2025",
+    image: "/awards/recognition/times-survey.jpg",
+    alt: "Khaitan World School ranked #1 in the Times School Survey, Innovators Category",
+    icon: Trophy,
   },
   {
     value: "2025-26",
     label: "Ranked in the Education World India Rankings",
+    image: "/awards/recognition/education-world-2025.jpg",
+    alt: "KWS leadership with the Education World India School Rankings 2025-26 award",
+    icon: Award,
   },
   {
     value: "2025-26",
     label: "Selected as a Microsoft Showcase School",
+    // TODO: drop in a Microsoft Showcase School photo when available.
+    image: null,
+    alt: "",
+    icon: Star,
   },
   {
     value: "Recycling Champion",
     label: "Recognised as a Unit for Nature",
+    // TODO: drop in a Unit for Nature photo when available.
+    image: null,
+    alt: "",
+    icon: Recycle,
   },
 ];
 
@@ -120,6 +136,22 @@ const studentHonours = [
 
 /* ── Photo gallery ── */
 const galleryImages = [
+  {
+    src: "/awards/recognition/education-world-2024.jpg",
+    alt: "Khaitan World School honoured at the Education World India School Rankings",
+  },
+  {
+    src: "/awards/recognition/education-world-grand-jury.jpg",
+    alt: "KWS team with the Education World India School Grand Jury Rankings 2025-26 award",
+  },
+  {
+    src: "/awards/recognition/education-world-rankings.jpg",
+    alt: "KWS leadership with the Education World India School Rankings 2025-26 certificate",
+  },
+  {
+    src: "/awards/recognition/education-world-ceremony.jpg",
+    alt: "KWS team on stage at the Education World Co-ed Day Schools awards",
+  },
   { src: "/awards/2024_05_kwsaward.jpg", alt: "KWS students receiving an award" },
   { src: "/awards/2025_09_kwsnewspot1.jpg", alt: "Award ceremony at KWS" },
   { src: "/awards/2022_10_skating.jpg", alt: "Skating champions with medals" },
@@ -205,19 +237,36 @@ export default function AwardsPage() {
           </motion.div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {schoolRecognition.map((award) => (
+            {schoolRecognition.map(({ value, label, image, alt, icon: Icon }) => (
               <motion.div
-                key={award.label}
+                key={label}
                 {...fadeUp}
-                className="bg-light-gray rounded-2xl shadow-lg px-8 py-6 text-center"
+                className="bg-light-gray rounded-2xl shadow-lg overflow-hidden text-center flex flex-col"
               >
-                <div className="font-heading text-2xl md:text-3xl font-bold text-maroon mb-3">
-                  {award.value}
+                <div className="relative w-full aspect-[4/3] bg-maroon/5">
+                  {image ? (
+                    <Image
+                      src={image}
+                      alt={alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-maroon/10 to-gold/15">
+                      <Icon size={40} className="text-maroon" strokeWidth={1.5} />
+                    </div>
+                  )}
                 </div>
-                <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mx-auto mb-4" />
-                <p className="text-warm-gray text-[15px] leading-relaxed">
-                  {award.label}
-                </p>
+                <div className="px-8 py-6 flex flex-col flex-1">
+                  <div className="font-heading text-2xl md:text-3xl font-bold text-maroon mb-3">
+                    {value}
+                  </div>
+                  <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mx-auto mb-4" />
+                  <p className="text-warm-gray text-[15px] leading-relaxed">
+                    {label}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>

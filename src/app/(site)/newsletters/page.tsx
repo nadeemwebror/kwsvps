@@ -39,8 +39,8 @@ const recentCovers = [
 
 /* ── Explore more ── */
 const exploreMore = [
-  { label: "Read school news and press", href: "/news" },
   { label: "See the latest happenings in Achievements", href: "/achievements" },
+  { label: "See our awards and recognition", href: "/awards" },
 ];
 
 const fadeUp = {
