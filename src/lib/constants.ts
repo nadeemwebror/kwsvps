@@ -5,6 +5,7 @@ export const SCHOOL_PHONE = ["+91-9289121401", "+91-9289121402"];
 export const SCHOOL_EMAIL = "admission@khaitanworld.com";
 export const SCHOOL_AFFILIATION = "CBSE Affiliated";
 
+
 // External admission registration form
 export const REGISTRATION_URL =
   "https://forms.edunexttechnologies.com/forms/Khaitan/Registration-new/";
