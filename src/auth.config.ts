@@ -14,6 +14,7 @@ export const authConfig = {
   session: { strategy: "jwt" },
   providers: [],
   callbacks: {
+    
     // Used by middleware (and the route handler) to gate /admin.
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
