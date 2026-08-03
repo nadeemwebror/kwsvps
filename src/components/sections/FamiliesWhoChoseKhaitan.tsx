@@ -16,20 +16,19 @@ const TESTIMONIAL = {
   poster: "/assets/parents/poster-parent-testimonial.jpg",
 };
 
-/* Placeholder quotes flanking the film — lorem until the real parent
-   quotes come in. */
+/* Parent quotes flanking the film. */
 const QUOTES = [
   {
     quote:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    name: "Lorem Ipsum",
-    role: "Parent, Class V",
+      "Being part of Khaitan World School since its very first batch has been a wonderful journey. Watching the school grow while its warmth, care, and commitment to every child remain unchanged has been truly heartening. It's a happy place where children love to learn, grow, and thrive.",
+    name: "Shuarya Bhalla",
+    role: "Parent",
   },
   {
     quote:
-      "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure.",
-    name: "Dolor Sit",
-    role: "Parent, Class VIII",
+      "We are incredibly grateful to Khaitan World School for nurturing our child's confidence and overall personality. From a shy learner to a confident communicator, her transformation has been remarkable. The dedication and encouragement of the teachers have made a lasting impact on her growth and development.",
+    name: "Aarna Wadhwa",
+    role: "Parent",
   },
 ];
 
@@ -146,27 +145,30 @@ function QuoteCard({
   className?: string;
 }) {
   return (
+    /* Full-height column so the card runs the length of the film beside it;
+       the quote sits centred in the space, attribution pinned to the base. */
     <figure
-      className={`w-full max-w-[420px] lg:max-w-none lg:flex-1 lg:self-center rounded-[20px] bg-[#faf7f2] border border-[#211921]/12 p-7 ${className}`}
+      className={`flex w-full max-w-[420px] flex-col rounded-[20px] bg-[#faf7f2] border border-[#211921]/12 p-8 md:p-9 lg:max-w-none lg:flex-1 ${className}`}
     >
       <svg
-        width="30"
-        height="30"
+        width="36"
+        height="36"
         viewBox="0 0 24 24"
         fill="#bf1c23"
         opacity="0.22"
         aria-hidden="true"
+        className="shrink-0"
       >
         <path d="M9.5 5C6.5 6.7 4.8 9.4 4.8 12.7v6.3h6.5v-6.5H8.1c0-2.4 1-4.1 3-5.2L9.5 5Zm9 0c-3 1.7-4.7 4.4-4.7 7.7v6.3h6.5v-6.5h-3.2c0-2.4 1-4.1 3-5.2L18.5 5Z" />
       </svg>
       <blockquote
-        className="mt-4 text-[#221d22]/80 text-[1.02rem] leading-[1.7]"
+        className="mt-5 flex-1 lg:flex lg:items-center text-[#221d22]/80 text-[1.08rem] md:text-[1.15rem] leading-[1.75]"
         style={{ fontFamily: "var(--font-fraunces), serif" }}
       >
-        {quote}
+        <span>{quote}</span>
       </blockquote>
-      <figcaption className="mt-5 pt-4 border-t border-[#211921]/10">
-        <span className="block text-[#221d22] font-semibold text-[0.95rem]">
+      <figcaption className="mt-6 pt-5 border-t border-[#211921]/10 shrink-0">
+        <span className="block text-[#221d22] font-semibold text-[1.02rem]">
           {name}
         </span>
         <span className="block text-[#815b1f] text-[11.5px] font-bold uppercase tracking-[0.14em] mt-1">

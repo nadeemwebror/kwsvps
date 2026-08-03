@@ -788,6 +788,7 @@ export const PROGRAMS: Program[] = [
         title: "Wellness Modules",
         description:
           "Our wellness modules help students build strength, flexibility, balance, and mindfulness. Through guided movement practices, rhythmic fitness, and breath control, learners develop body awareness, mental clarity, and emotional regulation. These modules promote healthy habits and confidence, supporting lifelong physical and mental well-being.",
+        image: "/assets/sports/pe-wellness-modules.jpg",
       },
     ],
   },
