@@ -28,7 +28,7 @@ const quotes = [
   {
     // TODO: replace with Anshu Sharma's own words
     quote:
-      "“वसुधैव कुटुम्बकम्. The school is one close-knit family where parents, teachers and students are valued, involved and equal partners in raising our children.”",
+      "“Every child who walks through our gates carries dreams and endless possibilities, and it’s our privilege to help them grow. Together as a community , we are preparing them to face the future with courage, kindness, and an open mind.”",
     initials: "AS",
     name: "Anshu Sharma",
     role: "Principal",
@@ -44,10 +44,10 @@ const quotes = [
   {
     // TODO: sample copy — replace with a real founder teacher's words
     quote:
-      "“Being here from the first day meant building something rather than joining it. Every classroom, every routine, every celebration was shaped by the people who care about these children.”",
+      "“Being a founder member of Khaitan World School has been truly rewarding. This is more than a workplace, it is a place that believes in you, often even before you believe in yourself. It helps you discover your potential and gives you the freedom to learn, lead, and grow. The journey transforms you not just as an educator, but as a person.”",
     initials: "FT",
-    name: "A Founder Teacher",
-    role: "Teacher, founding batch",
+    name: "Rashmi Tyagi",
+    role: "A Founder Teacher",
   },
 ];
 
