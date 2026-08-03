@@ -18,34 +18,6 @@ export type EventItem = {
   image?: string;
 };
 
-// TODO: sample copy — replace with the real event calendar
-const SAMPLE_EVENTS: EventItem[] = [
-  {
-    title: "Grandparents' Day",
-    excerpt:
-      "A morning of songs, stories and shared memories, as our youngest learners welcome their grandparents into the classroom for...",
-    date: "8 August, 2026",
-  },
-  {
-    title: "Foundation Sports Carnival",
-    excerpt:
-      "Races, relays and plenty of cheering — a whole day built around movement, teamwork and the joy of taking part for...",
-    date: "22 August, 2026",
-  },
-  {
-    title: "Open House for Parents",
-    excerpt:
-      "A guided walk through the campus and a conversation with our educators about how learning is planned across...",
-    date: "5 September, 2026",
-  },
-  {
-    title: "Annual Day: Rangmanch",
-    excerpt:
-      "The whole school takes the stage for an evening of music, dance and theatre, with every child part of the...",
-    date: "19 September, 2026",
-  },
-];
-
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
@@ -54,11 +26,14 @@ const fadeUp = {
 };
 
 export default function UpcomingEvents({
-  items = SAMPLE_EVENTS,
-  viewAllHref = "/news",
+  items,
+  viewAllHref = "/events",
+  showViewAll = true,
 }: {
-  items?: EventItem[];
+  items: EventItem[];
   viewAllHref?: string;
+  /** Hidden when there is nothing beyond the cards already on screen. */
+  showViewAll?: boolean;
 }) {
   if (items.length === 0) return null;
 
@@ -72,12 +47,14 @@ export default function UpcomingEvents({
           <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight">
             Upcoming <span className="text-maroon">Events</span>
           </h2>
-          <Link
-            href={viewAllHref}
-            className="shrink-0 bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors"
-          >
-            View All
-          </Link>
+          {showViewAll && (
+            <Link
+              href={viewAllHref}
+              className="shrink-0 bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors"
+            >
+              View All
+            </Link>
+          )}
         </motion.div>
 
         {/* Four-column grid like the news row, so the cards match in size */}

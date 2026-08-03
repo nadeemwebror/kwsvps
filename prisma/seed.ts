@@ -70,6 +70,24 @@ async function main() {
   }
   console.log(`✓ Categories: ${categoryNames.join(", ")}`);
 
+  // 2b. Wing categories — the fixed set the admin post form offers and the
+  // News Corner / Upcoming Events rows on the wing pages filter on. Slugs must
+  // match src/lib/wing-categories.ts.
+  const wingCategories = [
+    { name: "Foundation School", slug: "foundation-school" },
+    { name: "Junior School", slug: "junior-school" },
+    { name: "Senior School", slug: "senior-school" },
+    { name: "All School", slug: "all-school" },
+  ];
+  for (const c of wingCategories) {
+    await prisma.category.upsert({
+      where: { slug: c.slug },
+      update: { name: c.name },
+      create: c,
+    });
+  }
+  console.log(`✓ Wing categories: ${wingCategories.map((c) => c.name).join(", ")}`);
+
   // 3. Migrate the legacy hardcoded blog posts
   for (const b of LEGACY_BLOGS) {
     const postSlug = slug(b.title);

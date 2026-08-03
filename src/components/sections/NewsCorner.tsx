@@ -19,34 +19,6 @@ export type NewsItem = {
   image?: string;
 };
 
-// TODO: sample copy — wire up to the published posts feed (/news)
-const SAMPLE_NEWS: NewsItem[] = [
-  {
-    title: "Samvaad 2026 for the Foundation Years",
-    excerpt:
-      "Samvaad — literally 'a meaningful dialogue' — brought parents and educators together for a morning of...",
-    date: "13 July, 2026",
-  },
-  {
-    title: "Articulate 2026",
-    excerpt:
-      "Our first art festival filled the atrium with colour, as young artists showed the work of a whole term...",
-    date: "10 July, 2026",
-  },
-  {
-    title: "Bringing Stories to Life",
-    excerpt:
-      "On 7th and 8th July, the Nursery and Kindergarten classrooms turned into puppet theatres for...",
-    date: "8 July, 2026",
-  },
-  {
-    title: "A Joyful Welcome Back to School",
-    excerpt:
-      "To welcome our children back after the summer break, every classroom opened with a story, a song and...",
-    date: "8 July, 2026",
-  },
-];
-
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
@@ -55,11 +27,14 @@ const fadeUp = {
 };
 
 export default function NewsCorner({
-  items = SAMPLE_NEWS,
+  items,
   viewAllHref = "/news",
+  showViewAll = true,
 }: {
-  items?: NewsItem[];
+  items: NewsItem[];
   viewAllHref?: string;
+  /** Hidden when there is nothing beyond the cards already on screen. */
+  showViewAll?: boolean;
 }) {
   if (items.length === 0) return null;
 
@@ -73,12 +48,14 @@ export default function NewsCorner({
           <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight">
             News <span className="text-maroon">Corner</span>
           </h2>
-          <Link
-            href={viewAllHref}
-            className="shrink-0 bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors"
-          >
-            View All
-          </Link>
+          {showViewAll && (
+            <Link
+              href={viewAllHref}
+              className="shrink-0 bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold px-5 py-2.5 rounded-md transition-colors"
+            >
+              View All
+            </Link>
+          )}
         </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">

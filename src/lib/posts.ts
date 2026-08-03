@@ -79,6 +79,93 @@ export const getPublishedPosts = unstable_cache(
   { tags: [POSTS_TAG], revalidate: 3600 },
 );
 
+/* ------------------------------------------------------------------ */
+/*  Wing sections — News Corner / Upcoming Events                      */
+/* ------------------------------------------------------------------ */
+
+/** How many cards each wing row shows before "View All" takes over. */
+export const WING_SECTION_LIMIT = 4;
+
+/** Full-date form used on the wing cards, e.g. "13 July, 2026". */
+export function formatLongDate(date: Date | string | null): string {
+  const d = asDate(date);
+  if (!d) return "";
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).formatToParts(d);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  return `${get("day")} ${get("month")}, ${get("year")}`;
+}
+
+/** Shape the NewsCorner / UpcomingEvents cards consume. */
+export interface SectionCard {
+  title: string;
+  excerpt: string;
+  date: string;
+  href: string;
+  image?: string;
+}
+
+export function toSectionCard(
+  post: PostWithRelations,
+  dateField: "publishedAt" | "eventDate" = "publishedAt",
+): SectionCard {
+  return {
+    title: post.title,
+    excerpt: post.excerpt ?? "",
+    date: formatLongDate(post[dateField] ?? post.publishedAt),
+    href: `/news/${post.slug}`,
+    image: post.coverImage ?? undefined,
+  };
+}
+
+/**
+ * Latest published news for a wing — its own category plus All School.
+ * `limit` is one more than the row shows, so the caller can tell whether a
+ * "View All" page would have anything extra to offer.
+ */
+export const getWingNews = unstable_cache(
+  async (categorySlugs: string[], limit: number) => {
+    return prisma.post.findMany({
+      where: {
+        status: PostStatus.PUBLISHED,
+        type: PostType.NEWS,
+        category: { slug: { in: categorySlugs } },
+      },
+      orderBy: { publishedAt: "desc" },
+      take: limit,
+      ...postWithRelations,
+    });
+  },
+  ["wing-news"],
+  { tags: [POSTS_TAG], revalidate: 3600 },
+);
+
+/**
+ * Events still to come for a wing, soonest first. Events with no date set are
+ * left out rather than shown forever. Cached for an hour, so an event can
+ * linger that long past its date before dropping off.
+ */
+export const getWingEvents = unstable_cache(
+  async (categorySlugs: string[], limit: number) => {
+    return prisma.post.findMany({
+      where: {
+        status: PostStatus.PUBLISHED,
+        type: PostType.EVENT,
+        eventDate: { gte: new Date() },
+        category: { slug: { in: categorySlugs } },
+      },
+      orderBy: { eventDate: "asc" },
+      take: limit,
+      ...postWithRelations,
+    });
+  },
+  ["wing-events"],
+  { tags: [POSTS_TAG], revalidate: 3600 },
+);
+
 export const POSTS_PAGE_SIZE = 9;
 
 export interface PaginatedPosts {
@@ -89,7 +176,11 @@ export interface PaginatedPosts {
   totalPages: number;
 }
 
-/** Server-side paginated published posts (DB-level skip/take + count). */
+/**
+ * Server-side paginated published posts (DB-level skip/take + count).
+ * Events are excluded unless asked for by type — they have their own listing
+ * and would otherwise appear in /news ordered by the wrong date.
+ */
 export const getPublishedPostsPage = unstable_cache(
   async (opts: {
     type?: PostType;
@@ -100,7 +191,7 @@ export const getPublishedPostsPage = unstable_cache(
     const pageSize = opts.pageSize ?? POSTS_PAGE_SIZE;
     const where = {
       status: PostStatus.PUBLISHED,
-      ...(opts.type ? { type: opts.type } : {}),
+      ...(opts.type ? { type: opts.type } : { type: { not: PostType.EVENT } }),
       ...(opts.categorySlug ? { category: { slug: opts.categorySlug } } : {}),
     };
     const total = await prisma.post.count({ where });
@@ -116,6 +207,36 @@ export const getPublishedPostsPage = unstable_cache(
     return { posts, total, page, pageSize, totalPages };
   },
   ["published-posts-page"],
+  { tags: [POSTS_TAG], revalidate: 3600 },
+);
+
+/** Paginated upcoming events for the /events listing, soonest first. */
+export const getUpcomingEventsPage = unstable_cache(
+  async (opts: {
+    categorySlug?: string;
+    page?: number;
+    pageSize?: number;
+  }): Promise<PaginatedPosts> => {
+    const pageSize = opts.pageSize ?? POSTS_PAGE_SIZE;
+    const where = {
+      status: PostStatus.PUBLISHED,
+      type: PostType.EVENT,
+      eventDate: { gte: new Date() },
+      ...(opts.categorySlug ? { category: { slug: opts.categorySlug } } : {}),
+    };
+    const total = await prisma.post.count({ where });
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const page = Math.min(Math.max(1, opts.page ?? 1), totalPages);
+    const posts = await prisma.post.findMany({
+      where,
+      orderBy: { eventDate: "asc" },
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+      ...postWithRelations,
+    });
+    return { posts, total, page, pageSize, totalPages };
+  },
+  ["upcoming-events-page"],
   { tags: [POSTS_TAG], revalidate: 3600 },
 );
 

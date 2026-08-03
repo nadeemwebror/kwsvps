@@ -10,6 +10,7 @@ import { z } from "zod";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { POSTS_TAG } from "@/lib/posts";
+import { WING_CATEGORIES } from "@/lib/wing-categories";
 
 const postSchema = z.object({
   title: z.string().min(1, "Title is required"),
@@ -25,7 +26,13 @@ const postSchema = z.object({
   metaDescription: z.string().optional(),
   ogImage: z.string().url().optional().or(z.literal("")),
   publishedAt: z.string().optional(),
-});
+  eventDate: z.string().optional(),
+})
+  // An event with no date would never surface in Upcoming Events.
+  .refine((v) => v.type !== PostType.EVENT || Boolean(v.eventDate), {
+    message: "Event date is required for events",
+    path: ["eventDate"],
+  });
 
 export type PostInput = z.input<typeof postSchema>;
 export type ActionResult = { ok: boolean; error?: string };
@@ -81,6 +88,11 @@ function revalidatePublic() {
   revalidateTag(POSTS_TAG, "max");
   revalidatePath("/");
   revalidatePath("/news");
+  revalidatePath("/events");
+  // The wing pages render the News Corner / Upcoming Events rows.
+  for (const c of WING_CATEGORIES) {
+    if (c.programSlug) revalidatePath(`/academics/${c.programSlug}`);
+  }
 }
 
 function buildData(
@@ -114,6 +126,10 @@ function buildData(
     metaDescription: input.metaDescription || null,
     ogImage: input.ogImage || null,
     publishedAt,
+    eventDate:
+      input.type === PostType.EVENT && input.eventDate
+        ? new Date(input.eventDate)
+        : null,
     categoryId: input.categoryId || null,
     authorId,
   };

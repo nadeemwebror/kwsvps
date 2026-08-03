@@ -22,6 +22,7 @@ const STATIC_ROUTES = [
   "/campus-tour",
   "/contact",
   "/news",
+  "/events",
   "/awards",
   "/achievements",
   "/newsletters",

@@ -11,7 +11,7 @@ export interface PostFormInitial {
   id?: string;
   title: string;
   slug: string;
-  type: "NEWS" | "BLOG";
+  type: "NEWS" | "BLOG" | "EVENT";
   status: "DRAFT" | "PUBLISHED";
   excerpt: string;
   content: string;
@@ -22,6 +22,8 @@ export interface PostFormInitial {
   metaDescription: string;
   ogImage: string;
   publishedAt: string; // datetime-local value or ""
+  /** datetime-local value or "" — required for EVENT posts */
+  eventDate: string;
 }
 
 interface PostFormProps {
@@ -86,6 +88,7 @@ export default function PostForm({ mode, categories, initial }: PostFormProps) {
       metaDescription: form.metaDescription,
       ogImage: form.ogImage,
       publishedAt: form.publishedAt || undefined,
+      eventDate: form.eventDate || undefined,
     };
 
     startTransition(async () => {
@@ -200,6 +203,7 @@ export default function PostForm({ mode, categories, initial }: PostFormProps) {
             >
               <option value="BLOG">Blog</option>
               <option value="NEWS">News</option>
+              <option value="EVENT">Event</option>
             </select>
           </div>
 
@@ -217,6 +221,10 @@ export default function PostForm({ mode, categories, initial }: PostFormProps) {
                 </option>
               ))}
             </select>
+            <p className="mt-1.5 text-xs text-warm-gray">
+              Decides which wing page this shows on. “All School” appears on
+              every wing.
+            </p>
           </div>
 
           <div>
@@ -228,6 +236,25 @@ export default function PostForm({ mode, categories, initial }: PostFormProps) {
               onChange={(e) => set("publishedAt", e.target.value)}
             />
           </div>
+
+          {form.type === "EVENT" && (
+            <div>
+              <label className={labelClass}>
+                Event date <span className="text-maroon">*</span>
+              </label>
+              <input
+                type="datetime-local"
+                className={inputClass}
+                value={form.eventDate}
+                onChange={(e) => set("eventDate", e.target.value)}
+                required
+              />
+              <p className="mt-1.5 text-xs text-warm-gray">
+                When the event takes place. Upcoming Events sorts on this and
+                drops the event once the date has passed.
+              </p>
+            </div>
+          )}
 
           <div>
             <label className={labelClass}>Tags (comma separated)</label>

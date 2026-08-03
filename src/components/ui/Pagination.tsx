@@ -26,7 +26,10 @@ function pageWindow(page: number, totalPages: number): (number | "…")[] {
 export default function Pagination({ page, totalPages, basePath }: PaginationProps) {
   if (totalPages <= 1) return null;
 
-  const href = (n: number) => (n <= 1 ? basePath : `${basePath}?page=${n}`);
+  // basePath may already carry a query (e.g. "/news?category=junior-school"),
+  // so pick the separator rather than always appending "?".
+  const sep = basePath.includes("?") ? "&" : "?";
+  const href = (n: number) => (n <= 1 ? basePath : `${basePath}${sep}page=${n}`);
   const pages = pageWindow(page, totalPages);
 
   const baseBtn =

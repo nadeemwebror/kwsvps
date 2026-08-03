@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import PostForm, { type PostFormInitial } from "@/components/admin/PostForm";
 import { prisma } from "@/lib/prisma";
+import { getAssignableCategories } from "@/lib/admin-categories";
 
 export const dynamic = "force-dynamic";
 
@@ -20,12 +21,10 @@ export default async function EditPostPage({
 }) {
   const { id } = await params;
 
-  const [post, categories] = await Promise.all([
-    prisma.post.findUnique({ where: { id } }),
-    prisma.category.findMany({ orderBy: { name: "asc" }, select: { id: true, name: true } }),
-  ]);
-
+  const post = await prisma.post.findUnique({ where: { id } });
   if (!post) notFound();
+
+  const categories = await getAssignableCategories(post.categoryId);
 
   const initial: PostFormInitial = {
     id: post.id,
@@ -42,6 +41,7 @@ export default async function EditPostPage({
     metaDescription: post.metaDescription ?? "",
     ogImage: post.ogImage ?? "",
     publishedAt: toLocalInput(post.publishedAt),
+    eventDate: toLocalInput(post.eventDate),
   };
 
   return (

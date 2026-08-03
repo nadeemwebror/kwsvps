@@ -40,6 +40,9 @@ model Post {
   metaDescription    String?
   ogImage            String?
   publishedAt        DateTime?
+  /// When the event actually takes place. Only set for type = EVENT; the
+  /// Upcoming Events rows sort on this and drop events once it has passed.
+  eventDate          DateTime?
   authorId           String?
   categoryId         String?
   createdAt          DateTime   @default(now())
@@ -48,6 +51,7 @@ model Post {
   category           Category?  @relation(fields: [categoryId], references: [id])
 
   @@index([type, status, publishedAt])
+  @@index([type, status, eventDate])
   @@index([categoryId])
   @@index([slug])
 }
@@ -55,6 +59,7 @@ model Post {
 enum PostType {
   NEWS
   BLOG
+  EVENT
 }
 
 enum PostStatus {

@@ -5,8 +5,10 @@ import { CheckCircle, Video } from "lucide-react";
 import { type Program } from "@/lib/programs";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
-import NewsCorner from "@/components/sections/NewsCorner";
-import UpcomingEvents from "@/components/sections/UpcomingEvents";
+import NewsCorner, { type NewsItem } from "@/components/sections/NewsCorner";
+import UpcomingEvents, {
+  type EventItem,
+} from "@/components/sections/UpcomingEvents";
 import Testimonials from "@/components/sections/Testimonials";
 
 const fadeUp = {
@@ -29,7 +31,23 @@ function accentLastWord(text: string) {
 const CREAM = "bg-[#faf7f2]";
 const BEIGE = "bg-light-gray";
 
-export default function WingDetail({ program }: { program: Program }) {
+export interface WingFeed {
+  items: NewsItem[] | EventItem[];
+  viewAllHref: string;
+  /** True when the listing page holds more than the four cards shown here. */
+  hasMore: boolean;
+}
+
+export default function WingDetail({
+  program,
+  news,
+  events,
+}: {
+  program: Program;
+  /** CMS-managed rows; the section is skipped entirely when empty. */
+  news?: WingFeed;
+  events?: WingFeed;
+}) {
   const shortName = program.title.replace(/\s*School$/i, "");
 
   // Bands alternate cream/beige like the home page. Content blocks are
@@ -272,9 +290,21 @@ export default function WingDetail({ program }: { program: Program }) {
         </section>
       )}
 
-      <NewsCorner />
+      {news && (
+        <NewsCorner
+          items={news.items as NewsItem[]}
+          viewAllHref={news.viewAllHref}
+          showViewAll={news.hasMore}
+        />
+      )}
 
-      <UpcomingEvents />
+      {events && (
+        <UpcomingEvents
+          items={events.items as EventItem[]}
+          viewAllHref={events.viewAllHref}
+          showViewAll={events.hasMore}
+        />
+      )}
 
       {/* ── Community Voices — the home page "Voices of Trust" ── */}
       <Testimonials tabs={["Parents"]} />

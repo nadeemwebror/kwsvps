@@ -1,5 +1,5 @@
 import PostForm, { type PostFormInitial } from "@/components/admin/PostForm";
-import { prisma } from "@/lib/prisma";
+import { getAssignableCategories } from "@/lib/admin-categories";
 
 export const dynamic = "force-dynamic";
 
@@ -17,13 +17,11 @@ const EMPTY: PostFormInitial = {
   metaDescription: "",
   ogImage: "",
   publishedAt: "",
+  eventDate: "",
 };
 
 export default async function NewPostPage() {
-  const categories = await prisma.category.findMany({
-    orderBy: { name: "asc" },
-    select: { id: true, name: true },
-  });
+  const categories = await getAssignableCategories();
 
   return (
     <div>
