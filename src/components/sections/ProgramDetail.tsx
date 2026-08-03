@@ -127,7 +127,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
               <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-6 text-center">
                 {accentLastWord(program.introHeading)}
               </h2>
-              {program.tagline && (
+              {program.tagline && program.tagline !== program.introHeading && (
                 <p className="font-bold text-charcoal text-lg text-center mb-6">
                   {program.tagline}
                 </p>
@@ -225,15 +225,21 @@ export default function ProgramDetail({ program }: { program: Program }) {
               {program.learningSubtitle ??
                 "Hover over each card to learn more. Photos coming soon."}
             </motion.p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {/* flex-wrap rather than a grid so an incomplete last row stays
+                centred instead of hanging left */}
+            <div className="flex flex-wrap justify-center gap-6">
               {program.mediaCards.map((item, i) => (
-                <HoverMediaCard
+                <div
                   key={item.title}
-                  title={item.title}
-                  description={item.description}
-                  image={item.image}
-                  index={i}
-                />
+                  className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
+                >
+                  <HoverMediaCard
+                    title={item.title}
+                    description={item.description}
+                    image={item.image}
+                    index={i}
+                  />
+                </div>
               ))}
             </div>
           </div>

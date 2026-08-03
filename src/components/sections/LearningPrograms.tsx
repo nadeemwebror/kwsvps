@@ -10,6 +10,12 @@ const programs = PROGRAMS;
 
 const hoverContent = WING_HOVER_CONTENT;
 
+const beyondClassroomLinks = [
+  { label: "Community Outreach", href: "/community-outreach" },
+  { label: "Outbound Program", href: "/outbound-adventures" },
+  { label: "Well-being & Counseling", href: "/wellbeing" },
+];
+
 /* Only show the range line when it names actual classes — the blanket
    "All Classes" / "All School" label is left off the cards. */
 const hasClassRange = (range?: string) =>
@@ -169,6 +175,43 @@ export default function LearningPrograms() {
           <div aria-hidden className="hidden lg:block min-w-0 [flex:1_1_28%]" />
         </motion.div>
 
+        {/* Beyond the classroom — reference-style row linking out to the
+            three co-curricular sections */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, ease: "easeOut" as const }}
+          className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 bg-[#f2ece2] rounded-full px-7 py-4"
+        >
+          <span className="text-[#815b1f] text-[10.9px] font-bold uppercase tracking-[0.18em]">
+            Beyond the classroom
+          </span>
+          {beyondClassroomLinks.map(({ label, href }) => (
+            <Link
+              key={href}
+              href={href}
+              className="group flex items-center gap-1.5 text-[#8f151a] text-[0.92rem] font-semibold hover:underline underline-offset-4"
+            >
+              {label}
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </Link>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

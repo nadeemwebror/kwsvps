@@ -19,7 +19,7 @@ export default function LeadershipPage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url(/images/leadership/group-picture.jpg)",
+            backgroundImage: "url(/images/leadership/our_leadership_banner.jpg)",
           }}
           role="img"
           aria-label="Our Leadership — Khaitan World School"

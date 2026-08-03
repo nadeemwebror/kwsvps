@@ -17,8 +17,11 @@ const fadeUp = {
 type ExploreLink = { label: string; href: string };
 type ExploreSection = { segments: string[]; title: string; links: ExploreLink[] };
 
+/** Programs kept out of the "Explore our academics" strip. */
+const EXPLORE_EXCLUDED_SLUGS = ["special-education", "inclusion"];
+
 const academicsLinks: ExploreLink[] = PROGRAMS.filter(
-  (p) => p.isHomeVisible !== false
+  (p) => p.isHomeVisible !== false && !EXPLORE_EXCLUDED_SLUGS.includes(p.slug)
 ).map((p) => ({ label: p.title, href: `/academics/${p.slug}` }));
 
 // Which links show on a page is decided by the first URL segment, so every
@@ -34,13 +37,10 @@ const SECTIONS: ExploreSection[] = [
       { label: "Our Advisors", href: "/about/advisors" },
       { label: "Our Guiding Principles", href: "/about/guiding-principles" },
       { label: "Our Leadership", href: "/about/leadership" },
-      { label: "Our Spaces", href: "/about/our-spaces" },
-      { label: "Our Community", href: "/about/our-community" },
       ...COMMUNITY_SECTIONS.map((s) => ({
         label: s.title,
         href: `/about/our-community/${s.slug}`,
       })),
-      { label: "FAQs", href: "/about/faqs" },
       { label: "Disclosure", href: "/about/statutory-compliances" },
     ],
   },

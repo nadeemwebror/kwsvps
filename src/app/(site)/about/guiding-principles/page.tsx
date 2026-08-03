@@ -30,11 +30,16 @@ const fadeRight = {
 };
 
 /* ------------------------------------------------------------------ */
-/*  Values — 3×3 mosaic: `null` renders a photo placeholder            */
+/*  Values — 3×3 mosaic: a string names a value card, an object is a
+    photo tile, `null` still renders the dashed photo placeholder       */
 /* ------------------------------------------------------------------ */
 
-const VALUES_GRID: (string | null)[] = [
-  null, "Accountability", null,
+type ValuesCell = string | { image: string; alt: string } | null;
+
+const VALUES_GRID: ValuesCell[] = [
+  null,
+  "Accountability",
+  { image: "/assets/value-respect.jpg", alt: "Sports Fun Fiesta at Khaitan World School" },
   "Respect", "Integrity", "Safety",
   null, "Empathy and Ethics", null,
 ];
@@ -156,37 +161,37 @@ const pillars = [
     title: "Academic Excellence",
     description:
       "Academic excellence extends beyond grades; it's about equipping students for a dynamic, ever-changing world with critical thinking and creative problem-solving.",
-    image: "/assets/aenew.jpg",
+    image: "/assets/pillar-academic-excellence.jpg",
   },
   {
     title: "Emotional Resilience",
     description:
       "Emotional resilience is a cornerstone of student success, empowering students to manage stress, express emotions positively, and navigate challenges with confidence.",
-    image: "/assets/emotionnew.jpg",
+    image: "/assets/pillar-emotional-resilience.jpg",
   },
   {
     title: "Technology & Innovation",
     description:
       "Preparing students for a future where technology and innovation are essential, through experiences that go beyond conventional learning.",
-    image: "/assets/technew.jpg",
+    image: "/assets/pillar-technology-innovation.jpg",
   },
   {
     title: "Physical Wellness",
     description:
       "Physical wellness is fundamental to a balanced educational journey, encouraging healthy habits and a lifelong commitment to well-being.",
-    image: "/assets/phsycalnew.jpg",
+    image: "/assets/pillar-physical-wellness.jpg",
   },
   {
     title: "Creative Expression",
     description:
       "Creative expression develops confidence, emotional intelligence, and critical thinking that empower innovative problem-solving.",
-    image: "/assets/creativenew.jpg",
+    image: "/assets/pillar-creative-expression.jpg",
   },
   {
     title: "Citizen Leaders",
     description:
       "Empowering students to become responsible, compassionate citizen leaders with integrity, empathy, and social awareness.",
-    image: "/assets/citizennew.jpg",
+    image: "/assets/pillar-citizen-leaders.jpg",
   },
 ];
 
@@ -243,7 +248,7 @@ export default function GuidingPrinciplesPage() {
               <div className="rounded-2xl overflow-hidden shadow-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/assets/our_vision1.jpg"
+                  src="/assets/our-vision.jpg"
                   alt="Our Vision"
                   className="w-full h-80 object-cover"
                 />
@@ -270,7 +275,7 @@ export default function GuidingPrinciplesPage() {
               <div className="rounded-2xl overflow-hidden shadow-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/assets/emoinner1.jpg"
+                  src="/assets/our-mission.jpg"
                   alt="Our Mission"
                   className="w-full h-80 object-cover"
                 />
@@ -307,14 +312,18 @@ export default function GuidingPrinciplesPage() {
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            {VALUES_GRID.map((title, index) => {
-              const value = title
-                ? values.find((v) => v.title === title)
-                : undefined;
+            {VALUES_GRID.map((cell, index) => {
+              const photo = typeof cell === "object" && cell !== null ? cell : null;
+              const value =
+                typeof cell === "string"
+                  ? values.find((v) => v.title === cell)
+                  : undefined;
 
               return (
                 <motion.div
-                  key={title ?? `placeholder-${index}`}
+                  key={
+                    photo?.image ?? (typeof cell === "string" ? cell : `placeholder-${index}`)
+                  }
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -324,12 +333,23 @@ export default function GuidingPrinciplesPage() {
                     ease: "easeOut" as const,
                   }}
                   className={
-                    value
-                      ? "bg-light-gray rounded-2xl px-8 py-6 shadow-sm border border-gray-100"
-                      : "border-2 border-dashed border-warm-gray/40 bg-light-gray/60 rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80 min-h-[220px]"
+                    photo
+                      ? /* relative + absolute img so the photo fills the tile
+                           without its intrinsic height stretching the row */
+                        "relative rounded-2xl overflow-hidden shadow-sm border border-gray-100 min-h-[220px]"
+                      : value
+                        ? "bg-light-gray rounded-2xl px-8 py-6 shadow-sm border border-gray-100"
+                        : "border-2 border-dashed border-warm-gray/40 bg-light-gray/60 rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80 min-h-[220px]"
                   }
                 >
-                  {value ? (
+                  {photo ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={photo.image}
+                      alt={photo.alt}
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  ) : value ? (
                     <>
                       <div className="text-maroon mb-5">{value.icon}</div>
                       <h3 className="font-heading text-charcoal text-xl font-bold mb-3">
@@ -363,8 +383,8 @@ export default function GuidingPrinciplesPage() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={PENDING_MEDIA.ourValues.principalPortrait}
-                    alt="Principal, Khaitan World School"
-                    className="aspect-[3/4] w-full object-cover rounded-2xl shadow-md"
+                    alt="Anshu Sharma, Principal, Khaitan World School"
+                    className="aspect-[3/4] w-full object-cover rounded-2xl shadow-md bg-light-gray"
                   />
                 ) : (
                   <div className="aspect-[3/4] border-2 border-dashed border-warm-gray/40 bg-light-gray/60 rounded-2xl flex flex-col items-center justify-center gap-2 text-warm-gray/80">
@@ -400,7 +420,7 @@ export default function GuidingPrinciplesPage() {
                 </div>
 
                 <p className="font-cursive text-3xl text-maroon mt-8">
-                  Principal&apos;s Name
+                  Anshu Sharma
                 </p>
                 <p className="font-cursive text-xl text-warm-gray">Principal</p>
               </div>

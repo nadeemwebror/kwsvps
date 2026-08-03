@@ -22,12 +22,11 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
   {
     slug: "mentor-empowerment",
     title: "Mentor Empowerment",
-    heading: "Mentor Empowerment",
-    subheading:
+    heading:
       "Creating Professional Development Opportunities and Supportive Ecosystems",
     cardDescription:
       "Induction, an integrated teaching framework, and continuous professional development for the educators at the heart of our school.",
-    heroImage: "/assets/teacherinduction5.jpg",
+    heroImage: "/assets/mentor-empowerment/banner.jpg",
     intro:
       "Educators are the cornerstone of thriving schools. In the dynamic landscape of education, empowering teachers with the right tools, strategies, and support is crucial for fostering an environment where both educators and students thrive. The mentor empowerment programme is a comprehensive initiative designed to not only integrate teachers into the school's vision and values but also to continuously enhance their teaching practices and overall effectiveness.",
     blocks: [
@@ -49,21 +48,35 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
       },
     ],
     slides: [
-      { caption: "Our educators engage in group dialogues" },
-      { caption: "Sharing a moment of joy" },
-      { caption: "External training sessions" },
-      { caption: "Mentoring the mentors" },
-      { caption: "Deepening expertise through training sessions" },
+      {
+        caption: "Sharing a moment",
+        image: "/assets/mentor-empowerment/sharing-moment.jpg",
+      },
+      {
+        caption: "Our educators engage in group dialogues",
+        image: "/assets/mentor-empowerment/group-dialogues.jpg",
+      },
+      {
+        caption: "Deepening expertise through training sessions",
+        image: "/assets/mentor-empowerment/training-sessions.jpg",
+      },
+      {
+        caption: "Mentoring the mentors",
+        image: "/assets/mentor-empowerment/mentoring-the-mentors.jpg",
+      },
+      {
+        caption: "External training sessions",
+        image: "/assets/mentor-empowerment/external-training.jpg",
+      },
     ],
   },
   {
     slug: "parents-as-partners",
     title: "Parents as Partners",
-    heading: "Parents as Partners",
-    subheading: "Strengthening Communities Through Collaboration",
+    heading: "Strengthening Communities Through Collaboration",
     cardDescription:
       "Parent teacher meetings, workshops, the Parent School Association and Parent Seva — parents as valued stakeholders in our community.",
-    heroImage: "/assets/ParentWalk-in.jpg",
+    heroImage: "/assets/parents-as-partners/banner.jpg",
     intro:
       "At Khaitan World School, parental engagement is pivotal as parents are valued stakeholders in our community. Collaborating with parents shapes holistic student development and academic success, fostering a positive school culture across all levels. Through our Parent School Association, workshops, and forums, we ensure active participation, seeking parental insights to shape our practices and policies. Our workshops cover diverse topics such as career counselling, early childhood development, adolescent behaviour management, substance abuse awareness, and child safety measures. This collaborative partnership between educators and parents ensures the holistic development of our students and the seamless functioning of our school. We recognise the vital role parents play in their children's development as learners, and their participation helps shape and enhance the practices and policies of our school. With our commitment to an inclusive ecosystem, parents are as much a part of our community as our teachers.",
     blocks: [
@@ -89,11 +102,26 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
       },
     ],
     slides: [
-      { caption: "Together, parents and children wander through school exhibitions" },
-      { caption: "Parents actively participating in workshop classes" },
-      { caption: "Parents actively involved through the Parent School Association" },
-      { caption: "Supporting our kids with love and enthusiasm" },
-      { caption: "Parents and kids share the excitement of Sports Day" },
+      {
+        caption: "Together, parents and children wander through school exhibitions",
+        image: "/assets/parents-as-partners/school-exhibitions.jpg",
+      },
+      {
+        caption: "Parents actively participating in workshop classes",
+        image: "/assets/parents-as-partners/workshop-classes.jpg",
+      },
+      {
+        caption: "Parents actively involved through the Parent School Association",
+        image: "/assets/parents-as-partners/parent-school-association.jpg",
+      },
+      {
+        caption: "Supporting our kids with love and enthusiasm",
+        image: "/assets/parents-as-partners/supporting-our-kids.jpg",
+      },
+      {
+        caption: "Parents and kids share the excitement of Sports Day",
+        image: "/assets/parents-as-partners/sports-day.jpg",
+      },
     ],
   },
   {
@@ -103,7 +131,7 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
     subheading: "Didi's and Bhaiyas",
     cardDescription:
       "The backbone of our institution — the support staff whose care and dedication keep every day at school running.",
-    heroImage: "/assets/kwsschoolup.jpg",
+    heroImage: "/assets/didis-and-bhaiyas/banner.jpg",
     intro:
       "Our didis and bhaiyas, the backbone of our institution, embody the spirit of our inclusive community. Their tireless dedication and unwavering support ensure the smooth functioning of our daily operations, from maintaining cleanliness to offering assistance with warmth and kindness. Beyond their roles, they weave a fabric of care and belongingness, making every individual feel valued and respected. Their presence fosters a sense of unity and solidarity, enriching our diverse community with their unique backgrounds and experiences.",
     blocks: [
@@ -113,11 +141,26 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
       },
     ],
     slides: [
-      { caption: "The hands that keep our campus running" },
-      { caption: "Umang Utsav — talents beyond the everyday role" },
-      { caption: "Care and kindness at every corner of the school" },
-      { caption: "Celebrating our support staff" },
-      { caption: "One community, every member valued" },
+      {
+        caption: "The hands that keep our campus running",
+        image: "/assets/didis-and-bhaiyas/campus-running.jpg",
+      },
+      {
+        caption: "Umang Utsav — talents beyond the everyday role",
+        image: "/assets/didis-and-bhaiyas/umang-utsav.jpg",
+      },
+      {
+        caption: "Care and kindness at every corner of the school",
+        image: "/assets/didis-and-bhaiyas/care-and-kindness.jpg",
+      },
+      {
+        caption: "Celebrating our support staff",
+        image: "/assets/didis-and-bhaiyas/celebrating-support-staff.jpg",
+      },
+      {
+        caption: "One community, every member valued",
+        image: "/assets/didis-and-bhaiyas/one-community.jpg",
+      },
     ],
   },
 ];

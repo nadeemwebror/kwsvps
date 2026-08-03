@@ -179,16 +179,19 @@ export const PROGRAMS: Program[] = [
             title: "Nature and Nurture",
             description:
               "Children learn outdoors as much as indoors — tending plants, watching seasons change, and caring for the spaces they share. Warm, responsive adults make the classroom feel as safe as home.",
+            image: "/assets/foundation/nature-and-nurture.jpg",
           },
           {
             title: "Play and Participation",
             description:
               "Play is the work of the early years. Through sand and water, blocks, role play and group games, children negotiate, take turns, and discover that their voice matters in a room full of others.",
+            image: "/assets/foundation/play-and-participation.jpg",
           },
           {
             title: "Curiosity and Creativity",
             description:
               "Questions are welcomed before answers are taught. Open-ended materials, stories and studio time let every child follow a wondering wherever it leads, and express what they find in their own way.",
+            image: "/assets/foundation/curiosity-and-creativity.jpg",
           },
         ],
       },
@@ -214,11 +217,26 @@ export const PROGRAMS: Program[] = [
       },
     ],
     slideshow: [
-      { caption: "Little creators bringing their stories to life on screen" },
-      { caption: "Every child shines on stage." },
-      { caption: "Creativo: Where ideas take shape." },
-      { caption: "Sportsmanship starts early at KWS." },
-      { caption: "Foundational Literacy in Action" },
+      {
+        caption: "Little creators bringing their stories to life on screen",
+        image: "/assets/foundation/slide-stories-on-screen.jpg",
+      },
+      {
+        caption: "Every child shines on stage.",
+        image: "/assets/foundation/slide-on-stage.jpg",
+      },
+      {
+        caption: "Creativo: Where ideas take shape.",
+        image: "/assets/foundation/slide-creativo.jpg",
+      },
+      {
+        caption: "Sportsmanship starts early at KWS.",
+        image: "/assets/foundation/slide-sportsmanship.jpg",
+      },
+      {
+        caption: "Foundational Literacy in Action",
+        image: "/assets/foundation/slide-literacy-in-action.jpg",
+      },
     ],
     learningHeading: "Learning Designed for Discovery",
     learningSubtitle:
@@ -228,17 +246,20 @@ export const PROGRAMS: Program[] = [
         title: "Balanced Literacy",
         description:
           "At its heart, Balanced Literacy recognizes that the true purpose of language is to communicate ideas freely, express oneself with confidence, and connect meaningfully with others. Through read-alouds, shared reading, guided instruction, and independent practice children learn to think deeply, speak clearly and confidently, read with understanding, and write while discovering the joy of meaningful expressions.",
+        image: "/assets/foundation/balanced-literacy.jpg",
       },
       {
         title: "Numeracy",
         description:
           "At Khaitan, children build a real sense of numbers through exploration, play, and discovery. They count, sort, compare, and measure using objects from everyday life, making math a part of what they see and do. Gradually, ideas take shape; from concrete experiences to pictures and symbols; helping every child understand, not memorise, and see math as something they can enjoy and use with confidence.",
+        image: "/assets/foundation/numeracy.jpg",
       },
       {
         // TODO: sample copy — replace with the final description
         title: "The World Around Us",
         description:
           "Children make sense of the world by looking closely at their own — the people, places, seasons and living things they meet every day. Through observation, questions, walks and hands-on exploration, they begin to notice patterns, care for their surroundings, and see themselves as part of a wider community.",
+        image: "/assets/foundation/world-around-us.jpg",
       },
     ],
   },
@@ -311,7 +332,10 @@ export const PROGRAMS: Program[] = [
     ],
     slideshow: [
       { caption: "Celebrating culture through music." },
-      { caption: "Building numeracy through play." },
+      {
+        caption: "Building numeracy through play.",
+        image: "/assets/junior/slide-numeracy-through-play.jpg",
+      },
       { caption: "Project-based learning in action." },
       { caption: "Makerspace: a playground for problem-solvers." },
       { caption: "Class Assemblies: Learning Beyond Books" },
@@ -326,11 +350,13 @@ export const PROGRAMS: Program[] = [
         title: "Balanced Literacy",
         description:
           "As children transition from learning to read to reading to learn, they move from simple readers to engaging novels, explore rich texts that spark imagination and deepen understanding.",
+        image: "/assets/junior/balanced-literacy.jpg",
       },
       {
         title: "Numeracy",
         description:
           "Learners move beyond numbers to explore patterns, relationships, and real-world applications of math. They reason, estimate, and problem-solve through hands-on tasks, projects, and games.",
+        image: "/assets/junior/numeracy.jpg",
       },
       {
         // TODO: sample copy — replace with the final description
@@ -342,6 +368,7 @@ export const PROGRAMS: Program[] = [
         title: "Project Based Learning",
         description:
           "Through inquiry and hands-on projects, they connect concepts from science, art, language and technology to make learning purposeful and relevant.",
+        image: "/assets/junior/project-based-learning.jpg",
       },
       {
         title: "STEAM",
@@ -443,31 +470,37 @@ export const PROGRAMS: Program[] = [
         title: "Academic Excellence",
         description:
           "We believe that true excellence nurtures confidence, self-belief, and a deep sense of achievement. At Senior School, excellence is not just about high score, it is the pursuit of one's highest potential with discipline, determination, and purpose. Through personalized mentoring, data-driven learning strategies, and consistent academic support, we empower students to aim higher and achieve more. This commitment to excellence is reflected in our outstanding board results and the remarkable success of our students in IIT, NEET, CUET, and other competitive examinations which is a testament to their hard work, perseverance, and the culture of high aspiration that defines KWS.",
+        image: "/assets/senior/academic-excellence.jpg",
       },
       {
         title: "Prerna",
         description:
           "Prerna, our Mentorship Program pairs each student with a trained mentor who provides personalized guidance, emotional support, and academic direction through the most crucial years of school. Led by teachers who have been meticulously trained in mentoring practices, the program creates a safe, nurturing space for students to reflect, set goals, and navigate the challenges of adolescence, expectations, and aspirations with confidence. Through regular one-on-one conversations, progress check-ins, and growth reflections, the mentor–mentee bond becomes a cornerstone of well-being and success.",
+        image: "/assets/senior/prerna.jpg",
       },
       {
         title: "Experiential Learning",
         description:
           "Experiential learning involves active participation and hands-on engagement to foster a deeper comprehension of concepts. This approach facilitates a connection between theoretical knowledge and real-world applications. Through hands-on experiences, students immerse themselves in the subject matter, enhancing their understanding beyond textbooks. Rather than passively receiving information, they actively explore and experiment, which strengthens retention and critical thinking skills. Experiential learning cultivates curiosity and problem-solving abilities by encouraging students to apply what they've learned in practical scenarios.",
+        image: "/assets/senior/experiential-learning.jpg",
       },
       {
         title: "Margdarshan",
         description:
           "Our Guidance and Counselling Program, follows a 360-degree approach that engages students, parents, and teachers in helping each learner discover their strengths and aspirations. Through aptitude assessments, career festivals, expert talks, and personalised counselling, guidance becomes a continuous journey rather than a one-time intervention. Margdarshan empowers every student to make confident, well-informed choices, building the foundation for a purposeful and fulfilling future.",
+        image: "/assets/senior/margdarshan.jpg",
       },
       {
         title: "Pravinya",
         description:
           "In alignment with the National Education Policy (NEP 2020) and the National Credit Framework (NCrF), our Vocational Education Program integrates skill development as a core part of the curriculum, ensuring every child gains real-world readiness from an early stage. Through diverse, hands-on modules spanning technology, entrepreneurship, design, culinary arts, health and wellness, robotics, and sustainable living, students explore their interests and discover potential career pathways. Expert-led workshops, project-based learning, and experiential training bridge classroom concepts with practical application, building creativity, problem-solving, and self-reliance.",
+        image: "/assets/senior/pravinya.jpg",
       },
       {
         title: "Udyam",
         description:
           "The Khaitan Entrepreneurship Program is a forward-thinking initiative that empowers students to think innovatively, act decisively, and lead with purpose. Through experiential projects, business simulations, and problem-solving challenges, students learn to transform ideas into impact. At its core, Udyam nurtures the entrepreneurial spirit that values creativity, ethics, and social responsibility. With mentorship from industry experts and opportunities to design and launch ventures, students gain the confidence to take risks, adapt, and persevere.",
+        image: "/assets/senior/udyam.jpg",
       },
    
   
@@ -666,12 +699,15 @@ export const PROGRAMS: Program[] = [
       "We see sports as a powerful medium to cultivate discipline, perseverance, empathy, and leadership; qualities essential for success in life. Through our dynamic and inclusive approach, we encourage participation, celebrate progress, and recognize potential at every stage of a child's journey. Our Khaitan Physical Education Program (K-PEP) embodies a structured, research-informed framework aligned with international standards and the National Education Policy (NEP). Designed to promote physical literacy, emotional well-being, and character development, K-PEP ensures that every child, regardless of skill or background, discovers the joy of movement, teamwork, and achievement. At KWS, we do not simply coach players; we develop champions; individuals who compete with integrity, collaborate with compassion, and celebrate every effort with pride.",
     sections: [],
     highlights: [],
-    heroImage: "/assets/academics/sports.jpg",
+    heroImage: "/assets/academics/sports.jpeg",
     heroBanner: "/assets/sports/pe-hero-basketball.jpg",
     gallery: [],
     group: "program",
     classRange: "All Classes",
-    introHeading: "Sports and Physical Education",
+    /* The tagline is promoted to the section heading here — ProgramDetail
+       skips the tagline line when the two match, so it isn't repeated. */
+    introHeading:
+      "Fostering Excellence. Building Champions. Inspiring Lifelong Fitness.",
     learningHeading: "Learning in Action: On the Field, In the Game",
     leadersHeading: "Our Leaders Speak",
     mentorsHeading: "Coaches Who Build Champions",
@@ -720,8 +756,10 @@ export const PROGRAMS: Program[] = [
         caption: "Tug of war, and the pull of a whole team together.",
         image: "/assets/sports/pe-tug-of-war.jpg",
       },
-      /* PE 4 was missing from the shoot — this slot holds its place */
-      { caption: "Photograph to follow." },
+      {
+        caption: "Chess — patience, pattern and pressure across the board.",
+        image: "/assets/sports/pe-chess.jpg",
+      },
       {
         caption: "Taekwondo practice — balance, focus and a clean strike.",
         image: "/assets/sports/pe-taekwondo.jpg",
@@ -732,16 +770,19 @@ export const PROGRAMS: Program[] = [
         title: "Team Sports",
         description:
           "Football, basketball, and cricket offer students the thrill of team play while building coordination, strategy, and physical fitness. These sports strengthen teamwork, leadership, and confidence through practice, communication, and competitive spirit.",
+        image: "/assets/sports/pe-team-sports.jpg",
       },
       {
         title: "Racquet Sports",
         description:
           "Racquet sports like Lawn Tennis, Table Tennis, and Badminton help students build agility, precision, and strategic thinking. Through friendly competition and structured practice, learners strengthen hand–eye coordination, reaction time, and discipline. These sports also encourage resilience, focus, and sportsmanship skills that benefit students both on the court and beyond.",
+        image: "/assets/sports/pe-racquet-sports.jpg",
       },
       {
         title: "Specialized Disciplines",
         description:
           "Specialized sports like Swimming, Roller Skating, Taekwondo, and Shooting allow students to develop precision, discipline, and advanced motor control. These programs are led by trained coaches and provide structured pathways for skill progression, competitive exposure, and certification. Whether mastering balance, building strength, or learning focus under pressure, students gain confidence and resilience while excelling in unique athletic pursuits.",
+        image: "/assets/sports/pe-specialized-disciplines.jpg",
       },
       {
         title: "Wellness Modules",

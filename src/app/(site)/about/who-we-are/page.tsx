@@ -13,6 +13,11 @@ const schools = [
     image: "/assets/wearebg1.jpg",
   },
   {
+    name: "Khaitan World School, Amroha",
+    desc: "Our first franchise school, extending the Khaitan way of learning to Amroha.",
+    image: "/assets/wearebg-amroha.jpg",
+  },
+  {
     name: "BDM International School",
     desc: "Affiliated with CBSE in Pratapgarh, West Bengal, with over 10,000 students.",
     image: "/assets/wearebg2.jpg",
@@ -107,13 +112,14 @@ export default function WhoWeArePage() {
                 thousands of young minds from diverse backgrounds.
               </motion.p>
 
-              {/* School Cards Grid */}
-              <div className="grid md:grid-cols-2 gap-8">
+              {/* School Cards Grid — flex-wrap rather than a grid so the odd
+                  card in the last row sits centred instead of hanging left */}
+              <div className="flex flex-wrap justify-center gap-8">
                 {schools.map((school, i) => (
                   <motion.div
                     key={school.name}
                     {...stagger(i * 0.1)}
-                    className="rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow bg-[#faf7f2]"
+                    className="w-full md:w-[calc(50%-1rem)] rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow bg-[#faf7f2]"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden">
                       {/* eslint-disable-next-line @next/next/no-img-element */}

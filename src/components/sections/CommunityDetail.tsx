@@ -22,6 +22,11 @@ export default function CommunityDetail({
 }: {
   section: CommunitySection;
 }) {
+  // House style: the closing word of a heading carries in maroon.
+  const headingWords = section.heading.trim().split(" ");
+  const headingLast = headingWords.pop() ?? "";
+  const headingStart = headingWords.join(" ");
+
   return (
     <>
       {/* Hero */}
@@ -33,6 +38,9 @@ export default function CommunityDetail({
           aria-label={`${section.title} — Khaitan World School`}
         />
         <div className="absolute inset-0 bg-black/8" />
+        {/* Bottom scrim — the hero titles sit on the photo, and the brighter
+            banners washed the white text out without it */}
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/65 to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -60,7 +68,8 @@ export default function CommunityDetail({
             {...fadeUp}
             className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-4"
           >
-            {section.heading}
+            {headingStart && `${headingStart} `}
+            <span className="text-maroon">{headingLast}</span>
           </motion.h2>
           {section.subheading && (
             <motion.p
