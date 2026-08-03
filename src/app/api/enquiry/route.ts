@@ -11,6 +11,7 @@ const enquirySchema = z.object({
   selectClass: z.string().min(1, "Class is required"),
   firstName: z.string().min(1, "First name is required").max(100),
   lastName: z.string().min(1, "Last name is required").max(100),
+  
   gender: z.string().min(1, "Gender is required"),
   dateOfBirth: z
     .string()

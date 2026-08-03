@@ -7,6 +7,7 @@ declare module "page-flip" {
     width: number;
     height: number;
     size?: "fixed" | "stretch";
+    
     minWidth?: number;
     maxWidth?: number;
     minHeight?: number;

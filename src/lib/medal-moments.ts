@@ -7,6 +7,7 @@ export type MedalMomentYear = { year: string; images: string[] };
 export const medalMoments: MedalMomentYear[] = [
   {
     year: "2025",
+    
     images: [
       "/awards/moments/2025/1.jpg",
       "/awards/moments/2025/2.jpg",
