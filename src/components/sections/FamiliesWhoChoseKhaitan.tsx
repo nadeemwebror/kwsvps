@@ -21,14 +21,14 @@ const QUOTES = [
   {
     quote:
       "Being part of Khaitan World School since its very first batch has been a wonderful journey. Watching the school grow while its warmth, care, and commitment to every child remain unchanged has been truly heartening. It's a happy place where children love to learn, grow, and thrive.",
-    name: "Shuarya Bhalla",
-    role: "Parent",
+    name: "Parent of Shuarya Bhalla - Grade III",
+    role: "",
   },
   {
     quote:
       "We are incredibly grateful to Khaitan World School for nurturing our child's confidence and overall personality. From a shy learner to a confident communicator, her transformation has been remarkable. The dedication and encouragement of the teachers have made a lasting impact on her growth and development.",
-    name: "Aarna Wadhwa",
-    role: "Parent",
+    name: "Parent of Aarna Wadhwa - Grade III",
+    role: "",
   },
 ];
 
@@ -151,8 +151,8 @@ function QuoteCard({
       className={`flex w-full max-w-[420px] flex-col rounded-[20px] bg-[#faf7f2] border border-[#211921]/12 p-8 md:p-9 lg:max-w-none lg:flex-1 ${className}`}
     >
       <svg
-        width="36"
-        height="36"
+        width="70"
+        height="70"
         viewBox="0 0 24 24"
         fill="#bf1c23"
         opacity="0.22"

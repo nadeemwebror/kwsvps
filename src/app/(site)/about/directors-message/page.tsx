@@ -52,7 +52,7 @@ export default function DirectorsMessagePage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(/assets/directorup.jpg)",
+              "url(/assets/executive-director-message.jpeg)",
           }}
           role="img"
           aria-label="Directors — Khaitan World School"

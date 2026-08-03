@@ -1,9 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import { motion } from "framer-motion";
 import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
-import VideoSoundToggle from "@/components/ui/VideoSoundToggle";
 
 /*
  * Replica of the reference hero (khaitan-world-ghaziabad.vercel.app).
@@ -26,8 +24,6 @@ const fadeUp = (delay: number) => ({
 });
 
 export default function Hero() {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
   return (
     <section
       id="content"
@@ -42,7 +38,6 @@ export default function Hero() {
         className="absolute inset-0"
       >
         <video
-          ref={videoRef}
           autoPlay
           muted
           loop
@@ -52,14 +47,6 @@ export default function Hero() {
           <source src={HERO_VIDEO_DESKTOP} type="video/mp4" />
         </video>
       </motion.div>
-
-      {/* Lifted clear of the WhatsApp button that floats bottom-right on
-          small screens; the desktop side rails sit vertically centred. */}
-      <VideoSoundToggle
-        videoRef={videoRef}
-        label="hero film"
-        className="absolute bottom-24 right-4 lg:bottom-8 lg:right-8"
-      />
 
       {/* Light scrim — darkest at the bottom-left where the copy sits, so the
           headline and buttons stay legible over any frame of the video */}
