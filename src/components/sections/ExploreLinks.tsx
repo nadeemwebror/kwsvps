@@ -107,14 +107,24 @@ const SECTIONS: ExploreSection[] = [
   },
 ];
 
+/** Pages whose Explore strip doesn't follow their own URL segment. */
+const PATH_SECTION_OVERRIDES: Record<string, string> = {
+  // Lives under /about, but belongs with the campus pages
+  "/about/our-spaces": "campus-tour",
+};
+
 /**
  * "Explore …" link strip shown above the site-wide enquiry CTA. Rendered once
- * in the (site) layout; resolves its section from the URL's first segment and
- * hides the link for the page currently being viewed. Renders nothing on
- * pages outside the configured sections (home, search, contact, …).
+ * in the (site) layout; resolves its section from the URL's first segment —
+ * unless the path is listed in PATH_SECTION_OVERRIDES — and hides the link for
+ * the page currently being viewed. Renders nothing on pages outside the
+ * configured sections (home, search, contact, …).
  */
 function linksFor(pathname: string) {
-  const segment = pathname.split("/").filter(Boolean)[0] ?? "";
+  const segment =
+    PATH_SECTION_OVERRIDES[pathname] ??
+    pathname.split("/").filter(Boolean)[0] ??
+    "";
   const section = SECTIONS.find((s) => s.segments.includes(segment));
   if (!section) return null;
 
