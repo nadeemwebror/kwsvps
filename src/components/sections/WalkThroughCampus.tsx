@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import MarkerWord from "@/components/ui/MarkerWord";
+import VideoSoundToggle from "@/components/ui/VideoSoundToggle";
 
 /*
  * Replica of the reference "Walk through the campus." section
@@ -60,6 +61,15 @@ export default function WalkThroughCampus() {
       <div
         aria-hidden
         className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/12 to-black/0"
+      />
+
+      {/* Lifted clear of the WhatsApp button that floats bottom-right on
+          small screens; the desktop side rails sit vertically centred, so
+          they are not in the way. */}
+      <VideoSoundToggle
+        videoRef={videoRef}
+        label="campus walkthrough"
+        className="absolute bottom-24 right-4 lg:bottom-8 lg:right-8"
       />
 
       {/* Copy — left aligned, vertically centered */}
