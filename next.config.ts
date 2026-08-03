@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LEGACY_REDIRECTS } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
   // Local-only fresh build dir — .next has root-owned files (needs `sudo rm -rf .next`
@@ -19,8 +20,8 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    // Blog has been merged into News — keep old links working.
     return [
+      // Blog has been merged into News — keep old links working.
       { source: "/blog", destination: "/news", permanent: true },
       { source: "/blog/:slug", destination: "/news/:slug", permanent: true },
       // Spotlight has been folded into Achievements.
@@ -34,22 +35,11 @@ const nextConfig: NextConfig = {
         destination: "/admissions/fee-structure",
         permanent: true,
       },
-      // Purpose, Values and Commitment are now one "Our Guiding Principles" page.
-      {
-        source: "/about/our-purpose",
-        destination: "/about/guiding-principles",
-        permanent: true,
-      },
-      {
-        source: "/about/our-values",
-        destination: "/about/guiding-principles",
-        permanent: true,
-      },
-      {
-        source: "/about/our-commitment",
-        destination: "/about/guiding-principles",
-        permanent: true,
-      },
+      // Everything carried over from the old WordPress site. Previously three
+      // rules here pointed at /about/our-purpose and siblings — paths that
+      // never existed on WordPress, so they never once matched. The real
+      // sources (/our-purpose, /our-commitment) are in LEGACY_REDIRECTS.
+      ...LEGACY_REDIRECTS,
     ];
   },
 };
