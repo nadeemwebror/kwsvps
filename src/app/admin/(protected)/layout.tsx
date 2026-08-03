@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { LogOut, FileText } from "lucide-react";
+import { LogOut, FileText, UserCog } from "lucide-react";
 import { auth, signOut } from "@/auth";
 
 export const metadata: Metadata = {
@@ -31,6 +31,12 @@ export default async function ProtectedAdminLayout({
           </Link>
           <div className="flex items-center gap-4 text-sm">
             <span className="text-white/70 hidden sm:inline">{session.user.email}</span>
+            <Link
+              href="/admin/account"
+              className="flex items-center gap-1.5 hover:text-gold transition-colors"
+            >
+              <UserCog size={16} /> Account
+            </Link>
             <form action={handleSignOut}>
               <button
                 type="submit"
