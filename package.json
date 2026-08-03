@@ -12,6 +12,7 @@
     "db:deploy": "prisma migrate deploy",
     "db:generate": "prisma generate",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed:categories": "tsx prisma/seed-categories.ts",
     "db:studio": "prisma studio"
   },
   "prisma": {
