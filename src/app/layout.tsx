@@ -8,8 +8,6 @@ const geist = Geist({
   subsets: ["latin"],
 });
 
-
-
 const playfair = Playfair_Display({
   
   variable: "--font-playfair",
