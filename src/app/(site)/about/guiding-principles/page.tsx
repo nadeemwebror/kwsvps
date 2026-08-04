@@ -196,7 +196,7 @@ const pillars = [
     title: "Citizen Leaders",
     description:
       "Empowering students to become responsible, compassionate citizen leaders with integrity, empathy, and social awareness.",
-    image: "/assets/pillar-citizen-leaders.jpg",
+    image: "/assets/pillar-citizen-leaders-road-safety.jpg",
   },
 ];
 
@@ -404,23 +404,37 @@ export default function GuidingPrinciplesPage() {
               <div className="flex-1 min-w-0">
                 <div className="space-y-5 text-warm-gray leading-relaxed">
                   <Quote size={32} className="text-maroon/30" />
-                  <p className="italic">
-                    Placeholder for the Principal&apos;s message — an opening
-                    note welcoming families and sharing the school&apos;s
-                    guiding philosophy.
+                  <p>
+                    Every morning, as I watch our children walk through the
+                    school gates, I am reminded that each one carries a world of
+                    dreams, questions, and endless possibilities. At Khaitan
+                    World School it is our privilege to nurture not only their
+                    minds but also their hearts.
                   </p>
-                  <p className="italic">
-                    Placeholder for the Principal&apos;s thoughts on
-                    values-based education and how the school&apos;s values
-                    shape everyday learning.
+                  <p>
+                    We are raising children in a world that is changing every
+                    day. While we cannot predict what the future will look like,
+                    we can prepare them to face it with confidence, kindness,
+                    and an open mind. We want our learners to be curious enough
+                    to ask questions, courageous enough to try something new,
+                    humble enough to learn from others, and compassionate enough
+                    to make a positive difference wherever they go.
                   </p>
-                  <p className="italic">
-                    Placeholder for the Principal&apos;s vision — nurturing
-                    confident, compassionate, and globally minded citizens.
+                  <p>
+                    At our school, every child is seen, heard, and valued. We
+                    celebrate individuality, encourage diverse perspectives, and
+                    believe that mistakes are not setbacks but opportunities to
+                    grow. Our classrooms are places where children are inspired
+                    to think freely, dream boldly, and discover the joy of
+                    learning.
                   </p>
-                  <p className="italic">
-                    Placeholder for a closing message and invitation to visit
-                    the campus.
+                  <p>
+                    Education is most meaningful when schools and families walk
+                    hand in hand. Thank you for trusting us with your children.
+                    Together, let us help them become confident learners,
+                    thoughtful individuals, and caring human beings who are
+                    ready not just for the future, but to shape it with purpose
+                    and empathy.
                   </p>
                 </div>
 

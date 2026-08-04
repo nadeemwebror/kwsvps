@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Video as VideoIcon } from "lucide-react";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
 import SplitSlideshow from "@/components/ui/SplitSlideshow";
 import type { CommunitySection } from "@/lib/community";
@@ -97,14 +96,18 @@ export default function CommunityDetail({
             ))}
           </div>
 
-          {/* Video placeholder */}
-          <motion.div
-            {...fadeUp}
-            className="mt-14 aspect-video w-full rounded-2xl bg-charcoal flex flex-col items-center justify-center gap-2 text-white/50"
-          >
-            <VideoIcon size={40} className="opacity-70" />
-            <span className="text-sm font-medium">Video Placeholder</span>
-          </motion.div>
+          {/* Film — sections without one simply don't show a player. */}
+          {section.video && (
+            <motion.video
+              {...fadeUp}
+              className="mt-14 aspect-video w-full rounded-2xl bg-charcoal object-cover"
+              src={section.video}
+              poster={section.videoPoster}
+              controls
+              playsInline
+              preload="metadata"
+            />
+          )}
         </div>
 
         {/* Carousel — five slides, placeholders until photos are set.

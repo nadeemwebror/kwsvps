@@ -17,24 +17,34 @@ export function PostCard({ post, index = 0 }: { post: CardPost; index?: number }
       transition={{ delay: index * 0.1, duration: 0.5 }}
       className="group bg-[#faf7f2] rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 border border-gray-100"
     >
-      <Link href={href}>
-        <div className="h-48 relative overflow-hidden">
-          <Image
-            src={post.coverImage}
-            alt={post.title}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-700"
-          />
-          <div className="absolute top-4 left-4">
-            <span className="bg-maroon text-white text-xs font-semibold px-3 py-1 rounded-full">
-              {post.category}
-            </span>
+      {/* No cover photo — the card starts straight at the text. */}
+      {post.coverImage && (
+        <Link href={href}>
+          <div className="h-48 relative overflow-hidden">
+            <Image
+              src={post.coverImage}
+              alt={post.title}
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div className="absolute top-4 left-4">
+              <span className="bg-maroon text-white text-xs font-semibold px-3 py-1 rounded-full">
+                {post.category}
+              </span>
+            </div>
           </div>
-        </div>
-      </Link>
+        </Link>
+      )}
 
       <div className="px-6 py-4">
         <div className="flex items-center gap-3 text-xs text-warm-gray mb-3">
+          {/* The badge normally sits on the photo — without one it moves here
+              so the category is still shown. */}
+          {!post.coverImage && (
+            <span className="bg-maroon text-white font-semibold px-3 py-1 rounded-full">
+              {post.category}
+            </span>
+          )}
           {post.date && (
             <span className="flex items-center gap-1">
               <Calendar size={12} /> {post.date}
@@ -68,16 +78,21 @@ export function FeaturedPost({ post }: { post: CardPost }) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      className="grid md:grid-cols-2 gap-0 bg-[#faf7f2] rounded-3xl overflow-hidden mb-10 group"
+      className={`grid gap-0 bg-[#faf7f2] rounded-3xl overflow-hidden mb-10 group ${
+        /* Without a photo there is no second column to fill. */
+        post.coverImage ? "md:grid-cols-2" : ""
+      }`}
     >
-      <Link href={href} className="h-64 md:h-auto relative overflow-hidden block">
-        <Image
-          src={post.coverImage}
-          alt={post.title}
-          fill
-          className="object-cover group-hover:scale-105 transition-transform duration-700"
-        />
-      </Link>
+      {post.coverImage && (
+        <Link href={href} className="h-64 md:h-auto relative overflow-hidden block">
+          <Image
+            src={post.coverImage}
+            alt={post.title}
+            fill
+            className="object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+        </Link>
+      )}
       <div className="px-8 py-6 md:px-12 md:py-8 flex flex-col justify-center">
         <span className="text-maroon text-xs font-semibold tracking-wider uppercase">
           {post.category}

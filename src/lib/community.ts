@@ -10,8 +10,11 @@ export type CommunitySection = {
   cardDescription: string;
   /** Hero background image */
   heroImage: string;
-  
-  
+  /** Film shown mid-page — falls back to a placeholder block when unset */
+  video?: string;
+  /** Still shown before the film plays */
+  videoPoster?: string;
+
   intro: string;
   blocks: { title: string; body: string }[];
   /** Carousel slides — placeholders until photos are set */
@@ -27,6 +30,8 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
     cardDescription:
       "Induction, an integrated teaching framework, and continuous professional development for the educators at the heart of our school.",
     heroImage: "/assets/mentor-empowerment/banner.jpg",
+    video: "/assets/mentor-empowerment/mentor-empowerment.mp4",
+    videoPoster: "/assets/mentor-empowerment/mentor-empowerment-poster.jpg",
     intro:
       "Educators are the cornerstone of thriving schools. In the dynamic landscape of education, empowering teachers with the right tools, strategies, and support is crucial for fostering an environment where both educators and students thrive. The mentor empowerment programme is a comprehensive initiative designed to not only integrate teachers into the school's vision and values but also to continuously enhance their teaching practices and overall effectiveness.",
     blocks: [

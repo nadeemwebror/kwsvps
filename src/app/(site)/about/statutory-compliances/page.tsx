@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 /* ------------------------------------------------------------------ */
@@ -423,9 +423,10 @@ export default function StatutoryCompliancesPage() {
                   </thead>
                   <tbody>
                     {complianceItems.map((item, i) => (
-                      <>
+                      // The fragment is the list child, so the key belongs here
+                      // — a shorthand <> cannot carry one.
+                      <Fragment key={item.no}>
                         <tr
-                          key={`row-${item.no}`}
                           className={i % 2 === 0 ? "bg-[#faf7f2]" : "bg-[#f2ece2]"}
                         >
                           <td className="px-4 py-3.5 text-maroon font-bold text-sm text-center align-top">
@@ -454,7 +455,7 @@ export default function StatutoryCompliancesPage() {
                             </td>
                           </tr>
                         ))}
-                      </>
+                      </Fragment>
                     ))}
                   </tbody>
                 </table>

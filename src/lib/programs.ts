@@ -347,7 +347,10 @@ export const PROGRAMS: Program[] = [
         caption: "Makerspace: a playground for problem-solvers.",
         image: "/assets/junior/slide-makerspace.jpeg",
       },
-      { caption: "Class Assemblies: Learning Beyond Books" },
+      {
+        caption: "Class Assemblies: Learning Beyond Books",
+        image: "/assets/junior/slide-class-assemblies.jpg",
+      },
       {
         caption: "Research in Action",
         image: "/assets/junior/slide-research-in-action.jpg",

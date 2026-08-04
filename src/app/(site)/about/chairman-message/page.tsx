@@ -67,7 +67,7 @@ export default function ChairmanMessagePage() {
                     <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-lg">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src="/assets/ourteam4.jpg"
+                        src="/assets/chairman-anirudh-khaitan.jpg"
                         alt="Anirudh Khaitan — Chairman"
                         className="w-full h-full object-cover"
                       />

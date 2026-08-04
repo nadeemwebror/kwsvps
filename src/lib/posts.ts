@@ -19,15 +19,13 @@ export interface CardPost {
   title: string;
   slug: string;
   excerpt: string;
-  coverImage: string;
+  /** null when the post has no cover photo — cards then render without one. */
+  coverImage: string | null;
   category: string;
   date: string;
   readTime: string;
   basePath: string;
 }
-
-const FALLBACK_IMAGE =
-  "/assets/How-I-went-from-lazy-student-to-a-success.png";
 
 /**
  * Coerce a value that *should* be a Date but may arrive as an ISO string,
@@ -53,7 +51,7 @@ export function toCardPost(post: PostWithRelations): CardPost {
     title: post.title,
     slug: post.slug,
     excerpt: post.excerpt ?? "",
-    coverImage: post.coverImage ?? FALLBACK_IMAGE,
+    coverImage: post.coverImage,
     category: post.category?.name ?? "Article",
     date: formatPostDate(post.publishedAt),
     readTime: `${post.readingTimeMinutes} min read`,
