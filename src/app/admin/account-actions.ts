@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { MIN_PASSWORD_LENGTH } from "@/lib/password-policy";
 
+
 const changePasswordSchema = z
   .object({
     currentPassword: z.string().min(1, "Enter your current password"),
