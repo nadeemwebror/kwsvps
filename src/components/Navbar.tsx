@@ -88,9 +88,9 @@ const leftSections: MenuSection[] = [
       {
         heading: "Spirit",
         links: [
-          // SEWA is the community outreach programme — it lives on the
-          // existing /community-outreach page.
-          { label: "SEWA", href: "/community-outreach" },
+          // Same programme as Community Outreach under LIFE @KWS — /sewa is
+          // the same page under its SEWA hero.
+          { label: "SEWA", href: "/sewa" },
         ],
       },
     ],

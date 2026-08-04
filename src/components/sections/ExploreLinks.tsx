@@ -47,7 +47,9 @@ const SECTIONS: ExploreSection[] = [
   {
     segments: ["academics"],
     title: "Explore our academics",
-    links: academicsLinks,
+    // SEWA sits at /sewa rather than under /academics, so it isn't part of
+    // PROGRAMS and is appended by hand.
+    links: [...academicsLinks, { label: "SEWA", href: "/sewa" }],
   },
   {
     segments: ["admissions"],
@@ -111,6 +113,8 @@ const SECTIONS: ExploreSection[] = [
 const PATH_SECTION_OVERRIDES: Record<string, string> = {
   // Lives under /about, but belongs with the campus pages
   "/about/our-spaces": "campus-tour",
+  // Top-level route, but reached from the menu under Academics > Spirit
+  "/sewa": "academics",
 };
 
 /**
