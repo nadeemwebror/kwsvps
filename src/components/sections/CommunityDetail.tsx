@@ -80,7 +80,9 @@ export default function CommunityDetail({
           )}
           <motion.p
             {...fadeUp}
-            className="text-warm-gray leading-relaxed text-base md:text-lg mb-8"
+            /* Justified, but never hyphenated — breaking words mid-syllable
+               reads worse here than the wider word gaps justification leaves. */
+            className="text-warm-gray leading-relaxed text-base md:text-lg mb-8 text-justify hyphens-none"
           >
             {section.intro}
           </motion.p>

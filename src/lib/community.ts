@@ -67,7 +67,7 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
       },
       {
         caption: "Mentoring the mentors",
-        image: "/assets/mentor-empowerment/mentoring-the-mentors.jpg",
+        image: "/assets/mentor-empowerment/mentoring-the-mentors-final-1.jpg",
       },
       {
         caption: "External training sessions",
