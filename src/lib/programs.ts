@@ -218,7 +218,7 @@ export const PROGRAMS: Program[] = [
     ],
     slideshow: [
       {
-        caption: "Little creators bringing their stories to life on screen",
+        caption: "Learning Comes Alive Through Storytelling.",
         image: "/assets/foundation/slide-stories-on-screen.jpg",
       },
       {
@@ -226,8 +226,9 @@ export const PROGRAMS: Program[] = [
         image: "/assets/foundation/slide-on-stage.jpg",
       },
       {
-        caption: "Creativo: Where ideas take shape.",
-        image: "/assets/foundation/slide-creativo.jpg",
+        caption:
+          "Showcasing Learning at the Exit Point with Parents as Partners",
+        image: "/assets/foundation/slide-exit-point.jpg",
       },
       {
         caption: "Sportsmanship starts early at KWS.",
@@ -331,17 +332,15 @@ export const PROGRAMS: Program[] = [
       { name: "Rashmi Tyagi", designation: "Academic Coordinator" },
     ],
     slideshow: [
-      {
-        caption: "Celebrating culture through music.",
-        image: "/assets/junior/slide-culture-through-music.jpg",
-      },
+     
       {
         caption: "Building numeracy through play.",
         image: "/assets/junior/slide-numeracy-through-play.jpg",
       },
       {
-        caption: "Project-based learning in action.",
-        image: "/assets/junior/slide-project-based-learning.jpeg",
+        caption:
+          "Nurturing Curious Minds and a Lifelong Love for Reading.",
+        image: "/assets/junior/slide-library-reading.jpg",
       },
       {
         caption: "Makerspace: a playground for problem-solvers.",
@@ -350,10 +349,6 @@ export const PROGRAMS: Program[] = [
       {
         caption: "Class Assemblies: Learning Beyond Books",
         image: "/assets/junior/slide-class-assemblies.jpg",
-      },
-      {
-        caption: "Research in Action",
-        image: "/assets/junior/slide-research-in-action.jpg",
       },
       {
         caption: "Fireless Cooking: Hands-on culinary",
@@ -788,8 +783,9 @@ export const PROGRAMS: Program[] = [
     showTestimonials: true,
     gallerySlides: [
       {
-        caption: "Close control under pressure on the football pitch.",
-        image: "/assets/sports/pe-football-strike.jpg",
+        caption:
+          "Building Focus, Precision and Confidence Through Shooting Sports.",
+        image: "/assets/sports/pe-shooting-range.jpg",
       },
       {
         caption: "A full-sided game — space, movement and teamwork.",
@@ -804,8 +800,9 @@ export const PROGRAMS: Program[] = [
         image: "/assets/sports/pe-chess.jpg",
       },
       {
-        caption: "Taekwondo practice — balance, focus and a clean strike.",
-        image: "/assets/sports/pe-taekwondo.jpg",
+        caption:
+          "Building Strength, Discipline and Confidence Through Taekwondo.",
+        image: "/assets/sports/pe-taekwondo-sparring.jpg",
       },
     ],
     mediaCards: [
@@ -953,21 +950,6 @@ export const PROGRAMS: Program[] = [
     ],
   },
   {
-    slug: "special-education",
-    title: "Well-being",
-    tagline: "",
-    cardDescription:
-      "Nurturing, individualized support for students with diverse learning needs in an inclusive environment.",
-    intro:
-      "Karuna School – The Khaitan Legacy of Inclusive Education: A safe, inclusive, and joyful learning space where every child feels respected, inspired, and loved for who they are.\n\nAs a proud part of the Khaitan legacy, Karuna is a specialized learning space that celebrates diversity and champions potential. From occupational and behavioural therapy to creative arts, sports, and cultural experiences, every program is designed to build confidence, communication, and essential life skills.\n\nDesigned for children with Autism, ADHD, Dyslexia, and other learning differences, it offers a nurturing ecosystem that blends compassion, expertise, and innovation.\n\nWith a student–teacher ratio of 1:7, a team of passionate and highly skilled special educators, therapists, and counsellors combine academics with therapies, life skills, and emotional development.\n\nAt Karuna, we believe every child is exceptional; not in spite of their differences, but because of them.",
-    sections: [],
-    highlights: [],
-    heroImage: "/assets/academics/well-being.jpg",
-    gallery: [],
-    group: "program",
-    classRange: "All Classes",
-  },
-  {
     // Placeholder page — real content and photos pending from the school.
     slug: "inclusion",
     title: "Inclusion",
@@ -992,6 +974,22 @@ export const PROGRAMS: Program[] = [
     group: "program",
     classRange: "All Classes",
   },
+  {
+    slug: "special-education",
+    title: "Well-being",
+    tagline: "",
+    cardDescription:
+      "Nurturing, individualized support for students with diverse learning needs in an inclusive environment.",
+    intro:
+      "Karuna School – The Khaitan Legacy of Inclusive Education: A safe, inclusive, and joyful learning space where every child feels respected, inspired, and loved for who they are.\n\nAs a proud part of the Khaitan legacy, Karuna is a specialized learning space that celebrates diversity and champions potential. From occupational and behavioural therapy to creative arts, sports, and cultural experiences, every program is designed to build confidence, communication, and essential life skills.\n\nDesigned for children with Autism, ADHD, Dyslexia, and other learning differences, it offers a nurturing ecosystem that blends compassion, expertise, and innovation.\n\nWith a student–teacher ratio of 1:7, a team of passionate and highly skilled special educators, therapists, and counsellors combine academics with therapies, life skills, and emotional development.\n\nAt Karuna, we believe every child is exceptional; not in spite of their differences, but because of them.",
+    sections: [],
+    highlights: [],
+    heroImage: "/assets/academics/well-being.jpg",
+    gallery: [],
+    group: "program",
+    classRange: "All Classes",
+  },
+ 
 ];
 
 

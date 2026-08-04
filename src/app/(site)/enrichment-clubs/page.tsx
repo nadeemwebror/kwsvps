@@ -225,16 +225,15 @@ export default function KautukamPage() {
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Kautukam — <span className="text-maroon">Hobby Clubs</span>
+              KAUTUKAM —{" "}
+              <span className="text-maroon">Where Interests Take Flight</span>
             </h2>
             <p className="text-warm-gray text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
-              We at KWS are committed to the holistic development of our
-              learners which helps in shaping their personalities. Kautukam will
-              ensure that students develop multiple skills while getting an
-              opportunity to nurture their passion and promote new interests and
-              hobbies, as they get to choose 3 clubs over the year, where
-              students will be exposed to 1 club of their choice, over 2
-              learning cycles.
+              KAUTUKAM, our Hobby Club programme, gives students the space to
+              discover interests, explore passions and develop skills beyond
+              academics. Through choice, creativity and hands-on engagement,
+              children build confidence, curiosity, collaboration and a stronger
+              sense of who they are.
             </p>
           </motion.div>
 

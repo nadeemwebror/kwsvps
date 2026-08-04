@@ -97,17 +97,14 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
         body: "We firmly believe in the partnership between home and school in a child's education. Through our workshops and conferences, we aim to foster an open, collaborative, and supportive environment where parents feel empowered to actively contribute to their child's success. From understanding curriculum goals in subjects like Math and English to effective communication strategies, these sessions strengthen the parent's role as a crucial influencer in their child's academic success. In navigating the digital age, workshops led by Cyber Risk Advisors cover online safety, digital citizenship, and utilising technology for learning. Additionally, workshops focusing on emotional well-being offer strategies to nurture resilience and create a positive home environment.",
       },
       {
-        title: "Parent School Association (PSA)",
-        body: "We recognise the vital role of parent involvement in fostering a strong school community. To ensure a structured and representative connection, we have established the Parent School Association (PSA). This body comprises elected class representatives from every stage of the school. Through this system, we aim to bridge the gap between the parents and the school, fostering a collaborative partnership for the holistic development of our students.",
+        title: "Parent School Partnership (PSP)",
+        body: "We recognise the vital role of parent involvement in fostering a strong school community. To ensure a structured and representative connection, we have established the Parent School Parnership (PSP). This body comprises elected class representatives from every stage of the school. Through this system, we aim to bridge the gap between the parents and the school, fostering a collaborative partnership for the holistic development of our students.",
       },
       {
-        title: "Parent Walk-Ins",
-        body: "In our efforts to strengthen the connection between the home and school, we encourage parents to participate in our walk-ins, held regularly. These sessions offer insights into the school curriculum, teaching methodologies, and ongoing activities. Additionally, we host academic workshops and seminars to equip parents with effective learning strategies, homework assistance techniques, and methods to foster a conducive learning environment at home. This shared understanding empowers parents to enhance and support their child's educational journey beyond the classroom, reinforcing learning experiences at home.",
+        title: "Parent Orientation",
+        body: "In our efforts to strengthen the connection between the home and school, we encourage parents to participate in our parent orientation, held regularly. These sessions offer insights into the school curriculum, teaching methodologies, and ongoing activities. Additionally, we host academic workshops and seminars to equip parents with effective learning strategies, homework assistance techniques, and methods to foster a conducive learning environment at home. This shared understanding empowers parents to enhance and support their child's educational journey beyond the classroom, reinforcing learning experiences at home.",
       },
-      {
-        title: "Parent Seva",
-        body: "We deeply value parent involvement and recognise the vital role they play in our school community. Parents are encouraged to volunteer in various capacities, including serving as exam scribes for our inclusion programme, assisting with bus duties, and contributing to the organisation of school events. Whether it is lending a hand during classroom activities, supporting extracurricular programmes, or supporting in form mornings and evenings, every contribution strengthens the bond between the home and the school. Together, we create a nurturing environment where students thrive, and parent engagement is a cornerstone of our success.",
-      },
+   
     ],
     slides: [
       {
@@ -145,10 +142,6 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
     intro:
       "Our didis and bhaiyas, the backbone of our institution, embody the spirit of our inclusive community. Their tireless dedication and unwavering support ensure the smooth functioning of our daily operations, from maintaining cleanliness to offering assistance with warmth and kindness. Beyond their roles, they weave a fabric of care and belongingness, making every individual feel valued and respected. Their presence fosters a sense of unity and solidarity, enriching our diverse community with their unique backgrounds and experiences.",
     blocks: [
-      {
-        title: "Umang Utsav",
-        body: "Umang Utsav provides our support staff, affectionately known as didis and bhaiyas, with a platform to unveil their hidden talents through various performances including singing, poetry recitations, and dance. This not only showcases their diverse abilities but also nurtures a sense of belonging and pride within the school community. Through active participation in hosting and performances, Umang Utsav underscores inclusivity and appreciation for every member's contributions, reinforcing the school's ethos of unity and support. The event concludes with the recognition and rewarding of standout performers, further strengthening the bond between staff and school, thereby enhancing the overall school experience for all participants.",
-      },
     ],
     slides: [
       {
@@ -157,7 +150,7 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
         image: "/assets/didis-and-bhaiyas/life-skills-in-action-final.jpg",
       },
       {
-        caption: "Umang Utsav — talents beyond the everyday role",
+        caption: "Moments of Joy, Laughter and Togetherness with Our Didis",
         image: "/assets/didis-and-bhaiyas/umang-utsav.jpg",
       },
       {

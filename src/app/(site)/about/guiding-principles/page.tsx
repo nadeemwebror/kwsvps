@@ -231,8 +231,7 @@ export default function GuidingPrinciplesPage() {
             transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" as const }}
             className="text-white/90 text-lg max-w-2xl mt-4"
           >
-            The purpose, values and commitments that drive everything we do at
-            Khaitan World School.
+            The purpose, values and commitments that drive everything we do.
           </motion.p>
         </div>
       </section>

@@ -101,7 +101,8 @@ export default function NewslettersPage() {
                     transition={{ duration: 0.6, ease: "easeOut" as const }}
                     className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4"
                   >
-                    Campus life, <span className="text-maroon">delivered.</span>
+                    Buzz: The Story of{" "}
+                    <span className="text-maroon">School Life</span>
                   </motion.h2>
                   <motion.p
                     initial={{ opacity: 0, y: 30 }}
@@ -110,10 +111,23 @@ export default function NewslettersPage() {
                     transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
                     className="text-warm-gray text-base md:text-lg leading-relaxed"
                   >
-                    Our newsletters keep families close to the life of the
-                    school, from monthly round-ups of milestones and
-                    celebrations to weekly grade-level bulletins. Here is the
-                    archive.
+                    Buzz is our quarterly celebration of life at school, a
+                    vibrant kaleidoscope of learning, laughter, creativity and
+                    achievement. Led by the school&apos;s Literary Team, it
+                    brings together the many moments that make each day
+                    meaningful.
+                  </motion.p>
+                  <motion.p
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" as const }}
+                    className="text-warm-gray text-base md:text-lg leading-relaxed mt-4"
+                  >
+                    More than a collection of events, each edition reflects the
+                    energy of a school that is always alive with ideas and
+                    possibilities, bringing our students, families and wider
+                    community together through the stories that connect us.
                   </motion.p>
                 </div>
               </div>

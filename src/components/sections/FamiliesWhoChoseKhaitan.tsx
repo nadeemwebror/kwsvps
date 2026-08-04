@@ -16,19 +16,21 @@ const TESTIMONIAL = {
   poster: "/assets/parents/poster-parent-testimonial.jpg",
 };
 
-/* Parent quotes flanking the film. */
+/* Parent quotes flanking the film. The grade is its own field rather than
+   part of the name, so QuoteCard renders it on the line below in the small
+   gold caps used for attribution — the same slot every other `role` uses. */
 const QUOTES = [
   {
     quote:
       "Being part of Khaitan World School since its very first batch has been a wonderful journey. Watching the school grow while its warmth, care, and commitment to every child remain unchanged has been truly heartening. It's a happy place where children love to learn, grow, and thrive.",
-    name: "Parent of Shuarya Bhalla - Grade III",
-    role: "",
+    name: "Parent of Shuarya Bhalla",
+    role: "Grade 3",
   },
   {
     quote:
       "We are incredibly grateful to Khaitan World School for nurturing our child's confidence and overall personality. From a shy learner to a confident communicator, her transformation has been remarkable. The dedication and encouragement of the teachers have made a lasting impact on her growth and development.",
-    name: "Parent of Aarna Wadhwa - Grade III",
-    role: "",
+    name: "Parent of Aarna Wadhwa",
+    role: "Grade 3",
   },
 ];
 

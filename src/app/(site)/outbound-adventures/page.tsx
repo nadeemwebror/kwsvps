@@ -83,25 +83,72 @@ export default function OutboundAdventuresPage() {
             {...fadeUp}
             className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-6"
           >
-            Building character and fostering{" "}
-            <span className="text-maroon">resilience</span>
+            Outbound Adventures:{" "}
+            <span className="text-maroon">Learning Beyond the Classroom</span>
           </motion.h2>
           <motion.div
             {...fadeUp}
             className="space-y-5 text-warm-gray leading-relaxed text-base md:text-lg text-center"
           >
             <p>
-              Outbound Adventures is a full educational programme built around
-              the outdoors — expeditions, team-building and learning by doing.
-              Students take on real challenges away from the classroom, the kind
-              that stretch them physically and mentally in equal measure.
+              Our outbound programmes are thoughtfully designed experiential
+              journeys that enable students to explore, question, reflect and
+              grow through meaningful real-world experiences.
             </p>
+          </motion.div>
+
+          {/* Khoj */}
+          <motion.div {...fadeUp} className="mt-10">
+            {/* Sub-headings follow the site's h3 convention — text-xl, all
+                charcoal — so they read as subordinate to the section h2 above
+                rather than competing with it. */}
+            <h3 className="font-heading text-charcoal text-xl font-bold tracking-tight text-center mb-3">
+              Khoj: Discovering Learning in the Real World
+            </h3>
+            <div className="space-y-5 text-warm-gray leading-relaxed text-base md:text-lg text-center">
+              <p>
+                Beginning from Grade 3, Khoj takes students beyond the school
+                campus through carefully planned day visits and extended
+                educational trips. True to its name, Khoj encourages curiosity
+                and discovery&mdash;helping children connect what they learn in
+                the classroom with the world around them.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Saksham */}
+          <motion.div {...fadeUp} className="mt-10">
+            <h3 className="font-heading text-charcoal text-xl font-bold tracking-tight text-center mb-3">
+              Saksham: Building Strength from Within
+            </h3>
+            <div className="space-y-5 text-warm-gray leading-relaxed text-base md:text-lg text-center">
+              <p>
+                Introduced for senior students, Saksham focuses on developing
+                the attitudes and mindsets that prepare young people for life.
+                Anchored in the school&apos;s philosophy of Be More, Be Better,
+                these outbound experiences challenge students to step beyond
+                their comfort zones, persevere through difficulty, collaborate
+                with others and recognise their own potential.
+              </p>
+              <p>
+                Every journey includes purposeful opportunities for reflection,
+                enabling students to understand their choices, learn from their
+                experiences and return with greater confidence, resilience and
+                self-awareness.
+              </p>
+            </div>
+          </motion.div>
+
+          <motion.div
+            {...fadeUp}
+            className="mt-10 space-y-5 text-warm-gray leading-relaxed text-base md:text-lg text-center"
+          >
             <p>
-              The team activities are deliberately non-competitive. Collaboration,
-              problem-solving and decision-making are what get practised, in a
-              setting where it is safe to try and to fail. What comes back with
-              them is stronger friendships, a steadier sense of discipline, and
-              memories they keep for years.
+              Together, Khoj and Saksham ensure that every outbound experience
+              has a clear purpose. They are not simply trips, but powerful
+              learning journeys&mdash;carefully planned to create lessons,
+              memories and insights that remain with students long after they
+              return.
             </p>
           </motion.div>
         </div>
