@@ -10,7 +10,7 @@ export type CommunitySection = {
   cardDescription: string;
   /** Hero background image */
   heroImage: string;
-  
+
   /** Film shown mid-page — falls back to a placeholder block when unset */
   video?: string;
   /** Still shown before the film plays */
