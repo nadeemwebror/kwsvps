@@ -98,7 +98,11 @@ export default function PhotoLightbox({
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.25, ease: "easeOut" as const }}
-            className="relative w-[90vw] h-[80vh] max-w-4xl"
+            /* `dvh` not `vh`: with the browser chrome showing, 80vh measured
+               against the taller URL-bar-hidden viewport and pushed the caption
+               below the fold. Inset from the edges so the arrow buttons sit
+               beside the photo rather than on top of it. */
+            className="relative w-[74vw] sm:w-[82vw] md:w-[90vw] h-[70dvh] sm:h-[76dvh] md:h-[80dvh] max-w-4xl"
             onClick={(e) => e.stopPropagation()}
           >
             <Image

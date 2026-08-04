@@ -36,7 +36,7 @@ export default function AdmissionEnquiry() {
               Admission enquiry
             </p>
             <h2
-              className="text-[#221d22] font-extrabold text-[2.2rem] md:text-[2.9rem] leading-[1.08] tracking-[-0.02em] mb-5"
+              className="text-[#221d22] font-extrabold text-[1.85rem] min-[380px]:text-[2.2rem] md:text-[2.9rem] leading-[1.08] tracking-[-0.02em] mb-5"
               style={{ fontFamily: "var(--font-fraunces), serif" }}
             >
               Come and see the{" "}

@@ -25,6 +25,7 @@ export function PostCard({ post, index = 0 }: { post: CardPost; index?: number }
               src={post.coverImage}
               alt={post.title}
               fill
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
               className="object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute top-4 left-4">
@@ -89,6 +90,7 @@ export function FeaturedPost({ post }: { post: CardPost }) {
             src={post.coverImage}
             alt={post.title}
             fill
+            sizes="(max-width: 767px) 100vw, 50vw"
             className="object-cover group-hover:scale-105 transition-transform duration-700"
           />
         </Link>

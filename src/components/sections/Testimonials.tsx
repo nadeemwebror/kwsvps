@@ -112,12 +112,14 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
         </motion.div>
 
         {/* Tab pills — always shown, so a single tab still labels whose voices these are */}
-        <div className="flex justify-center gap-3 mb-10">
+        {/* Wraps: three pills at their desktop padding measure ~396px, which
+            does not fit a 320px screen on one line. */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 md:mb-10">
           {tabs.map((tab) => (
             <button
               key={tab}
               onClick={() => switchTab(tab)}
-              className={`px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
+              className={`px-5 sm:px-8 py-3 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
                 activeTab === tab
                   ? "bg-maroon text-white shadow-md"
                   : "border-2 border-maroon text-maroon hover:bg-maroon/5"
@@ -134,12 +136,17 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
+          {/* The side arrows are hidden below sm and reappear beneath the card,
+              next to the dots. Kept inline, the two 54px buttons plus their
+              gaps claimed 156px of a 320px screen, leaving the card ~52px of
+              inner width — so the 160px avatar inside it pushed 84px past the
+              edge of the page. */}
           <div className="flex items-center gap-6">
             {/* Left arrow */}
             <button
               onClick={prev}
               aria-label="Previous"
-              className="p-4 rounded-full bg-maroon text-white hover:bg-maroon-dark transition-colors duration-300 flex-shrink-0 shadow-md"
+              className="hidden sm:block p-4 rounded-full bg-maroon text-white hover:bg-maroon-dark transition-colors duration-300 flex-shrink-0 shadow-md"
             >
               <ChevronLeft size={22} />
             </button>
@@ -151,10 +158,10 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3, ease: "easeOut" as const }}
-                className="flex-1"
+                className="flex-1 min-w-0"
               >
                 {/* Background card */}
-                <div className="bg-[#faf7f2] rounded-2xl shadow-lg px-8 md:px-14 py-7 md:py-9 flex flex-col md:flex-row items-center gap-10 md:gap-14 overflow-hidden">
+                <div className="bg-[#faf7f2] rounded-2xl shadow-lg px-5 sm:px-8 md:px-14 py-6 sm:py-7 md:py-9 flex flex-col md:flex-row items-center gap-6 sm:gap-10 md:gap-14 overflow-hidden">
                   {/* Circular photo — slides in from left */}
                   <motion.div
                     key={`img-${activeTab}-${index}`}
@@ -164,17 +171,18 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
                     className="flex-shrink-0"
                   >
                     {current.image ? (
-                      <div className="w-40 h-40 md:w-52 md:h-52 rounded-full overflow-hidden relative ring-[5px] ring-maroon/30 shadow-lg">
+                      <div className="w-28 h-28 sm:w-40 sm:h-40 md:w-52 md:h-52 rounded-full overflow-hidden relative ring-[5px] ring-maroon/30 shadow-lg">
                         <Image
                           src={current.image}
                           alt={current.name}
                           fill
+                          sizes="(max-width: 639px) 112px, (max-width: 767px) 160px, 208px"
                           className="object-cover"
                         />
                       </div>
                     ) : (
-                      <div className="w-40 h-40 md:w-52 md:h-52 rounded-full bg-gradient-to-br from-maroon/15 to-maroon/5 flex items-center justify-center ring-[5px] ring-maroon/30 shadow-lg">
-                        <span className="font-serif text-5xl md:text-6xl font-bold text-maroon">
+                      <div className="w-28 h-28 sm:w-40 sm:h-40 md:w-52 md:h-52 rounded-full bg-gradient-to-br from-maroon/15 to-maroon/5 flex items-center justify-center ring-[5px] ring-maroon/30 shadow-lg">
+                        <span className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-maroon">
                           {getInitials(current.name)}
                         </span>
                       </div>
@@ -209,24 +217,48 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
             <button
               onClick={next}
               aria-label="Next"
-              className="p-4 rounded-full bg-maroon text-white hover:bg-maroon-dark transition-colors duration-300 flex-shrink-0 shadow-md"
+              className="hidden sm:block p-4 rounded-full bg-maroon text-white hover:bg-maroon-dark transition-colors duration-300 flex-shrink-0 shadow-md"
             >
               <ChevronRight size={22} />
             </button>
           </div>
 
-          {/* Dot indicators */}
-          <div className="flex justify-center gap-2.5 mt-10">
+          {/* Controls — dots on every size, flanked by the arrows on phones,
+              where they no longer sit beside the card. */}
+          <div className="flex justify-center items-center gap-3 mt-8 md:mt-10">
+            <button
+              onClick={prev}
+              aria-label="Previous"
+              className="sm:hidden w-11 h-11 shrink-0 grid place-items-center rounded-full bg-maroon text-white shadow-md"
+            >
+              <ChevronLeft size={20} />
+            </button>
+
             {items.map((_, i) => (
+              /* The visible dot stays 12px, but the button around it is 44px
+                 so it can actually be tapped. */
               <button
                 key={i}
                 onClick={() => setIndex(i)}
-                className={`h-3 rounded-full transition-all duration-300 ${
-                  i === index ? "bg-maroon w-8" : "bg-maroon/20 w-3"
-                }`}
+                className="h-11 px-1 grid place-items-center group"
                 aria-label={`Go to testimonial ${i + 1}`}
-              />
+                aria-current={i === index}
+              >
+                <span
+                  className={`block h-3 rounded-full transition-all duration-300 ${
+                    i === index ? "bg-maroon w-8" : "bg-maroon/20 w-3 group-hover:bg-maroon/40"
+                  }`}
+                />
+              </button>
             ))}
+
+            <button
+              onClick={next}
+              aria-label="Next"
+              className="sm:hidden w-11 h-11 shrink-0 grid place-items-center rounded-full bg-maroon text-white shadow-md"
+            >
+              <ChevronRight size={20} />
+            </button>
           </div>
         </div>
       </div>

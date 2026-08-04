@@ -32,13 +32,17 @@ export default function Pagination({ page, totalPages, basePath }: PaginationPro
   const href = (n: number) => (n <= 1 ? basePath : `${basePath}${sep}page=${n}`);
   const pages = pageWindow(page, totalPages);
 
+  // 44px square minimum — these were 40px, and they are the one control on a
+  // listing page that has to be hit accurately.
   const baseBtn =
-    "inline-flex items-center justify-center min-w-10 h-10 px-3 rounded-xl text-sm font-medium transition-colors";
+    "inline-flex items-center justify-center min-w-11 h-11 px-3 rounded-xl text-sm font-medium transition-colors";
 
   return (
     <nav
       aria-label="Pagination"
-      className="flex items-center justify-center gap-1.5 mt-12"
+      /* Wraps rather than overflowing: a long run of page numbers plus both
+         arrows does not fit on one line at 320px. */
+      className="flex flex-wrap items-center justify-center gap-1.5 mt-12"
     >
       {page > 1 ? (
         <Link href={href(page - 1)} aria-label="Previous page" className={`${baseBtn} border border-gray-200 text-charcoal hover:bg-light-gray`}>

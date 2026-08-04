@@ -87,6 +87,7 @@ export default function PostDetail({
               src={post.coverImage}
               alt={post.title}
               fill
+              sizes="(max-width: 895px) 100vw, 896px"
               className="object-cover"
               priority
             />

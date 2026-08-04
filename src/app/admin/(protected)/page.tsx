@@ -56,13 +56,16 @@ export default async function AdminDashboard({
         </Link>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
+      {/* Five columns cannot fit a phone; scrolling the table sideways keeps
+          every column at a readable width instead of clipping the Actions
+          column, which is where edit and delete live. */}
+      <div className="bg-white rounded-2xl shadow-sm overflow-x-auto">
         {posts.length === 0 ? (
           <p className="text-warm-gray text-center py-16">
             No posts yet. Create your first one.
           </p>
         ) : (
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="bg-light-gray text-warm-gray uppercase text-xs">
               <tr>
                 <th className="px-5 py-3">Title</th>

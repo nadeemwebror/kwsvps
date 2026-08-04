@@ -155,26 +155,35 @@ export default function ExploreLinks() {
   const [lead, ...rest] = section.title.split(" ");
 
   return (
-    <section className="bg-[#faf7f2] py-9 md:py-12">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="bg-[#faf7f2] py-7 sm:py-9 md:py-12">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
         <motion.h2
           {...fadeUp}
-          className="font-heading text-charcoal text-2xl md:text-3xl font-bold tracking-tight mb-8"
+          className="font-heading text-charcoal text-xl sm:text-2xl md:text-3xl font-bold tracking-tight mb-5 sm:mb-8"
         >
           {lead} <span className="text-maroon">{rest.join(" ")}</span>
         </motion.h2>
 
-        <motion.div {...fadeUp} className="flex flex-wrap gap-3">
+        {/* Two even columns on phones, free-flowing pills from sm up.
+            Each pill is sized to its own label, so left to wrap on a narrow
+            screen they fell one per line with a ragged right edge — the About
+            strip alone ran 633px, most of a phone screen, for ten links. On a
+            fixed two-column grid the same links take roughly half the height
+            and line up, and the pill styling is unchanged. */}
+        <motion.div
+          {...fadeUp}
+          className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3"
+        >
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="group inline-flex items-center gap-2 rounded-full border border-maroon/25 bg-light-gray px-5 py-2.5 text-[15px] font-medium text-charcoal transition-all duration-300 hover:border-maroon hover:bg-maroon hover:text-white hover:shadow-md"
+              className="group inline-flex h-full min-h-11 w-full items-center justify-between gap-1.5 rounded-full border border-maroon/25 bg-light-gray px-3.5 py-2 text-[13px] font-medium leading-snug text-charcoal transition-all duration-300 hover:border-maroon hover:bg-maroon hover:text-white hover:shadow-md sm:w-auto sm:justify-start sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[15px]"
             >
               {l.label}
               <ArrowUpRight
                 size={15}
-                className="text-maroon transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                className="shrink-0 text-maroon transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
               />
             </Link>
           ))}

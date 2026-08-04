@@ -45,7 +45,7 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero with Title Overlay */}
-      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
+      <section className="relative w-full h-hero flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -59,7 +59,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+            className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
             Contact Us
           </motion.h1>
@@ -142,11 +142,14 @@ export default function ContactPage() {
                   transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
                   className="rounded-xl overflow-hidden bg-[#faf7f2]"
                 >
+                  {/* Calendly needs vertical room, but a flat 700px is over
+                      90% of a phone screen. Height tracks the viewport on small
+                      screens and settles at the original 700px from md up. */}
                   <iframe
                     src={CALENDLY_URL}
                     title="Schedule a meeting with Khaitan World School"
-                    className="w-full border-0"
-                    style={{ height: "700px" }}
+                    loading="lazy"
+                    className="w-full border-0 h-[78dvh] min-h-[460px] md:h-[700px] md:min-h-0"
                   />
                 </motion.div>
 
@@ -155,7 +158,7 @@ export default function ContactPage() {
                     href={CALENDLY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-maroon font-semibold hover:gap-3 transition-all"
+                    className="inline-flex items-center min-h-11 gap-2 text-maroon font-semibold hover:gap-3 transition-all"
                   >
                     Open scheduling page in a new tab <ArrowRight size={16} />
                   </a>
@@ -193,7 +196,7 @@ export default function ContactPage() {
                       href="https://maps.google.com/?q=Khaitan+World+School+Ghaziabad"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-maroon font-semibold hover:gap-3 transition-all"
+                      className="inline-flex items-center min-h-11 gap-2 text-maroon font-semibold hover:gap-3 transition-all"
                     >
                       Open in Google Maps <ArrowRight size={16} />
                     </a>

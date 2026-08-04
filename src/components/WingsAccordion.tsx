@@ -25,7 +25,12 @@ export default function WingsAccordion({ wings }: { wings: Program[] }) {
   const [active, setActive] = useState<string | null>(null);
 
   return (
-    <div className="flex h-[600px] overflow-hidden md:h-[280px]">
+    /* Stacks into full-width bands on phones. Left as a row, the three wings
+       split a 320px screen into ~87px-wide by 580px-tall slivers, which no
+       title or description could be read in. The flex-grow interaction is
+       direction-agnostic, so an active panel simply grows taller instead of
+       wider and the behaviour carries over unchanged. */
+    <div className="flex flex-col md:flex-row h-[600px] overflow-hidden md:h-[280px]">
       {wings.map((wing) => {
         const isActive = active === wing.slug;
         return (
@@ -51,7 +56,9 @@ export default function WingsAccordion({ wings }: { wings: Program[] }) {
               src={wing.heroImage}
               alt={wing.title}
               fill
-              sizes="(max-width: 767px) 25vw, (max-width: 1024px) 50vw, 25vw"
+              /* Full-bleed once the panels stack, so the old 25vw hint would
+                 have fetched an image a quarter of the width it is drawn at. */
+              sizes="(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-cover"
             />
 

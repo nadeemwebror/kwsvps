@@ -96,6 +96,7 @@ export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
                   src={slide.image}
                   alt={slide.caption}
                   fill
+                  sizes="(max-width: 767px) 100vw, 65vw"
                   className={`object-cover ${
                     i === index && !reduceMotion
                       ? "animate-[kenBurns_4.5s_ease-out_forwards]"
@@ -113,10 +114,10 @@ export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
         </div>
 
         {/* Caption panel — right third */}
-        <div className="relative w-full md:w-[35%]  bg-taupe-400 flex flex-col px-8 py-6 md:px-12 md:py-8 lg:px-14 lg:py-9 min-h-[260px] md:min-h-0">
+        <div className="relative w-full md:w-[35%] min-w-0 bg-taupe-400 flex flex-col px-5 py-6 sm:px-8 md:px-12 md:py-8 lg:px-14 lg:py-9 min-h-[240px] sm:min-h-[260px] md:min-h-0">
           <p
             key={index}
-            className="text-white font-serif font-medium text-3xl md:text-4xl lg:text-5xl leading-snug md:leading-snug lg:leading-snug animate-[captionIn_0.6s_ease-out]"
+            className="text-white font-serif font-medium text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-snug md:leading-snug lg:leading-snug animate-[captionIn_0.6s_ease-out]"
           >
             {slides[index].caption}
           </p>
@@ -139,7 +140,7 @@ export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
                 type="button"
                 onClick={() => go(-1)}
                 aria-label="Previous slide"
-                className="rounded-full border border-cream/60 text-cream bg-cream/15 hover:bg-cream/30 p-2.5 transition-colors"
+                className="grid place-items-center w-11 h-11 shrink-0 rounded-full border border-cream/60 text-cream bg-cream/15 hover:bg-cream/30 transition-colors"
               >
                 <ChevronLeft size={20} />
               </button>
@@ -147,7 +148,7 @@ export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
                 type="button"
                 onClick={() => go(1)}
                 aria-label="Next slide"
-                className="rounded-full border border-cream/60 text-cream hover:bg-cream/20 p-2.5 transition-colors"
+                className="grid place-items-center w-11 h-11 shrink-0 rounded-full border border-cream/60 text-cream hover:bg-cream/20 transition-colors"
               >
                 <ChevronRight size={20} />
               </button>

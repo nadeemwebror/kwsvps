@@ -92,7 +92,7 @@ export default function PeopleBehindSchool() {
             In their words
           </p>
           <h2
-            className="text-[#221d22] font-extrabold text-[2.2rem] md:text-[2.9rem] leading-[1.08] tracking-[-0.02em] mb-5"
+            className="text-[#221d22] font-extrabold text-[1.85rem] min-[380px]:text-[2.2rem] md:text-[2.9rem] leading-[1.08] tracking-[-0.02em] mb-5"
             style={{ fontFamily: "var(--font-fraunces), serif" }}
           >
             The people behind{" "}
@@ -117,7 +117,7 @@ export default function PeopleBehindSchool() {
                 delay: i * 0.08,
                 ease: "easeOut" as const,
               }}
-              className={`flex h-full flex-col rounded-[20px] px-[1.6rem] py-[1.15rem] xl:px-[1.35rem] xl:py-[0.95rem] ${
+              className={`flex h-full flex-col rounded-[20px] px-5 sm:px-[1.6rem] py-5 sm:py-[1.15rem] xl:px-[1.35rem] xl:py-[0.95rem] ${
                 i === HIGHLIGHT_INDEX
                   ? "bg-[#f0e9dc]"
                   : "bg-[#faf7f2] border border-[#211921]/12"

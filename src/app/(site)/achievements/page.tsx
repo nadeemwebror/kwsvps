@@ -132,7 +132,7 @@ export default function AchievementsPage() {
   return (
     <>
       {/* ══════ HERO ══════ */}
-      <section className="relative w-full h-[calc(100vh-88px)] flex items-end overflow-hidden">
+      <section className="relative w-full h-hero flex items-end overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: "url(/assets/inaugurationceremony6.jpg)" }}
@@ -151,7 +151,7 @@ export default function AchievementsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+            className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
             Achievements
           </motion.h1>
@@ -237,7 +237,7 @@ export default function AchievementsPage() {
                       {...fadeUp}
                       className="relative aspect-[4/3] rounded-xl overflow-hidden img-hover-pop shadow-lg"
                     >
-                      <Image src={img.src} alt={img.alt} fill className="object-cover" />
+                      <Image src={img.src} alt={img.alt} fill sizes="(max-width: 767px) 50vw, 33vw" className="object-cover" />
                     </motion.div>
                   ))}
                 </div>

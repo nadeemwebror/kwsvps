@@ -71,7 +71,7 @@ export default function AdmissionsPage() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
+      <section className="relative w-full h-hero flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -84,7 +84,7 @@ export default function AdmissionsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+            className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
             Admissions
           </motion.h1>
@@ -191,13 +191,13 @@ export default function AdmissionsPage() {
                 <div className="flex justify-center gap-8 flex-wrap mt-8 text-sm text-white/90">
                   <a
                     href={`tel:${SCHOOL_PHONE[0]}`}
-                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    className="inline-flex items-center min-h-11 gap-2 hover:text-white transition-colors"
                   >
                     <Phone size={16} /> {SCHOOL_PHONE[0]}
                   </a>
                   <a
                     href={`mailto:${SCHOOL_EMAIL}`}
-                    className="inline-flex items-center gap-2 hover:text-white transition-colors"
+                    className="inline-flex items-center min-h-11 gap-2 hover:text-white transition-colors"
                   >
                     <Mail size={16} /> {SCHOOL_EMAIL}
                   </a>

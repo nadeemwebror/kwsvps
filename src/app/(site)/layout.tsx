@@ -11,8 +11,10 @@ export default function SiteLayout({
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      {/* Offset for the fixed 88px header so page content starts below it */}
-      <main className="flex-1 pt-[88px]">{children}</main>
+      {/* Offset for the fixed header so page content starts below it. The
+          height lives in --header-h (globals.css) so this and the header itself
+          cannot disagree. */}
+      <main className="flex-1 pt-[var(--header-h)]">{children}</main>
       <ExploreLinks />
       <EnquiryCTA />
       <Footer />

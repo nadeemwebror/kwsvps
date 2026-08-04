@@ -59,7 +59,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
   return (
     <>
       {/* Hero with Title Overlay — swap in program.heroVideo when ready */}
-      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
+      <section className="relative w-full h-hero flex items-end">
         {program.heroVideo ? (
           <video
             className="absolute inset-0 w-full h-full object-cover"
@@ -100,7 +100,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className={`text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight ${
+            className={`text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight ${
               photoHero ? "drop-shadow-lg" : ""
             }`}
           >
@@ -339,6 +339,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                     src={src}
                     alt={`${program.title} ${i + 1}`}
                     fill
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors" />
@@ -382,6 +383,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
                 src={lightbox}
                 alt={program.title}
                 fill
+                sizes="(max-width: 895px) 100vw, 896px"
                 className="object-contain"
               />
             </motion.div>

@@ -46,7 +46,7 @@ export default function MedalMomentsPage() {
           <motion.div {...fadeUp}>
             <Link
               href="/awards"
-              className="inline-flex items-center gap-2 text-warm-gray hover:text-maroon text-sm font-medium mb-5 transition-colors"
+              className="inline-flex items-center min-h-11 gap-2 text-warm-gray hover:text-maroon text-sm font-medium mb-5 transition-colors"
             >
               <ArrowLeft size={16} /> Back to Awards
             </Link>

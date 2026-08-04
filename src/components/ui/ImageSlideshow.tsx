@@ -76,13 +76,15 @@ export default function ImageSlideshow({ slides }: { slides: Slide[] }) {
   return (
     <div
       ref={rootRef}
-      className="max-w-7xl mx-auto px-6"
+      className="max-w-7xl mx-auto px-4 sm:px-6"
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
       {/* 2:1, and no max-height — a height cap would shrink the width to hold
-          the ratio, leaving the frame narrower than the container. */}
-      <div className="relative mx-auto aspect-2/1 rounded-2xl overflow-hidden bg-charcoal shadow-2xl">
+          the ratio, leaving the frame narrower than the container. Phones get
+          3:2: at 320px a 2:1 frame is only 136px tall, which reduced every
+          photo to a letterbox strip with the caption sitting across most of it. */}
+      <div className="relative mx-auto aspect-3/2 sm:aspect-2/1 rounded-2xl overflow-hidden bg-charcoal shadow-2xl">
         {slides.map((slide, i) => {
           const ratio = ratios[i];
           /* Until the ratio is known, assume it fills — most photos do, and
@@ -154,7 +156,7 @@ export default function ImageSlideshow({ slides }: { slides: Slide[] }) {
                 </div>
               )}
               <div className="absolute inset-0 bg-linear-to-t from-black/25 via-transparent to-transparent" />
-              <p className="absolute bottom-6 left-6 md:bottom-8 md:left-8 pr-16 text-white text-xl md:text-3xl font-heading font-semibold drop-shadow-lg">
+              <p className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:bottom-8 md:left-8 pr-14 sm:pr-16 text-white text-base sm:text-xl md:text-3xl font-heading font-semibold drop-shadow-lg">
                 {slide.caption}
               </p>
             </div>
@@ -167,7 +169,7 @@ export default function ImageSlideshow({ slides }: { slides: Slide[] }) {
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous slide"
-              className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/20 hover:bg-white/40 text-white p-2 backdrop-blur-sm transition-colors"
+              className="absolute left-2 md:left-5 top-1/2 -translate-y-1/2 z-10 grid place-items-center w-11 h-11 rounded-full bg-white/20 hover:bg-white/40 text-white backdrop-blur-sm transition-colors"
             >
               <ChevronLeft size={24} />
             </button>
@@ -175,7 +177,7 @@ export default function ImageSlideshow({ slides }: { slides: Slide[] }) {
               type="button"
               onClick={() => go(1)}
               aria-label="Next slide"
-              className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-10 rounded-full bg-white/20 hover:bg-white/40 text-white p-2 backdrop-blur-sm transition-colors"
+              className="absolute right-2 md:right-5 top-1/2 -translate-y-1/2 z-10 grid place-items-center w-11 h-11 rounded-full bg-white/20 hover:bg-white/40 text-white backdrop-blur-sm transition-colors"
             >
               <ChevronRight size={24} />
             </button>

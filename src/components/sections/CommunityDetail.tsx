@@ -29,7 +29,7 @@ export default function CommunityDetail({
   return (
     <>
       {/* Hero */}
-      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
+      <section className="relative w-full h-hero flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${section.heroImage})` }}
@@ -53,7 +53,7 @@ export default function CommunityDetail({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" as const }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight mt-3"
+            className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight mt-3"
           >
             {section.title}
           </motion.h1>

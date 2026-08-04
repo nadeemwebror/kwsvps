@@ -475,7 +475,7 @@ function SearchContent() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" as const }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight mb-8"
+            className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight mb-8"
           >
             Search
           </motion.h1>
@@ -492,7 +492,7 @@ function SearchContent() {
             />
             <button
               type="submit"
-              className="absolute right-0 bottom-4 text-white/60 hover:text-white transition-colors"
+              className="absolute right-0 bottom-1 grid place-items-center w-11 h-11 text-white/60 hover:text-white transition-colors"
             >
               <Search size={28} />
             </button>

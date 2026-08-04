@@ -15,7 +15,7 @@ export default function LeadershipPage() {
   return (
     <>
       {/* Hero — matches the other About Us pages */}
-      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
+      <section className="relative w-full h-hero flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -30,7 +30,7 @@ export default function LeadershipPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+            className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
             Our Life Lines
           </motion.h1>

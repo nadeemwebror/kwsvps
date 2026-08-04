@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { HERO_VIDEO_DESKTOP } from "@/lib/constants";
+import { HERO_VIDEO_DESKTOP, HERO_VIDEO_MOBILE } from "@/lib/constants";
 
 /*
  * Replica of the reference hero (khaitan-world-ghaziabad.vercel.app).
@@ -27,7 +27,7 @@ export default function Hero() {
   return (
     <section
       id="content"
-      className="relative w-full h-[calc(100vh-88px)] min-h-[600px] overflow-hidden bg-[#221d22]"
+      className="relative w-full h-hero min-h-[540px] sm:min-h-[600px] overflow-hidden bg-[#221d22]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
       {/* Video background */}
@@ -37,6 +37,11 @@ export default function Hero() {
         transition={{ duration: 1 }}
         className="absolute inset-0"
       >
+        {/* Phones get the 8.4MB encode instead of the 17MB desktop one — the
+            mobile file already existed but nothing referenced it, so every
+            phone was pulling the full-size video over mobile data. The browser
+            picks the first <source> whose media query matches, so the narrow
+            case has to come first. */}
         <video
           autoPlay
           muted
@@ -44,6 +49,11 @@ export default function Hero() {
           playsInline
           className="w-full h-full object-cover"
         >
+          <source
+            src={HERO_VIDEO_MOBILE}
+            media="(max-width: 767px)"
+            type="video/mp4"
+          />
           <source src={HERO_VIDEO_DESKTOP} type="video/mp4" />
         </video>
       </motion.div>
@@ -55,11 +65,14 @@ export default function Hero() {
         className="absolute inset-0 bg-gradient-to-tr from-black/35 via-black/12 to-black/0"
       />
 
-      {/* Content — left-aligned, nudged up toward center with slight left padding */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto pl-14 pr-6 md:pl-20 flex flex-col justify-end pb-20 md:pb-24">
+      {/* Content — left-aligned, nudged up toward center with slight left padding.
+          The 56px indent is a desktop flourish; on a 320px screen it was eating
+          nearly a fifth of the width, so the copy only starts stepping in from
+          sm upward. */}
+      <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:pl-14 sm:pr-6 md:pl-20 flex flex-col justify-end pb-16 sm:pb-20 md:pb-24">
         <motion.h1
           {...fadeUp(0.35)}
-          className="text-[#faf7f2] font-extrabold text-[2.6rem] sm:text-[3.2rem] md:text-[3.8rem] lg:text-[4.4rem] leading-[1.02] tracking-[-0.02em] max-w-[12em]"
+          className="text-[#faf7f2] font-extrabold text-[2rem] min-[380px]:text-[2.35rem] sm:text-[3.2rem] md:text-[3.8rem] lg:text-[4.4rem] leading-[1.06] sm:leading-[1.02] tracking-[-0.02em] max-w-[12em]"
           style={{ fontFamily: "var(--font-fraunces), serif" }}
         >
           Ghaziabad&apos;s first{" "}
@@ -82,7 +95,7 @@ export default function Hero() {
 
         <motion.p
           {...fadeUp(0.5)}
-          className="mt-6 max-w-[34rem] text-[1.05rem] md:text-[1.2rem] leading-[1.6] text-[#faf6f2]/92"
+          className="mt-4 sm:mt-6 max-w-[34rem] text-[0.98rem] sm:text-[1.05rem] md:text-[1.2rem] leading-[1.6] text-[#faf6f2]/92"
         >
           At Khaitan World School we follow a flexible,
           dynamic and outcome-driven approach, so every child learns with joy
@@ -90,7 +103,7 @@ export default function Hero() {
         </motion.p>
 
         {/* Credential chips */}
-        <motion.ul {...fadeUp(0.65)} className="mt-8 flex flex-wrap gap-2">
+        <motion.ul {...fadeUp(0.65)} className="mt-5 sm:mt-8 flex flex-wrap gap-2">
           {CHIPS.map((chip) => (
             <li
               key={chip}

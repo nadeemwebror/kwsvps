@@ -79,17 +79,57 @@ function Book({
   /* Whether the book is currently nudged left so the closed cover reads as
      centred on screen. Only ever true in spread mode, on page 1. */
   const centredRef = useRef(false);
+  /* Mirrors `page` so a rebuild (see the resize effect) can resume where the
+     reader was without making the build effect depend on page state. */
+  const pageRef = useRef(1);
 
   const [numPages, setNumPages] = useState(0);
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [muted, setMuted] = useState(false);
   const [spread, setSpread] = useState(false);
+  /* Bumped when the window changes size enough to matter; the build effect
+     below depends on it and lays the book out again. */
+  const [layoutKey, setLayoutKey] = useState(0);
 
   /* The flip handler is registered once, so it reads the toggle from a ref. */
   useEffect(() => {
     mutedRef.current = muted;
   }, [muted]);
+
+  /* Sheet dimensions are measured once while the book is being built, so
+     without this the book kept whatever size the window had when it opened:
+     rotating a phone, or crossing the 900px one-sheet/two-sheet threshold on a
+     tablet, left the pages either overflowing the stage or stranded in a
+     corner. Rebuilding is only worth it when the change is real — a debounce
+     plus a threshold keeps the iOS URL bar sliding in and out from tearing the
+     book down mid-read. */
+  useEffect(() => {
+    let timer: number | undefined;
+    let last = { w: window.innerWidth, h: window.innerHeight };
+
+    const onResize = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const modeChanged = w < 900 !== last.w < 900;
+        const sizeChanged =
+          Math.abs(w - last.w) > 60 || Math.abs(h - last.h) > 120;
+        if (!modeChanged && !sizeChanged) return;
+        last = { w, h };
+        setLayoutKey((k) => k + 1);
+      }, 250);
+    };
+
+    window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
+    };
+  }, []);
 
   /* ── Draw one page onto its canvas, once ── */
   const drawPage = useCallback(async (pageNumber: number) => {
@@ -236,6 +276,7 @@ function Book({
       flip.on("flip", (e) => {
         const current = (e.data as number) + 1;
         setPage(current);
+        pageRef.current = current;
         drawAround(current);
         /* Back at the cover: close the book up and re-centre it. */
         if (!portrait) centreCover(current === 1);
@@ -252,8 +293,17 @@ function Book({
         }
       });
 
-      if (!portrait) centreCover(true);
-      drawAround(1);
+      /* A rebuild after a rotation should not throw the reader back to the
+         cover, so resume on whatever page they were on. `pageRef` survives the
+         rebuild; on a first open it is still 1 and this is a no-op. */
+      const resumeAt = Math.min(Math.max(pageRef.current, 1), pdf.numPages);
+      if (resumeAt > 1) {
+        flip.turnToPage(resumeAt - 1);
+        if (!portrait) centreCover(false);
+      } else if (!portrait) {
+        centreCover(true);
+      }
+      drawAround(resumeAt);
     };
 
     build()
@@ -273,7 +323,7 @@ function Book({
       drawn.clear();
       loadingTask?.destroy();
     };
-  }, [file, drawAround, centreCover]);
+  }, [file, drawAround, centreCover, layoutKey]);
 
   const goPrev = useCallback(() => flipRef.current?.flipPrev(), []);
 

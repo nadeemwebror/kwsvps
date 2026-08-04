@@ -10,7 +10,15 @@ import VideoSoundToggle from "@/components/ui/VideoSoundToggle";
  * (khaitan-world-ghaziabad.vercel.app): a full-viewport muted looping video
  * with the copy overlaid on the left, over the dark #221d22 base.
  */
-const WALKTHROUGH_VIDEO = "/videos/walkthrough-web.mp4";
+/*
+ * Two encodes of the same 83-second film — nothing is trimmed, they differ
+ * only in resolution and bitrate. The original was a single 1080p file at
+ * 7.3 Mbps (72MB), which every phone pulled in full over mobile data for what
+ * renders as a heavily-cropped, scrimmed background.
+ */
+const WALKTHROUGH_VIDEO_DESKTOP = "/videos/walkthrough-desktop.mp4";
+const WALKTHROUGH_VIDEO_MOBILE = "/videos/walkthrough-mobile.mp4";
+const WALKTHROUGH_POSTER = "/videos/walkthrough-poster.jpg";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -42,19 +50,28 @@ export default function WalkThroughCampus() {
 
   return (
     <section
-      className="relative min-h-[600px] h-screen overflow-hidden bg-[#221d22]"
+      className="relative min-h-[520px] sm:min-h-[600px] h-[100vh] h-[100svh] overflow-hidden bg-[#221d22]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
       {/* Full-bleed background video — playback gated by visibility */}
+      {/* The browser takes the first <source> whose media query matches, so the
+          narrow case has to come first. The poster covers the gap before the
+          first frame decodes, instead of a black rectangle. */}
       <video
         ref={videoRef}
         muted
         loop
         playsInline
         preload="metadata"
+        poster={WALKTHROUGH_POSTER}
         className="absolute inset-0 w-full h-full object-cover"
       >
-        <source src={WALKTHROUGH_VIDEO} type="video/mp4" />
+        <source
+          src={WALKTHROUGH_VIDEO_MOBILE}
+          media="(max-width: 767px)"
+          type="video/mp4"
+        />
+        <source src={WALKTHROUGH_VIDEO_DESKTOP} type="video/mp4" />
       </video>
 
       {/* Light scrim — darkest on the left where the copy sits */}
@@ -73,7 +90,7 @@ export default function WalkThroughCampus() {
       />
 
       {/* Copy — left aligned, vertically centered */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex flex-col justify-center">
+      <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-6 flex flex-col justify-center">
         <motion.p
           {...fadeUp}
           className="text-[#b8996f] text-[11.5px] font-bold uppercase tracking-[0.18em] mb-4"
@@ -82,7 +99,7 @@ export default function WalkThroughCampus() {
         </motion.p>
         <motion.h2
           {...fadeUp}
-          className="text-[#faf7f2] font-extrabold text-[2.2rem] md:text-[2.9rem] leading-[1.08] tracking-[-0.02em] max-w-[9em] mb-5"
+          className="text-[#faf7f2] font-extrabold text-[1.85rem] min-[380px]:text-[2.2rem] md:text-[2.9rem] leading-[1.08] tracking-[-0.02em] max-w-[9em] mb-5"
           style={{ fontFamily: "var(--font-fraunces), serif" }}
         >
           Walk through the{" "}

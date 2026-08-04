@@ -62,7 +62,7 @@ export default function LearningPrograms() {
             Academics
           </p>
           <h2
-            className="text-[#221d22] font-extrabold text-[2.2rem] md:text-[2.9rem] leading-[1.08] tracking-[-0.02em] mb-5"
+            className="text-[#221d22] font-extrabold text-[1.85rem] min-[380px]:text-[2.2rem] md:text-[2.9rem] leading-[1.08] tracking-[-0.02em] mb-5"
             style={{ fontFamily: "var(--font-fraunces), serif" }}
           >
             One school, every <MarkerWord>stage</MarkerWord> of the journey.
@@ -182,16 +182,24 @@ export default function LearningPrograms() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" as const }}
-          className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 bg-[#f2ece2] rounded-full px-7 py-4"
+          /* `rounded-full` only once the row actually fits on one line. The
+             label plus the three links need ~740px; below that the strip wraps,
+             and a pill radius on a four-line block resolves to half its height
+             — the corners swell into an ellipse that eats into the text. A
+             fixed radius keeps the same soft-cornered look while stacked. */
+          className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1 bg-[#f2ece2] rounded-3xl lg:rounded-full px-5 sm:px-7 py-3 sm:py-4"
         >
-          <span className="text-[#815b1f] text-[10.9px] font-bold uppercase tracking-[0.18em]">
+          <span className="basis-full lg:basis-auto text-[#815b1f] text-[10.9px] font-bold uppercase tracking-[0.18em]">
             Beyond the classroom
           </span>
           {beyondClassroomLinks.map(({ label, href }) => (
             <Link
               key={href}
               href={href}
-              className="group flex items-center gap-1.5 text-[#8f151a] text-[0.92rem] font-semibold hover:underline underline-offset-4"
+              /* The 44px tap height is for touch; dropped at lg so the pill
+                 keeps its original slim proportions on pointer devices, where
+                 the bar's height is the design. */
+              className="group inline-flex items-center min-h-11 lg:min-h-0 gap-1.5 text-[#8f151a] text-[0.92rem] font-semibold hover:underline underline-offset-4"
             >
               {label}
               <svg

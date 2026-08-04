@@ -27,7 +27,7 @@ export default function EnquiryCTA() {
         <div
           className={`${
             onCream ? "bg-light-gray" : "bg-[#faf7f2]"
-          } rounded-3xl shadow-sm border border-gray-100 px-8 py-7 md:px-12 md:py-8 flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12`}
+          } rounded-3xl shadow-sm border border-gray-100 px-5 py-6 sm:px-8 sm:py-7 md:px-12 md:py-8 flex flex-col md:flex-row items-start md:items-center gap-5 sm:gap-6 md:gap-12`}
         >
           <div className="flex-1">
             <h2 className="font-serif text-charcoal text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight mb-2">
@@ -38,10 +38,14 @@ export default function EnquiryCTA() {
               our team replies within one working day.
             </p>
           </div>
-          <div className="flex gap-4 flex-wrap shrink-0">
+          {/* Each button used to size to its own label, so once they wrapped
+              onto separate lines on a phone "Enquire Now" sat visibly wider
+              than "Apply Now". Stacked full-width below sm they are identical;
+              from sm up they go back to sitting inline at their natural size. */}
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto shrink-0">
             <Link
               href="/admissions/enquiry"
-              className="inline-flex items-center gap-2 bg-taupe text-white font-semibold px-7 py-3 rounded-full hover:bg-taupe-dark transition-all shadow-lg"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-taupe text-white font-semibold px-7 py-3 rounded-full hover:bg-taupe-dark transition-all shadow-lg"
             >
               Enquire Now
             </Link>
@@ -49,7 +53,7 @@ export default function EnquiryCTA() {
               href={REGISTRATION_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-maroon text-white font-semibold px-7 py-3 rounded-full hover:bg-maroon-dark transition-all shadow-lg"
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-maroon text-white font-semibold px-7 py-3 rounded-full hover:bg-maroon-dark transition-all shadow-lg"
             >
               Apply Now
             </a>

@@ -28,6 +28,15 @@
   --animate-marquee: marquee 25s linear infinite;
 }
 
+/* Height of the fixed site header. The header itself, the <main> offset that
+   clears it, and every `scroll-mt` on a linked-to section now read this one
+   value — each used to hard-code 88px in a different file, so they would drift
+   apart the moment the header changed. Same 88px as before: this is a
+   single-source-of-truth cleanup, not a resize. */
+:root {
+  --header-h: 88px;
+}
+
 /* Body copy runs flush on both edges site-wide. Only paragraphs that wrap are
    affected — justification never touches a paragraph's last line, so anything
    on a single line is left as-is — and an explicit alignment utility
@@ -52,6 +61,37 @@
 
   :is([class*="text-center"], [class*="text-right"], [class*="text-left"]) p {
     text-align: inherit;
+  }
+
+  /* Justification needs enough characters per line to distribute the slack.
+     In a narrow measure it instead opens rivers of white space and strands
+     single words on a line — and with hyphenation off there is nothing to
+     absorb it. That covers phones, and tablet portrait too, where the card
+     grids are already two and three columns wide so each column is only
+     ~340px. Desktop keeps the justified setting the design intends. The
+     alignment utilities above still win on specificity. */
+  @media (max-width: 1023px) {
+    p {
+      text-align: left;
+    }
+  }
+
+  /* Long unbroken tokens (email addresses, URLs, hashtags) cannot be wrapped by
+     the normal line-breaker, so in a narrow column they push their container
+     wider than the screen. `anywhere` lets them break only when they would
+     otherwise overflow — normal prose is untouched. */
+  p,
+  li,
+  h1,
+  h2,
+  h3,
+  h4,
+  a,
+  dd,
+  dt,
+  td,
+  th {
+    overflow-wrap: anywhere;
   }
 }
 
@@ -117,11 +157,45 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Full-bleed hero that fills the screen below the fixed header.
+   Thirty-one pages had `h-[calc(100vh-88px)]` inlined, which was wrong twice
+   over on a phone: it repeated the header height as a literal, and `vh` on
+   mobile browsers means the viewport with the URL bar *hidden*. The hero was
+   therefore always taller than the space actually visible on load, pushing the
+   headline under the fold.
+
+   `svh` is the smallest viewport height — the layout stays put whether the URL
+   bar is showing or not, so there is no resize jank mid-scroll either. The
+   plain `vh` line above it is the fallback for browsers without `svh`.
+   `min-height` keeps the copy from being crushed in landscape. */
+@utility h-hero {
+  height: calc(100vh - var(--header-h));
+  height: calc(100svh - var(--header-h));
+  min-height: 480px;
+}
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Sideways scroll containment.
+   Sections all over the site animate in from the side (framer-motion
+   `initial={{ x: -40 }}`), so an element that has not entered the viewport yet
+   is parked 40px outside it and widens the scrollable area. Content overflow is
+   fixed at the source elsewhere in this pass; this is the backstop for those
+   transient transforms.
+
+   `clip` rather than `hidden`: `overflow-x: hidden` silently makes the element a
+   scroll container, which breaks `position: sticky` on every descendant and, on
+   iOS, still allows a rubber-band pan. `clip` just clips. The `hidden` line
+   below it is the fallback for Safari < 16. */
+html,
+body {
+  max-width: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Utility classes */
@@ -190,4 +264,33 @@ body {
 }
 .animated-underline:hover::after {
   width: 100%;
+}
+
+/* `background-attachment: fixed` is not honoured by iOS Safari — it resolves to
+   a scroll-attached background that is first sized to the whole page, so the
+   image renders enormously zoomed and jumps while scrolling. Every touch device
+   gets the plain scrolling background instead; the parallax stays on pointer
+   devices, where it works. */
+@media (hover: none), (max-width: 1023px) {
+  .bg-fixed {
+    background-attachment: scroll;
+  }
+}
+
+/* Honour the OS "reduce motion" switch: cut transitions and animations rather
+   than removing the styles that depend on them. Also stops `scroll-behavior:
+   smooth` from hijacking in-page jumps for people who get motion sick. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -48,7 +48,7 @@ export default function Recognitions() {
             Recognitions
           </p>
           <h2
-            className="text-[#221d22] font-extrabold text-[2.2rem] md:text-[2.9rem] leading-[1.08] tracking-[-0.02em] mb-5"
+            className="text-[#221d22] font-extrabold text-[1.85rem] min-[380px]:text-[2.2rem] md:text-[2.9rem] leading-[1.08] tracking-[-0.02em] mb-5"
             style={{ fontFamily: "var(--font-fraunces), serif" }}
           >
             Proof, not just{" "}
@@ -72,7 +72,7 @@ export default function Recognitions() {
                 delay: i * 0.08,
                 ease: "easeOut" as const,
               }}
-              className="bg-[#faf7f2] border border-[#211921]/12 rounded-[20px] px-[1.6rem] py-[1.15rem] text-center"
+              className="bg-[#faf7f2] border border-[#211921]/12 rounded-[20px] px-5 sm:px-[1.6rem] py-5 sm:py-[1.15rem] text-center"
             >
               <span className="inline-flex w-[52px] h-[52px] rounded-full bg-[#9c712a]/14 items-center justify-center mb-5">
                 <Award size={22} className="text-[#815b1f]" />

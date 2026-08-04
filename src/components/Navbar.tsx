@@ -467,7 +467,9 @@ export default function Navbar() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="lg:hidden fixed bottom-5 right-3 z-[70] w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
+        /* Offset by the home-indicator inset so it is not half-hidden behind
+           the gesture bar on modern iPhones. */
+        className="lg:hidden fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-3 z-[70] w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
       >
         <WhatsAppIcon size={28} />
       </a>
@@ -478,10 +480,12 @@ export default function Navbar() {
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 z-50 bg-maroon shadow-md"
-        style={{ height: 88 }}
+        className="fixed top-0 left-0 right-0 z-50 bg-maroon shadow-md h-[var(--header-h)]"
       >
-        <div className="relative h-full max-w-[1560px] mx-auto px-6 md:px-12 flex items-center">
+        {/* px-4 on the narrowest phones: at 320px the old px-6 left too little
+            room for the logo plus three 44px touch targets, so the buttons were
+            being squeezed to 20px wide by flex shrink. */}
+        <div className="relative h-full max-w-[1560px] mx-auto px-4 sm:px-6 md:px-12 flex items-center gap-2">
           {/* Left — contact info (desktop) */}
           <div className="hidden lg:flex flex-col gap-1.5 text-white/85 text-[14px] leading-none z-10">
             <a href={`mailto:${SCHOOL_EMAIL}`} className="flex items-center gap-2 hover:text-white transition-colors">
@@ -498,7 +502,7 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="flex flex-col items-center lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+            className="flex min-w-0 flex-col items-center lg:absolute lg:left-1/2 lg:-translate-x-1/2"
           >
             <Image
               src="/kw_logo.png"
@@ -506,28 +510,37 @@ export default function Navbar() {
               width={457}
               height={120}
               priority
-              className="object-contain brightness-0 invert h-10 md:h-12"
+              /* `w-auto` matters: without it the image was stretched to fill
+                 whatever the flex row left over — 451x48 at 768px against a
+                 natural 3.81 aspect ratio, so the wordmark rendered visibly
+                 squashed. Only the narrowest phones step down to h-8. */
+              className="object-contain brightness-0 invert h-8 min-[380px]:h-10 md:h-12 w-auto max-w-full"
             />
-            <span className="text-white/60 text-[9px] md:text-[11px] tracking-[0.35em] uppercase mt-1 -translate-x-3">
+            {/* Wide letter-spacing made this the widest thing in the bar on a
+                320px screen; it tightens up until there is room for it. */}
+            <span className="text-white/60 text-[8px] min-[380px]:text-[9px] md:text-[11px] tracking-[0.2em] min-[380px]:tracking-[0.35em] uppercase mt-1 -translate-x-1 min-[380px]:-translate-x-3 whitespace-nowrap">
               Ghaziabad, India
             </span>
           </Link>
 
-          {/* Right — actions */}
-          <div className="ml-auto flex items-center gap-1 md:gap-2 z-10">
+          {/* Right — actions. `shrink-0` throughout: these are flex items next
+              to a wide logo, and without it the browser resolved the overflow by
+              squeezing the buttons (search fell to 20x36, the hamburger to
+              25x40) rather than the image. */}
+          <div className="ml-auto flex shrink-0 items-center gap-1 md:gap-2 z-10">
             <Link
               href="/"
               /* Dismiss the menu/search overlay too, otherwise it stays open
                  over the home page — and does nothing at all when already on it. */
               onClick={() => { closeMenu(); setSearchOpen(false); }}
-              className="hidden lg:flex w-9 h-9 items-center justify-center text-white hover:text-white/70 transition-colors"
+              className="hidden lg:flex w-11 h-11 shrink-0 items-center justify-center text-white hover:text-white/70 transition-colors"
               aria-label="Home"
             >
               <HomeIcon />
             </Link>
             <button
               onClick={() => { setSearchOpen(!searchOpen); setIsOpen(false); }}
-              className="w-9 h-9 flex items-center justify-center text-white hover:text-white/70 transition-colors"
+              className="w-11 h-11 shrink-0 flex items-center justify-center text-white hover:text-white/70 transition-colors"
               aria-label="Search"
             >
               <SearchIcon size={20} />
@@ -536,7 +549,7 @@ export default function Navbar() {
             {/* Desktop — boxed MENU / CLOSE toggle */}
             <button
               onClick={() => { setIsOpen(!isOpen); setSearchOpen(false); }}
-              className="hidden lg:flex items-center gap-2.5 border-2 border-white/70 hover:bg-white/10 px-4 py-2 text-white transition-colors"
+              className="hidden lg:flex shrink-0 items-center gap-2.5 border-2 border-white/70 hover:bg-white/10 px-4 py-2 text-white transition-colors"
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
             >
@@ -560,8 +573,9 @@ export default function Navbar() {
             {/* Mobile — hamburger */}
             <button
               onClick={() => { setIsOpen(true); setSearchOpen(false); }}
-              className="lg:hidden w-10 h-10 flex items-center justify-center text-white hover:text-white/70 transition-colors"
+              className="lg:hidden w-11 h-11 shrink-0 flex items-center justify-center text-white hover:text-white/70 transition-colors"
               aria-label="Open menu"
+              aria-expanded={isOpen}
             >
               <div className="w-[25px] h-[18px] flex flex-col justify-between">
                 <span className="block h-[2px] w-full bg-white" />
@@ -577,7 +591,7 @@ export default function Navbar() {
               width={120}
               height={120}
               priority
-              className="object-contain brightness-0 invert h-12 md:h-14 ml-2 md:ml-3"
+              className="object-contain brightness-0 invert shrink-0 h-9 min-[380px]:h-12 md:h-14 w-auto ml-1 sm:ml-2 md:ml-3"
             />
           </div>
         </div>
@@ -597,28 +611,30 @@ export default function Navbar() {
             style={{ backgroundColor: "rgba(0,0,0,0.75)" }}
           >
             <div className="absolute inset-0" onClick={() => setSearchOpen(false)} />
-            <form onSubmit={handleSearch} className="relative z-10 flex items-end gap-4 w-full max-w-2xl px-6">
-              <div className="flex-1">
+            {/* Stacks under 640px: side by side, the Search button left the
+                input about 120px wide on a 320px screen. */}
+            <form onSubmit={handleSearch} className="relative z-10 flex flex-col sm:flex-row sm:items-end gap-4 w-full max-w-2xl px-5 sm:px-6">
+              <div className="flex-1 min-w-0">
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Keyword"
                   autoFocus
-                  className="w-full bg-transparent text-white text-[25px] font-light placeholder-white/40 pb-3 outline-none"
+                  className="w-full bg-transparent text-white text-[20px] sm:text-[25px] font-light placeholder-white/40 pb-3 outline-none"
                   style={{ borderBottom: "1px solid rgba(255,255,255,0.8)" }}
                 />
               </div>
               <button
                 type="submit"
-                className="bg-maroon text-white text-[13px] font-bold tracking-[0.2em] uppercase px-8 py-3.5 hover:bg-maroon-dark transition-colors shrink-0"
+                className="bg-maroon text-white text-[13px] font-bold tracking-[0.2em] uppercase px-8 py-4 hover:bg-maroon-dark transition-colors shrink-0"
               >
                 Search
               </button>
             </form>
             <button
               onClick={() => setSearchOpen(false)}
-              className="absolute top-6 right-6 w-10 h-10 flex items-center justify-center text-white/70 hover:text-white transition-colors"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 flex items-center justify-center text-white/70 hover:text-white transition-colors"
               aria-label="Close search"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -691,7 +707,7 @@ export default function Navbar() {
                       className="w-full bg-transparent text-white text-base placeholder-white/30 pb-2 pr-9 outline-none"
                       style={{ borderBottom: "1px solid rgba(255,255,255,0.4)" }}
                     />
-                    <button type="submit" className="absolute right-0 bottom-2 text-white/50 hover:text-white transition-colors" aria-label="Search">
+                    <button type="submit" className="absolute right-0 bottom-0 grid place-items-center w-11 h-11 text-white/50 hover:text-white transition-colors" aria-label="Search">
                       <SearchIcon size={18} />
                     </button>
                   </div>
@@ -743,22 +759,29 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.4, ease: "easeOut" as const }}
-              className="fixed inset-0 z-[80] bg-maroon text-white overflow-y-auto lg:hidden"
+              /* `overscroll-contain` stops a flick at the end of the menu from
+                 chaining through to the page underneath, which on iOS scrolled
+                 the body behind the open drawer. */
+              className="fixed inset-0 z-[80] bg-maroon text-white overflow-y-auto overscroll-contain lg:hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site menu"
             >
-              {/* Header — logo + close */}
-              <div className="px-5 flex items-center justify-between" style={{ height: 85 }}>
+              {/* Header — logo + close. Matches the real header height so the
+                  drawer's logo sits exactly where the page's logo was. */}
+              <div className="px-4 sm:px-5 flex items-center justify-between h-[var(--header-h)]">
                 <Link href="/" onClick={closeMenu}>
                   <Image
                     src="/kw_logo.png"
                     alt={`${SCHOOL_NAME} logo`}
                     width={160}
                     height={55}
-                    className="h-10 w-auto object-contain brightness-0 invert"
+                    className="h-8 sm:h-10 w-auto object-contain brightness-0 invert"
                   />
                 </Link>
                 <button
                   onClick={closeMenu}
-                  className="w-10 h-10 border border-white/30 flex items-center justify-center hover:bg-white/10 transition-colors"
+                  className="w-11 h-11 shrink-0 border border-white/30 flex items-center justify-center hover:bg-white/10 transition-colors"
                   aria-label="Close menu"
                 >
                   <span className="text-white text-sm font-light">✕</span>
@@ -766,7 +789,7 @@ export default function Navbar() {
               </div>
 
               {/* Accordion sections */}
-              <div className="px-5">
+              <div className="px-4 sm:px-5">
                 {allSections.map((section) => {
                   const isExpanded = expandedSection === section.title;
                   return (
@@ -802,7 +825,7 @@ export default function Navbar() {
                                             setExpandedGroup(isGroupOpen ? null : group.heading)
                                           }
                                           aria-expanded={isGroupOpen}
-                                          className="w-full flex items-center justify-between py-2.5 text-left"
+                                          className="w-full flex items-center justify-between py-3 text-left"
                                         >
                                           <span className="text-[15px] font-normal text-white/70">
                                             {group.heading}
@@ -830,7 +853,7 @@ export default function Navbar() {
                                                     return (
                                                       <span
                                                         key={link.label}
-                                                        className="block py-2 text-white/40 text-[15px] font-normal"
+                                                        className="block py-3 text-white/40 text-[15px] font-normal"
                                                       >
                                                         {link.label}
                                                       </span>
@@ -841,7 +864,7 @@ export default function Navbar() {
                                                       key={link.label}
                                                       href={link.href}
                                                       onClick={closeMenu}
-                                                      className="block py-2 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
+                                                      className="block py-3 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
                                                     >
                                                       {link.label}
                                                     </Link>
@@ -858,7 +881,7 @@ export default function Navbar() {
                                                         )
                                                       }
                                                       aria-expanded={isSubOpen}
-                                                      className="w-full flex items-center justify-between py-2 text-left"
+                                                      className="w-full flex items-center justify-between py-3 text-left"
                                                     >
                                                       <span className="text-[15px] font-normal text-white/70">
                                                         {link.label}
@@ -885,7 +908,7 @@ export default function Navbar() {
                                                               key={child.label}
                                                               href={child.href}
                                                               onClick={closeMenu}
-                                                              className="block py-2 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
+                                                              className="block py-3 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
                                                             >
                                                               {child.label}
                                                             </Link>
@@ -908,7 +931,7 @@ export default function Navbar() {
                                         return (
                                           <span
                                             key={link.label}
-                                            className="block py-2 text-white/40 text-[15px] font-normal"
+                                            className="block py-3 text-white/40 text-[15px] font-normal"
                                           >
                                             {link.label}
                                           </span>
@@ -919,7 +942,7 @@ export default function Navbar() {
                                           key={link.label}
                                           href={link.href}
                                           onClick={closeMenu}
-                                          className="block py-2 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
+                                          className="block py-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
                                         >
                                           {link.label}
                                         </Link>
@@ -935,7 +958,7 @@ export default function Navbar() {
                                             )
                                           }
                                           aria-expanded={isLinkOpen}
-                                          className="w-full flex items-center justify-between py-2.5 text-left"
+                                          className="w-full flex items-center justify-between py-3 text-left"
                                         >
                                           <span className="text-[15px] font-normal text-white/70">
                                             {link.label}
@@ -962,7 +985,7 @@ export default function Navbar() {
                                                   key={child.label}
                                                   href={child.href}
                                                   onClick={closeMenu}
-                                                  className="block py-2 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
+                                                  className="block py-3 pl-3 text-white/70 hover:text-white text-[15px] font-normal transition-colors"
                                                 >
                                                   {child.label}
                                                 </Link>
@@ -982,17 +1005,20 @@ export default function Navbar() {
                 })}
               </div>
 
-              {/* Bottom — social + CTA */}
-              <div className="px-5 pt-10 pb-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <span className="text-[12px] font-bold tracking-[0.15em] uppercase text-white/70 mr-1">Follow Us</span>
+              {/* Bottom — social + CTA. The extra bottom padding keeps the
+                  Apply button clear of the iPhone home indicator. */}
+              <div className="px-4 sm:px-5 pt-10 pb-[calc(2rem+env(safe-area-inset-bottom))]">
+                {/* Wraps rather than overflowing: five 44px targets plus the
+                    label do not fit on one 320px line. */}
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-6">
+                  <span className="text-[12px] font-bold tracking-[0.15em] uppercase text-white/70 mr-1 basis-full sm:basis-auto">Follow Us</span>
                   {socialIcons.map(({ Icon, href, label }) => (
                     <a
                       key={label}
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white/60 hover:text-white hover:border-white transition-all duration-300"
+                      className="w-11 h-11 shrink-0 rounded-full border border-white/30 flex items-center justify-center text-white/60 hover:text-white hover:border-white transition-all duration-300"
                       aria-label={label}
                     >
                       <Icon />
@@ -1008,9 +1034,9 @@ export default function Navbar() {
                 >
                   Apply Now
                 </a>
-                <div className="flex flex-wrap gap-6 mt-5 text-sm text-white/40">
-                  <a href={`tel:${SCHOOL_PHONE[0]}`} className="hover:text-white transition-colors">{SCHOOL_PHONE[0]}</a>
-                  <a href={`mailto:${SCHOOL_EMAIL}`} className="hover:text-white transition-colors">{SCHOOL_EMAIL}</a>
+                <div className="flex flex-wrap gap-x-6 mt-3 text-sm text-white/40">
+                  <a href={`tel:${SCHOOL_PHONE[0]}`} className="inline-flex items-center min-h-11 hover:text-white transition-colors">{SCHOOL_PHONE[0]}</a>
+                  <a href={`mailto:${SCHOOL_EMAIL}`} className="inline-flex items-center min-h-11 hover:text-white transition-colors">{SCHOOL_EMAIL}</a>
                 </div>
               </div>
             </motion.div>

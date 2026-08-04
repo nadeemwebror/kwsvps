@@ -45,7 +45,7 @@ export default function AcademicsPage() {
   return (
     <>
       {/* Hero with Title Overlay — placeholder until PENDING_MEDIA.academics.heroImage is set */}
-      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
+      <section className="relative w-full h-hero flex items-end">
         {PENDING_MEDIA.academics.heroImage ? (
           <div
             className="absolute inset-0 bg-cover bg-center"
@@ -65,7 +65,7 @@ export default function AcademicsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+            className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
             Learning Programmes
           </motion.h1>
@@ -124,6 +124,7 @@ export default function AcademicsPage() {
                           src={card.heroImage}
                           alt={card.title}
                           fill
+                          sizes="(max-width: 1023px) 100vw, 33vw"
                           className="object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-opacity duration-500 group-hover:opacity-0" />
@@ -214,6 +215,7 @@ export default function AcademicsPage() {
                           src={section.heroImage}
                           alt={section.title}
                           fill
+                          sizes="(max-width: 767px) 100vw, 50vw"
                           className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                       )}

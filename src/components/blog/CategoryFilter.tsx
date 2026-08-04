@@ -13,8 +13,10 @@ export default function CategoryFilter({
   /** Category slug currently filtered on, if any */
   active?: string;
 }) {
+  // min-h-11 rather than padding alone: at text-sm these pills came out 37px
+  // tall, under the 44px touch minimum.
   const pill = (isActive: boolean) =>
-    `inline-flex items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+    `inline-flex items-center min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
       isActive
         ? "border-maroon bg-maroon text-white"
         : "border-maroon/25 bg-light-gray text-charcoal hover:border-maroon hover:bg-maroon hover:text-white"

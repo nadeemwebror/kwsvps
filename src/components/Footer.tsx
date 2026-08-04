@@ -48,48 +48,50 @@ export default function Footer() {
       {/* Content */}
       <div className="relative z-10">
         {/* Centered logo — generous top spacing like Brentwood */}
-        <div className="flex flex-col items-center pt-24 pb-20">
+        <div className="flex flex-col items-center pt-14 pb-10 sm:pt-24 sm:pb-20 px-6">
           <Image
             src="/kw_logo.png"
             alt={`${SCHOOL_NAME} logo`}
             width={300}
             height={100}
-            className="h-16 w-auto object-contain brightness-0 invert opacity-80"
+            className="h-12 sm:h-16 w-auto max-w-full object-contain brightness-0 invert opacity-80"
           />
         </div>
 
-        {/* 4-column contact info grid — Brentwood style: large, clear typography */}
-        <div className="px-6 md:px-12 lg:px-20 pb-20">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-14">
+        {/* 4-column contact info grid — Brentwood style: large, clear typography.
+            The 48px column gap left each of the two mobile columns only ~112px,
+            which is narrower than the email address that has to sit in one. */}
+        <div className="px-5 sm:px-6 md:px-12 lg:px-20 pb-14 sm:pb-20">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 sm:gap-x-12 gap-y-10 sm:gap-y-14">
             {/* Academics — one row per real programme page, named as the
                 menu and the pages name them. */}
             <div>
-              <h4 className="text-xl md:text-2xl font-extrabold tracking-wide uppercase mb-8 text-white">
+              <h4 className="text-lg sm:text-xl md:text-2xl font-extrabold tracking-wide uppercase mb-6 sm:mb-8 text-white">
                 Academics
               </h4>
-              <div className="space-y-6">
+              <div className="space-y-3 sm:space-y-4">
                 <div>
                   <p className="text-white/60 text-base">Nursery to Class II</p>
-                  <Link href="/academics/foundation-school" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/academics/foundation-school" className="inline-flex items-center min-h-11 text-white text-base font-bold hover:text-white/80 transition-colors">
                     Foundation School
                   </Link>
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Class III to Class VII</p>
-                  <Link href="/academics/junior-school" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/academics/junior-school" className="inline-flex items-center min-h-11 text-white text-base font-bold hover:text-white/80 transition-colors">
                     Junior School
                   </Link>
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Class VIII to Class XII</p>
-                  <Link href="/academics/senior-school" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/academics/senior-school" className="inline-flex items-center min-h-11 text-white text-base font-bold hover:text-white/80 transition-colors">
                     Senior School
                   </Link>
                 </div>
                 {/* Lands on the home page's programmes section and scrolls to it. */}
                 <Link
                   href="/#academics"
-                  className="inline-block text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-4"
+                  className="inline-flex items-center min-h-11 text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-2"
                 >
                   VIEW ALL PROGRAMS
                 </Link>
@@ -98,31 +100,31 @@ export default function Footer() {
 
             {/* About Us */}
             <div>
-              <h4 className="text-xl md:text-2xl font-extrabold tracking-wide uppercase mb-8 text-white">
+              <h4 className="text-lg sm:text-xl md:text-2xl font-extrabold tracking-wide uppercase mb-6 sm:mb-8 text-white">
                 About Us
               </h4>
-              <div className="space-y-6">
+              <div className="space-y-3 sm:space-y-4">
                 <div>
                   <p className="text-white/60 text-base">Who We Are</p>
-                  <Link href="/about/who-we-are" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/about/who-we-are" className="inline-flex items-center min-h-11 text-white text-base font-bold hover:text-white/80 transition-colors">
                     Our Story
                   </Link>
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Vision &amp; Mission</p>
-                  <Link href="/about/guiding-principles" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/about/guiding-principles" className="inline-flex items-center min-h-11 text-white text-base font-bold hover:text-white/80 transition-colors">
                     Learn More
                   </Link>
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Chairman&apos;s Message</p>
-                  <Link href="/about/chairman-message" className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <Link href="/about/chairman-message" className="inline-flex items-center min-h-11 text-white text-base font-bold hover:text-white/80 transition-colors">
                     Read Message
                   </Link>
                 </div>
                 <Link
                   href="/about/leadership"
-                  className="inline-block text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-4"
+                  className="inline-flex items-center min-h-11 text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-2"
                 >
                   OUR LEADERSHIP
                 </Link>
@@ -131,31 +133,31 @@ export default function Footer() {
 
             {/* Administration */}
             <div>
-              <h4 className="text-xl md:text-2xl font-extrabold tracking-wide uppercase mb-8 text-white">
+              <h4 className="text-lg sm:text-xl md:text-2xl font-extrabold tracking-wide uppercase mb-6 sm:mb-8 text-white">
                 Administration
               </h4>
-              <div className="space-y-6">
+              <div className="space-y-3 sm:space-y-4">
                 <div>
                   <p className="text-white/60 text-base">Phone</p>
-                  <a href={`tel:${SCHOOL_PHONE[0]}`} className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <a href={`tel:${SCHOOL_PHONE[0]}`} className="inline-flex items-center min-h-11 text-white text-base font-bold hover:text-white/80 transition-colors">
                     {SCHOOL_PHONE[0]}
                   </a>
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Phone</p>
-                  <a href={`tel:${SCHOOL_PHONE[1]}`} className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <a href={`tel:${SCHOOL_PHONE[1]}`} className="inline-flex items-center min-h-11 text-white text-base font-bold hover:text-white/80 transition-colors">
                     {SCHOOL_PHONE[1]}
                   </a>
                 </div>
                 <div>
                   <p className="text-white/60 text-base">Email</p>
-                  <a href={`mailto:${SCHOOL_EMAIL}`} className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <a href={`mailto:${SCHOOL_EMAIL}`} className="inline-flex items-center min-h-11 text-white text-sm sm:text-base font-bold hover:text-white/80 transition-colors">
                     {SCHOOL_EMAIL}
                   </a>
                 </div>
                 <Link
                   href="/contact"
-                  className="inline-block text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-4"
+                  className="inline-flex items-center min-h-11 text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-2"
                 >
                   CONTACT US
                 </Link>
@@ -164,28 +166,28 @@ export default function Footer() {
 
             {/* Admission */}
             <div>
-              <h4 className="text-xl md:text-2xl font-extrabold tracking-wide uppercase mb-8 text-white">
+              <h4 className="text-lg sm:text-xl md:text-2xl font-extrabold tracking-wide uppercase mb-6 sm:mb-8 text-white">
                 Admission
               </h4>
-              <div className="space-y-6">
+              <div className="space-y-3 sm:space-y-4">
                 <div>
                   <p className="text-white/60 text-base">Admissions Enquiry</p>
-                  <a href={`tel:${SCHOOL_PHONE[0]}`} className="text-white text-base font-bold hover:text-white/80 transition-colors">
+                  <a href={`tel:${SCHOOL_PHONE[0]}`} className="inline-flex items-center min-h-11 text-white text-base font-bold hover:text-white/80 transition-colors">
                     {SCHOOL_PHONE[0]}
                   </a>
                 </div>
                 <div>
-                  <Link href={`mailto:${SCHOOL_EMAIL}`} className="text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors">
+                  <Link href={`mailto:${SCHOOL_EMAIL}`} className="inline-flex items-center min-h-11 text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors">
                     EMAIL
                   </Link>
                 </div>
                 <div>
-                  <Link href="/admissions/guidelines" className="text-white/60 text-base hover:text-white transition-colors">
+                  <Link href="/admissions/guidelines" className="inline-flex items-center min-h-11 text-white/60 text-base hover:text-white transition-colors">
                     Admissions Guidelines
                   </Link>
                 </div>
                 <div>
-                  <Link href="/admissions/fee-structure" className="text-white/60 text-base hover:text-white transition-colors">
+                  <Link href="/admissions/fee-structure" className="inline-flex items-center min-h-11 text-white/60 text-base hover:text-white transition-colors">
                     Fee Structure
                   </Link>
                 </div>
@@ -193,7 +195,7 @@ export default function Footer() {
                   href={REGISTRATION_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-4"
+                  className="inline-flex items-center min-h-11 text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-2"
                 >
                   APPLY NOW
                 </a>
@@ -202,15 +204,18 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Centered social icons — Brentwood style outlined circles */}
-        <div className="flex justify-center gap-5 pb-20 pt-4">
+        {/* Centered social icons — Brentwood style outlined circles.
+            Five 48px circles with 20px gaps measure exactly 320px, so on the
+            narrowest phones the row filled the screen edge to edge with no
+            margin at all. Tighter gaps plus wrapping give it room. */}
+        <div className="flex flex-wrap justify-center gap-3 sm:gap-5 px-5 pb-14 sm:pb-20 pt-4">
           {socialIcons.map(({ Icon, href, label }) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center hover:border-white hover:bg-white/10 transition-all duration-300"
+              className="w-12 h-12 shrink-0 rounded-full border border-white/40 flex items-center justify-center hover:border-white hover:bg-white/10 transition-all duration-300"
               aria-label={label}
             >
               <Icon />
@@ -218,10 +223,12 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Bottom bar — copyright */}
+        {/* Bottom bar — copyright. The floating WhatsApp button parks itself
+            bottom-right on phones, so the last line gets clearance to sit
+            beside it rather than underneath. */}
         <div className="border-t border-white/15">
-          <div className="px-6 md:px-12 lg:px-20 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-white/50 text-sm">
+          <div className="px-5 sm:px-6 md:px-12 lg:px-20 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-white/50 text-sm text-center md:text-left pr-14 md:pr-0">
               Copyright {new Date().getFullYear()} &copy; {SCHOOL_NAME} &ndash; All Rights Reserved
             </p>
           </div>

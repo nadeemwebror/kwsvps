@@ -70,7 +70,7 @@ export default function ProcedurePage() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
+      <section className="relative w-full h-hero flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -83,7 +83,7 @@ export default function ProcedurePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-4xl md:text-6xl lg:text-7xl tracking-tight"
+            className="text-white font-bold text-3xl min-[380px]:text-4xl md:text-6xl lg:text-7xl tracking-tight"
           >
             Registration &amp; Admission Procedure
           </motion.h1>
@@ -143,7 +143,7 @@ export default function ProcedurePage() {
                         {step.href && (
                           <Link
                             href={step.href}
-                            className="inline-flex items-center gap-1.5 text-maroon text-sm font-semibold mt-3 hover:text-maroon-dark transition-colors"
+                            className="inline-flex items-center min-h-11 gap-1.5 text-maroon text-sm font-semibold mt-1 hover:text-maroon-dark transition-colors"
                           >
                             {step.linkLabel} →
                           </Link>

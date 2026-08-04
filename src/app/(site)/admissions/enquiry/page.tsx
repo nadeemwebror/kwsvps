@@ -12,9 +12,12 @@ const fadeUp = {
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
-/* Shared styling for every enquiry-form input / select */
+/* Shared styling for every enquiry-form input / select.
+   `text-base` is deliberate rather than inherited: iOS Safari zooms the page in
+   when a focused field's text is under 16px and never zooms back out, which
+   leaves the rest of the form off-screen mid-fill. */
 const FIELD_CLS =
-  "w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white";
+  "w-full min-h-[44px] px-4 py-3 text-base rounded-xl border border-gray-200 focus:border-maroon focus:ring-2 focus:ring-maroon/20 outline-none transition-all bg-white";
 
 const COUNTRIES = [
   "India",
@@ -148,7 +151,7 @@ export default function AdmissionEnquiryPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-4xl md:text-6xl lg:text-7xl tracking-tight"
+            className="text-white font-bold text-3xl min-[380px]:text-4xl md:text-6xl lg:text-7xl tracking-tight"
           >
             Admission Enquiry
           </motion.h1>
@@ -165,10 +168,10 @@ export default function AdmissionEnquiryPage() {
       </section>
 
     <section className="bg-light-gray py-10 md:py-14">
-      <div className="max-w-4xl mx-auto px-6">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <Link
           href="/admissions"
-          className="inline-flex items-center gap-2 text-maroon hover:text-maroon-dark transition-colors text-sm font-medium mb-8"
+          className="inline-flex items-center min-h-11 gap-2 text-maroon hover:text-maroon-dark transition-colors text-sm font-medium mb-6"
         >
           <ArrowLeft size={16} />
           Back to Admissions
@@ -176,7 +179,9 @@ export default function AdmissionEnquiryPage() {
 
         <motion.form
           {...fadeUp}
-          className="bg-[#faf7f2] rounded-3xl px-8 py-6 md:px-12 md:py-8 shadow-sm"
+          /* 32px of side padding inside a 320px screen left the fields barely
+             240px wide; it opens up again from sm. */
+          className="bg-[#faf7f2] rounded-3xl px-5 py-6 sm:px-8 md:px-12 md:py-8 shadow-sm"
           onSubmit={handleEnquirySubmit}
         >
           {/* Student Information */}
@@ -466,27 +471,38 @@ export default function AdmissionEnquiryPage() {
         </motion.form>
 
         {/* Contact shortcuts */}
-        <div className="grid md:grid-cols-2 gap-6 mt-12">
-          <div className="flex items-center gap-4 bg-[#faf7f2] rounded-2xl px-6 py-4 shadow-sm">
+        {/* `min-w-0` on the text column is what stops the overflow: a flex item
+            defaults to min-width:auto, so the unbreakable 26-character email
+            address forced the card 47px wider than a 320px screen instead of
+            wrapping. Both rows are tappable links now — a phone number printed
+            as plain text on a phone is a missed call. */}
+        <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mt-12">
+          <a
+            href="tel:+919289121401"
+            className="flex min-w-0 items-center gap-4 bg-[#faf7f2] rounded-2xl px-4 sm:px-6 py-4 shadow-sm hover:shadow-md transition-shadow"
+          >
             <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
               <Phone size={20} className="text-maroon" />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-sm text-warm-gray">Call Admissions</p>
               <p className="font-semibold text-charcoal">+91-9289121401</p>
             </div>
-          </div>
-          <div className="flex items-center gap-4 bg-[#faf7f2] rounded-2xl px-6 py-4 shadow-sm">
+          </a>
+          <a
+            href="mailto:admission@khaitanworld.com"
+            className="flex min-w-0 items-center gap-4 bg-[#faf7f2] rounded-2xl px-4 sm:px-6 py-4 shadow-sm hover:shadow-md transition-shadow"
+          >
             <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
               <Mail size={20} className="text-maroon" />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="text-sm text-warm-gray">Email Us</p>
               <p className="font-semibold text-charcoal">
                 admission@khaitanworld.com
               </p>
             </div>
-          </div>
+          </a>
         </div>
       </div>
     </section>

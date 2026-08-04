@@ -345,7 +345,7 @@ export default function StatutoryCompliancesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative w-full h-[calc(100vh-88px)] flex items-end">
+      <section className="relative w-full h-hero flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -361,7 +361,7 @@ export default function StatutoryCompliancesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-5xl md:text-6xl lg:text-7xl tracking-tight"
+            className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
             Statutory Compliances
           </motion.h1>
@@ -403,11 +403,30 @@ export default function StatutoryCompliancesPage() {
               </motion.p>
 
               {/* Compliance Table */}
+              {/* The rounded card used to be `overflow-hidden`, which clipped
+                  the table instead of letting it scroll: at 320px the three
+                  columns need ~457px, so the whole Details column was cut off
+                  and unreachable. `overflow-x-auto` makes that width reachable
+                  by swiping, and the `min-w` stops the columns collapsing into
+                  unreadable slivers on the way down. */}
+              {/* Sideways scrolling has no affordance of its own on a phone,
+                  so say so rather than leaving the Details column looking
+                  simply cut off. */}
+              <p className="md:hidden text-warm-gray text-xs italic mb-2">
+                Swipe the table sideways to see the Details column.
+              </p>
               <motion.div
                 {...fadeUp}
-                className="rounded-2xl overflow-hidden border border-gray-100 shadow-sm mb-6"
+                className="rounded-2xl overflow-x-auto border border-gray-100 shadow-sm mb-6"
+                tabIndex={0}
+                role="region"
+                aria-label="CBSE mandatory disclosure details"
               >
-                <table className="w-full text-left">
+                <table className="w-full min-w-[560px] text-left">
+                  <caption className="sr-only">
+                    CBSE mandatory public disclosure. Scroll the table sideways
+                    to read the Details column.
+                  </caption>
                   <thead>
                     <tr className="bg-maroon text-white">
                       <th className="px-4 py-4 font-semibold text-xs uppercase tracking-wider w-10 text-center">
