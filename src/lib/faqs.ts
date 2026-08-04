@@ -10,6 +10,7 @@ export const FAQS: FAQ[] = [
     answer:
       "Yes. English is the medium of instruction from Nursery onwards. Students at KWS consistently perform above national averages in English and Mathematics. Our English language curriculum is designed to develop strong communication, comprehension, and critical thinking skills.",
   },
+  
   {
     question: "What curriculum does the school follow?",
     answer:
