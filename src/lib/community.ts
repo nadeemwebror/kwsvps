@@ -138,7 +138,7 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
     slug: "didis-and-bhaiyas",
     title: "Didi's and Bhaiyas",
     heading: "Our Unsung Heroes",
-    subheading: "Didi's and Bhaiyas",
+    subheading: "",
     cardDescription:
       "The backbone of our institution — the support staff whose care and dedication keep every day at school running.",
     heroImage: "/assets/didis-and-bhaiyas/banner.jpg",
@@ -171,7 +171,7 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
       },
       {
         caption: "One community, every member valued",
-        image: "/assets/didis-and-bhaiyas/one-community.jpg",
+        image: "/assets/didis-and-bhaiyas/one-community-final.jpg",
       },
     ],
   },

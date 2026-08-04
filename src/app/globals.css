@@ -28,6 +28,33 @@
   --animate-marquee: marquee 25s linear infinite;
 }
 
+/* Body copy runs flush on both edges site-wide. Only paragraphs that wrap are
+   affected — justification never touches a paragraph's last line, so anything
+   on a single line is left as-is — and an explicit alignment utility
+   (text-center, text-left, …) still wins on specificity wherever a component
+   needs one. Hyphenation stays off: words broken mid-syllable read worse than
+   the wider word gaps justification leaves behind. */
+/* Body copy runs flush on both edges site-wide. Two things to know:
+
+   - It must sit in `base`, or an unlayered rule would outrank every Tailwind
+     utility and steal text-center/text-left from components that set one.
+   - A rule on `p` also beats an alignment *inherited* from a wrapper, which
+     would silently left-align centred card captions and section intros. The
+     second rule hands those subtrees back to their container.
+
+   Hyphenation stays off: words broken mid-syllable read worse than the wider
+   word gaps justification leaves behind. */
+@layer base {
+  p {
+    text-align: justify;
+    hyphens: none;
+  }
+
+  :is([class*="text-center"], [class*="text-right"], [class*="text-left"]) p {
+    text-align: inherit;
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
