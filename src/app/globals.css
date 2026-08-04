@@ -37,6 +37,29 @@
   }
 }
 
+/* Slow push on the active slideshow photo, so an auto-advancing slide is
+   never completely still. */
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* Caption rises as it fades in when the slide changes. */
+@keyframes captionIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes marquee {
   0% {
     transform: translateX(0);

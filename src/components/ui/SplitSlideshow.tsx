@@ -1,27 +1,63 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ImagePlus } from "lucide-react";
 import type { Slide } from "@/components/ui/ImageSlideshow";
 
+/** How long each slide holds before the next one comes in. */
+const AUTOPLAY_MS = 4000;
+
 /**
  * Full-width slideshow with the photo on the left and a terracotta caption
  * panel on the right — currently used only on the Mentor Empowerment page.
+ * Advances on its own; pauses while hovered or focused.
  */
 export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  /* Auto-advance and the photo push are motion the viewer didn't ask for, so
+     both are dropped when the system asks for reduced motion. */
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  /* Keyed on `index`, so using the arrows also restarts the clock and the new
+     slide gets its full dwell rather than the tail of the previous one. */
+  useEffect(() => {
+    if (paused || reduceMotion || slides.length < 2) return;
+    const timer = setTimeout(
+      () => setIndex((i) => (i + 1) % slides.length),
+      AUTOPLAY_MS
+    );
+    return () => clearTimeout(timer);
+  }, [index, paused, reduceMotion, slides.length]);
+
+  const go = (delta: number) =>
+    setIndex((i) => (i + delta + slides.length) % slides.length);
 
   return (
-    <div className="w-full">
+    <div
+      className="w-full"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
       <div className="flex flex-col md:flex-row overflow-hidden">
         {/* Photo — left two-thirds */}
-        <div className="relative w-full md:w-[65%] h-[55vh] md:h-[85vh]">
+        <div className="relative w-full md:w-[65%] h-[55vh] md:h-[85vh] overflow-hidden">
           {slides.map((slide, i) => (
             <div
               key={i}
               aria-hidden={i !== index}
-              className={`absolute inset-0 transition-opacity duration-500 ${
+              className={`absolute inset-0 transition-opacity duration-700 ${
                 i === index ? "opacity-100" : "opacity-0 pointer-events-none"
               }`}
             >
@@ -30,7 +66,11 @@ export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
                   src={slide.image}
                   alt={slide.caption}
                   fill
-                  className="object-cover"
+                  className={`object-cover ${
+                    i === index && !reduceMotion
+                      ? "animate-[kenBurns_4.5s_ease-out_forwards]"
+                      : ""
+                  }`}
                 />
               ) : (
                 <div className="absolute inset-0 bg-charcoal flex flex-col items-center justify-center gap-2 text-white/50">
@@ -46,30 +86,42 @@ export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
         <div className="relative w-full md:w-[35%]  bg-taupe-400 flex flex-col px-8 py-6 md:px-12 md:py-8 lg:px-14 lg:py-9 min-h-[260px] md:min-h-0">
           <p
             key={index}
-            className="text-white font-serif font-medium text-3xl md:text-4xl lg:text-5xl leading-snug md:leading-snug lg:leading-snug animate-[fadeIn_0.5s_ease]"
+            className="text-white font-serif font-medium text-3xl md:text-4xl lg:text-5xl leading-snug md:leading-snug lg:leading-snug animate-[captionIn_0.6s_ease-out]"
           >
             {slides[index].caption}
           </p>
 
-          <div className="mt-auto flex items-center justify-end gap-3 pt-8">
-            <button
-              type="button"
-              onClick={() =>
-                setIndex((index - 1 + slides.length) % slides.length)
-              }
-              aria-label="Previous slide"
-              className="rounded-full border border-cream/60 text-cream bg-cream/15 hover:bg-cream/30 p-2.5 transition-colors"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setIndex((index + 1) % slides.length)}
-              aria-label="Next slide"
-              className="rounded-full border border-cream/60 text-cream hover:bg-cream/20 p-2.5 transition-colors"
-            >
-              <ChevronRight size={20} />
-            </button>
+          <div className="mt-auto flex items-center justify-between gap-4 pt-8">
+            {/* Which slide is showing, and how far the current one has run. */}
+            <div className="flex items-center gap-2" aria-hidden="true">
+              {slides.map((_, i) => (
+                <span
+                  key={i}
+                  className={`h-1.5 rounded-full transition-all duration-500 ${
+                    i === index ? "w-7 bg-cream" : "w-1.5 bg-cream/40"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label="Previous slide"
+                className="rounded-full border border-cream/60 text-cream bg-cream/15 hover:bg-cream/30 p-2.5 transition-colors"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label="Next slide"
+                className="rounded-full border border-cream/60 text-cream hover:bg-cream/20 p-2.5 transition-colors"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
           </div>
         </div>
       </div>
