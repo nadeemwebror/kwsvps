@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ImagePlus } from "lucide-react";
 
@@ -19,20 +19,67 @@ const SIZES = "(max-width: 768px) 100vw, 1232px";
    is shown whole. */
 const FILL_MIN_RATIO = 1.75;
 
+/** How long each slide holds before the next one comes in. */
+const AUTOPLAY_MS = 3000;
+
 export default function ImageSlideshow({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
   /* Intrinsic width/height ratio per slide, learned on load. */
   const [ratios, setRatios] = useState<Record<number, number>>({});
+  const [paused, setPaused] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   /* A lone photo has nothing to page through — arrows and a "1 / 1" would
      only read as broken controls. */
   const hasControls = slides.length > 1;
 
   const go = (delta: number) =>
-    setIndex((index + delta + slides.length) % slides.length);
+    setIndex((i) => (i + delta + slides.length) % slides.length);
+
+  /* Auto-advance is motion the viewer didn't ask for, so it's dropped when the
+     system asks for reduced motion. */
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  /* Hold while scrolled past, so the slides aren't cycling out of sight. */
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setOnScreen(entry.isIntersecting),
+      { threshold: 0.2 }
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
+  /* Keyed on `index`, so using the arrows also restarts the clock and the new
+     slide gets its full dwell rather than the tail of the previous one.
+     Deliberately no pause-on-hover: the frame is most of the viewport, so the
+     cursor rests on it and the slideshow would sit frozen. */
+  useEffect(() => {
+    if (paused || !onScreen || reduceMotion || !hasControls) return;
+    const timer = setTimeout(
+      () => setIndex((i) => (i + 1) % slides.length),
+      AUTOPLAY_MS
+    );
+    return () => clearTimeout(timer);
+  }, [index, paused, onScreen, reduceMotion, hasControls, slides.length]);
 
   return (
-    <div className="max-w-7xl mx-auto px-6">
+    <div
+      ref={rootRef}
+      className="max-w-7xl mx-auto px-6"
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+    >
       {/* 2:1, and no max-height — a height cap would shrink the width to hold
           the ratio, leaving the frame narrower than the container. */}
       <div className="relative mx-auto aspect-2/1 rounded-2xl overflow-hidden bg-charcoal shadow-2xl">
