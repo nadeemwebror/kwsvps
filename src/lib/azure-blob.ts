@@ -6,7 +6,6 @@ import { BlobServiceClient, type ContainerClient } from "@azure/storage-blob";
 import slugify from "slugify";
 
 let containerClient: ContainerClient | null = null;
-
 /** Whether Azure Blob Storage is configured via env vars. */
 function isAzureConfigured(): boolean {
   return Boolean(
