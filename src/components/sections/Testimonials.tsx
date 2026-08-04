@@ -4,17 +4,20 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { TESTIMONIALS } from "@/lib/constants";
+import {
+  PARENT_GROUPS,
+  PARENT_TESTIMONIALS,
+  type ParentGroup,
+  type Testimonial,
+} from "@/lib/constants";
 
 const TABS = ["Parents", "Teachers", "Students"] as const;
 
 type Tab = (typeof TABS)[number];
 
-const testimonialsByTab: Record<
-  Tab,
-  { name: string; role: string; text: string; image: string }[]
-> = {
-  Parents: TESTIMONIALS,
+/* Parents are split further by wing (see PARENT_TESTIMONIALS); the other two
+   tabs are one flat list each. */
+const testimonialsByTab: Record<Exclude<Tab, "Parents">, Testimonial[]> = {
   Teachers: [
     {
       name: "Ms. Rekha Sharma",
@@ -57,17 +60,43 @@ const testimonialsByTab: Record<
   ],
 };
 
-/** `tabs` limits which voices appear; the pills are hidden when only one remains. */
-export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] }) {
+/* Only offer a wing whose list is actually filled — an empty group would leave
+   the carousel with nothing to show. */
+const filledParentGroups = PARENT_GROUPS.filter(
+  (g) => PARENT_TESTIMONIALS[g].length > 0,
+);
+
+/**
+ * `tabs` limits which voices appear. `parentGroup` picks which wing the Parents
+ * tab opens on — wing pages pass their own, so a Foundation visitor lands on
+ * Foundation parents but can still read the other two.
+ */
+export default function Testimonials({
+  tabs = TABS,
+  parentGroup = filledParentGroups[0],
+}: {
+  tabs?: readonly Tab[];
+  parentGroup?: ParentGroup;
+}) {
   const [activeTab, setActiveTab] = useState<Tab>(tabs[0]);
+  const [activeGroup, setActiveGroup] = useState<ParentGroup>(parentGroup);
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const items = testimonialsByTab[activeTab];
+  const showGroups = activeTab === "Parents" && filledParentGroups.length > 1;
+  const items =
+    activeTab === "Parents"
+      ? PARENT_TESTIMONIALS[activeGroup]
+      : testimonialsByTab[activeTab];
   const current = items[index];
 
   const switchTab = (tab: Tab) => {
     setActiveTab(tab);
+    setIndex(0);
+  };
+
+  const switchGroup = (group: ParentGroup) => {
+    setActiveGroup(group);
     setIndex(0);
   };
 
@@ -82,6 +111,10 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
     const id = setInterval(next, 6000);
     return () => clearInterval(id);
   }, [next, isPaused, items.length]);
+
+  /* Group is part of the key so switching wings cross-fades the card, the same
+     as stepping through the carousel. */
+  const slideKey = `${activeTab}-${activeGroup}-${index}`;
 
   const getInitials = (name: string) =>
     name
@@ -114,7 +147,11 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
         {/* Tab pills — always shown, so a single tab still labels whose voices these are */}
         {/* Wraps: three pills at their desktop padding measure ~396px, which
             does not fit a 320px screen on one line. */}
-        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8 md:mb-10">
+        <div
+          className={`flex flex-wrap justify-center gap-2 sm:gap-3 ${
+            showGroups ? "mb-4" : "mb-8 md:mb-10"
+          }`}
+        >
           {tabs.map((tab) => (
             <button
               key={tab}
@@ -129,6 +166,30 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
             </button>
           ))}
         </div>
+
+        {/* Wing sub-pills under Parents. Deliberately lighter than the tabs
+            above — smaller, borderless when idle — so the two rows read as a
+            hierarchy rather than six equal choices. At px-4 the three measure
+            265px, so they hold one line inside a 320px screen's 272px column;
+            flex-wrap is the fallback if the copy ever grows. */}
+        {showGroups && (
+          <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-8 md:mb-10">
+            {filledParentGroups.map((group) => (
+              <button
+                key={group}
+                onClick={() => switchGroup(group)}
+                aria-pressed={activeGroup === group}
+                className={`px-4 sm:px-5 py-2 rounded-full text-[13px] font-semibold tracking-wide transition-all duration-300 ${
+                  activeGroup === group
+                    ? "bg-maroon/10 text-maroon ring-1 ring-maroon/40"
+                    : "text-warm-gray hover:bg-maroon/5 hover:text-maroon"
+                }`}
+              >
+                {group}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Testimonial card */}
         <div
@@ -153,7 +214,7 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
 
             <AnimatePresence mode="wait">
               <motion.div
-                key={`${activeTab}-${index}`}
+                key={slideKey}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -164,7 +225,7 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
                 <div className="bg-[#faf7f2] rounded-2xl shadow-lg px-5 sm:px-8 md:px-14 py-6 sm:py-7 md:py-9 flex flex-col md:flex-row items-center gap-6 sm:gap-10 md:gap-14 overflow-hidden">
                   {/* Circular photo — slides in from left */}
                   <motion.div
-                    key={`img-${activeTab}-${index}`}
+                    key={`img-${slideKey}`}
                     initial={{ opacity: 0, x: -60 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" as const }}
@@ -183,7 +244,7 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
                     ) : (
                       <div className="w-28 h-28 sm:w-40 sm:h-40 md:w-52 md:h-52 rounded-full bg-gradient-to-br from-maroon/15 to-maroon/5 flex items-center justify-center ring-[5px] ring-maroon/30 shadow-lg">
                         <span className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-maroon">
-                          {getInitials(current.name)}
+                          {current.monogram ?? getInitials(current.name)}
                         </span>
                       </div>
                     )}
@@ -191,7 +252,7 @@ export default function Testimonials({ tabs = TABS }: { tabs?: readonly Tab[] })
 
                   {/* Text + name/role — slides in from right */}
                   <motion.div
-                    key={`txt-${activeTab}-${index}`}
+                    key={`txt-${slideKey}`}
                     initial={{ opacity: 0, x: 60 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" as const }}

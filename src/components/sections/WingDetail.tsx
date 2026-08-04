@@ -6,10 +6,10 @@ import { type Program } from "@/lib/programs";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
 import NewsCorner, { type NewsItem } from "@/components/sections/NewsCorner";
-import UpcomingEvents, {
-  type EventItem,
-} from "@/components/sections/UpcomingEvents";
+import UpcomingEvents from "@/components/sections/UpcomingEvents";
 import Testimonials from "@/components/sections/Testimonials";
+import { PARENT_GROUP_BY_SLUG } from "@/lib/constants";
+import type { CardPost } from "@/lib/posts";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -31,8 +31,12 @@ function accentLastWord(text: string) {
 const CREAM = "bg-[#faf7f2]";
 const BEIGE = "bg-light-gray";
 
-export interface WingFeed {
-  items: NewsItem[] | EventItem[];
+/**
+ * News uses the photo card (NewsItem); events have no cover photo and use the
+ * /events listing card (CardPost) instead.
+ */
+export interface WingFeed<T = NewsItem> {
+  items: T[];
   viewAllHref: string;
   /** True when the listing page holds more than the four cards shown here. */
   hasMore: boolean;
@@ -46,7 +50,7 @@ export default function WingDetail({
   program: Program;
   /** CMS-managed rows; the section is skipped entirely when empty. */
   news?: WingFeed;
-  events?: WingFeed;
+  events?: WingFeed<CardPost>;
 }) {
   const shortName = program.title.replace(/\s*School$/i, "");
 
@@ -292,7 +296,7 @@ export default function WingDetail({
 
       {news && (
         <NewsCorner
-          items={news.items as NewsItem[]}
+          items={news.items}
           viewAllHref={news.viewAllHref}
           showViewAll={news.hasMore}
         />
@@ -300,14 +304,17 @@ export default function WingDetail({
 
       {events && (
         <UpcomingEvents
-          items={events.items as EventItem[]}
+          items={events.items}
           viewAllHref={events.viewAllHref}
           showViewAll={events.hasMore}
         />
       )}
 
       {/* ── Community Voices — the home page "Voices of Trust" ── */}
-      <Testimonials tabs={["Parents"]} />
+      <Testimonials
+        tabs={["Parents"]}
+        parentGroup={PARENT_GROUP_BY_SLUG[program.slug]}
+      />
 
     </>
   );

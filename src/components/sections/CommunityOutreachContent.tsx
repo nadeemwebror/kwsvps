@@ -45,36 +45,18 @@ const slides: Slide[] = [
     image: "/assets/community-outreach/sapling-plantation.jpg",
   },
   {
-    caption: "Learning about local plants from a village elder.",
-    image: "/assets/community-outreach/village-plants.jpg",
-  },
-  {
-    caption: "Grinding grain the traditional way on a village visit.",
-    image: "/assets/community-outreach/village-grinding.jpg",
-  },
-  {
     caption: "Notebooks out for a session in the village.",
     image: "/assets/community-outreach/village-session.jpg",
   },
-  {
-    caption: "Sorting the clothes and bags collected for donation.",
-    image: "/assets/community-outreach/donation-sorting.jpg",
-  },
+
   {
     caption: "Handing over a cheque to the Butterflies NGO.",
-    image: "/assets/community-outreach/butterflies-cheque.jpg",
+    image: "/assets/community-outreach/butterflies-cheque-final.jpg",
   },
-  {
-    caption: "Collecting for the Robin Hood Army food drive.",
-    image: "/assets/community-outreach/robin-hood-army.jpg",
-  },
-  {
-    caption: "At the Bhagirath Sewa Sansthan stall.",
-    image: "/assets/community-outreach/ngo-stall.jpg",
-  },
+
   {
     caption: "A wellbeing circle for the school's support staff.",
-    image: "/assets/community-outreach/staff-circle.jpg",
+    image: "/assets/community-outreach/staff-crcle-final.jpeg",
   },
   {
     caption: "Letters from KWS students reaching ITBP jawans.",

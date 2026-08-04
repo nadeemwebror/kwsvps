@@ -88,26 +88,82 @@ export const AWARDS = [
   { name: "LiFE Recognition", detail: "Recycling Champion", logo: `/assets/kwwsnewawrd.jpg` },
 ];
 
-export const TESTIMONIALS = [
-  {
-    name: "Ms. Kiran",
-    role: "Parent of Grade 8 Student",
-    text: "Khaitan World School has been a transformative experience for my child. The teachers are deeply invested in each student's growth, and the holistic approach to education is truly remarkable.",
-    image: `/assets/kirannew.jpg`,
-  },
-  {
-    name: "Ms. Narita Arora",
-    role: "Parent of Grade 5 Student",
-    text: "What sets KWS apart is their genuine commitment to every child. The blend of academic rigor with creative expression and sports has helped my daughter discover talents she never knew she had.",
-    image: `/assets/narita.jpg`,
-  },
-  {
-    name: "Mr. Vijay Mohan",
-    role: "Parent of Grade 10 Student",
-    text: "Our son has been at KWS for 8 years and the journey has been exceptional. The school's emphasis on innovation and technology, combined with strong values education, has prepared him well for the future.",
-    image: `/assets/vijay.jpg`,
-  },
-];
+export interface Testimonial {
+  name: string;
+  role: string;
+  text: string;
+  image: string;
+  /** Shown in the avatar circle when there is no photo. Defaults to the
+      initials of `name`, which only reads well for an actual person's name —
+      set this for anonymous attributions like "Parent of a Class II Student". */
+  monogram?: string;
+}
+
+/* Parent voices are grouped by wing so "Voices of Trust" can speak to the
+   stage a visitor is actually shopping for — a Nursery parent and a Class XI
+   parent are answering very different questions. */
+export const PARENT_GROUPS = ["Foundation", "Junior", "Senior"] as const;
+
+export type ParentGroup = (typeof PARENT_GROUPS)[number];
+
+export const PARENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
+  /* TODO: PLACEHOLDER COPY — replace both entries with real Foundation parent
+     quotes before this goes out. Attribution is deliberately generic ("Parent
+     of a Nursery Student") so no invented individual is credited meanwhile. */
+  Foundation: [
+    {
+      name: "Parent of a Nursery Student",
+      role: "Foundation School",
+      text: "Handing over a three-year-old is the hardest thing a parent does. The Didis and teachers made that first week gentle for her and for us — she now walks in on her own and comes home full of stories.",
+      image: "",
+      monogram: "F",
+    },
+    {
+      name: "Parent of a Class II Student",
+      role: "Foundation School",
+      text: "There is no rush to make them read and write before they are ready. Learning happens through play, songs and the garden — and somewhere in all of that, our son started reading on his own.",
+      image: "",
+      monogram: "F",
+    },
+  ],
+  Junior: [
+    {
+      name: "Ms. Narita Arora",
+      role: "Parent of Grade 5 Student",
+      text: "What sets KWS apart is their genuine commitment to every child. The blend of academic rigor with creative expression and sports has helped my daughter discover talents she never knew she had.",
+      image: `/assets/narita.jpg`,
+    },
+    /* TODO: PLACEHOLDER COPY — replace with a real Junior School parent quote. */
+    {
+      name: "Parent of a Class VI Student",
+      role: "Junior School",
+      text: "The project work has changed how he thinks. He no longer asks what the answer is — he asks how we can find out. Teachers here treat that question as the point of the lesson, not an interruption.",
+      image: "",
+      monogram: "J",
+    },
+  ],
+  Senior: [
+    {
+      name: "Ms. Kiran",
+      role: "Parent of Grade 8 Student",
+      text: "Khaitan World School has been a transformative experience for my child. The teachers are deeply invested in each student's growth, and the holistic approach to education is truly remarkable.",
+      image: `/assets/kirannew.jpg`,
+    },
+    {
+      name: "Mr. Vijay Mohan",
+      role: "Parent of Grade 10 Student",
+      text: "Our son has been at KWS for 8 years and the journey has been exceptional. The school's emphasis on innovation and technology, combined with strong values education, has prepared him well for the future.",
+      image: `/assets/vijay.jpg`,
+    },
+  ],
+};
+
+/** Wing page → the parent group its "Voices of Trust" opens on. */
+export const PARENT_GROUP_BY_SLUG: Record<string, ParentGroup> = {
+  "foundation-school": "Foundation",
+  "junior-school": "Junior",
+  "senior-school": "Senior",
+};
 
 export const GALLERY_ITEMS = [
   { category: "Campus", title: "Campus Aerial View", image: `/assets/bhoomi_poojan.jpg`, aspect: "landscape" },
@@ -167,7 +223,7 @@ export const PENDING_MEDIA = {
   /* ── About — Our Guiding Principles (/about/guiding-principles) ── */
   ourValues: {
     /** Portrait next to the Principal's Message */
-    principalPortrait: "/assets/anshu_sharma_passport.jpg",
+    principalPortrait: "/assets/anshu_sharma_passport.jpeg",
   },
 };
 

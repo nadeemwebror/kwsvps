@@ -2,21 +2,14 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ImagePlus } from "lucide-react";
+import { PostCard } from "@/components/blog/PostCard";
+import type { CardPost } from "@/lib/posts";
 
 /*
- * "Upcoming Events" — same card and grid as NewsCorner (so the cards are the
- * same size in both rows); only the label and the date differ.
+ * "Upcoming Events" — events are published without a cover photo, so the row
+ * uses the same text-only card as the /events listing rather than NewsCorner's
+ * photo card, which would be all image placeholder.
  */
-
-export type EventItem = {
-  title: string;
-  excerpt: string;
-  /** Written out in full, e.g. "8 August, 2026" */
-  date: string;
-  href?: string;
-  image?: string;
-};
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -30,7 +23,7 @@ export default function UpcomingEvents({
   viewAllHref = "/events",
   showViewAll = true,
 }: {
-  items: EventItem[];
+  items: CardPost[];
   viewAllHref?: string;
   /** Hidden when there is nothing beyond the cards already on screen. */
   showViewAll?: boolean;
@@ -57,56 +50,9 @@ export default function UpcomingEvents({
           )}
         </motion.div>
 
-        {/* Four-column grid like the news row, so the cards match in size */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
-          {items.map((item, i) => (
-            <motion.article
-              key={item.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: i * 0.08,
-                ease: "easeOut" as const,
-              }}
-              className="group"
-            >
-              <Link href={item.href ?? viewAllHref} className="block">
-                <div className="relative aspect-[4/3] overflow-hidden bg-light-gray">
-                  {item.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-warm-gray/70">
-                      <ImagePlus size={32} className="opacity-70" />
-                      <span className="text-xs font-medium">
-                        Image Placeholder
-                      </span>
-                    </div>
-                  )}
-                  {/* Scrim so the label stays legible over any photo */}
-                  <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/45 to-transparent" />
-                  <span className="absolute top-4 left-4 text-white text-[11px] font-medium tracking-[0.28em] uppercase">
-                    Event
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-gold text-xl leading-snug mt-6 group-hover:text-maroon transition-colors">
-                  {item.title}
-                </h3>
-                <p className="font-serif text-charcoal text-[0.95rem] leading-relaxed mt-6">
-                  {item.excerpt}
-                </p>
-                <p className="font-serif text-charcoal text-[0.95rem] mt-6">
-                  {item.date}
-                </p>
-              </Link>
-            </motion.article>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {items.map((post, i) => (
+            <PostCard key={post.slug} post={post} index={i} />
           ))}
         </div>
       </div>

@@ -5,10 +5,13 @@ import WingDetail, { type WingFeed } from "@/components/sections/WingDetail";
 import { PROGRAMS, getProgramBySlug } from "@/lib/programs";
 import {
   WING_SECTION_LIMIT,
+  formatLongDate,
   getWingEvents,
   getWingNews,
+  toCardPost,
   toSectionCard,
 } from "@/lib/posts";
+import type { CardPost } from "@/lib/posts";
 import { categorySlugsForProgram } from "@/lib/wing-categories";
 
 export function generateStaticParams() {
@@ -54,7 +57,7 @@ export default async function ProgramPage({
  */
 async function getWingFeeds(programSlug: string): Promise<{
   news?: WingFeed;
-  events?: WingFeed;
+  events?: WingFeed<CardPost>;
 }> {
   const categorySlugs = categorySlugsForProgram(programSlug);
   if (!categorySlugs) return {};
@@ -74,21 +77,26 @@ async function getWingFeeds(programSlug: string): Promise<{
   }
 
   const wingCategory = categorySlugs[0];
-  const build = (
+  const build = <T,>(
     posts: Awaited<ReturnType<typeof getWingNews>>,
-    dateField: "publishedAt" | "eventDate",
     basePath: string,
-  ): WingFeed | undefined => {
+    toCard: (post: Awaited<ReturnType<typeof getWingNews>>[number]) => T,
+  ): WingFeed<T> | undefined => {
     if (posts.length === 0) return undefined;
     return {
-      items: posts.slice(0, WING_SECTION_LIMIT).map((p) => toSectionCard(p, dateField)),
+      items: posts.slice(0, WING_SECTION_LIMIT).map(toCard),
       viewAllHref: `${basePath}?category=${wingCategory}`,
       hasMore: posts.length > WING_SECTION_LIMIT,
     };
   };
 
   return {
-    news: build(newsPosts, "publishedAt", "/news"),
-    events: build(eventPosts, "eventDate", "/events"),
+    news: build(newsPosts, "/news", (p) => toSectionCard(p, "publishedAt")),
+    // Events use the /events listing card, so they carry the same shape — with
+    // the date the event happens, not the day the post went live.
+    events: build(eventPosts, "/events", (p) => ({
+      ...toCardPost(p),
+      date: formatLongDate(p.eventDate),
+    })),
   };
 }

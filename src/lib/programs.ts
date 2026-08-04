@@ -553,6 +553,7 @@ export const PROGRAMS: Program[] = [
     sections: [],
     highlights: [],
     heroImage: "/assets/academics/visual-arts.jpg",
+    heroBanner: "/assets/visual-arts/hero.jpg",
     gallery: [],
     group: "program",
     classRange: "All Classes",
@@ -593,22 +594,42 @@ export const PROGRAMS: Program[] = [
     ],
     showTestimonials: true,
     gallerySlides: [
-      { caption: "From sketch to expression — every stroke has a purpose." },
-      { caption: "Kala Parv — where our campus turns into an open-air art gallery." },
-      { caption: "Clay to character — imagination in 3D." },
-      { caption: "Sculpting ideas into tangible form." },
-      { caption: "Collaborative projects that teach teamwork beyond the canvas." },
+      {
+        caption: "From sketch to expression — every stroke has a purpose.",
+        image: "/assets/visual-arts/slide-sketch-to-expression.jpg",
+      },
+      {
+        caption: "Kala Parv — where our campus turns into an open-air art gallery.",
+        image: "/assets/visual-arts/kala-parv-final.jpeg",
+      },
+      { caption: "Clay to character — imagination in 3D.",
+        image: "/assets/visual-arts/3d.jpg",
+
+
+       },
+      { caption: "Sculpting ideas into tangible form.",
+        image: "/assets/visual-arts/sculpting.jpg",
+
+
+       },
+      { caption: "Collaborative projects that teach teamwork beyond the canvas." ,
+        image: "/assets/visual-arts/team-work.jpg",
+
+
+      },
     ],
     mediaCards: [
       {
         title: "Art & Design",
         description:
           "Art and Design brings together drawing, painting, printmaking, and design thinking. Students build foundational skills through pencil, charcoal, ink, watercolour, acrylics, and mixed media, learning shading, blending, layering, perspective, and colour theory while developing observation and composition. Alongside this, techniques such as linocut, woodcut, drypoint, monotype, and screen printing let them experiment with texture, repetition, and positive–negative space. The discipline encourages creativity, precision, and confidence as students explore both realistic and imaginative approaches to visual storytelling.",
+        image: "/assets/visual-arts/art-and-design.jpg",
       },
       {
         title: "Pottery",
         description:
           "In Pottery, students learn to shape functional and decorative clay forms through hand-building, slab work, and wheel throwing. They explore surface treatments such as slip decoration, sgraffito, and glazing to enhance texture and design. Pieces are then kiln-fired through bisque and glaze cycles, allowing students to experience the complete ceramic process. This discipline builds patience, precision, control over form, and an understanding of clay behaviour and glaze interaction — resulting in meaningful, tactile, and expressive craftsmanship.",
+        image: "/assets/visual-arts/pottery.jpg",
       },
     ],
   },
@@ -665,11 +686,28 @@ export const PROGRAMS: Program[] = [
     ],
     showTestimonials: true,
     gallerySlides: [
-      { caption: "Every child shines on stage." },
-      { caption: "Rehearsals that turn practice into performance." },
-      { caption: "Classical traditions, kept alive by young dancers." },
-      { caption: "Ensembles that teach listening as much as playing." },
-      { caption: "Theatre — where confidence finds its voice." },
+      { caption: "Every child shines on stage.",
+        image: "/assets/performing-arts/stage-final.jpeg"
+
+
+       },
+      { caption: "Rehearsals that turn practice into performance.",
+        image: "/assets/performing-arts/rehearsal1.jpeg"
+
+       },
+      { caption: "Classical traditions, kept alive by young dancers." ,
+        image: "/assets/performing-arts/dance-final.jpeg"
+
+      },
+      { caption: "Ensembles that teach listening as much as playing.",
+        image: "/assets/performing-arts/ensembles.jpeg"
+
+       },
+      { caption: "Theatre — where confidence finds its voice.",
+        image: "/assets/performing-arts/theatre-banner.jpg"
+
+
+       },
     ],
     mediaCards: [
       {
@@ -701,11 +739,15 @@ export const PROGRAMS: Program[] = [
         title: "Guitar",
         description:
           "Melody, rhythm, and chord work across genres — from first strums to confident performance.",
+          image: "/assets/performing-arts/guitar.jpg",
+
       },
       {
         title: "Keyboard",
         description:
           "Western and contemporary styles grounded in music theory develop versatile young musicians.",
+          image: "/assets/performing-arts/keyboard.jpg",
+
       },
       {
         title: "Tabla & Percussion",
@@ -843,6 +885,7 @@ export const PROGRAMS: Program[] = [
     sections: [],
     highlights: [],
     heroImage: "/assets/academics/technology-innovation.jpg",
+    heroBanner: "/assets/digital-literacy/hero.jpg",
     gallery: [],
     group: "program",
     classRange: "All Classes",
@@ -901,49 +944,49 @@ export const PROGRAMS: Program[] = [
     mediaCards: [
       {
         title: "Coding",
-        image: "/assets/innov-coding.jpg",
+        image: "/assets/digital-literacy/coding.jpg",
         description:
           "Students learn logic, sequencing, and problem-solving while writing real programs. Coding helps them think like creators — designing solutions, building applications, and understanding how technology works behind the scenes.",
       },
       {
         title: "App Development",
-        image: "/assets/innov-app-development.jpg",
+        image: "/assets/digital-literacy/app-development.jpg",
         description:
           "Learners design mobile apps from idea to prototype using intuitive tools. They solve real problems, explore UI/UX basics, and create functional apps ready for testing and use.",
       },
       {
         title: "Artificial Intelligence",
-        image: "/assets/innov-ai.jpg",
+        image: "/assets/digital-literacy/artificial-intelligence.jpg",
         description:
           "Students are introduced to AI concepts like machine learning, image recognition, and chatbots. They experiment with real-world tools and understand how intelligent systems think, predict, and act.",
       },
       {
         title: "Robotics",
-        image: "/assets/innov-robotics.jpg",
+        image: "/assets/digital-literacy/robotics.jpg",
         description:
           "Through hands-on building and programming, students bring machines to life. Robotics develops an engineering mindset, teamwork, and innovation — transforming imagination into functioning robots that respond and move.",
       },
       {
         title: "Animation",
-        image: "/assets/innov-animation.jpg",
+        image: "/assets/digital-literacy/animation.jpg",
         description:
           "Students blend art and technology to create digital characters, stories, and motion graphics. Animation nurtures creativity, visual storytelling, and design thinking while turning ideas into dynamic visuals.",
       },
       {
         title: "Audio Engineering",
-        image: "/assets/innov-audio-engineering.jpg",
+        image: "/assets/digital-literacy/audio-engineering.jpg",
         description:
           "Learners explore sound recording, editing, and music production using professional tools. They experiment with effects, voice modulation, and mixing — turning raw audio into powerful, polished outcomes.",
       },
       {
         title: "Graphic Design",
-        image: "/assets/innov-graphic-design.jpg",
+        image: "/assets/digital-literacy/graphic-design.jpg",
         description:
           "Students learn visual communication through colour, typography, and layout. Using digital tools, they design posters, logos, and brand elements that express ideas with clarity and aesthetic impact.",
       },
       {
         title: "ICT",
-        image: "/assets/innov-ict.jpg",
+        image: "/assets/digital-literacy/ict.jpg",
         description:
           "ICT at Khaitan builds confident, responsible digital users from the early years. Beginning with basic computer operations and safe online habits in the primary grades, students gradually advance to typing skills, productivity tools, coding fundamentals, and creative digital projects. By Grade 8, they are not just using technology; they are applying it to think critically, present ideas, analyse information, and solve real-life problems.",
       },
