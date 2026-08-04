@@ -49,7 +49,7 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
     ],
     slides: [
       {
-        caption: "Sharing a moment",
+        caption: "Sharing a joyful moment",
         image: "/assets/mentor-empowerment/sharing-moment.jpg",
       },
       {
@@ -155,7 +155,7 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
       },
       {
         caption: "Celebrating our support staff",
-        image: "/assets/didis-and-bhaiyas/celebrating-support-staff.jpg",
+        image: "/assets/didis-and-bhaiyas/celebrating-support-staff-final.jpg",
       },
       {
         caption: "One community, every member valued",

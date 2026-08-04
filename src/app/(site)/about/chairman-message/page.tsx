@@ -84,56 +84,61 @@ export default function ChairmanMessagePage() {
                       Chairman&apos;s <span className="text-maroon">Message</span>
                     </h2>
 
-                    <p>
-                      Education, at its heart, is not merely about securing a job
-                      or passing an examination. It is about becoming a wholesome
-                      person — someone who thinks critically, acts compassionately,
-                      and lives with purpose. This conviction has guided the
-                      Khaitan family&apos;s commitment to education for over fifty
-                      years.
+                    <p className="font-serif text-charcoal text-xl md:text-2xl italic leading-snug border-l-4 border-maroon pl-5">
+                      &ldquo;The most important thing in life is
+                      communication.&rdquo;
                     </p>
 
                     <p>
-                      Across our network of schools we have had the privilege of
-                      nurturing more than 22,000 children from every corner of
-                      India. Each campus reflects our enduring belief that a school
-                      must do far more than deliver textbooks; it must ignite
-                      curiosity and cultivate character.
+                      For me, the heart of it is clarity and simplicity. When you
+                      can share your ideas clearly and truly connect with the
+                      people around you, you begin to reach your real potential.
                     </p>
 
                     <p>
-                      Khaitan World School was born out of a desire to bring an
-                      internationally-minded curriculum to Ghaziabad — a city
-                      brimming with ambition and talent. We envisioned a campus
-                      where global best practices meet Indian values, where
-                      students learn to navigate an interconnected world while
-                      staying rooted in their heritage.
+                      This belief is what drives the way we run our schools. Across
+                      all our schools, our whole ethos is built on one idea:
+                      helping children grow into confident, effective
+                      communicators.
                     </p>
 
                     <p>
-                      Technology and the fourth industrial revolution are not
-                      distant forces; they are already reshaping the way our
-                      children will live and work. At KWS we embrace this reality
-                      by weaving digital literacy, design thinking, and innovation
-                      into everyday learning. Our students are not passive
-                      consumers of information — they are creators and
-                      collaborators.
+                      I have spent more than twenty years in education, and not a
+                      day goes by that I don&apos;t feel lucky to be part of it. I
+                      have watched this whole landscape change enormously over
+                      those years, but one thing never changes. We are still
+                      working with small humans. These little people look up to us
+                      to teach them the right values, and they trust us to get them
+                      ready for the world outside. This is a big responsibility,
+                      and it has to be met honestly.
                     </p>
 
                     <p>
-                      We are moving beyond the traditional buckets of science,
-                      commerce, and humanities. The future belongs to those who can
-                      connect disciplines, ask bold questions, and adapt with
-                      resilience. KWS is designed to produce creative,
-                      collaborative thinkers who are kind and emotionally
-                      resilient.
+                      At Khaitan Education Centre, we never treat a child as a test
+                      score. Academics matter, of course, but so do sport, the
+                      arts, service, and the everyday work of building character.
+                      We are not only teaching students. We are helping to raise
+                      good human beings and responsible citizens.
                     </p>
 
                     <p>
-                      I invite you to walk through our campus, meet our educators,
-                      and see first-hand the environment we have built. Together,
-                      let us shape a generation that leads with integrity and
-                      transforms the world for the better.
+                      None of this happens without exceptional teachers, which is
+                      why our teachers sit at the centre of everything we do. We
+                      keep investing in them, and we give them the best tools
+                      available today, including a careful and responsible use of
+                      technology and AI. But at Khaitan, technology will always
+                      support good teaching, never replace it.
+                    </p>
+
+                    <p>
+                      To our parents: thank you for trusting us with what matters
+                      most to you. Education is a partnership, and we are proud to
+                      walk this road alongside you.
+                    </p>
+
+                    <p>
+                      Welcome to the Khaitan family! Let&apos;s build something
+                      wonderful together.
                     </p>
 
                     <p className="font-serif text-charcoal font-semibold pt-4">

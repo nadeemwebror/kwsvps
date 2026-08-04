@@ -19,28 +19,28 @@ const houses = [
     motto: "Curious Minds, Limitless Horizons",
     flag: "#F4D011",
     crest: "/assets/houses/freedom.png",
-    body: "A kite on the crest, flying because it is tethered. Freedom is for the ones who ask the next question, follow an idea past the obvious answer, and find how far a thought can travel.",
+    body: "Freedom celebrates the courage to question, explore and think beyond boundaries. It inspires students to stay curious, embrace possibilities and pursue learning with an open mind and an adventurous spirit.",
   },
   {
     name: "Resilience",
     motto: "Every Challenge, A New Beginning",
     flag: "#1B4721",
     crest: "/assets/houses/resilience.png",
-    body: "A tree drawn with its roots showing. Resilience is for the ones who hold on through a hard term, treat a setback as a starting point, and grow steadier for having weathered it.",
+    body: "Resilience celebrates the strength to rise, adapt and keep moving forward when things get difficult. It inspires students to see every challenge not as a setback, but as an opportunity to learn, grow and begin again with greater courage.",
   },
   {
     name: "Endurance",
     motto: "Patience Shapes Greatness",
     flag: "#3A7DC1",
     crest: "/assets/houses/endurance.png",
-    body: "An hourglass carried on wings. Endurance is for the ones who keep going when the finish is still out of sight, and who know that the slow work is usually the work that lasts.",
+    body: "Endurance celebrates perseverance, consistency and the quiet strength to stay the course. It inspires students to understand that meaningful growth takes time, and that patience, effort and determination are what shape lasting success.",
   },
   {
     name: "Endeavour",
     motto: "Effort Today, Excellence Tomorrow",
     flag: "#D52027",
     crest: "/assets/houses/endeavour.png",
-    body: "A lit torch held high. Endeavour is for the ones who put the hours in before anyone is watching, and who carry that effort forward until the result speaks for itself.",
+    body: "Endeavour celebrates the power of purposeful effort, ambition and continuous improvement. It inspires students to give their best each day, knowing that consistent effort today lays the foundation for excellence tomorrow.",
   },
 ];
 

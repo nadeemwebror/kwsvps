@@ -331,16 +331,31 @@ export const PROGRAMS: Program[] = [
       { name: "Rashmi Tyagi", designation: "Academic Coordinator" },
     ],
     slideshow: [
-      { caption: "Celebrating culture through music." },
+      {
+        caption: "Celebrating culture through music.",
+        image: "/assets/junior/slide-culture-through-music.jpg",
+      },
       {
         caption: "Building numeracy through play.",
         image: "/assets/junior/slide-numeracy-through-play.jpg",
       },
-      { caption: "Project-based learning in action." },
-      { caption: "Makerspace: a playground for problem-solvers." },
+      {
+        caption: "Project-based learning in action.",
+        image: "/assets/junior/slide-project-based-learning.jpeg",
+      },
+      {
+        caption: "Makerspace: a playground for problem-solvers.",
+        image: "/assets/junior/slide-makerspace.jpeg",
+      },
       { caption: "Class Assemblies: Learning Beyond Books" },
-      { caption: "Research in Action" },
-      { caption: "Fireless Cooking: Hands-on culinary" },
+      {
+        caption: "Research in Action",
+        image: "/assets/junior/slide-research-in-action.jpg",
+      },
+      {
+        caption: "Fireless Cooking: Hands-on culinary",
+        image: "/assets/junior/slide-fireless-cooking.jpg",
+      },
     ],
     learningHeading: "Learning Designed for Deeper Understanding",
     learningSubtitle:
@@ -363,7 +378,9 @@ export const PROGRAMS: Program[] = [
         title: "The World Around Us",
         description:
           "Science and the social sciences meet here. Children investigate their environment, their city and their history through questions, fieldwork and discussion, learning to look for evidence before they draw a conclusion.",
-      },
+          image: "/assets/junior/world_around_us.jpeg",
+
+        },
       {
         title: "Project Based Learning",
         description:
@@ -374,13 +391,17 @@ export const PROGRAMS: Program[] = [
         title: "STEAM",
         description:
           "From simple circuits and models to creative prototypes, they learn to think like designers, innovators, and engineers.",
-      },
+          image: "/assets/junior/steam.jpg",
+
+        },
       {
         // TODO: sample copy — replace with the final description
         title: "Life Skills",
         description:
           "Collaboration, time management, digital responsibility and speaking up for oneself — the everyday competencies that turn knowledge into independence, practised through classroom routines and responsibilities.",
-      },
+          image: "/assets/junior/collaboration.jpg",
+
+        },
     ],
   },
   {
@@ -456,11 +477,26 @@ export const PROGRAMS: Program[] = [
       { name: "Dr. Nidhi Yadav", designation: "Academic Coordinator" },
     ],
     slideshow: [
-      { caption: "Exploring technology through practice and real skills." },
-      { caption: "TEDx: A signature event that connects students with thought leaders." },
-      { caption: "Campus visits that turn aspirations into informed choices." },
-      { caption: "Experiments that make concepts stick." },
-      { caption: "Model United Nations: where students learn diplomacy, debate, and informed perspectives." },
+      {
+        caption: "Exploring technology through practice and real skills.",
+        image: "/assets/senior/slide-technology-in-practice.jpeg",
+      },
+      {
+        caption: "One-minute JAM: confident thoughts on the spot",
+        image: "/assets/senior/slide-one-minute-jam.jpeg",
+      },
+      {
+        caption: "Symphoria — the School band bringing talent, rhythm and harmony together.",
+        image: "/assets/senior/slide-campus-visits.jpg",
+      },
+      {
+        caption: "Experiments that make concepts stick.",
+        image: "/assets/senior/slide-experiments.jpg",
+      },
+      {
+        caption: "Model United Nations: where students learn diplomacy, debate, and informed perspectives.",
+        image: "/assets/senior/slide-model-united-nations.jpeg",
+      },
     ],
     learningHeading: "Learning Designed for Purpose",
     learningSubtitle:
@@ -589,6 +625,7 @@ export const PROGRAMS: Program[] = [
     sections: [],
     highlights: [],
     heroImage: "/assets/academics/performing-arts.jpg",
+    heroBanner: "/assets/performing-arts/hero.jpg",
     gallery: [],
     group: "program",
     classRange: "All Classes",
@@ -641,26 +678,26 @@ export const PROGRAMS: Program[] = [
         title: "Hindustani Vocal",
         description:
           "Classical voice training rooted in ragas, taals, and traditional compositions develops pitch, modulation, and expression.",
+        image: "/assets/performing-arts/hindustani-vocal.jpg",
       },
       {
         title: "Western Vocal",
         description:
           "Pop, rock, jazz, and blues repertoire builds vocal technique, breath control, and stage presence.",
+        image: "/assets/performing-arts/western-vocal.jpg",
       },
-      {
-        title: "Bharatanatyam",
-        description:
-          "One of India's oldest classical dance forms — footwork, mudras, and expression combine to tell powerful stories.",
-      },
+  
       {
         title: "Kathak",
         description:
           "Swift footwork, graceful spins, and expressive storytelling bring this classical tradition alive.",
+        image: "/assets/performing-arts/kathak.jpg",
       },
       {
         title: "Western Dance",
         description:
           "Hip-hop, jazz, freestyle, and modern choreography build rhythm, fitness, and creative confidence.",
+        image: "/assets/performing-arts/western-dance.jpg",
       },
       {
         title: "Guitar",
@@ -676,16 +713,19 @@ export const PROGRAMS: Program[] = [
         title: "Tabla & Percussion",
         description:
           "Indian rhythm cycles and hand techniques build precision, timing, and a deep feel for taal.",
+        image: "/assets/performing-arts/tabla-percussion.jpg",
       },
       {
         title: "Drums",
         description:
           "Contemporary percussion develops timing, coordination, and the energy that anchors every band.",
+        image: "/assets/performing-arts/drums.jpg",
       },
       {
         title: "Theatre",
         description:
           "Acting, improvisation, and character work build collaboration, cultural awareness, and stagecraft.",
+        image: "/assets/performing-arts/theatre.jpg",
       },
     ],
   },

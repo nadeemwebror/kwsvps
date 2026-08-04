@@ -12,11 +12,14 @@ const directors = [
     name: "Mamta Kapoor",
     role: "Executive Director",
     image:
-      "/assets/mamta_founder_new.jpg",
+      "/assets/mamta_founder_new.jpeg",
     paragraphs: [
-      "We live in a rapidly changing world that demands far more than rote knowledge. Our students need skills, attitudes, and the confidence to navigate complexity with grace. Khaitan World School is built around six pillars that ensure every learner receives a comprehensive, well-rounded education.",
-      "Our teachers are not mere instructors — they are guides who inspire students to explore, question, and inquire. The classroom at KWS is a space for dialogue, discovery, and creative expression, where curiosity is celebrated and every voice matters.",
-      "We see the relationship between parents and the school as a sacred partnership — vasudhaiva kutumbakam, the world is one family. When home and school work in harmony, children flourish in ways that neither can achieve alone.",
+      "Education, for me, has always been more than a profession; it is a lifelong commitment to helping children discover who they are and what they can become.",
+      "Every child enters school with a unique story, voice, strength and possibility. Our responsibility as educators is not to make children fit into predetermined moulds, but to create environments in which they feel known, valued and empowered to grow.",
+      "I believe deeply in academic rigour, but academic achievement alone cannot be the final purpose of education. The world our children will inherit will require them to think independently, communicate with confidence, make responsible choices and respond to uncertainty with courage and adaptability. They will need knowledge, but they will also need empathy, resilience, curiosity, integrity and a strong sense of self.",
+      "This is why student agency and social-emotional well-being remain pivotal. Children must have opportunities to ask questions, exercise choice, take ownership of their learning, learn from failure and discover that their voice matters. When children feel emotionally secure, intellectually challenged and genuinely trusted, meaningful learning becomes possible.",
+      "As an educator, school leader and mother, I remain convinced that the true measure of education is not simply how well children perform while they are in school, but who they become because of it.",
+      "Our greatest responsibility is to prepare them not only to be exam-ready, but to be life-ready and future-ready, confident in their abilities, compassionate in their choices and prepared to contribute meaningfully to the world they will inherit.",
     ],
   },
 ];
@@ -127,7 +130,7 @@ export default function DirectorsMessagePage() {
               ))}
 
               {/* Founder Banner */}
-              <motion.div {...fadeUp}>
+              {/* <motion.div {...fadeUp}>
                 <Link
                   href="/about/chairman-message"
                   className="block rounded-2xl bg-maroon px-8 py-6 md:px-12 md:py-8 text-center hover:bg-maroon/90 transition-colors"
@@ -139,7 +142,7 @@ export default function DirectorsMessagePage() {
                     Read the Chairman&apos;s vision for Khaitan World School &rarr;
                   </p>
                 </Link>
-              </motion.div>
+              </motion.div> */}
             </div>
           </div>
         </div>

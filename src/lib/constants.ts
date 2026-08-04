@@ -167,7 +167,7 @@ export const PENDING_MEDIA = {
   /* ── About — Our Guiding Principles (/about/guiding-principles) ── */
   ourValues: {
     /** Portrait next to the Principal's Message */
-    principalPortrait: "/assets/anshu_sharma_passport.jpeg",
+    principalPortrait: "/assets/anshu_sharma_passport.jpg",
   },
 };
 
