@@ -82,6 +82,8 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
     cardDescription:
       "Parent teacher meetings, workshops, the Parent School Association and Parent Seva — parents as valued stakeholders in our community.",
     heroImage: "/assets/parents-as-partners/banner.jpg",
+    video: "/assets/parents-as-partners/parents-as-partners.mp4",
+    videoPoster: "/assets/parents-as-partners/parents-as-partners-poster.jpg",
     intro:
       "At Khaitan World School, parental engagement is pivotal as parents are valued stakeholders in our community. Collaborating with parents shapes holistic student development and academic success, fostering a positive school culture across all levels. Through our Parent School Association, workshops, and forums, we ensure active participation, seeking parental insights to shape our practices and policies. Our workshops cover diverse topics such as career counselling, early childhood development, adolescent behaviour management, substance abuse awareness, and child safety measures. This collaborative partnership between educators and parents ensures the holistic development of our students and the seamless functioning of our school. We recognise the vital role parents play in their children's development as learners, and their participation helps shape and enhance the practices and policies of our school. With our commitment to an inclusive ecosystem, parents are as much a part of our community as our teachers.",
     blocks: [
@@ -109,23 +111,25 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
     slides: [
       {
         caption: "Together, parents and children wander through school exhibitions",
-        image: "/assets/parents-as-partners/school-exhibitions.jpg",
+        image: "/assets/parents-as-partners/ptm-wall-of-fame.jpg",
       },
       {
-        caption: "Parents actively participating in workshop classes",
-        image: "/assets/parents-as-partners/workshop-classes.jpg",
+        caption:
+          "PTM—strengthening the parent–school partnership for every child's growth.",
+        image: "/assets/parents-as-partners/ptm-meeting.jpg",
       },
       {
         caption: "Parents actively involved through the Parent School Association",
         image: "/assets/parents-as-partners/parent-school-association.jpg",
       },
       {
-        caption: "Supporting our kids with love and enthusiasm",
-        image: "/assets/parents-as-partners/supporting-our-kids.jpg",
+        caption:
+          "Strengthening parent–school partnerships through meaningful dialogue.",
+        image: "/assets/parents-as-partners/parent-dialogue.jpg",
       },
       {
         caption: "Parents and kids share the excitement of Sports Day",
-        image: "/assets/parents-as-partners/sports-day.jpg",
+        image: "/assets/parents-as-partners/sports-day-final.jpg",
       },
     ],
   },
@@ -155,12 +159,13 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
         image: "/assets/didis-and-bhaiyas/umang-utsav.jpg",
       },
       {
-        caption: "Care and kindness at every corner of the school",
-        image: "/assets/didis-and-bhaiyas/care-and-kindness.jpg",
+        caption: "Beyond their everyday roles—our Bhaiyas at play.",
+        image: "/assets/didis-and-bhaiyas/bhaiyas-at-play.jpg",
       },
       {
-        caption: "Celebrating our support staff",
-        image: "/assets/didis-and-bhaiyas/celebrating-support-staff-final.jpg",
+        caption:
+          "Growing stronger. Empowering our support staff through learning.",
+        image: "/assets/didis-and-bhaiyas/empowering-support-staff.jpg",
       },
       {
         caption: "One community, every member valued",
