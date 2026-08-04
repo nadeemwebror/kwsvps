@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ImagePlus } from "lucide-react";
 import type { Slide } from "@/components/ui/ImageSlideshow";
@@ -16,7 +16,9 @@ const AUTOPLAY_MS = 4000;
 export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   /* Auto-advance and the photo push are motion the viewer didn't ask for, so
      both are dropped when the system asks for reduced motion. */
@@ -28,25 +30,52 @@ export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
     return () => query.removeEventListener("change", sync);
   }, []);
 
+  /* Hold while scrolled past, so the slides aren't cycling out of sight — and
+     on the way back in, replay the push on the slide that's showing, which
+     would otherwise sit frozen at the end of its zoom. */
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setOnScreen(entry.isIntersecting);
+        if (!entry.isIntersecting) return;
+        root
+          .querySelectorAll<HTMLElement>("[data-active='true'] img")
+          .forEach((img) =>
+            img.getAnimations().forEach((animation) => {
+              animation.cancel();
+              animation.play();
+            })
+          );
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
   /* Keyed on `index`, so using the arrows also restarts the clock and the new
      slide gets its full dwell rather than the tail of the previous one. */
   useEffect(() => {
-    if (paused || reduceMotion || slides.length < 2) return;
+    if (paused || !onScreen || reduceMotion || slides.length < 2) return;
     const timer = setTimeout(
       () => setIndex((i) => (i + 1) % slides.length),
       AUTOPLAY_MS
     );
     return () => clearTimeout(timer);
-  }, [index, paused, reduceMotion, slides.length]);
+  }, [index, paused, onScreen, reduceMotion, slides.length]);
 
   const go = (delta: number) =>
     setIndex((i) => (i + delta + slides.length) % slides.length);
 
   return (
+    /* No pause on hover — the slideshow is 85vh of full-bleed photo, so the
+       cursor rests on it whenever the section is on screen and hovering would
+       leave it permanently frozen. Keyboard focus still holds it. */
     <div
+      ref={rootRef}
       className="w-full"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
@@ -56,6 +85,7 @@ export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
           {slides.map((slide, i) => (
             <div
               key={i}
+              data-active={i === index}
               aria-hidden={i !== index}
               className={`absolute inset-0 transition-opacity duration-700 ${
                 i === index ? "opacity-100" : "opacity-0 pointer-events-none"

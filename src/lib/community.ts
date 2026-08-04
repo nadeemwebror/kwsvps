@@ -151,8 +151,9 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
     ],
     slides: [
       {
-        caption: "The hands that keep our campus running",
-        image: "/assets/didis-and-bhaiyas/campus-running.jpg",
+        caption:
+          "Life skills in action—learning gratitude, respect and empathy.",
+        image: "/assets/didis-and-bhaiyas/life-skills-in-action-final.jpg",
       },
       {
         caption: "Umang Utsav — talents beyond the everyday role",
