@@ -41,12 +41,15 @@ const VALUES_GRID: ValuesCell[] = [
   "Accountability",
   { image: "/assets/safety.jpg", alt: "Safety" },
 
-  ,
-  "Respect", "Integrity", "Safety",
+  null,
+  "Respect",
+  "Integrity",
+  "Safety",
   { image: "/assets/value-respect.jpg", alt: "Sports Fun Fiesta at Khaitan World School" },
-  ,"Empathy and Ethics", 
+
+  null,
+  "Empathy and Ethics",
   { image: "/assets/empathy.jpg", alt: "Empathy and Ethics" },
-  
 ];
 
 const values = [
