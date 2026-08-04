@@ -9,17 +9,21 @@ import HoverMediaCard from "@/components/ui/HoverMediaCard";
 /*  Data                                                               */
 /* ------------------------------------------------------------------ */
 
-/** Photos coming soon — each card shows the standard image placeholder. */
+/** Photos coming soon — cards without an `image` show the standard placeholder. */
 const programmes = [
   {
     title: "NGO Collaborations",
     description:
       "Students work with partner NGOs on projects focused on education, environment, and social welfare.",
+    // Moved out of the slideshow: "Cartons packed for Butterflies, ready to go."
+    image: "/assets/community-outreach/butterflies-cartons.jpg",
   },
   {
     title: "Student-Led Drives",
     description:
       "From clothing and book donation drives to awareness campaigns — students initiate and lead meaningful change.",
+    // Moved out of the slideshow: "Students teaching our support staff to read and write."
+    image: "/assets/community-outreach/staff-literacy.jpg",
   },
   {
     title: "Village School Engagements",
@@ -55,10 +59,6 @@ const slides: Slide[] = [
     image: "/assets/community-outreach/donation-sorting.jpg",
   },
   {
-    caption: "Cartons packed for Butterflies, ready to go.",
-    image: "/assets/community-outreach/butterflies-cartons.jpg",
-  },
-  {
     caption: "Handing over a cheque to the Butterflies NGO.",
     image: "/assets/community-outreach/butterflies-cheque.jpg",
   },
@@ -69,10 +69,6 @@ const slides: Slide[] = [
   {
     caption: "At the Bhagirath Sewa Sansthan stall.",
     image: "/assets/community-outreach/ngo-stall.jpg",
-  },
-  {
-    caption: "Students teaching our support staff to read and write.",
-    image: "/assets/community-outreach/staff-literacy.jpg",
   },
   {
     caption: "A wellbeing circle for the school's support staff.",
@@ -126,6 +122,7 @@ export default function CommunityOutreachPage() {
                 key={item.title}
                 title={item.title}
                 description={item.description}
+                image={item.image}
                 index={i}
               />
             ))}

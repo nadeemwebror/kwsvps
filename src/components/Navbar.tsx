@@ -88,7 +88,9 @@ const leftSections: MenuSection[] = [
       {
         heading: "Spirit",
         links: [
-          { label: "SEWA", href: "/about/guiding-principles#our-commitment" },
+          // SEWA is the community outreach programme — it lives on the
+          // existing /community-outreach page.
+          { label: "SEWA", href: "/community-outreach" },
         ],
       },
     ],
@@ -130,6 +132,8 @@ const rightSections: MenuSection[] = [
       { label: "Student Leadership", href: "/student-leadership" },
       { label: "Outbound Adventures", href: "/outbound-adventures" },
       { label: "Well-being & Counselling", href: "/wellbeing" },
+      // Same page as SEWA under Academics > Spirit, listed here under its
+      // outreach-facing name.
       { label: "Community Outreach", href: "/community-outreach" },
       { label: "Socio-emotional Ethical Learning", href: "/socio-emotional-ethical-learning" },
       // Kautukam is the new name for the existing Enrichment Clubs page.

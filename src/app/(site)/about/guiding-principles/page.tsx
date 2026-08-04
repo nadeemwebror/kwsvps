@@ -37,20 +37,17 @@ const fadeRight = {
 type ValuesCell = string | { image: string; alt: string } | null;
 
 const VALUES_GRID: ValuesCell[] = [
-  { image: "/assets/accountability.jpg", alt: "Accountability" },
+  { image: "/assets/accountability.jpg", alt: "Accountability is there" },
   "Accountability",
   { image: "/assets/safety.jpg", alt: "Safety" },
-
-  null,
-  "Respect",
-  "Integrity",
-  "Safety",
+  "Respect", "Integrity", "Safety",
   { image: "/assets/value-respect.jpg", alt: "Sports Fun Fiesta at Khaitan World School" },
-
-  null,
   "Empathy and Ethics",
   { image: "/assets/empathy.jpg", alt: "Empathy and Ethics" },
+  
 ];
+
+
 
 const values = [
   {
