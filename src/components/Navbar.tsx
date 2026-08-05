@@ -762,7 +762,20 @@ export default function Navbar() {
               /* `overscroll-contain` stops a flick at the end of the menu from
                  chaining through to the page underneath, which on iOS scrolled
                  the body behind the open drawer. */
-              className="fixed inset-0 z-[80] bg-maroon text-white overflow-y-auto overscroll-contain lg:hidden"
+              className="fixed inset-0 z-[80] bg-[#2d2d2d] text-white overflow-y-auto overscroll-contain lg:hidden"
+              /* Portrait photo behind the menu, same idea as the desktop
+                 panel's menu-bg. Painted as the drawer's own background rather
+                 than a layer inside it so the default `background-attachment:
+                 scroll` keeps it pinned to the drawer while the links scroll.
+                 The gradient is the legibility wash — the photo's white
+                 costumes would otherwise swallow the white text. */
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(45,45,45,0.72), rgba(45,45,45,0.78)), url(/assets/menu-bg-mobile.jpg)",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+              }}
               role="dialog"
               aria-modal="true"
               aria-label="Site menu"
