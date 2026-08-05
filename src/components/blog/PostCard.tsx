@@ -28,11 +28,13 @@ export function PostCard({ post, index = 0 }: { post: CardPost; index?: number }
               sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
               className="object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute top-4 left-4">
-              <span className="bg-maroon text-white text-xs font-semibold px-3 py-1 rounded-full">
-                {post.category}
-              </span>
-            </div>
+            {!post.isEvent && (
+              <div className="absolute top-4 left-4">
+                <span className="bg-maroon text-white text-xs font-semibold px-3 py-1 rounded-full">
+                  {post.category}
+                </span>
+              </div>
+            )}
           </div>
         </Link>
       )}
@@ -40,8 +42,10 @@ export function PostCard({ post, index = 0 }: { post: CardPost; index?: number }
       <div className="px-6 py-4">
         <div className="flex items-center gap-3 text-xs text-warm-gray mb-3">
           {/* The badge normally sits on the photo — without one it moves here
-              so the category is still shown. */}
-          {!post.coverImage && (
+              so the category is still shown. Events skip it entirely: the row
+              or page they appear in already names the wing, so the badge only
+              repeated it and crowded out the date. */}
+          {!post.coverImage && !post.isEvent && (
             <span className="bg-maroon text-white font-semibold px-3 py-1 rounded-full">
               {post.category}
             </span>

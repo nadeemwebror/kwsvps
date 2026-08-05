@@ -98,7 +98,7 @@ const SECTIONS: ExploreSection[] = [
       { label: "House System", href: "/house-system" },
       { label: "Student Leadership", href: "/student-leadership" },
       { label: "Outbound Adventures", href: "/outbound-adventures" },
-      { label: "PR News", href: "/news" },
+      { label: "News", href: "/news" },
       { label: "Newsletters", href: "/newsletters" },
       { label: "Gallery", href: "/gallery" },
       { label: "Kautukam", href: "/enrichment-clubs" },

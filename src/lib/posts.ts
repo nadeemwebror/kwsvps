@@ -25,6 +25,12 @@ export interface CardPost {
   date: string;
   readTime: string;
   basePath: string;
+  /**
+   * Events carry their wing in the surrounding section, not on the card, so
+   * the category badge is dropped for them — the date is what a visitor is
+   * scanning an events row for.
+   */
+  isEvent: boolean;
 }
 
 /**
@@ -57,6 +63,7 @@ export function toCardPost(post: PostWithRelations): CardPost {
     readTime: `${post.readingTimeMinutes} min read`,
     // All public posts now live under /news regardless of their stored type.
     basePath: "/news",
+    isEvent: post.type === PostType.EVENT,
   };
 }
 

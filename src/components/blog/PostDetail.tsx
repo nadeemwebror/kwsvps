@@ -1,7 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, Clock, ChevronRight, User } from "lucide-react";
-import { asDate, formatPostDate, type PostWithRelations } from "@/lib/posts";
+import { PostType } from "@prisma/client";
+import {
+  asDate,
+  formatLongDate,
+  formatPostDate,
+  type PostWithRelations,
+} from "@/lib/posts";
 import { absoluteUrl } from "@/lib/site";
 import ArticleJsonLd from "@/components/seo/ArticleJsonLd";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
@@ -23,6 +29,14 @@ export default function PostDetail({
   const url = absoluteUrl(path);
   const publishedAt = asDate(post.publishedAt);
   const modifiedAt = asDate(post.updatedAt);
+
+  // Events hide the category badge, matching their cards. Their headline date
+  // is the day the event happens, not the day the listing went up — showing
+  // publishedAt here contradicted the date on the card that linked in.
+  const isEvent = post.type === PostType.EVENT;
+  const headerDate = isEvent
+    ? formatLongDate(post.eventDate)
+    : formatPostDate(post.publishedAt);
 
   return (
     <article className="bg-light-gray">
@@ -53,7 +67,7 @@ export default function PostDetail({
             <ChevronRight size={14} />
             <Link href={basePath} className="hover:text-white">{sectionLabel}</Link>
           </nav>
-          {post.category && (
+          {post.category && !isEvent && (
             <span className="inline-block bg-gold text-maroon text-xs font-semibold px-3 py-1 rounded-full mb-4 uppercase tracking-wider">
               {post.category.name}
             </span>
@@ -67,9 +81,9 @@ export default function PostDetail({
                 <User size={15} /> {post.author.name}
               </span>
             )}
-            {post.publishedAt && (
+            {headerDate && (
               <span className="flex items-center gap-1.5">
-                <Calendar size={15} /> {formatPostDate(post.publishedAt)}
+                <Calendar size={15} /> {headerDate}
               </span>
             )}
             <span className="flex items-center gap-1.5">

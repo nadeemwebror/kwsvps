@@ -39,7 +39,7 @@ export default function NewsContent({
             transition={{ duration: 0.6, ease: "easeOut" as const }}
             className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight"
           >
-            PR News
+            News
           </motion.h1>
         </div>
       </section>
