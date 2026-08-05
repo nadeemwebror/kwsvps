@@ -50,47 +50,64 @@ export default function WalkThroughCampus() {
 
   return (
     <section
-      className="relative min-h-[520px] sm:min-h-[600px] h-[100vh] h-[100svh] overflow-hidden bg-[#221d22]"
+      className="relative overflow-hidden bg-[#221d22] lg:min-h-[600px] lg:h-[100vh] lg:h-[100svh]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
-      {/* Full-bleed background video — playback gated by visibility */}
-      {/* The browser takes the first <source> whose media query matches, so the
-          narrow case has to come first. The poster covers the gap before the
-          first frame decodes, instead of a black rectangle. */}
-      <video
-        ref={videoRef}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster={WALKTHROUGH_POSTER}
-        className="absolute inset-0 w-full h-full object-cover"
-      >
-        <source
-          src={WALKTHROUGH_VIDEO_MOBILE}
-          media="(max-width: 767px)"
-          type="video/mp4"
+      {/*
+       * The film is 16:9. Filling a full-height section with it means scaling
+       * until the height fits, and on a portrait viewport that pushes most of
+       * the frame off-screen — a phone saw roughly the middle quarter of the
+       * width, a vertical sliver with no readable subject in it. So below lg
+       * the video keeps its own uncropped 16:9 box at the top of the section
+       * and the copy stacks underneath on the same dark base. That covers
+       * phones and portrait tablets, which is every viewport tall enough for
+       * the crop to be the problem. From lg up the viewport is landscape
+       * enough that little is lost, and the original full-bleed treatment with
+       * the copy overlaid returns unchanged.
+       */}
+      <div className="relative w-full aspect-video lg:absolute lg:inset-0 lg:aspect-auto lg:h-full">
+        {/* Playback gated by visibility. The browser takes the first <source>
+            whose media query matches, so the narrow case has to come first. The
+            poster covers the gap before the first frame decodes, instead of a
+            black rectangle. */}
+        <video
+          ref={videoRef}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={WALKTHROUGH_POSTER}
+          className="w-full h-full object-contain lg:object-cover"
+        >
+          <source
+            src={WALKTHROUGH_VIDEO_MOBILE}
+            media="(max-width: 767px)"
+            type="video/mp4"
+          />
+          <source src={WALKTHROUGH_VIDEO_DESKTOP} type="video/mp4" />
+        </video>
+
+        {/* Light scrim — darkest on the left where the copy sits. Only earns
+            its keep once the copy is over the video, which is lg and up. */}
+        <div
+          aria-hidden
+          className="hidden lg:block absolute inset-0 bg-gradient-to-r from-black/35 via-black/12 to-black/0"
         />
-        <source src={WALKTHROUGH_VIDEO_DESKTOP} type="video/mp4" />
-      </video>
 
-      {/* Light scrim — darkest on the left where the copy sits */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/12 to-black/0"
-      />
+        {/* Corner of the video itself while stacked; from lg this box is the
+            whole section, so the toggle lands in the section's bottom-right.
+            The WhatsApp button floats over the page rather than the video
+            band, so nothing collides on the small layouts. */}
+        <VideoSoundToggle
+          videoRef={videoRef}
+          label="campus walkthrough"
+          className="absolute bottom-3 right-3 lg:bottom-8 lg:right-8"
+        />
+      </div>
 
-      {/* Lifted clear of the WhatsApp button that floats bottom-right on
-          small screens; the desktop side rails sit vertically centred, so
-          they are not in the way. */}
-      <VideoSoundToggle
-        videoRef={videoRef}
-        label="campus walkthrough"
-        className="absolute bottom-24 right-4 lg:bottom-8 lg:right-8"
-      />
-
-      {/* Copy — left aligned, vertically centered */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-5 sm:px-6 flex flex-col justify-center">
+      {/* Copy — stacked under the video on the small layouts, overlaid and
+          vertically centered from lg up */}
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 py-12 lg:py-0 lg:h-full flex flex-col justify-center">
         <motion.p
           {...fadeUp}
           className="text-[#b8996f] text-[11.5px] font-bold uppercase tracking-[0.18em] mb-4"
