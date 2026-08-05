@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import MarkerWord from "@/components/ui/MarkerWord";
 
@@ -18,19 +19,26 @@ const TESTIMONIAL = {
 
 /* Parent quotes flanking the film. The grade is its own field rather than
    part of the name, so QuoteCard renders it on the line below in the small
-   gold caps used for attribution — the same slot every other `role` uses. */
+   gold caps used for attribution — the same slot every other `role` uses.
+
+   `image` is the round parent photo beside the attribution: drop the file in
+   public/assets/parents/ and point this at it (e.g.
+   "/assets/parents/parent-shuarya.jpg"). Left empty, QuoteCard falls back to
+   a neutral placeholder circle. */
 const QUOTES = [
   {
     quote:
       "Being part of Khaitan World School since its very first batch has been a wonderful journey. Watching the school grow while its warmth, care, and commitment to every child remain unchanged has been truly heartening. It's a happy place where children love to learn, grow, and thrive.",
     name: "Parent of Shuarya Bhalla",
     role: "Grade 3",
+    image: "/assets/parents/parent-shuarya-bhalla-final.jpg",
   },
   {
     quote:
-      "We are incredibly grateful to Khaitan World School for nurturing our child's confidence and overall personality. From a shy learner to a confident communicator, her transformation has been remarkable. The dedication and encouragement of the teachers have made a lasting impact on her growth and development.",
-    name: "Parent of Aarna Wadhwa",
-    role: "Grade 3",
+      "Enrolling both our children at Khaitan World School has been one of the best decisions we've made. They look forward to school every day, and we've seen tremendous growth in their learning, confidence, and overall development. The caring teachers and nurturing environment make the school truly exceptional.",
+    name: "Parent of Nayra and Rayna Singh",
+    role: "Grade LKG and Grade 7",
+    image: "/assets/parents/parent-nayra-rayna-singh.jpg",
   },
 ];
 
@@ -139,38 +147,74 @@ function QuoteCard({
   quote,
   name,
   role,
+  image,
   className = "",
 }: {
   quote: string;
   name: string;
   role: string;
+  image?: string;
   className?: string;
 }) {
   return (
     /* Full-height column so the card runs the length of the film beside it;
-       the quote sits centred in the space, attribution pinned to the base. */
+       the quote sits centred in the space, and the parent — photo, then name
+       and grade — is pinned under a rule at the base. */
     <figure
       className={`flex w-full max-w-[420px] flex-col rounded-[20px] bg-[#faf7f2] border border-[#211921]/12 p-8 md:p-9 lg:max-w-none lg:flex-1 ${className}`}
     >
-      <svg
-        width="70"
-        height="70"
-        viewBox="0 0 24 24"
-        fill="#bf1c23"
-        opacity="0.22"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        <path d="M9.5 5C6.5 6.7 4.8 9.4 4.8 12.7v6.3h6.5v-6.5H8.1c0-2.4 1-4.1 3-5.2L9.5 5Zm9 0c-3 1.7-4.7 4.4-4.7 7.7v6.3h6.5v-6.5h-3.2c0-2.4 1-4.1 3-5.2L18.5 5Z" />
-      </svg>
-      <blockquote
-        className="mt-5 flex-1 lg:flex lg:items-center text-[#221d22]/80 text-[1.08rem] md:text-[1.15rem] leading-[1.75]"
-        style={{ fontFamily: "var(--font-fraunces), serif" }}
-      >
-        <span>{quote}</span>
-      </blockquote>
-      <figcaption className="mt-6 pt-5 border-t border-[#211921]/10 shrink-0">
-        <span className="block text-[#221d22] font-semibold text-[1.02rem]">
+      {/* Top-aligned, not centred: both cards then open their mark and text at
+          the same height, and since the cards stretch to equal height the
+          attributions line up at the base too. */}
+      <div className="flex flex-1 flex-col">
+        <svg
+          width="42"
+          height="42"
+          viewBox="0 0 24 24"
+          fill="#bf1c23"
+          opacity="0.22"
+          aria-hidden="true"
+          className="shrink-0"
+        >
+          <path d="M9.5 5C6.5 6.7 4.8 9.4 4.8 12.7v6.3h6.5v-6.5H8.1c0-2.4 1-4.1 3-5.2L9.5 5Zm9 0c-3 1.7-4.7 4.4-4.7 7.7v6.3h6.5v-6.5h-3.2c0-2.4 1-4.1 3-5.2L18.5 5Z" />
+        </svg>
+        {/* Justified with auto hyphenation so every line meets both edges of
+            the card and the two quotes read as one block. */}
+        <blockquote
+          className="mt-3 text-justify text-[#221d22]/80 text-[1.08rem] md:text-[1.15rem] leading-[1.75]"
+          lang="en"
+          style={{ fontFamily: "var(--font-fraunces), serif" }}
+        >
+          <span>{quote}</span>
+        </blockquote>
+      </div>
+
+      <figcaption className="mt-6 pt-6 border-t border-[#211921]/10 shrink-0">
+        {/* Round parent photo. Without a file, a soft maroon circle with a
+            silhouette holds the exact same footprint. */}
+        <span className="relative grid place-items-center shrink-0 w-28 h-28 md:w-32 md:h-32 rounded-full overflow-hidden bg-[#bf1c23]/10 ring-2 ring-[#bf1c23]/20">
+          {image ? (
+            <Image
+              src={image}
+              alt={name}
+              fill
+              sizes="128px"
+              className="object-cover"
+            />
+          ) : (
+            <svg
+              width="52"
+              height="52"
+              viewBox="0 0 24 24"
+              fill="#bf1c23"
+              opacity="0.4"
+              aria-hidden="true"
+            >
+              <path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-3.9 0-7 2.2-7 5v1h14v-1c0-2.8-3.1-5-7-5Z" />
+            </svg>
+          )}
+        </span>
+        <span className="block mt-5 text-[#221d22] font-semibold text-[1.08rem]">
           {name}
         </span>
         <span className="block text-[#815b1f] text-[11.5px] font-bold uppercase tracking-[0.14em] mt-1">

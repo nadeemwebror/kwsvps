@@ -1,52 +1,50 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  GraduationCap,
-  Users,
-  Palette,
-  PersonStanding,
-  Rocket,
-  Brain,
-} from "lucide-react";
+import { ImagePlus } from "lucide-react";
 import MarkerWord from "@/components/ui/MarkerWord";
 
 /*
- * Replica of the reference "Our commitment — Six pillars of excellence."
- * section (khaitan-world-ghaziabad.vercel.app). Icon circles alternate the
- * red and gold tints, exactly like the reference cards.
+ * "Our commitment — Six pillars of excellence." Built on the same card as the
+ * Academics grid above: an image with a slim title strip, which darkens on
+ * hover to bring the title and the pillar's description forward. No checklist
+ * here — the description carries the card on its own.
+ *
+ * `image` is empty on every pillar for now, so each card shows the shared
+ * "Image Placeholder" panel; point it at a file in public/assets/ to fill one
+ * in (e.g. "/assets/commitment/academic-excellence.jpg").
  */
 
 const pillars = [
   {
-    icon: GraduationCap,
     title: "Academic Excellence",
     body: "Critical thinking, creative problem-solving and adaptability through project-based learning.",
+    image: "/assets/commitment/academic-excellence.jpg",
   },
   {
-    icon: Users,
     title: "Citizen Leaders",
     body: "Leadership, social responsibility and civic engagement, led with integrity and empathy.",
+    image: "/assets/commitment/citizen-leaders.jpg",
   },
   {
-    icon: Palette,
     title: "Creative Expression",
     body: "Confidence, emotional intelligence and an innovative mindset through the arts.",
+    image: "/assets/commitment/creative-expression.jpg",
   },
   {
-    icon: PersonStanding,
     title: "Sports & Physical Education",
     body: "Healthy habits, fitness and a lifelong commitment to wellbeing.",
+    image: "/assets/commitment/sports-physical-education.jpg",
   },
   {
-    icon: Rocket,
     title: "Technology & Innovation",
     body: "Technology-rich experiences that prepare students for the fourth industrial revolution.",
+    image: "/assets/commitment/technology-innovation.jpg",
   },
   {
-    icon: Brain,
     title: "Social Emotional Well-being",
     body: "The tools to manage stress, express emotions positively and meet challenges with confidence.",
+    image: "/assets/commitment/social-emotional-wellbeing.jpg",
   },
 ];
 
@@ -55,6 +53,26 @@ const fadeUp = {
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true },
   transition: { duration: 0.6, ease: "easeOut" as const },
+};
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: "easeOut" as const },
+  },
 };
 
 export default function OurCommitment() {
@@ -83,40 +101,67 @@ export default function OurCommitment() {
           </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {pillars.map((p, i) => (
+        {/* Same expanding row as Academics: three to a row at lg, and the
+            hovered card widens while its neighbours give up the space */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="flex flex-wrap gap-6"
+        >
+          {pillars.map((pillar) => (
             <motion.div
-              key={p.title}
-              {...fadeUp}
-              transition={{
-                duration: 0.6,
-                delay: (i % 3) * 0.08,
-                ease: "easeOut" as const,
-              }}
-              className="bg-[#faf7f2] border border-[#211921]/12 rounded-[20px] px-5 sm:px-[1.6rem] py-5 sm:py-[1.15rem]"
+              key={pillar.title}
+              variants={itemVariants}
+              className="min-w-0 [flex:1_1_100%] md:[flex:1_1_40%] lg:[flex:1_1_28%] lg:hover:[flex:3.2_1_28%] transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
             >
-              <span
-                className={`inline-flex w-[52px] h-[52px] rounded-full items-center justify-center ${
-                  i % 2 === 0 ? "bg-[#bf1c23]/14" : "bg-[#9c712a]/14"
-                }`}
-              >
-                <p.icon
-                  size={22}
-                  className={i % 2 === 0 ? "text-[#8f151a]" : "text-[#815b1f]"}
-                />
-              </span>
-              <h3
-                className="text-[#221d22] font-bold text-[1.4rem] mt-4"
-                style={{ fontFamily: "var(--font-fraunces), serif" }}
-              >
-                {p.title}
-              </h3>
-              <p className="text-[#221d22]/70 text-[0.94rem] leading-[1.65] mt-2">
-                {p.body}
-              </p>
+              <div className="group relative rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                {/* Image area */}
+                {pillar.image ? (
+                  <div
+                    className="h-72 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                    style={{ backgroundImage: `url(${pillar.image})` }}
+                  />
+                ) : (
+                  <div className="h-72 bg-[#dcd7cd] flex flex-col items-center justify-center gap-2 text-[#221d22]/45">
+                    <ImagePlus size={40} className="opacity-70" />
+                    <span className="text-sm font-medium">
+                      Image Placeholder
+                    </span>
+                  </div>
+                )}
+
+                {/* Slim strip — pillar name, hidden while the card is hovered */}
+                <div className="absolute inset-x-0 bottom-0 bg-charcoal/40 backdrop-blur-[2px] px-5 py-1.5 text-center transition-opacity duration-300 group-hover:opacity-0">
+                  <h3
+                    className="text-base font-bold text-white drop-shadow-lg"
+                    style={{ fontFamily: "var(--font-fraunces), serif" }}
+                  >
+                    {pillar.title}
+                  </h3>
+                </div>
+
+                {/* Hover state — darkened image with the title dropping in from
+                    the top and the description rising in from the bottom */}
+                <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <h3
+                    className="text-white text-2xl font-bold drop-shadow-lg -translate-y-6 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
+                    style={{ fontFamily: "var(--font-fraunces), serif" }}
+                  >
+                    {pillar.title}
+                  </h3>
+                  <div className="translate-y-6 opacity-0 transition-all duration-500 delay-100 group-hover:translate-y-0 group-hover:opacity-100">
+                    <p className="text-white/90 text-sm leading-relaxed drop-shadow mt-3">
+                      {pillar.body}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

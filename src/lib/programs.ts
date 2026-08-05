@@ -125,7 +125,7 @@ export const PROGRAMS: Program[] = [
       "Fine and gross motor skill development",
       "Social-emotional learning and self-help skills",
     ],
-    heroImage: "/assets/academics/foundation-school.jpg",
+    heroImage: "/assets/academics/foundation-school.jpeg",
     heroVideo: "/assets/video/foundation-school.mp4",
     gallery: [
       "/assets/bhoomi_poojan.jpg",
@@ -288,7 +288,7 @@ export const PROGRAMS: Program[] = [
       "Project-based and collaborative work",
       "Integrated arts, sports, and technology",
     ],
-    heroImage: "/assets/academics/junior-school.jpg",
+    heroImage: "/assets/academics/junior-school.jpeg",
     heroVideo: "/assets/video/junior-school.mp4",
     gallery: [
       "/assets/student-_led-_conference1-1.jpg",

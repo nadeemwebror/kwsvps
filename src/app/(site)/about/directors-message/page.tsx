@@ -12,7 +12,7 @@ const directors = [
     name: "Mamta Kapoor",
     role: "Executive Director",
     image:
-      "/assets/mamta_founder_new.jpeg",
+      "/assets/mamta_director.jpeg",
     paragraphs: [
       "Education, for me, has always been more than a profession; it is a lifelong commitment to helping children discover who they are and what they can become.",
       "Every child enters school with a unique story, voice, strength and possibility. Our responsibility as educators is not to make children fit into predetermined moulds, but to create environments in which they feel known, valued and empowered to grow.",
