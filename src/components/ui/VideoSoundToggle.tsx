@@ -6,23 +6,28 @@ import { Volume2, VolumeX } from "lucide-react";
 /**
  * Mute/unmute control for a background video.
  *
- * Background films autoplay muted — browsers block autoplay with sound — so
- * this is the only way a visitor can hear them. Unmuting counts as a user
- * gesture, so it is also the moment to start playback if the video was paused.
+ * The button reports and flips the element's muted state, nothing more —
+ * when sound comes on, and whether it survives scrolling away, belongs to the
+ * section that owns the video. Unmuting here counts as a user gesture, so it
+ * is also the moment to start playback if the video sits paused: a browser
+ * that refused audible autoplay will accept it now.
  *
- * Sound is opt-in every time: the video is remounted muted on each page load
- * rather than remembering a previous choice, so nobody is ambushed by audio.
+ * `onToggle` reports the visitor's explicit choice so the owning section can
+ * honour it rather than overriding it on the next visibility change.
  */
 export default function VideoSoundToggle({
   videoRef,
   className = "",
   label = "video",
+  onToggle,
 }: {
   videoRef: RefObject<HTMLVideoElement | null>;
   /** Positioning classes — the button styles itself. */
   className?: string;
   /** Used in the accessible name, e.g. "campus walkthrough". */
   label?: string;
+  /** Called with the new muted state when the visitor presses the button. */
+  onToggle?: (muted: boolean) => void;
 }) {
   const [muted, setMuted] = useState(true);
 
@@ -35,27 +40,6 @@ export default function VideoSoundToggle({
     return () => video.removeEventListener("volumechange", sync);
   }, [videoRef]);
 
-  /* Mute again once the film scrolls out of view. The hero keeps looping
-     off-screen, so without this its audio would follow the visitor down the
-     page. Sound is deliberately not restored on the way back — turning it on
-     stays an explicit choice. */
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting && !video.muted) {
-          video.muted = true;
-          setMuted(true);
-        }
-      },
-      // Fires once less than half the film is on screen.
-      { threshold: 0.5 },
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [videoRef]);
-
   const toggle = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -63,6 +47,7 @@ export default function VideoSoundToggle({
     const next = !video.muted;
     video.muted = next;
     setMuted(next);
+    onToggle?.(next);
 
     // Turning sound on while the film sits paused should also start it.
     if (!next && video.paused) void video.play().catch(() => {});

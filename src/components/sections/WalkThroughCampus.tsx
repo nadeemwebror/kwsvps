@@ -29,18 +29,36 @@ const fadeUp = {
 
 export default function WalkThroughCampus() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  /* Set when the visitor silences the film by hand. Scrolling away and back
+     re-arms sound by default, but never over an explicit choice to mute. */
+  const mutedByVisitorRef = useRef(false);
 
-  // Play the film only while the section is on screen; pause it otherwise.
+  /*
+   * The film runs with sound while the section is on screen, and is paused and
+   * silenced the moment it leaves — so its audio never follows the visitor
+   * down the page.
+   *
+   * Audible playback is not ours to grant, though: browsers only allow it once
+   * the visitor has interacted with the page, and before that the play() below
+   * rejects — some browsers pause the element merely for unmuting it. Falling
+   * back to muted keeps the film running either way, and leaves the toggle to
+   * turn sound on with the gesture the browser is holding out for.
+   */
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          void video.play().catch(() => {});
-        } else {
+        if (!entry.isIntersecting) {
+          video.muted = true;
           video.pause();
+          return;
         }
+        video.muted = mutedByVisitorRef.current;
+        void video.play().catch(() => {
+          video.muted = true;
+          void video.play().catch(() => {});
+        });
       },
       { threshold: 0.25 }
     );
@@ -101,6 +119,9 @@ export default function WalkThroughCampus() {
         <VideoSoundToggle
           videoRef={videoRef}
           label="campus walkthrough"
+          onToggle={(muted) => {
+            mutedByVisitorRef.current = muted;
+          }}
           className="absolute bottom-3 right-3 lg:bottom-8 lg:right-8"
         />
       </div>
