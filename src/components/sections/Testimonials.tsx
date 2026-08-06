@@ -85,16 +85,19 @@ const filledGroups = (tab: GroupedTab) =>
 
 /**
  * `tabs` limits which voices appear. `parentGroup` picks which wing the grouped
- * tabs open on — wing pages pass their own, so a Foundation visitor lands on
- * Foundation voices but can still read the other two.
+ * tabs open on. With `lockGroup` that wing is the only one — a wing page speaks
+ * for its own families rather than offering the other two.
  */
 export default function Testimonials({
   tabs = TABS,
   parentGroup = filledGroups("Parents")[0],
+  lockGroup = false,
   students,
 }: {
   tabs?: readonly Tab[];
   parentGroup?: ParentGroup;
+  /** Show only `parentGroup`, with no wing pills to switch away from it. */
+  lockGroup?: boolean;
   /** Replaces the shared student list — a page's own students, ungrouped. */
   students?: readonly Testimonial[];
 }) {
@@ -112,7 +115,10 @@ export default function Testimonials({
 
   /* A page's own students are one flat list, so the wing pills step aside. */
   const ownStudents = activeTab === "Students" ? students : undefined;
-  const groups = isGrouped(activeTab) && !ownStudents ? filledGroups(activeTab) : [];
+  const groups =
+    isGrouped(activeTab) && !ownStudents && !lockGroup
+      ? filledGroups(activeTab)
+      : [];
   const showGroups = groups.length > 1;
   const items: readonly Testimonial[] =
     ownStudents ??

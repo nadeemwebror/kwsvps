@@ -239,12 +239,12 @@ export const PROGRAMS: Program[] = [
         image: "/assets/foundation/slide-exit-point.jpg",
       },
       {
-        caption: "Sportsmanship starts early at KWS.",
-        image: "/assets/foundation/slide-sportsmanship.jpg",
+        caption: "Building Coordination, Confidence and Teamwork Through Play",
+        image: "/assets/foundation/slide-sportsmanship-final.jpg",
       },
       {
-        caption: "Foundational Literacy in Action",
-        image: "/assets/foundation/slide-literacy-in-action.jpg",
+        caption: "Encouraging a Love for Reading from the Foundation Years",
+        image: "/assets/foundation/slide-literacy-library.jpg",
       },
     ],
     learningHeading: "Learning Designed for Discovery",

@@ -110,23 +110,26 @@ export const PARENT_GROUPS = ["Foundation", "Junior", "Senior"] as const;
 export type ParentGroup = (typeof PARENT_GROUPS)[number];
 
 export const PARENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
-  /* TODO: PLACEHOLDER COPY — replace both entries with real Foundation parent
-     quotes before this goes out. Attribution is deliberately generic ("Parent
-     of a Nursery Student") so no invented individual is credited meanwhile. */
+  /* All three are real Foundation parents, quoted with their own photos. */
   Foundation: [
     {
-      name: "Parent of a Nursery Student",
-      role: "Foundation School",
-      text: "Handing over a three-year-old is the hardest thing a parent does. The Didis and teachers made that first week gentle for her and for us — she now walks in on her own and comes home full of stories.",
-      image: "",
-      monogram: "F",
+      name: "Parents of Grade Nursery",
+      role: "",
+      text: "We are very happy with our experience at Khaitan World School. Since joining Nursery, Dhruv has become more social, curious, and eager to participate. Through stories, music, games, and hands-on activities, he enjoys learning in a warm, safe, and encouraging environment. We truly appreciate the care and positive foundation the school is providing.",
+       image: "/assets/testimonials/parent-nursery.jpg",
     },
     {
-      name: "Parent of a Class II Student",
-      role: "Foundation School",
-      text: "There is no rush to make them read and write before they are ready. Learning happens through play, songs and the garden — and somewhere in all of that, our son started reading on his own.",
-      image: "",
-      monogram: "F",
+      name: "Parent of Grade 1",
+      role: "",
+      text: "Our experience at Khaitan World School has been wonderful. The teachers understand that every child learns differently and use stories, games, and interactive activities to make learning engaging. Their patience and encouragement have helped our child feel confident, express ideas freely, and develop a genuine love for learning.",
+          image: "/assets/testimonials/parent-grade-1-final.jpg",
+    },
+ 
+    {
+      name: "Parent of Grade 2",
+      role: "",
+      text: "We are very happy with our decision to enrol both our children in Grade 2 at Khaitan World School. The caring teachers, enjoyable learning, and warm environment have helped them settle in comfortably and look forward to school each day. We also appreciate the regular communication and support provided to parents.",
+      image: "/assets/testimonials/parent-grade-2.jpg",
     },
   ],
   Junior: [
