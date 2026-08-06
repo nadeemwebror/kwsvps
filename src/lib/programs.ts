@@ -1,3 +1,5 @@
+import type { Testimonial } from "@/lib/constants";
+
 export type WingCurriculumItem = {
   title: string;
   description: string;
@@ -89,6 +91,12 @@ export type Program = {
   gains?: WingCurriculumItem[];
   /** Render the community voices/testimonials section */
   showTestimonials?: boolean;
+  /**
+   * Student voices for this programme's testimonials section. When set, these
+   * replace the shared student list — a subject page speaks for itself rather
+   * than borrowing a quote about another part of school.
+   */
+  studentVoices?: Testimonial[];
   /** Curriculum areas rendered as cards on wing detail pages */
   curriculum?: WingCurriculumItem[];
   /** Image-placeholder tiles with hover descriptions on program detail pages */
@@ -823,6 +831,14 @@ export const PROGRAMS: Program[] = [
       },
     ],
     showTestimonials: true,
+    /* Blank lines are kept — the card renders each paragraph separately. */
+    studentVoices: [
+      {
+        name: "Utkarsh Fauzdar",
+        role: "Grade 9",
+        image: "/assets/testimonials/utkarsh-fauzdar.jpg",
+        text: "Joining the football team at Khaitan World School transformed my school experience. With regular practice and the guidance of our coach, Mr. Aman, I improved my skills, stamina, discipline and confidence. Football at KWS has taught me teamwork, strategic thinking and valuable lessons beyond the playing field."   },
+    ],
     gallerySlides: [
       {
         caption:

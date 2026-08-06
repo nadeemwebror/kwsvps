@@ -15,9 +15,9 @@ const TABS = ["Parents", "Teachers", "Students"] as const;
 
 type Tab = (typeof TABS)[number];
 
-/* Parents are split further by wing (see PARENT_TESTIMONIALS); the other two
-   tabs are one flat list each. */
-const testimonialsByTab: Record<Exclude<Tab, "Parents">, Testimonial[]> = {
+/* Parents and Students are split by wing (Foundation / Junior / Senior);
+   Teachers is one flat list. */
+const testimonialsByTab: Record<"Teachers", Testimonial[]> = {
   Teachers: [
     {
       name: "Ms. Rekha Sharma",
@@ -38,7 +38,15 @@ const testimonialsByTab: Record<Exclude<Tab, "Parents">, Testimonial[]> = {
       image: "",
     },
   ],
-  Students: [
+};
+
+/* Student voices, by wing. All three current entries are Grade 10-12, so they
+   sit under Senior; Foundation and Junior stay empty until their quotes come
+   in, and an empty wing is simply not offered as a pill. */
+const STUDENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
+  Foundation: [],
+  Junior: [],
+  Senior: [
     {
       name: "Aryan Gupta",
       role: "Grade 12, Science Stream",
@@ -60,38 +68,67 @@ const testimonialsByTab: Record<Exclude<Tab, "Parents">, Testimonial[]> = {
   ],
 };
 
+/* The two tabs that carry wing sub-pills, and where each reads its quotes. */
+const groupedTabs = {
+  Parents: PARENT_TESTIMONIALS,
+  Students: STUDENT_TESTIMONIALS,
+} as const;
+
+type GroupedTab = keyof typeof groupedTabs;
+
+const isGrouped = (tab: Tab): tab is GroupedTab => tab in groupedTabs;
+
 /* Only offer a wing whose list is actually filled — an empty group would leave
    the carousel with nothing to show. */
-const filledParentGroups = PARENT_GROUPS.filter(
-  (g) => PARENT_TESTIMONIALS[g].length > 0,
-);
+const filledGroups = (tab: GroupedTab) =>
+  PARENT_GROUPS.filter((g) => groupedTabs[tab][g].length > 0);
 
 /**
- * `tabs` limits which voices appear. `parentGroup` picks which wing the Parents
- * tab opens on — wing pages pass their own, so a Foundation visitor lands on
- * Foundation parents but can still read the other two.
+ * `tabs` limits which voices appear. `parentGroup` picks which wing the grouped
+ * tabs open on — wing pages pass their own, so a Foundation visitor lands on
+ * Foundation voices but can still read the other two.
  */
 export default function Testimonials({
   tabs = TABS,
-  parentGroup = filledParentGroups[0],
+  parentGroup = filledGroups("Parents")[0],
+  students,
 }: {
   tabs?: readonly Tab[];
   parentGroup?: ParentGroup;
+  /** Replaces the shared student list — a page's own students, ungrouped. */
+  students?: readonly Testimonial[];
 }) {
   const [activeTab, setActiveTab] = useState<Tab>(tabs[0]);
-  const [activeGroup, setActiveGroup] = useState<ParentGroup>(parentGroup);
+  /* The requested wing only holds if the opening tab has quotes for it — the
+     sports page opens on Students, whose only filled wing is Senior. */
+  const [activeGroup, setActiveGroup] = useState<ParentGroup>(() => {
+    const tab = tabs[0];
+    if (!isGrouped(tab)) return parentGroup;
+    const filled = filledGroups(tab);
+    return filled.includes(parentGroup) ? parentGroup : filled[0];
+  });
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const showGroups = activeTab === "Parents" && filledParentGroups.length > 1;
-  const items =
-    activeTab === "Parents"
-      ? PARENT_TESTIMONIALS[activeGroup]
-      : testimonialsByTab[activeTab];
+  /* A page's own students are one flat list, so the wing pills step aside. */
+  const ownStudents = activeTab === "Students" ? students : undefined;
+  const groups = isGrouped(activeTab) && !ownStudents ? filledGroups(activeTab) : [];
+  const showGroups = groups.length > 1;
+  const items: readonly Testimonial[] =
+    ownStudents ??
+    (isGrouped(activeTab)
+      ? groupedTabs[activeTab][activeGroup]
+      : testimonialsByTab[activeTab]);
   const current = items[index];
 
+  /* Each tab fills different wings, so landing on one the new tab has nothing
+     for would leave the carousel empty — fall back to its first filled wing. */
   const switchTab = (tab: Tab) => {
     setActiveTab(tab);
+    if (isGrouped(tab)) {
+      const filled = filledGroups(tab);
+      if (!filled.includes(activeGroup)) setActiveGroup(filled[0]);
+    }
     setIndex(0);
   };
 
@@ -115,6 +152,10 @@ export default function Testimonials({
   /* Group is part of the key so switching wings cross-fades the card, the same
      as stepping through the carousel. */
   const slideKey = `${activeTab}-${activeGroup}-${index}`;
+
+  /* A tab with every wing still empty has nothing to carousel through — drop
+     the section rather than render a card with no quote in it. */
+  if (!current) return null;
 
   const getInitials = (name: string) =>
     name
@@ -167,14 +208,14 @@ export default function Testimonials({
           ))}
         </div>
 
-        {/* Wing sub-pills under Parents. Deliberately lighter than the tabs
+        {/* Wing sub-pills under the grouped tabs. Deliberately lighter than the tabs
             above — smaller, borderless when idle — so the two rows read as a
             hierarchy rather than six equal choices. At px-4 the three measure
             265px, so they hold one line inside a 320px screen's 272px column;
             flex-wrap is the fallback if the copy ever grows. */}
         {showGroups && (
           <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-8 md:mb-10">
-            {filledParentGroups.map((group) => (
+            {groups.map((group) => (
               <button
                 key={group}
                 onClick={() => switchGroup(group)}
@@ -261,9 +302,18 @@ export default function Testimonials({
                     <span className="font-serif text-6xl text-maroon/25 leading-none select-none block">
                       &ldquo;
                     </span>
-                    <p className="font-cursive text-charcoal text-[24px] md:text-[30px] leading-relaxed -mt-4 mb-8">
-                      {current.text}
-                    </p>
+                    {/* Longer quotes arrive as blank-line separated
+                        paragraphs; run together they read as one wall. */}
+                    <div className="-mt-4 mb-8 space-y-4">
+                      {current.text.split("\n\n").map((paragraph, i) => (
+                        <p
+                          key={i}
+                          className="font-cursive text-charcoal text-[24px] md:text-[30px] leading-relaxed"
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
                     <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mb-4 mx-auto md:mx-0" />
                     <h4 className="font-heading text-xl font-bold text-maroon">
                       {current.name}

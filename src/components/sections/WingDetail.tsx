@@ -269,8 +269,8 @@ export default function WingDetail({
               {...fadeUp}
               className="text-warm-gray text-center max-w-2xl mx-auto mb-8"
             >
-              {program.learningSubtitle ??
-                "Hover over each card to learn more. Photos coming soon."}
+              {/* {program.learningSubtitle ??
+                "Hover over each card to learn more. Photos coming soon."} */}
             </motion.p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {program.curriculum.map((item, i) => (

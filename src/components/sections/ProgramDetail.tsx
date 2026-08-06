@@ -222,8 +222,8 @@ export default function ProgramDetail({ program }: { program: Program }) {
               {...fadeUp}
               className="text-warm-gray text-center max-w-2xl mx-auto mb-8"
             >
-              {program.learningSubtitle ??
-                "Hover over each card to learn more. Photos coming soon."}
+              {/* {program.learningSubtitle ??
+                "Hover over each card to learn more. Photos coming soon."} */}
             </motion.p>
             {/* flex-wrap rather than a grid so an incomplete last row stays
                 centred instead of hanging left */}
@@ -351,7 +351,9 @@ export default function ProgramDetail({ program }: { program: Program }) {
       )}
 
       {/* Community Voices */}
-      {program.showTestimonials && <Testimonials tabs={["Students"]} />}
+      {program.showTestimonials && (
+        <Testimonials tabs={["Students"]} students={program.studentVoices} />
+      )}
 
       {/* Lightbox */}
       <AnimatePresence>

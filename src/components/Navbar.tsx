@@ -541,7 +541,7 @@ export default function Navbar() {
               /* Dismiss the menu/search overlay too, otherwise it stays open
                  over the home page — and does nothing at all when already on it. */
               onClick={() => { closeMenu(); setSearchOpen(false); }}
-              className="hidden lg:flex w-11 h-11 shrink-0 items-center justify-center text-white hover:text-white/70 transition-colors"
+              className="flex w-11 h-11 shrink-0 items-center justify-center text-white hover:text-white/70 transition-colors"
               aria-label="Home"
             >
               <HomeIcon />

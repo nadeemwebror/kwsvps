@@ -18,6 +18,12 @@ export type CommunitySection = {
 
   intro: string;
   blocks: { title: string; body: string }[];
+  /**
+   * Render `blocks` as a +/− accordion (house FAQ style) instead of stacked
+   * headings and paragraphs. For pages whose blocks are long enough that the
+   * flat wall of text buries the rest of the page.
+   */
+  collapsibleBlocks?: boolean;
   /** Carousel slides — placeholders until photos are set */
   slides: { caption: string; image?: string }[];
 };
@@ -33,6 +39,7 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
     heroImage: "/assets/mentor-empowerment/banner.jpg",
     video: "/assets/mentor-empowerment/mentor-empowerment.mp4",
     videoPoster: "/assets/mentor-empowerment/mentor-empowerment-poster.jpg",
+    collapsibleBlocks: true,
     intro:
       "Educators are the cornerstone of thriving schools. In the dynamic landscape of education, empowering teachers with the right tools, strategies, and support is crucial for fostering an environment where both educators and students thrive. The mentor empowerment programme is a comprehensive initiative designed to not only integrate teachers into the school's vision and values but also to continuously enhance their teaching practices and overall effectiveness.",
     blocks: [
@@ -85,6 +92,7 @@ export const COMMUNITY_SECTIONS: CommunitySection[] = [
     heroImage: "/assets/parents-as-partners/banner.jpg",
     video: "/assets/parents-as-partners/parents-as-partners.mp4",
     videoPoster: "/assets/parents-as-partners/parents-as-partners-poster.jpg",
+    collapsibleBlocks: true,
     intro:
       "At Khaitan World School, parental engagement is pivotal as parents are valued stakeholders in our community. Collaborating with parents shapes holistic student development and academic success, fostering a positive school culture across all levels. Through our Parent School Association, workshops, and forums, we ensure active participation, seeking parental insights to shape our practices and policies. Our workshops cover diverse topics such as career counselling, early childhood development, adolescent behaviour management, substance abuse awareness, and child safety measures. This collaborative partnership between educators and parents ensures the holistic development of our students and the seamless functioning of our school. We recognise the vital role parents play in their children's development as learners, and their participation helps shape and enhance the practices and policies of our school. With our commitment to an inclusive ecosystem, parents are as much a part of our community as our teachers.",
     blocks: [

@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Plus, Minus } from "lucide-react";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
 import SplitSlideshow from "@/components/ui/SplitSlideshow";
 import type { CommunitySection } from "@/lib/community";
@@ -21,6 +23,10 @@ export default function CommunityDetail({
 }: {
   section: CommunitySection;
 }) {
+  // Accordion state — only used when the section asks for collapsible blocks.
+  // Starts closed so the page opens on the intro rather than a wall of text.
+  const [openBlock, setOpenBlock] = useState<number | null>(null);
+
   // House style: the closing word of a heading carries in maroon.
   const headingWords = section.heading.trim().split(" ");
   const headingLast = headingWords.pop() ?? "";
@@ -85,16 +91,75 @@ export default function CommunityDetail({
             {section.intro}
           </motion.p>
 
-          <div className="space-y-10">
-            {section.blocks.map((block) => (
-              <motion.div key={block.title} {...fadeUp}>
-                <h3 className="font-heading text-charcoal text-xl md:text-2xl font-bold mb-3">
-                  {block.title}
-                </h3>
-                <p className="text-warm-gray leading-relaxed">{block.body}</p>
-              </motion.div>
-            ))}
-          </div>
+          {section.collapsibleBlocks ? (
+            /* +/− accordion, same bar as the FAQ page: maroon while open,
+               paper while closed, one block open at a time. */
+            <div className="space-y-3">
+              {section.blocks.map((block, index) => {
+                const isOpen = openBlock === index;
+                return (
+                  <motion.div
+                    key={block.title}
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true, margin: "-30px" }}
+                    transition={{ delay: index * 0.05, duration: 0.4, ease: "easeOut" as const }}
+                    className="rounded-lg overflow-hidden"
+                  >
+                    <button
+                      onClick={() => setOpenBlock(isOpen ? null : index)}
+                      aria-expanded={isOpen}
+                      className={`w-full text-left px-6 py-5 flex items-center justify-between gap-4 transition-colors duration-300 ${
+                        isOpen
+                          ? "bg-maroon text-white"
+                          : "bg-[#faf7f2] text-charcoal hover:bg-taupe/10"
+                      }`}
+                    >
+                      <h3 className="font-serif text-lg font-semibold flex-1">
+                        {block.title}
+                      </h3>
+                      <span className="flex-shrink-0">
+                        {isOpen ? (
+                          <Minus size={20} className="text-white" />
+                        ) : (
+                          <Plus size={20} className="text-maroon" />
+                        )}
+                      </span>
+                    </button>
+
+                    <AnimatePresence>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.3, ease: "easeOut" as const }}
+                          className="overflow-hidden"
+                        >
+                          <div className="bg-[#faf7f2] px-6 py-5">
+                            <p className="text-warm-gray leading-relaxed">
+                              {block.body}
+                            </p>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="space-y-10">
+              {section.blocks.map((block) => (
+                <motion.div key={block.title} {...fadeUp}>
+                  <h3 className="font-heading text-charcoal text-xl md:text-2xl font-bold mb-3">
+                    {block.title}
+                  </h3>
+                  <p className="text-warm-gray leading-relaxed">{block.body}</p>
+                </motion.div>
+              ))}
+            </div>
+          )}
 
           {/* Film — sections without one simply don't show a player. */}
           {section.video && (
