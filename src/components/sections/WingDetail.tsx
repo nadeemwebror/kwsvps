@@ -311,8 +311,10 @@ export default function WingDetail({
       )}
 
       {/* ── Community Voices — the home page "Voices of Trust" ── */}
-      {/* Locked to this wing — a Foundation visitor reads Foundation parents,
-          not a switcher across all three wings. */}
+      {/* Parents only: a wing is a stage of school, and student voices speak
+          about a subject, so they sit on the subject pages instead. Locked to
+          this wing — a Foundation visitor reads Foundation parents, not a
+          switcher across all three wings. */}
       <Testimonials
         tabs={["Parents"]}
         parentGroup={PARENT_GROUP_BY_SLUG[program.slug]}

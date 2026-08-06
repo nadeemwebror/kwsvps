@@ -350,8 +350,10 @@ export default function ProgramDetail({ program }: { program: Program }) {
         </section>
       )}
 
-      {/* Community Voices */}
-      {program.showTestimonials && (
+      {/* Community Voices — only where the programme has voices of its own.
+          Falling back to the shared list would put a dance quote on the
+          Visual Arts page, which reads as a subject with nothing to say. */}
+      {program.showTestimonials && program.studentVoices && (
         <Testimonials tabs={["Students"]} students={program.studentVoices} />
       )}
 

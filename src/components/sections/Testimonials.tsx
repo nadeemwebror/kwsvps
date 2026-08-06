@@ -15,8 +15,8 @@ const TABS = ["Parents", "Teachers", "Students"] as const;
 
 type Tab = (typeof TABS)[number];
 
-/* Parents and Students are split by wing (Foundation / Junior / Senior);
-   Teachers is one flat list. */
+/* Parents are split by wing (Foundation / Junior / Senior); Teachers is one
+   flat list, and Students is always the calling page's own — see `students`. */
 const testimonialsByTab: Record<"Teachers", Testimonial[]> = {
   Teachers: [
     {
@@ -40,38 +40,9 @@ const testimonialsByTab: Record<"Teachers", Testimonial[]> = {
   ],
 };
 
-/* Student voices, by wing. All three current entries are Grade 10-12, so they
-   sit under Senior; Foundation and Junior stay empty until their quotes come
-   in, and an empty wing is simply not offered as a pill. */
-const STUDENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
-  Foundation: [],
-  Junior: [],
-  Senior: [
-    {
-      name: "Aryan Gupta",
-      role: "Grade 12, Science Stream",
-      text: "KWS didn't just prepare me for board exams — it taught me how to think, question, and lead. The robotics lab, debate society, and incredible mentors shaped who I am today. I'll carry this experience forever.",
-      image: "",
-    },
-    {
-      name: "Meera Kapoor",
-      role: "Grade 10, Humanities Stream",
-      text: "From performing in annual day to presenting at Model UN, every opportunity here pushed me to grow. The teachers genuinely care about our dreams and work tirelessly to help us achieve them.",
-      image: "",
-    },
-    {
-      name: "Rohan Mehta",
-      role: "Grade 11, Commerce Stream",
-      text: "The entrepreneurship club and leadership workshops at KWS opened my mind to possibilities I never imagined. This school doesn't just teach subjects — it prepares you for life with confidence and purpose.",
-      image: "",
-    },
-  ],
-};
-
-/* The two tabs that carry wing sub-pills, and where each reads its quotes. */
+/* The tab that carries wing sub-pills, and where it reads its quotes. */
 const groupedTabs = {
   Parents: PARENT_TESTIMONIALS,
-  Students: STUDENT_TESTIMONIALS,
 } as const;
 
 type GroupedTab = keyof typeof groupedTabs;
@@ -84,8 +55,8 @@ const filledGroups = (tab: GroupedTab) =>
   PARENT_GROUPS.filter((g) => groupedTabs[tab][g].length > 0);
 
 /**
- * `tabs` limits which voices appear. `parentGroup` picks which wing the grouped
- * tabs open on. With `lockGroup` that wing is the only one — a wing page speaks
+ * `tabs` limits which voices appear. `parentGroup` picks which wing the Parents
+ * tab opens on. With `lockGroup` that wing is the only one — a wing page speaks
  * for its own families rather than offering the other two.
  */
 export default function Testimonials({
@@ -98,43 +69,30 @@ export default function Testimonials({
   parentGroup?: ParentGroup;
   /** Show only `parentGroup`, with no wing pills to switch away from it. */
   lockGroup?: boolean;
-  /** Replaces the shared student list — a page's own students, ungrouped. */
+  /**
+   * The students whose voices this page shows. Student quotes are never
+   * grouped by wing — they belong to the subject the page is about, so a page
+   * that has none simply does not offer the tab.
+   */
   students?: readonly Testimonial[];
 }) {
   const [activeTab, setActiveTab] = useState<Tab>(tabs[0]);
-  /* The requested wing only holds if the opening tab has quotes for it — the
-     sports page opens on Students, whose only filled wing is Senior. */
-  const [activeGroup, setActiveGroup] = useState<ParentGroup>(() => {
-    const tab = tabs[0];
-    if (!isGrouped(tab)) return parentGroup;
-    const filled = filledGroups(tab);
-    return filled.includes(parentGroup) ? parentGroup : filled[0];
-  });
+  const [activeGroup, setActiveGroup] = useState<ParentGroup>(parentGroup);
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  /* A page's own students are one flat list, so the wing pills step aside. */
-  const ownStudents = activeTab === "Students" ? students : undefined;
-  const groups =
-    isGrouped(activeTab) && !ownStudents && !lockGroup
-      ? filledGroups(activeTab)
-      : [];
+  const groups = isGrouped(activeTab) && !lockGroup ? filledGroups(activeTab) : [];
   const showGroups = groups.length > 1;
   const items: readonly Testimonial[] =
-    ownStudents ??
-    (isGrouped(activeTab)
-      ? groupedTabs[activeTab][activeGroup]
-      : testimonialsByTab[activeTab]);
+    activeTab === "Students"
+      ? (students ?? [])
+      : isGrouped(activeTab)
+        ? groupedTabs[activeTab][activeGroup]
+        : testimonialsByTab[activeTab];
   const current = items[index];
 
-  /* Each tab fills different wings, so landing on one the new tab has nothing
-     for would leave the carousel empty — fall back to its first filled wing. */
   const switchTab = (tab: Tab) => {
     setActiveTab(tab);
-    if (isGrouped(tab)) {
-      const filled = filledGroups(tab);
-      if (!filled.includes(activeGroup)) setActiveGroup(filled[0]);
-    }
     setIndex(0);
   };
 

@@ -1,4 +1,9 @@
-import type { Testimonial } from "@/lib/constants";
+import {
+  PERFORMING_ARTS_VOICES,
+  SPORTS_VOICES,
+  VISUAL_ARTS_VOICES,
+  type Testimonial,
+} from "@/lib/constants";
 
 export type WingCurriculumItem = {
   title: string;
@@ -601,6 +606,7 @@ export const PROGRAMS: Program[] = [
       },
     ],
     showTestimonials: true,
+    studentVoices: VISUAL_ARTS_VOICES,
     gallerySlides: [
       {
         caption: "From sketch to expression — every stroke has a purpose.",
@@ -693,6 +699,7 @@ export const PROGRAMS: Program[] = [
       },
     ],
     showTestimonials: true,
+    studentVoices: PERFORMING_ARTS_VOICES,
     gallerySlides: [
       { caption: "Every child shines on stage.",
         image: "/assets/performing-arts/stage-final.jpeg"
@@ -831,14 +838,7 @@ export const PROGRAMS: Program[] = [
       },
     ],
     showTestimonials: true,
-    /* Blank lines are kept — the card renders each paragraph separately. */
-    studentVoices: [
-      {
-        name: "Utkarsh Fauzdar",
-        role: "Grade 9",
-        image: "/assets/testimonials/utkarsh-fauzdar.jpg",
-        text: "Joining the football team at Khaitan World School transformed my school experience. With regular practice and the guidance of our coach, Mr. Aman, I improved my skills, stamina, discipline and confidence. Football at KWS has taught me teamwork, strategic thinking and valuable lessons beyond the playing field."   },
-    ],
+    studentVoices: SPORTS_VOICES,
     gallerySlides: [
       {
         caption:

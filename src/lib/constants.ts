@@ -171,6 +171,128 @@ export const PARENT_GROUP_BY_SLUG: Record<string, ParentGroup> = {
   "senior-school": "Senior",
 };
 
+/* ── Student voices ────────────────────────────────────────────────────────
+   Written by the students themselves and lightly edited for spelling and
+   punctuation only. Unlike parent voices these are not grouped by wing: a
+   student writes about a subject, not about a stage of school, so each quote
+   belongs to the programme page it names. The role line carries the
+   discipline as well as the grade, since a Performing Arts page showing
+   eight students wants to show eight different pursuits. */
+const STUDENT_VOICE = {
+  sargunKaurRana: {
+    name: "Sargun Kaur Rana",
+    role: "Grade 2A · Dance",
+    text: "I love dancing, and I learned about coordination and different ways of expressing myself through dance. I have become more confident in my dance style under my teacher's guidance and support.",
+    image: "/assets/testimonials/sargun-kaur-rana.jpg",
+  },
+  ranaGurtejSingh: {
+    name: "Rana Gurtej",
+    role: "Grade 5B · Tabla",
+    text: "I like tabla very much, and it is my dream to go on a concert stage and play solos. My teacher encourages me to do better and teaches me calmly — that is why I will keep choosing tabla.",
+    image: "/assets/testimonials/rana-gurtej-singh.jpg",
+  },
+  adiraJain: {
+    name: "Adira Jain",
+    role: "Grade 5A · Western Dance",
+    text: "Western dance is more than just a hobby for me — it is a way to express myself and enjoy every moment of learning. It inspires me to create my own choreography, learn exciting new moves, and build my confidence. I enjoy the fun and supportive learning environment, and I hope to use my skills to participate in and win many dance competitions in the future.",
+    image: "/assets/testimonials/adira-jain.jpg",
+  },
+  atharvSharma: {
+    name: "Atharv Sharma",
+    role: "Grade 6A · Drama",
+    text: "Drama classes are such an enriching experience that goes beyond acting. From mime to object-come-alive, every activity helps build creativity, expression, and strong character command. I love and enjoy every class.",
+    image: "/assets/testimonials/atharv-sharma.jpg",
+  },
+  aradhyaRai: {
+    name: "Aradhya Rai",
+    role: "Grade 8A · Western Dance",
+    text: "I absolutely love the high-energy vibe of our Western dance class and the complete freedom it gives me to express myself through the movements. Every session makes me feel confident, energized, and connected to the rhythm. Right now I am loving learning the fluid, expressive movements of contemporary dance, which help me build flexibility and tell a real story on the floor.",
+    image: "/assets/testimonials/aradhya-rai.jpg",
+  },
+  yuvikaAnand: {
+    name: "Yuvika Anand",
+    role: "Grade 8A · Kathak",
+    text: "What I enjoy most in dance class is learning Kathak and doing the choreography with hand gestures. This year I learnt a Kathak dance and also how to make expressions. My favourite was the “deer” gesture, where we show it with our hands. I really like dance class, and I am grateful I got to learn classical dance.",
+    image: "/assets/testimonials/yuvika-anand.jpg",
+  },
+  punyashrvanSharma: {
+    name: "Punyashrvan Sharma",
+    role: "Grade 8A · Tabla",
+    text: "Tabla is a beautiful Indian percussion instrument that adds rhythm and energy to music. In our class we learn different beats, techniques, and compositions step by step. It's a fun way to develop rhythm, concentration, and a love for Indian music!",
+    image: "/assets/testimonials/punyashrvan-sharma.jpg",
+  },
+  virajRaheja: {
+    name: "Viraj Raheja",
+    role: "Grade 9A · Drama",
+    text: "Drama is one of my favourite subjects at Khaitan World School. It has helped me become more confident, improve my communication skills, and express myself creatively. I am thankful to Shivam Sir for his guidance and encouragement, and to the school for providing such a wonderful platform to explore our talents.",
+    image: "/assets/testimonials/viraj-raheja.jpg",
+  },
+  utkarshFauzdar: {
+    name: "Utkarsh Fauzdar",
+    role: "Grade 9A · Football",
+    text: "Joining the football team at Khaitan World School transformed my school experience. With regular practice and the guidance of our coach, Mr. Aman, I improved my skills, stamina, discipline and confidence. Football at KWS has taught me teamwork, strategic thinking and valuable lessons beyond the playing field.",
+    image: "/assets/testimonials/utkarsh-fauzdar.jpg",
+  },
+  sanayaSahi: {
+    name: "Sanaya Sahi",
+    role: "Grade 9A · Sports",
+    text: "Khaitan World School has given us lots of opportunities to grow and become better as sportspersons. Our school offers a variety of sports like pickleball, badminton, basketball, football and many more. Through constant sessions and programmes our skills have improved and been refined, and we have become better at extracurriculars. Every year new sports and games are added to our curriculum, providing a vast variety to choose from and excel at.",
+    image: "/assets/testimonials/sanaya-sahi.jpg",
+  },
+  ridhimaJain: {
+    name: "Ridhima Jain",
+    role: "Grade 9A · Physical Education",
+    text: "During today's PE class at KWS we focused on different sports, and it left me feeling completely energized, happy, and refreshed. PE is all about building physical fitness, learning sportsmanship, and taking a healthy break from regular classroom studies. It motivates every student to stay fit, participate actively, and enjoy sports even more.",
+    image: "/assets/testimonials/ridhima-jain.jpg",
+  },
+  /* No photographs came with these two — the card falls back to their
+     initials in the avatar circle until the pictures arrive. */
+  anviMangalam: {
+    name: "Anvi Mangalam",
+    role: "Grade 8A · Painting",
+    text: "I love art classes because I always feel motivated by our school. I feel appreciated for my creativity and am given many opportunities. I have learnt different art styles, improved my painting skills, and gained confidence in expressing my imagination.",
+    image: "",
+  },
+  shanayaBhatnagar: {
+    name: "Shanaya Bhatnagar",
+    role: "Grade 8A · Art & Design",
+    text: "I really enjoy our art classes because they are fun and creative, and they encourage us to think differently. I have learnt new drawing techniques, colour combinations, and how to express my ideas through art. Thank you, Ma'am, for making every class enjoyable.",
+    image: "",
+  },
+  rudraTyagi: {
+    name: "Rudra Tyagi",
+    role: "Grade 9A · Badminton & Taekwondo",
+    text: "My first PE experience at KWS was very good, because the teachers here are so friendly that we can discuss anything with them — not just sports. The facilities are top notch: the football and cricket grounds are excellent, and the basketball and badminton courts make them better still. My main sports here are badminton and taekwondo, and I love to play. Whenever it is a PE lesson I become very happy, because I know it will be fun.\n\nThe inter-house competitions keep students engaged and encourage them to play more. I recently competed in inter-house taekwondo and came first, so these competitions really boost your confidence.",
+    image: "/assets/testimonials/rudra-tyagi.jpg",
+  },
+} satisfies Record<string, Testimonial>;
+
+/** Performing Arts voices — dance, drama and music, alternating by discipline. */
+export const PERFORMING_ARTS_VOICES: Testimonial[] = [
+  STUDENT_VOICE.aradhyaRai,
+  STUDENT_VOICE.virajRaheja,
+  STUDENT_VOICE.punyashrvanSharma,
+  STUDENT_VOICE.yuvikaAnand,
+  STUDENT_VOICE.atharvSharma,
+  STUDENT_VOICE.ranaGurtejSingh,
+  STUDENT_VOICE.adiraJain,
+  STUDENT_VOICE.sargunKaurRana,
+];
+
+/** Visual Arts voices. */
+export const VISUAL_ARTS_VOICES: Testimonial[] = [
+  STUDENT_VOICE.anviMangalam,
+  STUDENT_VOICE.shanayaBhatnagar,
+];
+
+/** Sports & Physical Education voices. */
+export const SPORTS_VOICES: Testimonial[] = [
+  STUDENT_VOICE.utkarshFauzdar,
+  STUDENT_VOICE.sanayaSahi,
+  STUDENT_VOICE.rudraTyagi,
+  STUDENT_VOICE.ridhimaJain,
+];
+
 export const GALLERY_ITEMS = [
   { category: "Campus", title: "Campus Aerial View", image: `/assets/bhoomi_poojan.jpg`, aspect: "landscape" },
   { category: "Events", title: "Christmas Celebration", image: `/assets/christmas1.jpg`, aspect: "square" },
