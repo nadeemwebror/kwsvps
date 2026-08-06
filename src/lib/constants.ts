@@ -141,7 +141,7 @@ export const PARENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
     },
     /* TODO: PLACEHOLDER COPY — replace with a real Junior School parent quote. */
     {
-      name: "Parent of a Class VI Student",
+      name: "Parent of a Class",
       role: "Junior School",
       text: "The project work has changed how he thinks. He no longer asks what the answer is — he asks how we can find out. Teachers here treat that question as the point of the lesson, not an interruption.",
       image: "",
@@ -259,6 +259,20 @@ const STUDENT_VOICE = {
     text: "I really enjoy our art classes because they are fun and creative, and they encourage us to think differently. I have learnt new drawing techniques, colour combinations, and how to express my ideas through art. Thank you, Ma'am, for making every class enjoyable.",
     image: "",
   },
+  sayeshaMalhotra: {
+    name: "Sayesha Malhotra",
+    role: "Grade 10A · Art",
+    text: "I have always been encouraged to think creatively at Khaitan, and this motivates me to do my best. The patience and dedication with which I am taught make every art class enjoyable. I have learnt about the elements of art and pointillism in such an enjoyable way that now art theory is fun too.",
+    image: "",
+  },
+  /* The one student voice that is about the school itself rather than a
+     subject — see WING_STUDENT_VOICES below for where it surfaces. */
+  ojasKoul: {
+    name: "Ojas Koul",
+    role: "Grade 6A",
+    text: "I'm Ojas from Khaitan World School, and I'm proud to be part of the Khaitan family. It wasn't easy at first — before joining in April 2024 I was studying at one of Dubai's best schools, and it was difficult to fit in with the other students. But day by day I made new friends and learnt new things. The hardest part for me was Hindi: in Dubai we could choose either French or Hindi, and I always chose French, so after coming to India I realised I would have to learn the core language of the country.\n\nOur school's motto is “Be More, Be Better”, and it respects everybody's talent — if someone excels in football, we have after-school practices that let you bring your talent on and off the field. And let's not forget the hard-working teachers, who do everything to help us learn about the world not through books and notebooks but through endless discussion and activities. Without these path-showers we would not be where we are today. So I openly thank the whole Khaitan community for always believing in me and in the things I can do.",
+    image: "",
+  },
   rudraTyagi: {
     name: "Rudra Tyagi",
     role: "Grade 9A · Badminton & Taekwondo",
@@ -283,6 +297,7 @@ export const PERFORMING_ARTS_VOICES: Testimonial[] = [
 export const VISUAL_ARTS_VOICES: Testimonial[] = [
   STUDENT_VOICE.anviMangalam,
   STUDENT_VOICE.shanayaBhatnagar,
+  STUDENT_VOICE.sayeshaMalhotra,
 ];
 
 /** Sports & Physical Education voices. */
@@ -292,6 +307,14 @@ export const SPORTS_VOICES: Testimonial[] = [
   STUDENT_VOICE.rudraTyagi,
   STUDENT_VOICE.ridhimaJain,
 ];
+
+/* A student who writes about the school as a whole rather than one subject has
+   nowhere to sit among the programme pages, so their voice joins the parents on
+   their own wing page. Partial on purpose: a wing with no such student simply
+   does not offer the Students tab. */
+export const WING_STUDENT_VOICES: Partial<Record<ParentGroup, Testimonial[]>> = {
+  Junior: [STUDENT_VOICE.ojasKoul],
+};
 
 export const GALLERY_ITEMS = [
   { category: "Campus", title: "Campus Aerial View", image: `/assets/bhoomi_poojan.jpg`, aspect: "landscape" },

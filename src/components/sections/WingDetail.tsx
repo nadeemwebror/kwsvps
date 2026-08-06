@@ -8,7 +8,7 @@ import ImageSlideshow from "@/components/ui/ImageSlideshow";
 import NewsCorner, { type NewsItem } from "@/components/sections/NewsCorner";
 import UpcomingEvents from "@/components/sections/UpcomingEvents";
 import Testimonials from "@/components/sections/Testimonials";
-import { PARENT_GROUP_BY_SLUG } from "@/lib/constants";
+import { PARENT_GROUP_BY_SLUG, WING_STUDENT_VOICES } from "@/lib/constants";
 import type { CardPost } from "@/lib/posts";
 
 const fadeUp = {
@@ -53,6 +53,9 @@ export default function WingDetail({
   events?: WingFeed<CardPost>;
 }) {
   const shortName = program.title.replace(/\s*School$/i, "");
+
+  const parentGroup = PARENT_GROUP_BY_SLUG[program.slug];
+  const wingStudents = WING_STUDENT_VOICES[parentGroup];
 
   // Bands alternate cream/beige like the home page. Content blocks are
   // data-driven, so tones are assigned backwards from the end — the closing
@@ -311,13 +314,17 @@ export default function WingDetail({
       )}
 
       {/* ── Community Voices — the home page "Voices of Trust" ── */}
-      {/* Parents only: a wing is a stage of school, and student voices speak
-          about a subject, so they sit on the subject pages instead. Locked to
-          this wing — a Foundation visitor reads Foundation parents, not a
-          switcher across all three wings. */}
+      {/* Parents lead: a wing is a stage of school, and a student voice usually
+          speaks about a subject, so those sit on the subject pages instead. The
+          exception is a student writing about the school itself — that voice has
+          no subject page to belong to, so it joins the parents on its own wing,
+          and the tab appears only for a wing that has one. Locked to this wing —
+          a Foundation visitor reads Foundation parents, not a switcher across
+          all three wings. */}
       <Testimonials
-        tabs={["Parents"]}
-        parentGroup={PARENT_GROUP_BY_SLUG[program.slug]}
+        tabs={wingStudents ? ["Parents", "Students"] : ["Parents"]}
+        parentGroup={parentGroup}
+        students={wingStudents}
         lockGroup
       />
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -80,6 +80,12 @@ export default function Testimonials({
   const [activeGroup, setActiveGroup] = useState<ParentGroup>(parentGroup);
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  /* Quotes run from two lines to two paragraphs, and a card that resizes to fit
+     each one makes the carousel jump every six seconds. So the quote sits in a
+     fixed window and the long ones open on demand. */
+  const [expanded, setExpanded] = useState(false);
+  const [isOverflowing, setIsOverflowing] = useState(false);
+  const quoteRef = useRef<HTMLDivElement | null>(null);
 
   const groups = isGrouped(activeTab) && !lockGroup ? filledGroups(activeTab) : [];
   const showGroups = groups.length > 1;
@@ -91,31 +97,70 @@ export default function Testimonials({
         : testimonialsByTab[activeTab];
   const current = items[index];
 
+  /* Every route to a different quote goes through here, because each one also
+     has to close the card behind it — the fixed window is the resting state,
+     not a mode you can carry from one quote to the next. */
+  const goTo = useCallback((to: number | ((i: number) => number)) => {
+    setIndex(to);
+    setExpanded(false);
+  }, []);
+
   const switchTab = (tab: Tab) => {
     setActiveTab(tab);
-    setIndex(0);
+    goTo(0);
   };
 
   const switchGroup = (group: ParentGroup) => {
     setActiveGroup(group);
-    setIndex(0);
+    goTo(0);
   };
 
   const next = useCallback(
-    () => setIndex((i) => (i + 1) % items.length),
-    [items.length],
+    () => goTo((i) => (i + 1) % items.length),
+    [goTo, items.length],
   );
-  const prev = () => setIndex((i) => (i - 1 + items.length) % items.length);
+  const prev = () => goTo((i) => (i - 1 + items.length) % items.length);
 
+  /* An opened quote also holds the carousel — advancing out from under someone
+     mid-read is the one thing autoplay must not do. */
   useEffect(() => {
-    if (isPaused || items.length <= 1) return;
+    if (isPaused || expanded || items.length <= 1) return;
     const id = setInterval(next, 6000);
     return () => clearInterval(id);
-  }, [next, isPaused, items.length]);
+  }, [next, isPaused, expanded, items.length]);
 
   /* Group is part of the key so switching wings cross-fades the card, the same
      as stepping through the carousel. */
   const slideKey = `${activeTab}-${activeGroup}-${index}`;
+
+  /* Whether a quote overflows the window is a question about the rendered text,
+     not its length — the cursive face and the viewport both move the answer, so
+     measure it rather than guess from a character count.
+
+     It has to be measured from a ref callback, not an effect: AnimatePresence
+     holds the outgoing card until its fade finishes, so at the moment a
+     slide-keyed effect runs the incoming quote is not in the DOM yet and the
+     measurement describes the quote being replaced. The ref callback runs when
+     the new node actually attaches, which is the only moment it is the right
+     text. Expanding never remounts the node, so this stays a collapsed-state
+     reading, which is the only one that means anything. */
+  const attachQuote = useCallback((el: HTMLDivElement | null) => {
+    quoteRef.current = el;
+    if (el) setIsOverflowing(el.scrollHeight > el.clientHeight + 1);
+  }, []);
+
+  useEffect(() => {
+    if (expanded) return;
+    const measure = () => {
+      const el = quoteRef.current;
+      if (el) setIsOverflowing(el.scrollHeight > el.clientHeight + 1);
+    };
+    /* The webfont lands after first paint and is taller than the fallback,
+       which is exactly the case that decides a borderline quote. */
+    document.fonts?.ready.then(measure).catch(() => {});
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [expanded]);
 
   /* A tab with every wing still empty has nothing to carousel through — drop
      the section rather than render a card with no quote in it. */
@@ -266,17 +311,54 @@ export default function Testimonials({
                     <span className="font-serif text-6xl text-maroon/25 leading-none select-none block">
                       &ldquo;
                     </span>
-                    {/* Longer quotes arrive as blank-line separated
-                        paragraphs; run together they read as one wall. */}
-                    <div className="-mt-4 mb-8 space-y-4">
-                      {current.text.split("\n\n").map((paragraph, i) => (
-                        <p
-                          key={i}
-                          className="font-cursive text-charcoal text-[24px] md:text-[30px] leading-relaxed"
+                    {/* The window is a fixed four lines at either type size —
+                        195px is 4 × the 48.75px desktop line, 156px is 4 × the
+                        39px mobile one — so it always clips on a line boundary
+                        rather than through one, and every collapsed card is the
+                        same height whether the quote is two lines or two
+                        paragraphs. */}
+                    <div className="-mt-4 mb-6">
+                      <div className="relative">
+                        <div
+                          ref={attachQuote}
+                          className={
+                            expanded
+                              ? ""
+                              : "h-[156px] md:h-[195px] overflow-hidden"
+                          }
                         >
-                          {paragraph}
-                        </p>
-                      ))}
+                          {/* Longer quotes arrive as blank-line separated
+                              paragraphs; run together they read as one wall. */}
+                          <div className="space-y-4">
+                            {current.text.split("\n\n").map((paragraph, i) => (
+                              <p
+                                key={i}
+                                className="font-cursive text-charcoal text-[24px] md:text-[30px] leading-relaxed"
+                              >
+                                {paragraph}
+                              </p>
+                            ))}
+                          </div>
+                        </div>
+                        {/* Fades the cut line into the card so the clipped
+                            sentence reads as continuing, not as ending badly. */}
+                        {!expanded && isOverflowing && (
+                          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-b from-transparent to-[#faf7f2]" />
+                        )}
+                      </div>
+                      {/* Held open even with no button in it, so a short quote
+                          and a clipped one still measure the same. */}
+                      <div className="h-7 mt-2">
+                        {isOverflowing && (
+                          <button
+                            onClick={() => setExpanded((v) => !v)}
+                            aria-expanded={expanded}
+                            className="text-maroon text-sm font-semibold tracking-wide underline underline-offset-4 decoration-maroon/40 hover:decoration-maroon hover:text-maroon-dark transition-colors duration-300"
+                          >
+                            {expanded ? "Show less" : "Read more"}
+                          </button>
+                        )}
+                      </div>
                     </div>
                     <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mb-4 mx-auto md:mx-0" />
                     <h4 className="font-heading text-xl font-bold text-maroon">
@@ -314,7 +396,7 @@ export default function Testimonials({
                  so it can actually be tapped. */
               <button
                 key={i}
-                onClick={() => setIndex(i)}
+                onClick={() => goTo(i)}
                 className="h-11 px-1 grid place-items-center group"
                 aria-label={`Go to testimonial ${i + 1}`}
                 aria-current={i === index}
