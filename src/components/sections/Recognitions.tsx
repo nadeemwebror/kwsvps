@@ -35,7 +35,7 @@ const recognitions = [
   {
     title: "Recycling Champion",
     body: "Unit for Nature pledge and sustainability recognition",
-    image: "",
+    image: "/assets/recognitions/recycling-champion.jpg",
   },
 ];
 

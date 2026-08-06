@@ -10,6 +10,9 @@ export const SCHOOL_AFFILIATION = "CBSE Affiliated";
 export const REGISTRATION_URL =
   "https://forms.edunexttechnologies.com/forms/Khaitan/Registration-new/";
 
+// Edunext ERP — parent/student login
+export const ERP_URL = "https://app.cuepilot.ai/";
+
 export const NAV_LINKS = [
   { label: "Admissions", href: "/admissions" },
   { label: "Mission and Values", href: "/about/who-we-are" },

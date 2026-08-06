@@ -61,12 +61,15 @@ export default function AdvisorsPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(/assets/advisionup.jpg)",
+              "url(/assets/advisors-hero.jpg)",
           }}
           role="img"
           aria-label="Our Advisors — Khaitan World School"
         />
         <div className="absolute inset-0 bg-black/8" />
+        {/* The atrium floor under the title is bright enough to swallow white
+            text, so this hero adds a bottom scrim to the shared /8 wash. */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/45 via-45% to-transparent" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

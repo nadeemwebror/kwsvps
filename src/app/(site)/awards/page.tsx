@@ -47,9 +47,8 @@ const schoolRecognition = [
   {
     value: "Recycling Champion",
     label: "Recognised as a Unit for Nature",
-    // TODO: drop in a Unit for Nature photo when available.
-    image: null,
-    alt: "",
+    image: "/awards/recognition/recycling-champion.jpg",
+    alt: "KWS student making recycled handmade paper from pulp in the school's Unit for Nature workshop",
     icon: Recycle,
   },
 ];

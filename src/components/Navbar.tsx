@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { SCHOOL_NAME, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS, REGISTRATION_URL } from "@/lib/constants";
+import { SCHOOL_NAME, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS, REGISTRATION_URL, ERP_URL } from "@/lib/constants";
 
 /* ═══════════════════════════════════════════════════════
    MENU DATA — Brentwood-style columns
@@ -200,6 +200,14 @@ const HomeIcon = ({ size = 20 }: { size?: number }) => (
     <path d="M3 9.5L12 3l9 6.5" />
     <path d="M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10" />
     <path d="M9 21v-6h6v6" />
+  </svg>
+);
+
+const LogInIcon = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+    <polyline points="10 17 15 12 10 7" />
+    <line x1="15" y1="12" x2="3" y2="12" />
   </svg>
 );
 
@@ -583,6 +591,21 @@ export default function Navbar() {
                 <span className="block h-[2px] w-full bg-white" />
               </div>
             </button>
+
+            {/* Cuepilot login — desktop only, next to MENU. Phones reach it
+                from the drawer instead: the bar has no room for a fourth
+                touch target beside the logo. */}
+            <a
+              href={ERP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:flex shrink-0 items-center gap-2.5 border-2 border-white/70 hover:bg-white/10 px-4 py-2 text-white transition-colors"
+            >
+              <span className="text-[12px] font-bold tracking-[0.18em] uppercase">
+                Cuepilot Login
+              </span>
+              <LogInIcon size={16} />
+            </a>
 
             {/* Secondary logo — after the menu button */}
             <Image
@@ -1046,6 +1069,16 @@ export default function Navbar() {
                   className="block w-full bg-taupe text-white text-center text-[13px] font-bold tracking-[0.2em] uppercase py-4 hover:bg-taupe-dark transition-colors"
                 >
                   Apply Now
+                </a>
+                <a
+                  href={ERP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  className="flex items-center justify-center gap-2 w-full mt-3 border border-white/40 text-white text-center text-[13px] font-bold tracking-[0.2em] uppercase py-4 hover:bg-white/10 transition-colors"
+                >
+                  <LogInIcon size={16} />
+                  Cuepilot Login
                 </a>
                 <div className="flex flex-wrap gap-x-6 mt-3 text-sm text-white/40">
                   <a href={`tel:${SCHOOL_PHONE[0]}`} className="inline-flex items-center min-h-11 hover:text-white transition-colors">{SCHOOL_PHONE[0]}</a>
