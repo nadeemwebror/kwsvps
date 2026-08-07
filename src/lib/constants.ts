@@ -115,7 +115,7 @@ export const PARENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
     {
       name: "Parents of Grade Nursery",
       role: "",
-      text: "We are very happy with our experience at Khaitan World School. Since joining Nursery, Dhruv has become more social, curious, and eager to participate. Through stories, music, games, and hands-on activities, he enjoys learning in a warm, safe, and encouraging environment. We truly appreciate the care and positive foundation the school is providing.",
+      text: "We are very happy with our experience at Khaitan World School. Since joining Nursery, Dhruv has become more social, curious, and eager to participate. Through stories, music, games, and hands-on activities, he enjoys learning in a warm and encouraging environment that is building a strong foundation.",
        image: "/assets/testimonials/parent-nursery.jpg",
     },
     {
@@ -139,14 +139,20 @@ export const PARENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
       text: "What sets KWS apart is their genuine commitment to every child. The blend of academic rigor with creative expression and sports has helped my daughter discover talents she never knew she had.",
       image: `/assets/narita.jpg`,
     },
-    /* TODO: PLACEHOLDER COPY — replace with a real Junior School parent quote. */
     {
-      name: "Parent of a Class",
-      role: "Junior School",
-      text: "The project work has changed how he thinks. He no longer asks what the answer is — he asks how we can find out. Teachers here treat that question as the point of the lesson, not an interruption.",
-      image: "",
-      monogram: "J",
+      name: "Parent of Aarna Wadhwa",
+      role: "Grade 3",
+      text: "We are incredibly grateful to Khaitan World School for nurturing our child's confidence and overall personality. From a shy learner to a confident communicator, her transformation has been remarkable. The dedication and encouragement of the teachers have made a lasting impact on her growth and development.",
+      image: "/assets/testimonials/parent-aarna-wadhwa.jpg",
     },
+    {
+      name: "Parent of Revansh Mittan",
+      role: "Grade 4",
+      text: "Being part of Khaitan World School since its early years has been wonderful. We've witnessed growth in the school's infrastructure, academics, and learning environment. Watching our child grow alongside the school has been rewarding, and we look forward to many more years ahead.",
+       image: "/assets/testimonials/parent-revansh-mittan.jpg",
+    },
+    /* TODO: PLACEHOLDER COPY — replace with a real Junior School parent quote. */
+  
   ],
   Senior: [
     {
@@ -181,67 +187,78 @@ export const PARENT_GROUP_BY_SLUG: Record<string, ParentGroup> = {
 const STUDENT_VOICE = {
   sargunKaurRana: {
     name: "Sargun Kaur Rana",
-    role: "Grade 2A · Dance",
+    role: "Grade 2",
     text: "I love dancing, and I learned about coordination and different ways of expressing myself through dance. I have become more confident in my dance style under my teacher's guidance and support.",
     image: "/assets/testimonials/sargun-kaur-rana.jpg",
   },
   ranaGurtejSingh: {
     name: "Rana Gurtej",
-    role: "Grade 5B · Tabla",
+    role: "Grade 5",
     text: "I like tabla very much, and it is my dream to go on a concert stage and play solos. My teacher encourages me to do better and teaches me calmly — that is why I will keep choosing tabla.",
     image: "/assets/testimonials/rana-gurtej-singh.jpg",
   },
   adiraJain: {
     name: "Adira Jain",
-    role: "Grade 5A · Western Dance",
+    role: "Grade 5",
     text: "Western dance is more than just a hobby for me — it is a way to express myself and enjoy every moment of learning. It inspires me to create my own choreography, learn exciting new moves, and build my confidence. I enjoy the fun and supportive learning environment, and I hope to use my skills to participate in and win many dance competitions in the future.",
     image: "/assets/testimonials/adira-jain.jpg",
   },
   atharvSharma: {
     name: "Atharv Sharma",
-    role: "Grade 6A · Drama",
+    role: "Grade 6",
     text: "Drama classes are such an enriching experience that goes beyond acting. From mime to object-come-alive, every activity helps build creativity, expression, and strong character command. I love and enjoy every class.",
     image: "/assets/testimonials/atharv-sharma.jpg",
   },
   aradhyaRai: {
     name: "Aradhya Rai",
-    role: "Grade 8A · Western Dance",
+    role: "Grade 8",
     text: "I absolutely love the high-energy vibe of our Western dance class and the complete freedom it gives me to express myself through the movements. Every session makes me feel confident, energized, and connected to the rhythm. Right now I am loving learning the fluid, expressive movements of contemporary dance, which help me build flexibility and tell a real story on the floor.",
     image: "/assets/testimonials/aradhya-rai.jpg",
   },
   yuvikaAnand: {
     name: "Yuvika Anand",
-    role: "Grade 8A · Kathak",
+    role: "Grade 8",
     text: "What I enjoy most in dance class is learning Kathak and doing the choreography with hand gestures. This year I learnt a Kathak dance and also how to make expressions. My favourite was the “deer” gesture, where we show it with our hands. I really like dance class, and I am grateful I got to learn classical dance.",
     image: "/assets/testimonials/yuvika-anand.jpg",
   },
   punyashrvanSharma: {
     name: "Punyashrvan Sharma",
-    role: "Grade 8A · Tabla",
+    role: "Grade 8",
     text: "Tabla is a beautiful Indian percussion instrument that adds rhythm and energy to music. In our class we learn different beats, techniques, and compositions step by step. It's a fun way to develop rhythm, concentration, and a love for Indian music!",
     image: "/assets/testimonials/punyashrvan-sharma.jpg",
   },
   virajRaheja: {
     name: "Viraj Raheja",
-    role: "Grade 9A · Drama",
+    role: "Grade 9",
     text: "Drama is one of my favourite subjects at Khaitan World School. It has helped me become more confident, improve my communication skills, and express myself creatively. I am thankful to Shivam Sir for his guidance and encouragement, and to the school for providing such a wonderful platform to explore our talents.",
     image: "/assets/testimonials/viraj-raheja.jpg",
   },
   utkarshFauzdar: {
     name: "Utkarsh Fauzdar",
-    role: "Grade 9A · Football",
+    role: "Grade 9",
     text: "Joining the football team at Khaitan World School transformed my school experience. With regular practice and the guidance of our coach, Mr. Aman, I improved my skills, stamina, discipline and confidence. Football at KWS has taught me teamwork, strategic thinking and valuable lessons beyond the playing field.",
     image: "/assets/testimonials/utkarsh-fauzdar.jpg",
   },
   sanayaSahi: {
     name: "Sanaya Sahi",
-    role: "Grade 9A · Sports",
+    role: "Grade 9",
     text: "Khaitan World School has given us lots of opportunities to grow and become better as sportspersons. Our school offers a variety of sports like pickleball, badminton, basketball, football and many more. Through constant sessions and programmes our skills have improved and been refined, and we have become better at extracurriculars. Every year new sports and games are added to our curriculum, providing a vast variety to choose from and excel at.",
+    image: "/assets/testimonials/sanaya-sahi.jpg",
+  },
+  /* The same student as sanayaSahi above, quoted a second time — this one is
+     about the school as a whole rather than sport, so it belongs on the wing
+     page while the sports quote stays on the Sports page. NOTE: the school
+     supplied this quote under the spelling "Sanaaya Shahi"; the two entries
+     need reconciling to one spelling before launch. */
+  sanaayaShahi: {
+    name: "Sanaaya Shahi",
+    role: "Grade 9",
+    text: "What I like most about Khaitan World School is that every student is encouraged to shine in their own way. Whether in academics, sports, art, or on stage, every strength is valued. KWS has taught me that success is different for everyone and that growth comes from exploring new opportunities and discovering what makes you unique.",
     image: "/assets/testimonials/sanaya-sahi.jpg",
   },
   ridhimaJain: {
     name: "Ridhima Jain",
-    role: "Grade 9A · Physical Education",
+    role: "Grade 9",
     text: "During today's PE class at KWS we focused on different sports, and it left me feeling completely energized, happy, and refreshed. PE is all about building physical fitness, learning sportsmanship, and taking a healthy break from regular classroom studies. It motivates every student to stay fit, participate actively, and enjoy sports even more.",
     image: "/assets/testimonials/ridhima-jain.jpg",
   },
@@ -249,35 +266,61 @@ const STUDENT_VOICE = {
      initials in the avatar circle until the pictures arrive. */
   anviMangalam: {
     name: "Anvi Mangalam",
-    role: "Grade 8A · Painting",
+    role: "Grade 8",
     text: "I love art classes because I always feel motivated by our school. I feel appreciated for my creativity and am given many opportunities. I have learnt different art styles, improved my painting skills, and gained confidence in expressing my imagination.",
     image: "",
   },
   shanayaBhatnagar: {
     name: "Shanaya Bhatnagar",
-    role: "Grade 8A · Art & Design",
+    role: "Grade 8",
     text: "I really enjoy our art classes because they are fun and creative, and they encourage us to think differently. I have learnt new drawing techniques, colour combinations, and how to express my ideas through art. Thank you, Ma'am, for making every class enjoyable.",
     image: "",
   },
   sayeshaMalhotra: {
     name: "Sayesha Malhotra",
-    role: "Grade 10A · Art",
+    role: "Grade 10",
     text: "I have always been encouraged to think creatively at Khaitan, and this motivates me to do my best. The patience and dedication with which I am taught make every art class enjoyable. I have learnt about the elements of art and pointillism in such an enjoyable way that now art theory is fun too.",
     image: "",
   },
-  /* The one student voice that is about the school itself rather than a
-     subject — see WING_STUDENT_VOICES below for where it surfaces. */
+  /* The student voices that are about the school itself rather than one
+     subject — see WING_STUDENT_VOICES below for where they surface. */
   ojasKoul: {
     name: "Ojas Koul",
-    role: "Grade 6A",
-    text: "I'm Ojas from Khaitan World School, and I'm proud to be part of the Khaitan family. It wasn't easy at first — before joining in April 2024 I was studying at one of Dubai's best schools, and it was difficult to fit in with the other students. But day by day I made new friends and learnt new things. The hardest part for me was Hindi: in Dubai we could choose either French or Hindi, and I always chose French, so after coming to India I realised I would have to learn the core language of the country.\n\nOur school's motto is “Be More, Be Better”, and it respects everybody's talent — if someone excels in football, we have after-school practices that let you bring your talent on and off the field. And let's not forget the hard-working teachers, who do everything to help us learn about the world not through books and notebooks but through endless discussion and activities. Without these path-showers we would not be where we are today. So I openly thank the whole Khaitan community for always believing in me and in the things I can do.",
-    image: "",
+    role: "Grade 6",
+    text: "Moving from Dubai and joining Khaitan World School was a big change, but I soon made friends and settled in. Learning Hindi was challenging, but my teachers supported me throughout. I love how “Be More, Be Better” encourages us to grow in academics, sports, and beyond. Their support has helped me become more confident.",
+    image: "/assets/testimonials/ojas-koul.jpg",
+  },
+  vihaanBedwal: {
+    name: "Vihaan Bedwal",
+    role: "Grade 7",
+    text: "Khaitan World School gives me many opportunities to explore my interests and build new skills. With supportive teachers and a positive environment, learning goes beyond the classroom. Every experience helps me learn, grow, and become more confident.",
+    image: "/assets/testimonials/vihaan-bedwal.jpg",
+  },
+  samreetKaurRana: {
+    name: "Samreet Kaur Rana",
+    role: "Grade 6",
+    text: "I joined Khaitan World School last year and have really enjoyed my time here. The teachers are friendly, and the classes are interesting and practical. I love taking part in activities that help me learn new things and improve my skills. The warm and supportive environment has helped me make friends and feel at home.",
+    image: "/assets/testimonials/samreet-kaur-rana.jpg",
   },
   rudraTyagi: {
     name: "Rudra Tyagi",
-    role: "Grade 9A · Badminton & Taekwondo",
-    text: "My first PE experience at KWS was very good, because the teachers here are so friendly that we can discuss anything with them — not just sports. The facilities are top notch: the football and cricket grounds are excellent, and the basketball and badminton courts make them better still. My main sports here are badminton and taekwondo, and I love to play. Whenever it is a PE lesson I become very happy, because I know it will be fun.\n\nThe inter-house competitions keep students engaged and encourage them to play more. I recently competed in inter-house taekwondo and came first, so these competitions really boost your confidence.",
+    role: "Grade 9",
+    text: "My PE experience at KWS has been wonderful. The teachers are friendly, and the school offers excellent sports facilities. I especially enjoy badminton and taekwondo and always look forward to PE lessons. Inter-House competitions make sports more engaging and build confidence. Winning first place in the Taekwondo competition was a proud moment for me.",
     image: "/assets/testimonials/rudra-tyagi.jpg",
+  },
+  medhanshChaudhary: {
+    name: "Medhansh Chaudhary",
+    role: "Grade 8",
+    text: "My journey at Khaitan World School has been full of learning, growth, and memorable experiences. I value the supportive teachers, friendly environment, and opportunities in academics, sports, and activities. The school has helped me build confidence, make friends, and learn values like teamwork, discipline, and respect.",
+    image: "/assets/testimonials/medhansh-chaudhary.jpg",
+  },
+  yashikaMehta: {
+    name: "Yashika Mehta",
+    /* TODO: grade not supplied with the quote — "Senior School" stands in
+       until the school confirms it. */
+    role: "Senior School",
+    text: "Joining Khaitan World School in 2022–23 as its eighth student has been a special journey of growth and learning. KWS has given me a strong sense of belonging, supportive teachers, and opportunities to explore beyond my comfort zone. KWS has helped shape who I am, building my confidence, curiosity, and connection.",
+    image: "/assets/testimonials/yashika-mehta.jpg",
   },
 } satisfies Record<string, Testimonial>;
 
@@ -313,7 +356,16 @@ export const SPORTS_VOICES: Testimonial[] = [
    their own wing page. Partial on purpose: a wing with no such student simply
    does not offer the Students tab. */
 export const WING_STUDENT_VOICES: Partial<Record<ParentGroup, Testimonial[]>> = {
-  Junior: [STUDENT_VOICE.ojasKoul],
+  Junior: [
+    STUDENT_VOICE.ojasKoul,
+    STUDENT_VOICE.vihaanBedwal,
+    STUDENT_VOICE.samreetKaurRana,
+  ],
+  Senior: [
+    STUDENT_VOICE.medhanshChaudhary,
+    STUDENT_VOICE.yashikaMehta,
+    STUDENT_VOICE.sanaayaShahi,
+  ],
 };
 
 export const GALLERY_ITEMS = [

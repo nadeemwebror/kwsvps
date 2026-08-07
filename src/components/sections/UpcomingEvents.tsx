@@ -52,7 +52,7 @@ export default function UpcomingEvents({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {items.map((post, i) => (
-            <PostCard key={post.slug} post={post} index={i} />
+            <PostCard key={post.slug} post={post} index={i} showReadMore={false} />
           ))}
         </div>
       </div>

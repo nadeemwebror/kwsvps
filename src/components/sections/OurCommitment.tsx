@@ -22,6 +22,11 @@ const pillars = [
     image: "/assets/commitment/academic-excellence.jpg",
   },
   {
+    title: "Social Emotional Well-being",
+    body: "The tools to manage stress, express emotions positively and meet challenges with confidence.",
+    image: "/assets/commitment/social-emotional-wellbeing.jpg",
+  },
+  {
     title: "Citizen Leaders",
     body: "Leadership, social responsibility and civic engagement, led with integrity and empathy.",
     image: "/assets/commitment/citizen-leaders.jpg",
@@ -31,6 +36,8 @@ const pillars = [
     body: "Confidence, emotional intelligence and an innovative mindset through the arts.",
     image: "/assets/commitment/creative-expression.jpg",
   },
+ 
+
   {
     title: "Sports & Physical Education",
     body: "Healthy habits, fitness and a lifelong commitment to wellbeing.",
@@ -41,11 +48,7 @@ const pillars = [
     body: "Technology-rich experiences that prepare students for the fourth industrial revolution.",
     image: "/assets/commitment/technology-innovation.jpg",
   },
-  {
-    title: "Social Emotional Well-being",
-    body: "The tools to manage stress, express emotions positively and meet challenges with confidence.",
-    image: "/assets/commitment/social-emotional-wellbeing.jpg",
-  },
+  
 ];
 
 const fadeUp = {

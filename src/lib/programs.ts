@@ -251,6 +251,7 @@ export const PROGRAMS: Program[] = [
         caption: "Encouraging a Love for Reading from the Foundation Years",
         image: "/assets/foundation/slide-literacy-library.jpg",
       },
+  
     ],
     learningHeading: "Learning Designed for Discovery",
     learningSubtitle:
@@ -490,11 +491,11 @@ export const PROGRAMS: Program[] = [
     slideshow: [
       {
         caption: "Exploring technology through practice and real skills.",
-        image: "/assets/senior/slide-technology-in-practice.jpeg",
+        image: "/assets/senior/slide-technology-in-practice_final.jpeg",
       },
       {
         caption: "One-minute JAM: confident thoughts on the spot",
-        image: "/assets/senior/slide-one-minute-jam.jpeg",
+        image: "/assets/senior/slide-one-minute-jam-final.jpeg",
       },
       {
         caption: "Symphoria — the School band bringing talent, rhythm and harmony together.",
@@ -502,11 +503,11 @@ export const PROGRAMS: Program[] = [
       },
       {
         caption: "Experiments that make concepts stick.",
-        image: "/assets/senior/slide-experiments.jpg",
+        image: "/assets/senior/slide-experiments-final.jpg",
       },
       {
         caption: "Model United Nations: where students learn diplomacy, debate, and informed perspectives.",
-        image: "/assets/senior/slide-model-united-nations.jpeg",
+        image: "/assets/senior/slide-model-united-nations-final.jpeg",
       },
     ],
     learningHeading: "Learning Designed for Purpose",

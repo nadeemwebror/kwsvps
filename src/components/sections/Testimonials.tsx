@@ -311,12 +311,12 @@ export default function Testimonials({
                     <span className="font-serif text-6xl text-maroon/25 leading-none select-none block">
                       &ldquo;
                     </span>
-                    {/* The window is a fixed four lines at either type size —
-                        195px is 4 × the 48.75px desktop line, 156px is 4 × the
-                        39px mobile one — so it always clips on a line boundary
-                        rather than through one, and every collapsed card is the
-                        same height whether the quote is two lines or two
-                        paragraphs. */}
+                    {/* The window is a fixed five lines at either type size —
+                        243.75px is 5 × the 48.75px desktop line, 195px is 5 ×
+                        the 39px mobile one — so it always clips on a line
+                        boundary rather than through one, and every collapsed
+                        card is the same height whether the quote is two lines
+                        or two paragraphs. */}
                     <div className="-mt-4 mb-6">
                       <div className="relative">
                         <div
@@ -324,7 +324,7 @@ export default function Testimonials({
                           className={
                             expanded
                               ? ""
-                              : "h-[156px] md:h-[195px] overflow-hidden"
+                              : "h-[195px] md:h-[243.75px] overflow-hidden"
                           }
                         >
                           {/* Longer quotes arrive as blank-line separated

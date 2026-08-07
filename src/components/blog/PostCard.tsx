@@ -6,9 +6,19 @@ import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import type { CardPost } from "@/lib/posts";
 
-export function PostCard({ post, index = 0 }: { post: CardPost; index?: number }) {
+export function PostCard({
+  post,
+  index = 0,
+  showReadMore = true,
+}: {
+  post: CardPost;
+  index?: number;
+  /** The title and cover photo stay linked either way — this only drops the
+      explicit call to action, for rows that read as a summary strip. */
+  showReadMore?: boolean;
+}) {
   const href = `${post.basePath}/${post.slug}`;
-  
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 30 }}
@@ -62,15 +72,21 @@ export function PostCard({ post, index = 0 }: { post: CardPost; index?: number }
         <h3 className="font-serif text-lg font-bold text-charcoal mb-3 group-hover:text-maroon transition-colors line-clamp-2">
           <Link href={href}>{post.title}</Link>
         </h3>
-        <p className="text-warm-gray text-sm leading-relaxed line-clamp-3 mb-4">
+        <p
+          className={`text-warm-gray text-sm leading-relaxed line-clamp-3 ${
+            showReadMore ? "mb-4" : ""
+          }`}
+        >
           {post.excerpt}
         </p>
-        <Link
-          href={href}
-          className="inline-flex items-center gap-1 text-maroon font-semibold text-sm hover:gap-2 transition-all"
-        >
-          Read More <ArrowRight size={14} />
-        </Link>
+        {showReadMore && (
+          <Link
+            href={href}
+            className="inline-flex items-center gap-1 text-maroon font-semibold text-sm hover:gap-2 transition-all"
+          >
+            Read More <ArrowRight size={14} />
+          </Link>
+        )}
       </div>
     </motion.article>
   );

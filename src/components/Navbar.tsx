@@ -78,6 +78,13 @@ const leftSections: MenuSection[] = [
               { label: "Foundation School", href: "/academics/foundation-school" },
               { label: "Junior School", href: "/academics/junior-school" },
               { label: "Senior School", href: "/academics/senior-school" },
+              // Both also listed under LIFE @KWS — they belong to the learning
+              // programme and to school life, so each menu carries its own copy.
+              { label: "Well-being & Counselling", href: "/wellbeing" },
+              {
+                label: "Socio-emotional Ethical Learning",
+                href: "/socio-emotional-ethical-learning",
+              },
             ],
           },
           { label: "Performing Arts", href: "/academics/performing-arts" },
@@ -131,6 +138,8 @@ const rightSections: MenuSection[] = [
       { label: "House System", href: "/house-system" },
       { label: "Student Leadership", href: "/student-leadership" },
       { label: "Outbound Adventures", href: "/outbound-adventures" },
+      // Also under Academics > Mind > Learning Programmes — school life and
+      // the learning programme both claim these, so both menus list them.
       { label: "Well-being & Counselling", href: "/wellbeing" },
       // Same page as SEWA under Academics > Spirit, listed here under its
       // outreach-facing name.
