@@ -11,11 +11,11 @@ import HoverMediaCard from "@/components/ui/HoverMediaCard";
 
 /** Photos coming soon — each card shows the standard image placeholder. */
 const initiatives = [
-  {
-    title: "Kechnovation",
-    description:
-      "Our annual inter-school tech festival, celebrating innovation across coding, robotics and AI through to animation, music production and graphic design. Entirely student-led, Kechnovation is where young creators turn ideas into digital experiences and inspire others through technology.",
-  },
+  // {
+  //   title: "Kechnovation",
+  //   description:
+  //     "Our annual inter-school tech festival, celebrating innovation across coding, robotics and AI through to animation, music production and graphic design. Entirely student-led, Kechnovation is where young creators turn ideas into digital experiences and inspire others through technology.",
+  // },
   {
     title: "Khaitan MUN Conference",
     description:
@@ -77,7 +77,7 @@ export default function StudentLeadershipPage() {
       <StandardHero
         title="Student Leadership"
         subtitle="Leadership is not just taught here — it is experienced, on stage, in debate rooms and out in the real world."
-        image="/assets/student-leadership/banner.jpg"
+        image="/assets/student-leadership/banner-final.jpg"
         scrim="gradient"
       />
 

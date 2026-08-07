@@ -30,6 +30,13 @@ const schoolRecognition = [
     icon: Trophy,
   },
   {
+    value: "2024-25",
+    label: "Ranked in the Education world India Rankings",
+    image: "/awards/recognition/recycling-champion-v4.jpg",
+    alt: "KWS student making recycled handmade paper from pulp in the school's Unit for Nature workshop",
+    icon: Recycle,
+  },
+  {
     value: "2025-26",
     label: "Ranked in the Education World India Rankings",
     image: "/awards/recognition/education-world-2025.jpg",
@@ -39,18 +46,11 @@ const schoolRecognition = [
   {
     value: "2025-26",
     label: "Selected as a Microsoft Showcase School",
-    // TODO: drop in a Microsoft Showcase School photo when available.
-    image: null,
-    alt: "",
+    image: "/awards/recognition/microsoft-showcase-school.jpg",
+    alt: "Microsoft Elevate certificate recognising Khaitan World School as a Microsoft Showcase School for 2025-26",
     icon: Star,
   },
-  {
-    value: "Recycling Champion",
-    label: "Recognised as a Unit for Nature",
-    image: "/awards/recognition/recycling-champion.jpg",
-    alt: "KWS student making recycled handmade paper from pulp in the school's Unit for Nature workshop",
-    icon: Recycle,
-  },
+ 
 ];
 
 /* ── Honours our students have earned ──
@@ -135,22 +135,22 @@ const studentHonours = [
 
 /* ── Photo gallery ── */
 const galleryImages = [
-  {
-    src: "/awards/recognition/education-world-2024.jpg",
-    alt: "Khaitan World School honoured at the Education World India School Rankings",
-  },
-  {
-    src: "/awards/recognition/education-world-grand-jury.jpg",
-    alt: "KWS team with the Education World India School Grand Jury Rankings 2025-26 award",
-  },
-  {
-    src: "/awards/recognition/education-world-rankings.jpg",
-    alt: "KWS leadership with the Education World India School Rankings 2025-26 certificate",
-  },
-  {
-    src: "/awards/recognition/education-world-ceremony.jpg",
-    alt: "KWS team on stage at the Education World Co-ed Day Schools awards",
-  },
+  // {
+  //   src: "/awards/recognition/education-world-2024.jpg",
+  //   alt: "Khaitan World School honoured at the Education World India School Rankings",
+  // },
+  // {
+  //   src: "/awards/recognition/education-world-grand-jury.jpg",
+  //   alt: "KWS team with the Education World India School Grand Jury Rankings 2025-26 award",
+  // },
+  // {
+  //   src: "/awards/recognition/education-world-rankings.jpg",
+  //   alt: "KWS leadership with the Education World India School Rankings 2025-26 certificate",
+  // },
+  // {
+  //   src: "/awards/recognition/education-world-ceremony.jpg",
+  //   alt: "KWS team on stage at the Education World Co-ed Day Schools awards",
+  // },
   { src: "/awards/2024_05_kwsaward.jpg", alt: "KWS students receiving an award" },
   { src: "/awards/2025_09_kwsnewspot1.jpg", alt: "Award ceremony at KWS" },
   { src: "/awards/2022_10_skating.jpg", alt: "Skating champions with medals" },
@@ -175,9 +175,9 @@ export default function AwardsPage() {
       <section className="relative w-full h-hero flex items-end overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/kwwsnewawrd.jpg)" }}
+          style={{ backgroundImage: "url(/awards/hero.jpg)" }}
           role="img"
-          aria-label="Awards at Khaitan World School"
+          aria-label="KWS receiving the Education World India School Grand Jury Rankings 2025-26 award on stage"
         />
         <div
           className="absolute inset-0"
@@ -273,7 +273,7 @@ export default function AwardsPage() {
       </section>
 
       {/* ══════ STUDENT HONOURS ══════ */}
-      <section className="py-12 bg-light-gray">
+      {/* <section className="py-12 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
@@ -307,19 +307,20 @@ export default function AwardsPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
+
 
       {/* ══════ PHOTO GALLERY ══════ */}
-      <section className="py-12 bg-[#faf7f2]">
+      <section className="py-12 bg-light-gray">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              The moments behind the{" "}
-              <span className="text-maroon">medals</span>
+            Honours our students have{" "}
+              <span className="text-maroon">earned</span>
             </h2>
             <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              Real photographs from the competitions, ceremonies and podiums
-              where our students earned their honours.
+            A boutique school with a big appetite for competition. These are some of the medals, titles and certificates our children have won across sport, the arts, 
+            academics and innovation.
             </p>
           </motion.div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-5">

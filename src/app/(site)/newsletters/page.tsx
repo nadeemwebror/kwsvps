@@ -63,9 +63,9 @@ export default function NewslettersPage() {
       <section className="relative w-full h-hero flex items-end overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/learning_studios.jpg)" }}
+          style={{ backgroundImage: "url(/assets/newsletters-hero.jpg)" }}
           role="img"
-          aria-label="An early years learning studio at Khaitan World School"
+          aria-label="Buzz@KWS — the Khaitan World School newsletter banner"
         />
         <div
           className="absolute inset-0"

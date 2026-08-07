@@ -94,10 +94,20 @@ export default function AdmissionGuidelinesPage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url('/assets/ParentWalk-in.jpg')",
+            backgroundImage: "url('/assets/guidelines-hero.jpg')",
+          }}
+          role="img"
+          aria-label="A Khaitan World School briefing for parents in the library, with a 'Be more. Be better.' slide on screen"
+        />
+        {/* The house scrim — a light gradient weighted to the bottom, so the
+            white title reads without dulling the photo. */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0.38) 100%)",
           }}
         />
-        <div className="absolute inset-0 bg-black/8" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

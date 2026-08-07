@@ -10,12 +10,12 @@ const spaces = [
   {
     name: "School Building",
     desc: "A smart learning environment blending traditional and modern architecture.",
-    image: "/assets/1630050447_01.jpg",
+    image: "/assets/our-spaces-school-building.jpg",
   },
   {
     name: "Learning Studios",
     desc: "Physical space as the third teacher, carefully designed for academic mastery.",
-    image: "/assets/learning_studios.jpg",
+    image: "/assets/our-spaces-learning-studios.jpg",
   },
   {
     name: "Corridors & Central Atrium",
@@ -30,22 +30,52 @@ const spaces = [
   {
     name: "Multi-purpose Hall",
     desc: "A collaborative open space for dynamic learning and activities.",
-    image: "/assets/1630050562_underbg4.jpg",
+    image: "/assets/our-spaces-multi-purpose-hall.jpg",
   },
   {
     name: "Music Studio",
     desc: "Equipped with interactive whiteboard, sound system, and a variety of instruments.",
-    image: "/assets/amphitheatre.jpg",
+    image: "/assets/our-spaces-music-studio.jpg",
   },
   {
     name: "Dance Studio",
     desc: "Spacious, well-lit room with mirror wall for different dance techniques.",
-    image: "/assets/dance.jpg",
+    image: "/assets/our-spaces-dance-studio.jpg",
   },
   {
     name: "School Infirmary",
     desc: "Fully equipped 2-bed infirmary with experienced nurse and hospital tie-up.",
-    image: "/assets/school_infirmary2.png",
+    image: "/assets/our-spaces-infirmary.jpg",
+  },
+  {
+    name: "Surveillance Room",
+    desc: "Centralized Surveillance Room for continuous campus monitoring, safety, and security.",
+    image: "/assets/our-spaces-surveillance-room.jpg",
+  },
+  {
+    name: "Sports Arena",
+    desc: "A dynamic Sports Arena that builds fitness, teamwork, discipline, and sporting excellence.",
+    image: "/assets/our-spaces-sports-arena.jpg",
+  },
+  {
+    name: "Sensory Play Garden",
+    desc: "A thoughtfully designed Sensory Play Garden that encourages exploration, movement, creativity, and joyful discovery.",
+    image: "/assets/our-spaces-sensory-play-garden.jpg",
+  },
+  {
+    name: "Amphitheatre",
+    desc: "An open-air Amphitheatre that brings learning, performances, and shared experiences to life.",
+    image: "/assets/our-spaces-amphitheatre.jpg",
+  },
+  {
+    name: "Auditorium",
+    desc: "A Stage for Talent, Expression & Confidence",
+    image: "/assets/our-spaces-auditorium.jpg",
+  },
+  {
+    name: "Innovation Hub",
+    desc: "Where curiosity meets technology, and ideas turn into innovation.",
+    image: "/assets/our-spaces-innovation-hub.jpg",
   },
 ];
 
@@ -80,13 +110,13 @@ export default function OurSpacesPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(/assets/kwsschoolup.jpg)",
+              "url(/assets/our-spaces-hero.jpg)",
           }}
           role="img"
-          aria-label="Our Spaces — Khaitan World School"
+          aria-label="Children playing in the outdoor play area at Khaitan World School, with the pirate-ship climbing frame and climbing structures"
         />
         <div className="absolute inset-0 bg-black/8" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-28 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

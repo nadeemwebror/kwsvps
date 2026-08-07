@@ -12,23 +12,23 @@ import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
 const slides: Slide[] = [
   {
     caption: "Circle time, stretching into the day together.",
-    image: "/assets/seel/circle-time.jpg",
+    image: "/assets/seel/circle-time-final.jpg",
   },
   {
     caption: "The SEEL Week board, one hand at a time.",
-    image: "/assets/seel/seel-week-board.jpg",
+    image: "/assets/seel/seel-week-board-final.jpg",
   },
   {
     caption: "A class pins up its SEEL Week reflections.",
-    image: "/assets/seel/seel-week-reflections.jpg",
+    image: "/assets/seel/seel-week-reflections-final.jpg",
   },
   {
     caption: "Grade 5: compliment cards and a friendship pledge.",
-    image: "/assets/seel/seel-week-grade5.jpg",
+    image: "/assets/seel/seel-week-grade5-final.jpg",
   },
   {
     caption: "Grade 3: a week of pledges, cards and reflections.",
-    image: "/assets/seel/seel-week-grade3.jpg",
+    image: "/assets/seel/seel-week-grade3-final.jpg",
   },
 ];
 

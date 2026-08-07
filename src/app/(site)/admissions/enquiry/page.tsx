@@ -137,15 +137,18 @@ export default function AdmissionEnquiryPage() {
   return (
     <>
       {/* ── Hero with Title Overlay — gives the transparent navbar a dark backdrop ── */}
-      <section className="relative w-full h-[70vh] min-h-[460px] flex items-end">
+      <section className="relative w-full h-hero flex items-end">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url('/assets/ParentWalk-in.jpg')",
+              "url('/assets/enquiry-hero.jpg')",
           }}
+          role="img"
+          aria-label="A member of staff talking with visiting parents in a Khaitan World School corridor"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/38 via-black/18 to-black/12" />
+        {/* No scrim — this photo is already dark, so any wash muddied it. The
+            title sits over the darker lower half and reads without one. */}
         <div className="relative z-10 max-w-4xl mx-auto px-6 pb-16 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

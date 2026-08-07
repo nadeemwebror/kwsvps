@@ -63,14 +63,7 @@ const highlights = [
     title: "KalaMahotsav 2025-26",
     desc: "Grades 3 to 8 transformed the stage into a celebration of colour, confidence and creativity, from powerful performances to seamless production and media handling.",
   },
-  {
-    title: "JEE Mains 2025-26",
-    desc: "Our students delivered an exceptional performance in JEE Mains Session 2025-26, with Tarun Kumar securing the 99.99 percentile, Yash Arora 99.42, Nitya Sindhu 99.23 and Avni Aggarwal 99.03.",
-  },
-  {
-    title: "Class XII Stars of 2026",
-    desc: "Manvika Arora, Yashika Kaushik, Samridhi Kumari and Nitya Sindhu led a Class XII cohort that achieved a school average of 88.19 per cent and a median of 89 per cent.",
-  },
+
   {
     title: "School Youth Ideathon 2025",
     desc: "Class 7 students Reet Sachdeva, Pearl Kumar, Anvi Manglam and Aaradhya Maheshwari secured places among the Top 2000 National Finalists of the School Youth Ideathon 2025.",
@@ -135,9 +128,9 @@ export default function AchievementsPage() {
       <section className="relative w-full h-hero flex items-end overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/inaugurationceremony6.jpg)" }}
+          style={{ backgroundImage: "url(/assets/achievements-hero.jpg)" }}
           role="img"
-          aria-label="Khaitan World School students singing on stage at a cultural evening"
+          aria-label="Khaitan World School students in graduation caps and sashes celebrating with their certificates"
         />
         <div
           className="absolute inset-0"

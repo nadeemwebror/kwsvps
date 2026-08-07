@@ -1,4 +1,5 @@
 import {
+  DIGITAL_LITERACY_VOICES,
   PERFORMING_ARTS_VOICES,
   SPORTS_VOICES,
   VISUAL_ARTS_VOICES,
@@ -951,12 +952,29 @@ export const PROGRAMS: Program[] = [
           "Projects go beyond theory; students build apps, robots, digital art, and engineered audio outputs that serve real users and solve authentic problems.",
       },
     ],
+    showTestimonials: true,
+    studentVoices: DIGITAL_LITERACY_VOICES,
     gallerySlides: [
-      { caption: "Inside the Innovation Hub — where ideas take shape." },
-      { caption: "Robotics builds — from first circuit to working machine." },
-      { caption: "Coding sessions that turn logic into living projects." },
-      { caption: "The audio studio — recording, mixing, producing." },
-      { caption: "Design workstations where imagination becomes visual." },
+      {
+        caption: "Inside the Innovation Hub — where ideas take shape.",
+        image: "/assets/digital-literacy/innovation-hub.jpg",
+      },
+      {
+        caption: "Robotics builds — from first circuit to working machine.",
+        image: "/assets/digital-literacy/robotics-builds-final.jpg",
+      },
+      {
+        caption: "Coding sessions that turn logic into living projects.",
+        image: "/assets/digital-literacy/coding-sessions.jpg",
+      },
+      {
+        caption: "The audio studio — recording, mixing, producing.",
+        image: "/assets/digital-literacy/audio-studio.jpg",
+      },
+      {
+        caption: "Design workstations where imagination becomes visual.",
+        image: "/assets/digital-literacy/design-workstations-final.jpg",
+      },
     ],
     mediaCards: [
       {

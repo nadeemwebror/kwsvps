@@ -51,10 +51,22 @@ export default function OnlineRegistrationPage() {
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
-            backgroundImage: "url('/assets/ParentWalk-in.jpg')",
+            backgroundImage: "url('/assets/online-registration-hero.jpg')",
+          }}
+          role="img"
+          aria-label="A laptop on a desk showing the Khaitan World School online registration form"
+        />
+        {/* The banner is a pale cream graphic, so the flat 8% wash the photo
+            heroes use left the white title barely legible. Weighted to the
+            bottom, where the title and subtitle sit, so the artwork stays
+            bright at the top. */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.62) 100%)",
           }}
         />
-        <div className="absolute inset-0 bg-black/8" />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

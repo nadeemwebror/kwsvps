@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Plus, Minus } from "lucide-react";
 import StandardHero from "@/components/ui/StandardHero";
 import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
 
@@ -55,6 +57,27 @@ const slides: Slide[] = [
   },
 ];
 
+/**
+ * The two named programmes, collapsed into the +/− accordion the Our Community
+ * pages use — the page opens on the intro rather than a wall of text, and a
+ * visitor can go straight to the stage that applies to their own child.
+ */
+const programmes: { title: string; body: string[] }[] = [
+  {
+    title: "Khoj: Discovering Learning in the Real World",
+    body: [
+      "Beginning from Grade 3, Khoj takes students beyond the school campus through carefully planned day visits and extended educational trips. True to its name, Khoj encourages curiosity and discovery—helping children connect what they learn in the classroom with the world around them.",
+    ],
+  },
+  {
+    title: "Saksham: Building Strength from Within",
+    body: [
+      "Introduced for senior students, Saksham focuses on developing the attitudes and mindsets that prepare young people for life. Anchored in the school's philosophy of Be More, Be Better, these outbound experiences challenge students to step beyond their comfort zones, persevere through difficulty, collaborate with others and recognise their own potential.",
+      "Every journey includes purposeful opportunities for reflection, enabling students to understand their choices, learn from their experiences and return with greater confidence, resilience and self-awareness.",
+    ],
+  },
+];
+
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
@@ -67,6 +90,9 @@ const fadeUp = {
 /* ------------------------------------------------------------------ */
 
 export default function OutboundAdventuresPage() {
+  // Accordion state — starts closed, one programme open at a time.
+  const [openBlock, setOpenBlock] = useState<number | null>(null);
+
   return (
     <>
       <StandardHero
@@ -97,47 +123,67 @@ export default function OutboundAdventuresPage() {
             </p>
           </motion.div>
 
-          {/* Khoj */}
-          <motion.div {...fadeUp} className="mt-10">
-            {/* Sub-headings follow the site's h3 convention — text-xl, all
-                charcoal — so they read as subordinate to the section h2 above
-                rather than competing with it. */}
-            <h3 className="font-heading text-charcoal text-xl font-bold tracking-tight text-center mb-3">
-              Khoj: Discovering Learning in the Real World
-            </h3>
-            <div className="space-y-5 text-warm-gray leading-relaxed text-base md:text-lg text-center">
-              <p>
-                Beginning from Grade 3, Khoj takes students beyond the school
-                campus through carefully planned day visits and extended
-                educational trips. True to its name, Khoj encourages curiosity
-                and discovery&mdash;helping children connect what they learn in
-                the classroom with the world around them.
-              </p>
-            </div>
-          </motion.div>
+          {/* +/− accordion, the same bar the Our Community pages and the FAQ
+              page use: maroon while open, paper while closed, one at a time. */}
+          <div className="mt-10 space-y-3 text-left">
+            {programmes.map((programme, index) => {
+              const isOpen = openBlock === index;
+              return (
+                <motion.div
+                  key={programme.title}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, margin: "-30px" }}
+                  transition={{ delay: index * 0.05, duration: 0.4, ease: "easeOut" as const }}
+                  className="rounded-lg overflow-hidden"
+                >
+                  <button
+                    onClick={() => setOpenBlock(isOpen ? null : index)}
+                    aria-expanded={isOpen}
+                    className={`w-full text-left px-6 py-5 flex items-center justify-between gap-4 transition-colors duration-300 ${
+                      isOpen
+                        ? "bg-maroon text-white"
+                        : "bg-white text-charcoal hover:bg-taupe/10"
+                    }`}
+                  >
+                    <h3 className="font-serif text-lg font-semibold flex-1">
+                      {programme.title}
+                    </h3>
+                    <span className="flex-shrink-0">
+                      {isOpen ? (
+                        <Minus size={20} className="text-white" />
+                      ) : (
+                        <Plus size={20} className="text-maroon" />
+                      )}
+                    </span>
+                  </button>
 
-          {/* Saksham */}
-          <motion.div {...fadeUp} className="mt-10">
-            <h3 className="font-heading text-charcoal text-xl font-bold tracking-tight text-center mb-3">
-              Saksham: Building Strength from Within
-            </h3>
-            <div className="space-y-5 text-warm-gray leading-relaxed text-base md:text-lg text-center">
-              <p>
-                Introduced for senior students, Saksham focuses on developing
-                the attitudes and mindsets that prepare young people for life.
-                Anchored in the school&apos;s philosophy of Be More, Be Better,
-                these outbound experiences challenge students to step beyond
-                their comfort zones, persevere through difficulty, collaborate
-                with others and recognise their own potential.
-              </p>
-              <p>
-                Every journey includes purposeful opportunities for reflection,
-                enabling students to understand their choices, learn from their
-                experiences and return with greater confidence, resilience and
-                self-awareness.
-              </p>
-            </div>
-          </motion.div>
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3, ease: "easeOut" as const }}
+                        className="overflow-hidden"
+                      >
+                        <div className="bg-white px-6 py-5 space-y-4">
+                          {programme.body.map((paragraph) => (
+                            <p
+                              key={paragraph}
+                              className="text-warm-gray leading-relaxed"
+                            >
+                              {paragraph}
+                            </p>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })}
+          </div>
 
           <motion.div
             {...fadeUp}

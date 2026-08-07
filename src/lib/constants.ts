@@ -162,10 +162,10 @@ export const PARENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
       image: `/assets/kirannew.jpg`,
     },
     {
-      name: "Mr. Vijay Mohan",
-      role: "Parent of Grade 10 Student",
-      text: "Our son has been at KWS for 4 years and the journey has been exceptional. The school's emphasis on innovation and technology, combined with strong values education, has prepared him well for the future.",
-      image: `/assets/vijay.jpg`,
+      name: "Parent of Grade 9",
+      role: "",
+      text: "Our journey with Khaitan World School has been truly rewarding. The caring and supportive teachers make our children feel happy, valued, and excited to come to school every day. Seeing them return home with smiles is the greatest satisfaction for us.",
+      image: "/assets/testimonials/parent-grade-9.jpg",
     },
     {
       name: "Mr. Bhupinder Singh",
@@ -195,7 +195,7 @@ const STUDENT_VOICE = {
     name: "Sargun Kaur Rana",
     role: "Grade 2",
     text: "I love dancing, and I learned about coordination and different ways of expressing myself through dance. I have become more confident in my dance style under my teacher's guidance and support.",
-    image: "/assets/testimonials/sargun-kaur-rana.jpg",
+    image: "/assets/testimonials/sargun-kaur-rana-final.jpg",
   },
   ranaGurtejSingh: {
     name: "Rana Gurtej",
@@ -207,7 +207,7 @@ const STUDENT_VOICE = {
     name: "Adira Jain",
     role: "Grade 5",
     text: "Western dance is more than a hobby for me; it is a way to express myself, learn new moves, and build confidence. I enjoy creating choreography in a fun, supportive environment and hope to showcase my skills in future competitions.",
-     image: "/assets/testimonials/adira-jain.jpg",
+     image: "/assets/testimonials/adira-jain-final.jpg",
   },
   atharvSharma: {
     name: "Atharv Sharma",
@@ -219,7 +219,7 @@ const STUDENT_VOICE = {
     name: "Aradhya Rai",
     role: "Grade 8",
     text: "I love the energy of our Western dance classes and the freedom to express myself through movement. Contemporary dance especially helps me build flexibility, confidence, and tell stories through dance.",
-     image: "/assets/testimonials/aradhya-rai.jpg",
+     image: "/assets/testimonials/aradhya-rai-final.jpg",
   },
   yuvikaAnand: {
     name: "Yuvika Anand",
@@ -262,20 +262,53 @@ const STUDENT_VOICE = {
   anviMangalam: {
     name: "Anvi Mangalam",
     role: "Grade 8",
-    text: "I love art classes because I always feel motivated by our school. I feel appreciated for my creativity and am given many opportunities. I have learnt different art styles, improved my painting skills, and gained confidence in expressing my imagination.",
+    text: "I love my art classes because the school always encourages and appreciates my creativity. I get many opportunities to explore different art styles, improve my painting skills, and confidently express my ideas and imagination through art.",
     image: "",
   },
   shanayaBhatnagar: {
     name: "Shanaya Bhatnagar",
     role: "Grade 8",
-    text: "I really enjoy our art classes because they are fun and creative, and they encourage us to think differently. I have learnt new drawing techniques, colour combinations, and how to express my ideas through art. Thank you, Ma'am, for making every class enjoyable.",
+    text: "I really enjoy our art classes because they are fun, creative, and encourage us to think in new ways. I have learnt different drawing techniques, explored colour combinations, and become more confident in expressing my ideas through art.",
     image: "",
   },
   sayeshaMalhotra: {
     name: "Sayesha Malhotra",
     role: "Grade 10",
-    text: "I have always been encouraged to think creatively at Khaitan, and this motivates me to do my best. The patience and dedication with which I am taught make every art class enjoyable. I have learnt about the elements of art and pointillism in such an enjoyable way that now art theory is fun too.",
-    image: "",
+    text: "At Khaitan, I am always encouraged to think creatively, which motivates me to do my best. The patience and dedication of my teachers make every art class enjoyable. I have learnt about the elements of art and pointillism in such an interesting way that even art theory has become fun for me.",
+     image: "",
+  },
+  reyanshRaheja: {
+    name: "Reyansh Raheja",
+    role: "Grade 8",
+    text: "I enjoy Innovation Hub classes because they make technology fun and engaging. I have improved my coding and problem-solving skills while becoming more creative and confident. Nitesh Sir always encourages us to explore and experiment.If you like innovating, you belong here.",
+    image: "/assets/testimonials/reyansh-raheja.jpg",
+  },
+  pearlKumar: {
+    name: "Pearl Kumar",
+    role: "Grade 8",
+    text: "I love my time at the Innovation Hub. Coding, designing 3D keychains, and creating cartoon gags make every class exciting. I have learnt digital graphics and animation while becoming more creative and confident. Khaitan World School is a great place for students who love to create, explore, and experiment with technology.",
+    image: "/assets/testimonials/pearl-kumar.jpg",
+  },
+  naveenKhanna: {
+    name: "Naveen Khanna",
+    role: "Grade 9",
+    text: "In Robotics, I have explored concepts like automatic streetlights, sensors, buzzers, and other components through hands-on activities. Each session makes me more curious about how technology works, and I look forward to building robots and creating more innovative projects.",
+    image: "/assets/testimonials/naveen-khanna.jpg",
+  },
+  hanishKumar: {
+    name: "Hanish Kumar",
+    role: "Grade 5",
+    text: "I really enjoy my MIT classes because I get to learn coding, UI design, and how to create new apps. These activities help me think creatively while staying focused and disciplined. I love turning my ideas into something new through technology.",
+    image: "/assets/testimonials/hanish-kumar.jpg",
+  },
+  /* The same student as vihaanBedwal below, quoted a second time — this one is
+     about AI rather than the school as a whole, so it belongs on the
+     Technology & Innovation page while the other stays on his wing. */
+  vihaanBedwalAi: {
+    name: "Vihaan Bedwal",
+    role: "Grade 7",
+    text: "AI classes are my favourite because they encourage me to think creatively and strengthen my problem-solving skills. Every session brings something new and exciting, and I enjoy discovering how technology and artificial intelligence can be used to solve real-life problems.",
+    image: "/assets/testimonials/vihaan-bedwal-ai.jpg",
   },
   /* The student voices that are about the school itself rather than one
      subject — see WING_STUDENT_VOICES below for where they surface. */
@@ -318,12 +351,11 @@ const STUDENT_VOICE = {
     text: "Joining Khaitan World School in 2022–23 as its eighth student has been a special journey of growth and learning. KWS has given me a strong sense of belonging, supportive teachers, and opportunities to explore beyond my comfort zone. KWS has helped shape who I am, building my confidence, curiosity, and connection.",
     image: "/assets/testimonials/yashika-mehta-final.jpg",
   },
-  /* TODO: no photograph supplied — the card falls back to his initials. */
   aadityaKumarSingh: {
     name: "Aaditya Kumar Singh",
     role: "Grade 10",
     text: "My journey at Khaitan World School has been very meaningful. My teachers have always supported me, helped me work on my weaknesses, and encouraged me to build on my strengths. The positive and caring environment has helped me grow both academically and personally.",
-    image: "",
+    image: "/assets/testimonials/aaditya-kumar-singh.jpg",
   },
 } satisfies Record<string, Testimonial>;
 
@@ -344,6 +376,15 @@ export const VISUAL_ARTS_VOICES: Testimonial[] = [
   STUDENT_VOICE.anviMangalam,
   STUDENT_VOICE.shanayaBhatnagar,
   STUDENT_VOICE.sayeshaMalhotra,
+];
+
+/** Technology & Innovation voices — the Innovation Hub programme. */
+export const DIGITAL_LITERACY_VOICES: Testimonial[] = [
+  STUDENT_VOICE.reyanshRaheja,
+  STUDENT_VOICE.pearlKumar,
+  STUDENT_VOICE.naveenKhanna,
+  STUDENT_VOICE.hanishKumar,
+  STUDENT_VOICE.vihaanBedwalAi,
 ];
 
 /** Sports & Physical Education voices. */

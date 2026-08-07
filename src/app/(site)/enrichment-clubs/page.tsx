@@ -185,9 +185,9 @@ export default function KautukamPage() {
       <section className="relative w-full h-hero flex items-end overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/learning_studios.jpg)" }}
+          style={{ backgroundImage: "url(/assets/enrichment-clubs-hero.jpg)" }}
           role="img"
-          aria-label="Kautukam at Khaitan World School"
+          aria-label="Students gathered around a camera on a tripod for an outdoor photography club session"
         />
         <div
           className="absolute inset-0"

@@ -21,10 +21,10 @@ export default function CampusTourPage() {
           className="absolute inset-0 bg-cover bg-center"
           style={{
             backgroundImage:
-              "url(/assets/infa.jpg)",
+              "url(/assets/campus-tour-hero.jpg)",
           }}
           role="img"
-          aria-label="Khaitan World School Campus"
+          aria-label="A bright, bunting-lined corridor inside Khaitan World School"
         />
         <div
           className="absolute inset-0"
