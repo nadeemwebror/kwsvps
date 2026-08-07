@@ -5,4 +5,5 @@ export const admissionsSidebarLinks = [
   { label: "Registration & Admission Procedure", href: "/admissions/procedure" },
   { label: "Fee Structure", href: "/admissions/fee-structure" },
   { label: "Admission Guidelines", href: "/admissions/guidelines" },
+  
 ];
