@@ -164,8 +164,14 @@ export const PARENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
     {
       name: "Mr. Vijay Mohan",
       role: "Parent of Grade 10 Student",
-      text: "Our son has been at KWS for 8 years and the journey has been exceptional. The school's emphasis on innovation and technology, combined with strong values education, has prepared him well for the future.",
+      text: "Our son has been at KWS for 4 years and the journey has been exceptional. The school's emphasis on innovation and technology, combined with strong values education, has prepared him well for the future.",
       image: `/assets/vijay.jpg`,
+    },
+    {
+      name: "Mr. Bhupinder Singh",
+      role: "Parent of Grade 10 Student",
+      text: "At KWS, learning goes beyond academics. The school’s holistic approach thoughtfully combines strong academics with sports, extracurricular activities, industry exposure, and real-world experiences, preparing students for life beyond the classroom. We are very happy and privileged to be part of the KWS family.",
+      image: "/assets/testimonials/parent-sanchit-parmar.jpg",
     },
   ],
 };
@@ -194,44 +200,44 @@ const STUDENT_VOICE = {
   ranaGurtejSingh: {
     name: "Rana Gurtej",
     role: "Grade 5",
-    text: "I like tabla very much, and it is my dream to go on a concert stage and play solos. My teacher encourages me to do better and teaches me calmly — that is why I will keep choosing tabla.",
-    image: "/assets/testimonials/rana-gurtej-singh.jpg",
+    text: "I really enjoy playing the tabla, and my dream is to perform solos on a big stage one day. My teacher teaches me patiently and always encourages me to do better, which makes me want to keep learning and improving."
+    ,image: "/assets/testimonials/rana-gurtej-singh.jpg",
   },
   adiraJain: {
     name: "Adira Jain",
     role: "Grade 5",
-    text: "Western dance is more than just a hobby for me — it is a way to express myself and enjoy every moment of learning. It inspires me to create my own choreography, learn exciting new moves, and build my confidence. I enjoy the fun and supportive learning environment, and I hope to use my skills to participate in and win many dance competitions in the future.",
-    image: "/assets/testimonials/adira-jain.jpg",
+    text: "Western dance is more than a hobby for me; it is a way to express myself, learn new moves, and build confidence. I enjoy creating choreography in a fun, supportive environment and hope to showcase my skills in future competitions.",
+     image: "/assets/testimonials/adira-jain.jpg",
   },
   atharvSharma: {
     name: "Atharv Sharma",
     role: "Grade 6",
-    text: "Drama classes are such an enriching experience that goes beyond acting. From mime to object-come-alive, every activity helps build creativity, expression, and strong character command. I love and enjoy every class.",
-    image: "/assets/testimonials/atharv-sharma.jpg",
+    text: "Drama classes are much more than just acting. Activities like mime and object-come-alive help me become more creative, expressive, and confident while understanding characters better. I really enjoy every drama class.",
+    image: "/assets/testimonials/atharv-sharma-final.jpg",
   },
   aradhyaRai: {
     name: "Aradhya Rai",
     role: "Grade 8",
-    text: "I absolutely love the high-energy vibe of our Western dance class and the complete freedom it gives me to express myself through the movements. Every session makes me feel confident, energized, and connected to the rhythm. Right now I am loving learning the fluid, expressive movements of contemporary dance, which help me build flexibility and tell a real story on the floor.",
-    image: "/assets/testimonials/aradhya-rai.jpg",
+    text: "I love the energy of our Western dance classes and the freedom to express myself through movement. Contemporary dance especially helps me build flexibility, confidence, and tell stories through dance.",
+     image: "/assets/testimonials/aradhya-rai.jpg",
   },
   yuvikaAnand: {
     name: "Yuvika Anand",
     role: "Grade 8",
-    text: "What I enjoy most in dance class is learning Kathak and doing the choreography with hand gestures. This year I learnt a Kathak dance and also how to make expressions. My favourite was the “deer” gesture, where we show it with our hands. I really like dance class, and I am grateful I got to learn classical dance.",
-    image: "/assets/testimonials/yuvika-anand.jpg",
+    text: "I enjoy learning Kathak, especially the hand gestures, expressions, and choreography. My favourite was the “deer” gesture. Dance class has helped me appreciate classical dance and express myself with confidence."
+    ,image: "/assets/testimonials/yuvika-anand.jpg",
   },
   punyashrvanSharma: {
     name: "Punyashrvan Sharma",
     role: "Grade 8",
-    text: "Tabla is a beautiful Indian percussion instrument that adds rhythm and energy to music. In our class we learn different beats, techniques, and compositions step by step. It's a fun way to develop rhythm, concentration, and a love for Indian music!",
+    text: "Tabla is a beautiful Indian percussion instrument that brings rhythm and energy to music. In class, we learn different beats, techniques, and compositions while improving our concentration and developing a deeper love for Indian music.",
     image: "/assets/testimonials/punyashrvan-sharma.jpg",
   },
   virajRaheja: {
     name: "Viraj Raheja",
     role: "Grade 9",
-    text: "Drama is one of my favourite subjects at Khaitan World School. It has helped me become more confident, improve my communication skills, and express myself creatively. I am thankful to Shivam Sir for his guidance and encouragement, and to the school for providing such a wonderful platform to explore our talents.",
-    image: "/assets/testimonials/viraj-raheja.jpg",
+    text: "Drama is one of my favourite subjects at Khaitan World School. It has helped me become more confident, communicate better, and express my ideas creatively. I am grateful to Shivam Sir for always encouraging and guiding us, and to the school for giving us a platform to explore and showcase our talents.",
+     image: "/assets/testimonials/viraj-raheja.jpg",
   },
   utkarshFauzdar: {
     name: "Utkarsh Fauzdar",
@@ -243,17 +249,6 @@ const STUDENT_VOICE = {
     name: "Sanaya Sahi",
     role: "Grade 9",
     text: "Khaitan World School has given us lots of opportunities to grow and become better as sportspersons. Our school offers a variety of sports like pickleball, badminton, basketball, football and many more. Through constant sessions and programmes our skills have improved and been refined, and we have become better at extracurriculars. Every year new sports and games are added to our curriculum, providing a vast variety to choose from and excel at.",
-    image: "/assets/testimonials/sanaya-sahi.jpg",
-  },
-  /* The same student as sanayaSahi above, quoted a second time — this one is
-     about the school as a whole rather than sport, so it belongs on the wing
-     page while the sports quote stays on the Sports page. NOTE: the school
-     supplied this quote under the spelling "Sanaaya Shahi"; the two entries
-     need reconciling to one spelling before launch. */
-  sanaayaShahi: {
-    name: "Sanaaya Shahi",
-    role: "Grade 9",
-    text: "What I like most about Khaitan World School is that every student is encouraged to shine in their own way. Whether in academics, sports, art, or on stage, every strength is valued. KWS has taught me that success is different for everyone and that growth comes from exploring new opportunities and discovering what makes you unique.",
     image: "/assets/testimonials/sanaya-sahi.jpg",
   },
   ridhimaJain: {
@@ -319,9 +314,16 @@ const STUDENT_VOICE = {
     name: "Yashika Mehta",
     /* TODO: grade not supplied with the quote — "Senior School" stands in
        until the school confirms it. */
-    role: "Senior School",
+    role: "Grade 9",
     text: "Joining Khaitan World School in 2022–23 as its eighth student has been a special journey of growth and learning. KWS has given me a strong sense of belonging, supportive teachers, and opportunities to explore beyond my comfort zone. KWS has helped shape who I am, building my confidence, curiosity, and connection.",
-    image: "/assets/testimonials/yashika-mehta.jpg",
+    image: "/assets/testimonials/yashika-mehta-final.jpg",
+  },
+  /* TODO: no photograph supplied — the card falls back to his initials. */
+  aadityaKumarSingh: {
+    name: "Aaditya Kumar Singh",
+    role: "Grade 10",
+    text: "My journey at Khaitan World School has been very meaningful. My teachers have always supported me, helped me work on my weaknesses, and encouraged me to build on my strengths. The positive and caring environment has helped me grow both academically and personally.",
+    image: "",
   },
 } satisfies Record<string, Testimonial>;
 
@@ -365,7 +367,7 @@ export const WING_STUDENT_VOICES: Partial<Record<ParentGroup, Testimonial[]>> = 
   Senior: [
     STUDENT_VOICE.medhanshChaudhary,
     STUDENT_VOICE.yashikaMehta,
-    STUDENT_VOICE.sanaayaShahi,
+    STUDENT_VOICE.aadityaKumarSingh,
   ],
 };
 
