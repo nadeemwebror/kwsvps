@@ -13,6 +13,7 @@ function isAzureConfigured(): boolean {
     process.env.AZURE_STORAGE_CONNECTION_STRING &&
       process.env.AZURE_STORAGE_CONTAINER,
   );
+  
 }
 
 function getContainer(): ContainerClient {
