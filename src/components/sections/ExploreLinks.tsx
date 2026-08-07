@@ -47,9 +47,17 @@ const SECTIONS: ExploreSection[] = [
   {
     segments: ["academics"],
     title: "Explore our academics",
-    // SEWA sits at /sewa rather than under /academics, so it isn't part of
-    // PROGRAMS and is appended by hand.
-    links: [...academicsLinks, { label: "SEWA", href: "/sewa" }],
+    // SEWA, Well-being and SEEL sit at top-level routes rather than under
+    // /academics, so they aren't part of PROGRAMS and are appended by hand.
+    links: [
+      ...academicsLinks,
+      { label: "SEWA", href: "/sewa" },
+      { label: "Well-being & Counselling", href: "/wellbeing" },
+      {
+        label: "Socio-emotional Ethical Learning",
+        href: "/socio-emotional-ethical-learning",
+      },
+    ],
   },
   {
     segments: ["admissions"],
