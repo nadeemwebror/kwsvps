@@ -20,31 +20,21 @@ export default function EventsContent({
 }) {
   return (
     <>
-      {/* ══════ HERO ══════ */}
-      <section className="relative w-full h-hero flex items-end overflow-hidden">
+      {/* ══════ HERO ══════
+          Unlike the photographic heroes elsewhere on the site, this one is a
+          designed banner that already carries the words "Upcoming Events". So
+          there is no white overlay title and no darkening scrim: the title
+          would have printed the phrase a second time — in white, over the
+          artwork's near-white background — and the scrim exists only to keep
+          such a title legible. The heading stays in the markup for screen
+          readers and search engines, which cannot read type baked into a JPEG. */}
+      <section className="relative w-full h-hero overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
+          aria-hidden="true"
           style={{ backgroundImage: "url(/assets/events-hero.jpg)" }}
-          role="img"
-          aria-label="Upcoming Events at Khaitan World School"
         />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0.38) 100%)",
-          }}
-        />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight"
-          >
-            Upcoming Events
-          </motion.h1>
-        </div>
+        <h1 className="sr-only">Upcoming Events</h1>
       </section>
 
       <section className="bg-light-gray py-10">

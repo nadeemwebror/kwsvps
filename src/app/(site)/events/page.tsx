@@ -83,7 +83,12 @@ export default async function EventsPage({
             <>
               <div className="grid md:grid-cols-2 gap-8">
                 {cards.map((post, i) => (
-                  <PostCard key={post.slug} post={post} index={i} />
+                  <PostCard
+                    key={post.slug}
+                    post={post}
+                    index={i}
+                    showReadMore={false}
+                  />
                 ))}
               </div>
               <Pagination

@@ -294,7 +294,7 @@ const STUDENT_VOICE = {
     name: "Vihaan Bedwal",
     role: "Grade 7",
     text: "Khaitan World School gives me many opportunities to explore my interests and build new skills. With supportive teachers and a positive environment, learning goes beyond the classroom. Every experience helps me learn, grow, and become more confident.",
-    image: "/assets/testimonials/vihaan-bedwal.jpg",
+    image: "/assets/testimonials/vihaan-bedwal-final.jpg",
   },
   samreetKaurRana: {
     name: "Samreet Kaur Rana",

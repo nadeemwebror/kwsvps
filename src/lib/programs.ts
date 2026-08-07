@@ -366,7 +366,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         caption: "Fireless Cooking: Hands-on culinary",
-        image: "/assets/junior/slide-fireless-cooking.jpg",
+        image: "/assets/junior/slide-fireless-cooking-kid.jpg",
       },
     ],
     learningHeading: "Learning Designed for Deeper Understanding",
