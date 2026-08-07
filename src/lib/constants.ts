@@ -287,6 +287,7 @@ const STUDENT_VOICE = {
   ojasKoul: {
     name: "Ojas Koul",
     role: "Grade 6",
+    
     text: "Moving from Dubai and joining Khaitan World School was a big change, but I soon made friends and settled in. Learning Hindi was challenging, but my teachers supported me throughout. I love how “Be More, Be Better” encourages us to grow in academics, sports, and beyond. Their support has helped me become more confident.",
     image: "/assets/testimonials/ojas-koul.jpg",
   },
