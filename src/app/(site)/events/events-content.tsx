@@ -24,9 +24,9 @@ export default function EventsContent({
       <section className="relative w-full h-hero flex items-end overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/openday7.jpg)" }}
+          style={{ backgroundImage: "url(/assets/events-hero.jpg)" }}
           role="img"
-          aria-label="Khaitan World School families gathered on campus for an open day"
+          aria-label="Upcoming Events at Khaitan World School"
         />
         <div
           className="absolute inset-0"
