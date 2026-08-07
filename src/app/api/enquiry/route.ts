@@ -4,7 +4,6 @@ import { z } from "zod";
 export const runtime = "nodejs";
 const ZOHO_FUNCTION_URL =
   "https://www.zohoapis.in/crm/v2/functions/enquiry_creation_api/actions/execute";
-
 const enquirySchema = z.object({
   academicYear: z.string().min(1, "Academic year is required"),
   selectClass: z.string().min(1, "Class is required"),
