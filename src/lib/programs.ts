@@ -616,7 +616,7 @@ export const PROGRAMS: Program[] = [
       },
       {
         caption: "Kala Parv — where our campus turns into an open-air art gallery.",
-        image: "/assets/visual-arts/kala-parv-final.jpeg",
+        image: "/assets/visual-arts/kala-parv-v2.jpg",
       },
       { caption: "Clay to character — imagination in 3D.",
         image: "/assets/visual-arts/3d.jpg",
