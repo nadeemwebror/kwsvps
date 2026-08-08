@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { SCHOOL_NAME, SCHOOL_PHONE, SCHOOL_EMAIL, SOCIAL_LINKS, REGISTRATION_URL, ERP_URL } from "@/lib/constants";
+import { setExploreOrigin } from "@/lib/explore-origin";
 
 /* ═══════════════════════════════════════════════════════
    MENU DATA — Brentwood-style columns
@@ -24,7 +25,18 @@ type MenuLinkItem = {
   pending?: boolean;
 };
 type MenuGroup = { heading: string; links: MenuLinkItem[] };
-type MenuSection = { title: string; links?: MenuLinkItem[]; groups?: MenuGroup[] };
+type MenuSection = {
+  title: string;
+  links?: MenuLinkItem[];
+  groups?: MenuGroup[];
+  /**
+   * Explore-strip section this column corresponds to. Only needed on the two
+   * columns that list the same page — Well-being and SEEL appear under both
+   * ACADEMICS and LIFE @KWS — so the page can offer back the menu the visitor
+   * actually came through. See lib/explore-origin.
+   */
+  exploreId?: string;
+};
 
 const leftSections: MenuSection[] = [
   {
@@ -59,6 +71,7 @@ const leftSections: MenuSection[] = [
   },
   {
     title: "ACADEMICS",
+    exploreId: "academics",
     groups: [
       {
         heading: "Body",
@@ -133,6 +146,7 @@ const rightSections: MenuSection[] = [
   },
   {
     title: "LIFE @KWS",
+    exploreId: "life",
     links: [
       { label: "Newsletters", href: "/newsletters" },
       { label: "House System", href: "/house-system" },
@@ -153,6 +167,20 @@ const rightSections: MenuSection[] = [
 
 /* All sections combined for mobile accordion */
 const allSections = [...leftSections, ...rightSections];
+
+/**
+ * Records which menu column a link was clicked in, so the Explore strip on the
+ * destination can match it. One capture handler per column covers every link
+ * inside, however deeply the accordions nest them. Ignores clicks that aren't
+ * on a link — expanding a group shouldn't colour a navigation that never
+ * happened.
+ */
+function exploreOriginHandler(exploreId: string | undefined) {
+  if (!exploreId) return undefined;
+  return (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest("a")) setExploreOrigin(exploreId);
+  };
+}
 
 /* ── Social icons ── */
 const FacebookIcon = () => (
@@ -323,7 +351,7 @@ function MenuColumn({ section, onClose }: { section: MenuSection; onClose: () =>
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [openNested, setOpenNested] = useState<string | null>(null);
   return (
-    <div>
+    <div onClickCapture={exploreOriginHandler(section.exploreId)}>
       <h3 className="text-[16px] md:text-[18px] font-extrabold tracking-[0.06em] uppercase text-white mb-3 font-heading">
         {section.title}
       </h3>
@@ -838,7 +866,11 @@ export default function Navbar() {
                 {allSections.map((section) => {
                   const isExpanded = expandedSection === section.title;
                   return (
-                    <div key={section.title} className="border-b border-white/20">
+                    <div
+                      key={section.title}
+                      className="border-b border-white/20"
+                      onClickCapture={exploreOriginHandler(section.exploreId)}
+                    >
                       <button
                         onClick={() => toggleSection(section.title)}
                         className="w-full flex items-center justify-between py-4 text-left group"

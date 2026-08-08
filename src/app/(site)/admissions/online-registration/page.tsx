@@ -54,17 +54,16 @@ export default function OnlineRegistrationPage() {
             backgroundImage: "url('/assets/online-registration-hero.jpg')",
           }}
           role="img"
-          aria-label="A laptop on a desk showing the Khaitan World School online registration form"
+          aria-label="Parents walking their children up the red carpet to the Khaitan World School entrance"
         />
-        {/* The banner is a pale cream graphic, so the flat 8% wash the photo
-            heroes use left the white title barely legible. Weighted to the
-            bottom, where the title and subtitle sit, so the artwork stays
-            bright at the top. */}
+        {/* Bright daylight photo, so the flat 8% wash the darker heroes use left
+            the white title barely legible. Weighted to the bottom, where the
+            title and subtitle sit, so the photo stays bright at the top. */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.62) 100%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.44) 60%, rgba(0,0,0,0.72) 100%)",
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">

@@ -1,11 +1,13 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { PROGRAMS } from "@/lib/programs";
 import { COMMUNITY_SECTIONS } from "@/lib/community";
+import { takeExploreOrigin } from "@/lib/explore-origin";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -15,19 +17,41 @@ const fadeUp = {
 };
 
 type ExploreLink = { label: string; href: string };
-type ExploreSection = { segments: string[]; title: string; links: ExploreLink[] };
+/** `id` names the section for the menu and the path overrides; `segments` are
+    the URL prefixes that land on it by default. */
+type ExploreSection = {
+  id: string;
+  segments: string[];
+  title: string;
+  links: ExploreLink[];
+};
 
 /** Programs kept out of the "Explore our academics" strip. */
 const EXPLORE_EXCLUDED_SLUGS = ["special-education", "inclusion"];
 
+/* Both sit at top-level routes rather than under /academics, so neither is part
+   of PROGRAMS. The menu lists them inside Learning Programmes directly after
+   Senior School, and the strip follows that order. */
+const LEARNING_PROGRAMME_EXTRAS: ExploreLink[] = [
+  { label: "Well-being & Counselling", href: "/wellbeing" },
+  {
+    label: "Socio-emotional Ethical Learning",
+    href: "/socio-emotional-ethical-learning",
+  },
+];
+
 const academicsLinks: ExploreLink[] = PROGRAMS.filter(
   (p) => p.isHomeVisible !== false && !EXPLORE_EXCLUDED_SLUGS.includes(p.slug)
-).map((p) => ({ label: p.title, href: `/academics/${p.slug}` }));
+).flatMap((p) => {
+  const link = { label: p.title, href: `/academics/${p.slug}` };
+  return p.slug === "senior-school" ? [link, ...LEARNING_PROGRAMME_EXTRAS] : [link];
+});
 
 // Which links show on a page is decided by the first URL segment, so every
 // page inside a main section gets the same "Explore" block automatically.
 const SECTIONS: ExploreSection[] = [
   {
+    id: "about",
     segments: ["about"],
     title: "Explore About Us",
     links: [
@@ -45,21 +69,16 @@ const SECTIONS: ExploreSection[] = [
     ],
   },
   {
+    id: "academics",
     segments: ["academics"],
     title: "Explore our academics",
-    // SEWA, Well-being and SEEL sit at top-level routes rather than under
-    // /academics, so they aren't part of PROGRAMS and are appended by hand.
-    links: [
-      ...academicsLinks,
-      { label: "SEWA", href: "/sewa" },
-      { label: "Well-being & Counselling", href: "/wellbeing" },
-      {
-        label: "Socio-emotional Ethical Learning",
-        href: "/socio-emotional-ethical-learning",
-      },
-    ],
+    // SEWA sits at /sewa rather than under /academics, so it isn't part of
+    // PROGRAMS and is appended by hand. Well-being and SEEL are folded into
+    // academicsLinks above, where the menu puts them.
+    links: [...academicsLinks, { label: "SEWA", href: "/sewa" }],
   },
   {
+    id: "admissions",
     segments: ["admissions"],
     title: "Explore Admissions",
     links: [
@@ -73,6 +92,7 @@ const SECTIONS: ExploreSection[] = [
     ],
   },
   {
+    id: "campus",
     segments: ["campus-tour"],
     title: "Explore Our Campus",
     links: [
@@ -81,6 +101,7 @@ const SECTIONS: ExploreSection[] = [
     ],
   },
   {
+    id: "awards",
     segments: ["awards", "achievements"],
     title: "Explore Awards & Achievements",
     links: [
@@ -89,6 +110,7 @@ const SECTIONS: ExploreSection[] = [
     ],
   },
   {
+    id: "life",
     segments: [
       "news",
       "newsletters",
@@ -117,28 +139,79 @@ const SECTIONS: ExploreSection[] = [
   },
 ];
 
-/** Pages whose Explore strip doesn't follow their own URL segment. */
-const PATH_SECTION_OVERRIDES: Record<string, string> = {
+/**
+ * Pages whose Explore strip doesn't follow their own URL segment, named by
+ * section id. Listing more than one means the page belongs to several sections;
+ * the first is the default and `linksFor` picks between them.
+ */
+const PATH_SECTION_OVERRIDES: Record<string, string[]> = {
   // Lives under /about, but belongs with the campus pages
-  "/about/our-spaces": "campus-tour",
+  "/about/our-spaces": ["campus"],
   // Top-level route, but reached from the menu under Academics > Spirit
-  "/sewa": "academics",
+  "/sewa": ["academics"],
+  // Both are listed under Academics *and* Life @KWS in the menu, so either
+  // section can be the one the visitor is browsing.
+  "/wellbeing": ["life", "academics"],
+  "/socio-emotional-ethical-learning": ["life", "academics"],
 };
 
 /**
- * "Explore …" link strip shown above the site-wide enquiry CTA. Rendered once
- * in the (site) layout; resolves its section from the URL's first segment —
- * unless the path is listed in PATH_SECTION_OVERRIDES — and hides the link for
- * the page currently being viewed. Renders nothing on pages outside the
- * configured sections (home, search, contact, …).
+ * Every section that claims this path, in priority order — the first is the
+ * default. Resolved from the URL's first segment unless the path is listed in
+ * PATH_SECTION_OVERRIDES.
  */
-function linksFor(pathname: string) {
-  const segment =
-    PATH_SECTION_OVERRIDES[pathname] ??
-    pathname.split("/").filter(Boolean)[0] ??
-    "";
+function sectionsFor(pathname: string): ExploreSection[] {
+  const ids = PATH_SECTION_OVERRIDES[pathname];
+  if (ids) {
+    return ids
+      .map((id) => SECTIONS.find((s) => s.id === id))
+      .filter((section): section is ExploreSection => section !== undefined);
+  }
+
+  const segment = pathname.split("/").filter(Boolean)[0] ?? "";
   const section = SECTIONS.find((s) => s.segments.includes(segment));
-  if (!section) return null;
+  return section ? [section] : [];
+}
+
+/** Where the visitor came from, best evidence first. */
+type ExploreOrigin = {
+  /** Section id of the menu column they clicked, if they used the menu. */
+  menu: string | null;
+  /** The path they were on before this one. */
+  path: string | null;
+};
+
+/**
+ * The sections the visitor was plausibly browsing before landing here. A menu
+ * click names its section outright, so it settles the question; failing that
+ * the previous page stands in, which covers the Explore strips and in-page
+ * links.
+ */
+function originSections({ menu, path }: ExploreOrigin): ExploreSection[] {
+  if (menu) {
+    const section = SECTIONS.find((s) => s.id === menu);
+    return section ? [section] : [];
+  }
+  return path ? sectionsFor(path) : [];
+}
+
+/**
+ * "Explore …" link strip shown above the site-wide enquiry CTA. Rendered once
+ * in the (site) layout; hides the link for the page currently being viewed, and
+ * renders nothing on pages outside the configured sections (home, search,
+ * contact, …).
+ *
+ * A page can sit in two menus at once — Well-being and SEEL are listed under
+ * both Academics and Life @KWS — so where more than one section claims it,
+ * `origin` decides which strip they get back. Arriving from anywhere else, or
+ * landing on the page directly, falls back to the first.
+ */
+function linksFor(pathname: string, origin: ExploreOrigin) {
+  const candidates = sectionsFor(pathname);
+  if (candidates.length === 0) return null;
+
+  const from = originSections(origin);
+  const section = candidates.find((c) => from.includes(c)) ?? candidates[0];
 
   const links = section.links.filter((l) => l.href !== pathname);
   return links.length > 0 ? { section, links } : null;
@@ -146,15 +219,33 @@ function linksFor(pathname: string) {
 
 /**
  * True when this strip renders for the given path. The closing EnquiryCTA uses
- * it to pick the opposite background tone, so the bands keep alternating.
+ * it to pick the opposite background tone, so the bands keep alternating. Which
+ * section wins doesn't change whether a strip shows, so this ignores origin.
  */
 export function hasExploreLinks(pathname: string) {
-  return linksFor(pathname) !== null;
+  return linksFor(pathname, { menu: null, path: null }) !== null;
 }
 
 export default function ExploreLinks() {
   const pathname = usePathname();
-  const resolved = linksFor(pathname);
+
+  /* Where the visitor came from, for pages that belong to two sections.
+     usePathname only ever reports the current route, so the previous one is
+     kept by hand: the ref holds it across renders while the state makes the
+     strip re-render once the new route has settled. Both are empty on a cold
+     load — a visitor arriving from outside the site came through no menu. */
+  const previous = useRef<string | null>(null);
+  const [origin, setOrigin] = useState<ExploreOrigin>({
+    menu: null,
+    path: null,
+  });
+
+  useEffect(() => {
+    setOrigin({ menu: takeExploreOrigin(), path: previous.current });
+    previous.current = pathname;
+  }, [pathname]);
+
+  const resolved = linksFor(pathname, origin);
 
   if (!resolved) return null;
 

@@ -25,7 +25,7 @@ const spaces = [
   {
     name: "Creative Arts Studio",
     desc: "Aesthetically designed space with materials for exploring art in different mediums.",
-    image: "/assets/library-1-1.jpg",
+    image: "/assets/our-spaces-creative-arts-studio.jpg",
   },
   {
     name: "Multi-purpose Hall",

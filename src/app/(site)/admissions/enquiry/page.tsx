@@ -145,10 +145,19 @@ export default function AdmissionEnquiryPage() {
               "url('/assets/enquiry-hero.jpg')",
           }}
           role="img"
-          aria-label="A member of staff talking with visiting parents in a Khaitan World School corridor"
+          aria-label="Families meeting the admissions team in the Khaitan World School reception lounge"
         />
-        {/* No scrim — this photo is already dark, so any wash muddied it. The
-            title sits over the darker lower half and reads without one. */}
+        {/* The photo is a bright, white-walled room and the title sits over a
+            pale wooden floor, so white type needs a wash under it to read.
+            Weighted to the bottom, where the copy is — the top stays clear so
+            the artwork and the room still carry the frame. */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.46) 60%, rgba(0,0,0,0.74) 100%)",
+          }}
+        />
         <div className="relative z-10 max-w-4xl mx-auto px-6 pb-16 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

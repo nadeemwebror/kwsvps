@@ -133,8 +133,8 @@ export default function CampusTourPage() {
             >
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden img-hover-pop shadow-lg">
                 <Image
-                  src="/assets/infa.jpg"
-                  alt="KWS Campus"
+                  src="/assets/campus-tour-see-it.jpg"
+                  alt="A parent being shown around a KWS corridor lined with student artwork"
                   fill
                   sizes="(max-width: 1023px) 100vw, 50vw"
                   className="object-cover"

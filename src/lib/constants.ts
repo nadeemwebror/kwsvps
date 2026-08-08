@@ -299,6 +299,20 @@ const STUDENT_VOICE = {
     text: "I really enjoy my MIT classes because I get to learn coding, UI design, and how to create new apps. These activities help me think creatively while staying focused and disciplined. I love turning my ideas into something new through technology.",
     image: "/assets/testimonials/hanish-kumar.jpg",
   },
+  japleenKaur: {
+    name: "Japleen Kaur",
+    /* TODO: grade not supplied with the quote — the card shows her name alone
+       until the school confirms it. */
+    role: "",
+    text: "I really enjoy my Code.org classes, where I have learnt app development, UI and UX through projects like a Calculator, Temperature Converter, and Dice Roller. These activities have improved my coding, creativity, problem-solving skills, and confidence in building apps.",
+    image: "/assets/testimonials/japleen-kaur.jpg",
+  },
+  reyanshShahi: {
+    name: "Reyansh Shahi",
+    role: "Grade 3",
+    text: "I really enjoy Scratch classes. I love making fun games and animations like Fruit Catcher, Underwater Scene, and Jungle Safari. Scratch has helped me learn coding, think creatively, and solve problems in a fun way.",
+    image: "/assets/testimonials/reyansh-shahi.jpg",
+  },
   /* The same student as vihaanBedwal below, quoted a second time — this one is
      about AI rather than the school as a whole, so it belongs on the
      Technology & Innovation page while the other stays on his wing. */
@@ -382,6 +396,8 @@ export const DIGITAL_LITERACY_VOICES: Testimonial[] = [
   STUDENT_VOICE.pearlKumar,
   STUDENT_VOICE.naveenKhanna,
   STUDENT_VOICE.hanishKumar,
+  STUDENT_VOICE.japleenKaur,
+  STUDENT_VOICE.reyanshShahi,
   STUDENT_VOICE.vihaanBedwalAi,
 ];
 
