@@ -21,15 +21,18 @@ export default function NewsContent({
       <section className="relative w-full h-hero flex items-end overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/sports_gallery1.jpg)" }}
+          style={{ backgroundImage: "url(/assets/news-hero.jpg)" }}
           role="img"
-          aria-label="Khaitan World School students straining together in a tug-of-war on the field during the National Sports Day celebration"
+          aria-label="Khaitan World School students speaking at a lectern during a school assembly"
         />
+        {/* Brightly lit room with a white lectern under the title, so the light
+            house wash left the white type barely legible. Weighted to the
+            bottom, where the title sits. */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0.38) 100%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.44) 60%, rgba(0,0,0,0.72) 100%)",
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
