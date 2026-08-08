@@ -73,7 +73,7 @@ const studentHonours = [
   },
   {
     title: "Kiran Nadar Art Battle",
-    body: "Sanaaya Shahi of Grade 8A won the Excellence Award and a place in the national finals at the Kiran Nadar Museum Art Battle, Season 5.",
+    body: "Sanaaya Shahi of Grade 8 won the Excellence Award and a place in the national finals at the Kiran Nadar Museum Art Battle, Season 5.",
     icon: Star,
   },
   {

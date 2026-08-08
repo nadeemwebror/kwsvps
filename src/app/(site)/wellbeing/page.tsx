@@ -48,9 +48,9 @@ export default function WellbeingPage() {
       <section className="relative w-full h-hero flex items-end overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/emotionalup1.jpg)" }}
+          style={{ backgroundImage: "url(/assets/wellbeing-hero.jpg)" }}
           role="img"
-          aria-label="Well-being and Counselling at Khaitan World School"
+          aria-label="Students stretching together in a circle on the KWS sports field"
         />
         <div
           className="absolute inset-0"

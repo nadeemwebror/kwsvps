@@ -248,8 +248,8 @@ const STUDENT_VOICE = {
   sanayaSahi: {
     name: "Sanaya Sahi",
     role: "Grade 9",
-    text: "Khaitan World School has given us lots of opportunities to grow and become better as sportspersons. Our school offers a variety of sports like pickleball, badminton, basketball, football and many more. Through constant sessions and programmes our skills have improved and been refined, and we have become better at extracurriculars. Every year new sports and games are added to our curriculum, providing a vast variety to choose from and excel at.",
-    image: "/assets/testimonials/sanaya-sahi.jpg",
+    text: "Khaitan World School gives us many opportunities to grow as sportspersons through sports like pickleball, badminton, basketball, football, and more. Regular sessions and programmes help us refine our skills, while new sports are continually introduced, giving us more opportunities to explore, improve, and excel",
+     image: "/assets/testimonials/sanaya-sahi.jpg",
   },
   ridhimaJain: {
     name: "Ridhima Jain",
@@ -257,25 +257,23 @@ const STUDENT_VOICE = {
     text: "During today's PE class at KWS we focused on different sports, and it left me feeling completely energized, happy, and refreshed. PE is all about building physical fitness, learning sportsmanship, and taking a healthy break from regular classroom studies. It motivates every student to stay fit, participate actively, and enjoy sports even more.",
     image: "/assets/testimonials/ridhima-jain.jpg",
   },
-  /* No photographs came with these two — the card falls back to their
-     initials in the avatar circle until the pictures arrive. */
   anviMangalam: {
     name: "Anvi Mangalam",
     role: "Grade 8",
     text: "I love my art classes because the school always encourages and appreciates my creativity. I get many opportunities to explore different art styles, improve my painting skills, and confidently express my ideas and imagination through art.",
-    image: "",
+    image: "/assets/testimonials/anvi-mangalam.jpg",
   },
   shanayaBhatnagar: {
     name: "Shanaya Bhatnagar",
     role: "Grade 8",
     text: "I really enjoy our art classes because they are fun, creative, and encourage us to think in new ways. I have learnt different drawing techniques, explored colour combinations, and become more confident in expressing my ideas through art.",
-    image: "",
+    image: "/assets/testimonials/shanaya-bhatnagar.jpg",
   },
   sayeshaMalhotra: {
     name: "Sayesha Malhotra",
     role: "Grade 10",
     text: "At Khaitan, I am always encouraged to think creatively, which motivates me to do my best. The patience and dedication of my teachers make every art class enjoyable. I have learnt about the elements of art and pointillism in such an interesting way that even art theory has become fun for me.",
-     image: "",
+    image: "/assets/testimonials/sayesha-malhotra.jpg",
   },
   reyanshRaheja: {
     name: "Reyansh Raheja",
@@ -334,13 +332,13 @@ const STUDENT_VOICE = {
   rudraTyagi: {
     name: "Rudra Tyagi",
     role: "Grade 9",
-    text: "My PE experience at KWS has been wonderful. The teachers are friendly, and the school offers excellent sports facilities. I especially enjoy badminton and taekwondo and always look forward to PE lessons. Inter-House competitions make sports more engaging and build confidence. Winning first place in the Taekwondo competition was a proud moment for me.",
-    image: "/assets/testimonials/rudra-tyagi.jpg",
+    text: "My PE experience at KWS has been wonderful.The teachers are friendly, and the school offers excellent sports facilities. I enjoy badminton and taekwondo, and Inter-House competitions make sports even more exciting. Winning first place in Taekwondo was a proud and confidence-building moment for me.",
+     image: "/assets/testimonials/rudra-tyagi.jpg",
   },
   medhanshChaudhary: {
     name: "Medhansh Chaudhary",
     role: "Grade 8",
-    text: "My journey at Khaitan World School has been full of learning, growth, and memorable experiences. I value the supportive teachers, friendly environment, and opportunities in academics, sports, and activities. The school has helped me build confidence, make friends, and learn values like teamwork, discipline, and respect.",
+    text: "My PE experience at KWS has been wonderful.The teachers are friendly, and the school offers excellent sports facilities. I enjoy badminton and taekwondo, and Inter-House competitions make sports even more exciting. Winning first place in Taekwondo was a proud and confidence-building moment for me.",
     image: "/assets/testimonials/medhansh-chaudhary.jpg",
   },
   yashikaMehta: {
