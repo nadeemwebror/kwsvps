@@ -96,15 +96,16 @@ export default function FeeStructurePage() {
             backgroundImage: "url('/assets/fee-structure-hero.jpg')",
           }}
           role="img"
-          aria-label="Parents meeting the admissions team in the Khaitan World School reception lounge"
+          aria-label="A parent going through a child's portfolio with a teacher in a Khaitan World School classroom"
         />
-        {/* The house scrim — a light gradient weighted to the bottom, so the
-            white title reads over the pale floor without dulling the photo. */}
+        {/* Bright classroom with pale wooden desks under the title, so the
+            light house scrim left the white type barely legible. Weighted to
+            the bottom, where the title sits. */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0.38) 100%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.44) 60%, rgba(0,0,0,0.72) 100%)",
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
