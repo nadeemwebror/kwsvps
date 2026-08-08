@@ -19,42 +19,36 @@ const slides: Slide[] = [
     caption: "Harnessed up, learning to trust the rope.",
     image: "/assets/outbound-adventures/rope-belay.jpg",
   },
+ 
   {
-    caption: "Up among the branches on the high ropes.",
-    image: "/assets/outbound-adventures/high-ropes.jpg",
+    caption: "Building courage, focus, and resilience—one climb at a time.",
+    image: "/assets/outbound-adventures/climbing-wall-v2.jpg",
   },
   {
-    caption: "Finding the next hold on the climbing wall.",
-    image: "/assets/outbound-adventures/climbing-wall.jpg",
+    caption: "Building resilience through challenge, trust, and teamwork.",
+    image: "/assets/outbound-adventures/rope-web-v2.jpg",
   },
-  {
-    caption: "Threading a teammate through the rope web.",
-    image: "/assets/outbound-adventures/rope-web.jpg",
-  },
+ 
   {
     caption: "Working a numbered-grid challenge as a team.",
-    image: "/assets/outbound-adventures/grid-challenge.jpg",
-  },
-  {
-    caption: "The whole group circles the same problem.",
-    image: "/assets/outbound-adventures/grid-challenge-wide.jpg",
+    image: "/assets/outbound-adventures/grid-challenge-wide-v1.jpg",
   },
   {
     caption: "First light on the riverbed at Jim Corbett.",
-    image: "/assets/outbound-adventures/riverbed-group.jpg",
+    image: "/assets/outbound-adventures/riverbed-group-v1.jpg",
   },
   {
     caption: "A briefing on the rocks before the day begins.",
     image: "/assets/outbound-adventures/riverbed-briefing.jpg",
   },
   {
-    caption: "A hand-drawn record of the village they visited.",
-    image: "/assets/outbound-adventures/corbett-poster.jpg",
+    caption: "Capturing village life through observation and reflection.",
+    image: "/assets/outbound-adventures/corbett-poster-v2.jpg",
   },
-  {
-    caption: "A night at the telescope, hunting for planets.",
-    image: "/assets/outbound-adventures/stargazing.jpg",
-  },
+  // {
+  //   caption: "A night at the telescope, hunting for planets.",
+  //   image: "/assets/outbound-adventures/stargazing.jpg",
+  // },
 ];
 
 /**

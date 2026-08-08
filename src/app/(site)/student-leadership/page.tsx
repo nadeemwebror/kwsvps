@@ -9,8 +9,10 @@ import HoverMediaCard from "@/components/ui/HoverMediaCard";
 /*  Data                                                               */
 /* ------------------------------------------------------------------ */
 
-/** Photos coming soon — each card shows the standard image placeholder. */
-const initiatives = [
+/** A card with no `image` yet shows the standard image placeholder. */
+type Initiative = { title: string; description: string; image?: string };
+
+const initiatives: Initiative[] = [
   // {
   //   title: "Kechnovation",
   //   description:
@@ -20,16 +22,25 @@ const initiatives = [
     title: "Khaitan MUN Conference",
     description:
       "A Model United Nations platform where students become global citizens — debating international issues, drafting resolutions and honing diplomacy.",
+    image: "/assets/student-leadership/mun-conference-v2.jpg",
   },
   {
     title: "Leadership Camp",
     description:
       "A dynamic experience designed to cultivate resilience, team spirit and visionary thinking through immersive outdoor activities.",
+    image: "/assets/student-leadership/leadership-camp.jpg",
   },
   {
     title: "#WalkTheTalk",
     description:
       "A signature Khaitan initiative that inspires purposeful action by combining community learning, reflection and impact-driven journeys.",
+    image: "/assets/student-leadership/walk-the-talk-v2.jpg",
+  },
+  {
+    title: "Student Entrepreneurship in Action",
+    description:
+      "Students take ownership as they engage with visitors, manage interactions, and showcase their ideas. Such experiences build confidence, communication, teamwork, and real-world entrepreneurial skills.",
+    image: "/assets/student-leadership/student-entrepreneurship.jpg",
   },
 ];
 
@@ -39,24 +50,21 @@ const slides: Slide[] = [
     image: "/assets/student-leadership/council-table.jpg",
   },
   {
-    caption: "Around the table, where every voice gets heard.",
-    image: "/assets/student-leadership/council-meeting.jpg",
-  },
-  {
-    caption: "A student-run newspaper fashion show in the library.",
+    caption: "Student-led sustainability through creative upcycling.",
     image: "/assets/student-leadership/newspaper-show.jpg",
   },
   {
-    caption: "Scouts raising a pioneering project, pole by pole.",
-    image: "/assets/student-leadership/scouts-pioneering.jpg",
+    
+    caption: "Building leadership through teamwork, resilience, and hands-on skills.",
+    image: "/assets/student-leadership/scouts-leading.jpg",
   },
   {
-    caption: "Learning a lashing from the Scout master.",
-    image: "/assets/student-leadership/scouts-lashing.jpg",
+    caption: "Leading with discipline, service, and responsibility.",
+    image: "/assets/student-leadership/scouts-parade.jpg",
   },
   {
-    caption: "Recording an episode of the student podcast.",
-    image: "/assets/student-leadership/podcast.jpg",
+    caption: "Leading Through Voice — Students take the mic and lead conversations.",
+    image: "/assets/student-leadership/podcast-v1.jpg",
   },
 ];
 
@@ -104,6 +112,7 @@ export default function StudentLeadershipPage() {
                 key={item.title}
                 title={item.title}
                 description={item.description}
+                image={item.image}
                 index={i}
               />
             ))}

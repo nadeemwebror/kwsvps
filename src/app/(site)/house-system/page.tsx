@@ -44,10 +44,34 @@ const houses = [
   },
 ];
 
+/* Runs in the order the Student Council year actually happens: orientation,
+   campaign speeches, interviews, polling, then the oath. */
 const slides: Slide[] = [
   {
+    caption:
+      "Introducing students to the Student Council process and purpose.",
+    image: "/assets/houses/student-council-orientation.jpg",
+  },
+  {
+    caption:
+      "Candidates share their vision and seek peer support.",
+    image: "/assets/houses/candidate-speeches.jpg",
+  },
+  {
+    caption: "Candidates face the interview panel for leadership roles.",
+    image: "/assets/houses/leadership-interviews.jpg",
+  },
+  {
+    caption: "Student Casting their vote, making their voice count.",
+    image: "/assets/houses/online-voting.jpg",
+  },
+  {
+    caption: "Casting a vote for the most suitable candidate.",
+    image: "/assets/houses/casting-a-vote.jpg",
+  },
+  {
     caption: "House office-bearers take their oath at the Investiture Ceremony.",
-    image: "/assets/houses/house-life-at-kws.jpg",
+    image: "/assets/houses/investiture-ceremony.jpg",
   },
 ];
 
