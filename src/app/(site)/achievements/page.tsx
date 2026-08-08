@@ -11,6 +11,7 @@ const highlights = [
     title: "Mathematical excellence",
     desc: "We recognised the outstanding performances of our students in Round 1 of the Aryabhatta National Maths Competition, reflecting their aptitude, perseverance and critical thinking.",
   },
+  
   {
     title: "Inter-House Football Championship 2026-27",
     desc: "The whole school turned into a football arena, promoting teamwork, discipline, leadership, healthy competition and the true essence of sportsmanship.",
