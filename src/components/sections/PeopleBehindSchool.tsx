@@ -20,7 +20,7 @@ const quotes = [
   },
   {
     quote:
-      "“For our children to adapt to a fast-changing world, knowledge alone is not going to be enough. Skills and attitudes, where unlearning and relearning are a regular feature, will play the key role.”",
+      "“For our children to adapt to a fast-changing world, knowledge alone is not going to be enough. Skills and attitudes, where unlearning and relearning are a regular feature, will play the key role. As an educator, school leader and mother, I remain convinced that the true measure of education is not simply how well children perform while they are in school, but who they become because of it.”",
     initials: "MK",
     name: "Mamta Kapoor",
     role: "Executive Director",

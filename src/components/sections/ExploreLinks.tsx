@@ -150,9 +150,11 @@ const PATH_SECTION_OVERRIDES: Record<string, string[]> = {
   // Top-level route, but reached from the menu under Academics > Spirit
   "/sewa": ["academics"],
   // Both are listed under Academics *and* Life @KWS in the menu, so either
-  // section can be the one the visitor is browsing.
-  "/wellbeing": ["life", "academics"],
-  "/socio-emotional-ethical-learning": ["life", "academics"],
+  // section can be the one the visitor is browsing. Academics leads: it's where
+  // these two belong by default, and it's what a direct landing gets. A visitor
+  // who arrived from Life @KWS is sent back there instead.
+  "/wellbeing": ["academics", "life"],
+  "/socio-emotional-ethical-learning": ["academics", "life"],
 };
 
 /**
@@ -177,20 +179,25 @@ function sectionsFor(pathname: string): ExploreSection[] {
 type ExploreOrigin = {
   /** Section id of the menu column they clicked, if they used the menu. */
   menu: string | null;
+  /** The strip the previous page actually showed, if it showed one. */
+  section: string | null;
   /** The path they were on before this one. */
   path: string | null;
 };
 
 /**
  * The sections the visitor was plausibly browsing before landing here. A menu
- * click names its section outright, so it settles the question; failing that
- * the previous page stands in, which covers the Explore strips and in-page
- * links.
+ * click names its section outright, so it settles the question. Failing that,
+ * the strip the previous page displayed carries the answer forward — that page
+ * may itself have belonged to two sections, and re-deriving from its URL would
+ * lose which of the two the visitor was actually looking at. The previous path
+ * is the last resort, for the first navigation of a visit.
  */
-function originSections({ menu, path }: ExploreOrigin): ExploreSection[] {
-  if (menu) {
-    const section = SECTIONS.find((s) => s.id === menu);
-    return section ? [section] : [];
+function originSections({ menu, section, path }: ExploreOrigin): ExploreSection[] {
+  const id = menu ?? section;
+  if (id) {
+    const named = SECTIONS.find((s) => s.id === id);
+    return named ? [named] : [];
   }
   return path ? sectionsFor(path) : [];
 }
@@ -223,7 +230,7 @@ function linksFor(pathname: string, origin: ExploreOrigin) {
  * section wins doesn't change whether a strip shows, so this ignores origin.
  */
 export function hasExploreLinks(pathname: string) {
-  return linksFor(pathname, { menu: null, path: null }) !== null;
+  return linksFor(pathname, { menu: null, section: null, path: null }) !== null;
 }
 
 export default function ExploreLinks() {
@@ -231,21 +238,36 @@ export default function ExploreLinks() {
 
   /* Where the visitor came from, for pages that belong to two sections.
      usePathname only ever reports the current route, so the previous one is
-     kept by hand: the ref holds it across renders while the state makes the
-     strip re-render once the new route has settled. Both are empty on a cold
+     kept by hand: the refs hold it across renders while the state makes the
+     strip re-render once the new route has settled. All are empty on a cold
      load — a visitor arriving from outside the site came through no menu. */
-  const previous = useRef<string | null>(null);
+  const previousPath = useRef<string | null>(null);
+  const previousSection = useRef<string | null>(null);
   const [origin, setOrigin] = useState<ExploreOrigin>({
     menu: null,
+    section: null,
     path: null,
   });
 
   useEffect(() => {
-    setOrigin({ menu: takeExploreOrigin(), path: previous.current });
-    previous.current = pathname;
+    setOrigin({
+      menu: takeExploreOrigin(),
+      section: previousSection.current,
+      path: previousPath.current,
+    });
+    previousPath.current = pathname;
   }, [pathname]);
 
   const resolved = linksFor(pathname, origin);
+
+  /* Hand this page's answer to the next navigation. Recorded even when it is
+     null — a page with no strip at all ends the trail, rather than leaving the
+     last section to colour a later, unrelated page. Runs after the effect
+     above, so the value read there is still the previous page's. */
+  const resolvedId = resolved?.section.id ?? null;
+  useEffect(() => {
+    previousSection.current = resolvedId;
+  }, [resolvedId]);
 
   if (!resolved) return null;
 

@@ -68,18 +68,18 @@ export const people: Person[] = [
       "Passionate about creating meaningful learning experiences, Rashmi works closely with teachers, students, and parents to foster an inclusive, engaging, and supportive learning environment.",
     ],
   },
-  // {
-  //   name: "Nidhi Yadav",
-  //   role: "Academic Coordinator – Senior Wing",
-  //   image: "/images/leadership/nidhi-yadav.png",
-  //   bio: [
-  //     "With nearly two decades of experience in education, academic administration, and institutional leadership, Dr. Nidhi Yadav serves as the Academic Coordinator – Senior Wing at Khaitan World School. Recognized for her strategic vision, collaborative leadership style, and commitment to educational excellence, she plays a pivotal role in driving academic quality, fostering innovation, and building high-performing learning communities.",
-  //     "She holds a Ph.D. in Life Sciences (Microbiology) and is a Gold Medalist in Microbiology. Her academic qualifications include a PGDM, B.Ed. (Science), M.Sc. Microbiology, and B.Sc. Microbiology. She is also CTET-qualified, has successfully cleared the Graduate Aptitude Test in Engineering (GATE), and holds certifications in GCP-ICH, Leadership Education & Abilities Development (LEAD), and Six Sigma (White Belt). This strong academic foundation, combined with her extensive professional experience, enables her to bring both scholarly depth and strategic insight to educational leadership.",
-  //     "Throughout her career, she has successfully led multidisciplinary teams, mentored educators, streamlined academic processes, and implemented data-driven strategies that have enhanced student achievement and institutional effectiveness. Her expertise spans curriculum planning, faculty development, assessment management, school operations, and organizational excellence.",
-  //     "Beyond academics, she is known for her ability to build strong stakeholder partnerships, foster a positive school culture, and lead change with clarity and purpose. Her experience across both educational institutions and healthcare organizations has equipped her with a unique blend of strategic management, quality assurance, organizational development, and leadership skills.",
-  //     "A published researcher, mentor, and lifelong learner, she is passionate about shaping future-ready educational ecosystems where innovation, excellence, and holistic development thrive. Through her leadership, she continues to inspire educators and students alike to achieve their highest potential while contributing meaningfully to the broader educational landscape.",
-  //   ],
-  // },
+  {
+    name: "Dr. Nidhi Yadav",
+    role: "Academic Coordinator – Senior Wing",
+    image: "/images/leadership/nidhi-yadav.png",
+    bio: [
+      "With nearly two decades of experience in education, academic administration, and institutional leadership, Dr. Nidhi Yadav serves as the Academic Coordinator – Senior Wing at Khaitan World School. Recognized for her strategic vision, collaborative leadership style, and commitment to educational excellence, she plays a pivotal role in driving academic quality, fostering innovation, and building high-performing learning communities.",
+      "She holds a Ph.D. in Life Sciences (Microbiology) and is a Gold Medalist in Microbiology. Her academic qualifications include a PGDM, B.Ed. (Science), M.Sc. Microbiology, and B.Sc. Microbiology. She is also CTET-qualified, has successfully cleared the Graduate Aptitude Test in Engineering (GATE), and holds certifications in GCP-ICH, Leadership Education & Abilities Development (LEAD), and Six Sigma (White Belt). This strong academic foundation, combined with her extensive professional experience, enables her to bring both scholarly depth and strategic insight to educational leadership.",
+      "Throughout her career, she has successfully led multidisciplinary teams, mentored educators, streamlined academic processes, and implemented data-driven strategies that have enhanced student achievement and institutional effectiveness. Her expertise spans curriculum planning, faculty development, assessment management, school operations, and organizational excellence.",
+      "Beyond academics, she is known for her ability to build strong stakeholder partnerships, foster a positive school culture, and lead change with clarity and purpose. Her experience across both educational institutions and healthcare organizations has equipped her with a unique blend of strategic management, quality assurance, organizational development, and leadership skills.",
+      "A published researcher, mentor, and lifelong learner, she is passionate about shaping future-ready educational ecosystems where innovation, excellence, and holistic development thrive. Through her leadership, she continues to inspire educators and students alike to achieve their highest potential while contributing meaningfully to the broader educational landscape.",
+    ],
+  },
   // {
   //   name: "Akancha Priyadarshini",
   //   role: "Performing Arts & Event Coordinator",

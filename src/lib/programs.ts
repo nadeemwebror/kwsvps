@@ -796,7 +796,7 @@ export const PROGRAMS: Program[] = [
       "We see sports as a powerful medium to cultivate discipline, perseverance, empathy, and leadership; qualities essential for success in life. Through our dynamic and inclusive approach, we encourage participation, celebrate progress, and recognize potential at every stage of a child's journey. Our Khaitan Physical Education Program (K-PEP) embodies a structured, research-informed framework aligned with international standards and the National Education Policy (NEP). Designed to promote physical literacy, emotional well-being, and character development, K-PEP ensures that every child, regardless of skill or background, discovers the joy of movement, teamwork, and achievement. At KWS, we do not simply coach players; we develop champions; individuals who compete with integrity, collaborate with compassion, and celebrate every effort with pride.",
     sections: [],
     highlights: [],
-    heroImage: "/assets/academics/sports.jpeg",
+    heroImage: "/assets/academics/sports.png",
     heroBanner: "/assets/sports/pe-hero-basketball.jpg",
     gallery: [],
     group: "program",
@@ -864,6 +864,29 @@ export const PROGRAMS: Program[] = [
           "Building Strength, Discipline and Confidence Through Taekwondo.",
         image: "/assets/sports/pe-taekwondo-sparring.jpg",
       },
+      {
+        caption: "Building cricket skills in a dedicated practice arena.",
+        image: "/assets/sports/pe-cricket.jpg",
+      },
+      {
+        caption:
+          "Celebrating fitness, teamwork, and fun at the Sports Fiesta.",
+        image: "/assets/sports/pe-sports-fiesta.jpg",
+      },
+      {
+        caption: "Building agility and game sense through Pickleball.",
+        image: "/assets/sports/pe-pickleball.jpg",
+      },
+      {
+        caption:
+          "Building coordination, precision, and teamwork through Badminton.",
+        image: "/assets/sports/pe-badminton.jpg",
+      },
+      {
+        caption:
+          "Building skill, coordination, and teamwork through Basketball.",
+        image: "/assets/sports/pe-basketball.jpg",
+      },
     ],
     mediaCards: [
       {
@@ -873,10 +896,10 @@ export const PROGRAMS: Program[] = [
         image: "/assets/sports/pe-team-sports.jpg",
       },
       {
-        title: "Racquet Sports",
+        title: "Individual Sports",
         description:
-          "Racquet sports like Lawn Tennis, Table Tennis, and Badminton help students build agility, precision, and strategic thinking. Through friendly competition and structured practice, learners strengthen hand–eye coordination, reaction time, and discipline. These sports also encourage resilience, focus, and sportsmanship skills that benefit students both on the court and beyond.",
-        image: "/assets/sports/pe-racquet-sports.jpg",
+          "Individual sports like Pickleball, Table Tennis, and Badminton build agility, precision, and strategic thinking. Shooting and Chess sharpen focus and decision-making, while Taekwondo and Self-Defence* develop confidence, discipline, and resilience. Skating strengthens balance and coordination. Together, these sports foster perseverance, sportsmanship, and self-discipline.",
+          image: "/assets/sports/pe-racquet-sports.jpg",
       },
       {
         title: "Specialized Disciplines",
@@ -885,10 +908,10 @@ export const PROGRAMS: Program[] = [
         image: "/assets/sports/pe-specialized-disciplines.jpg",
       },
       {
-        title: "Wellness Modules",
+        title: "Fitness & Well-being",
         description:
-          "Our wellness modules help students build strength, flexibility, balance, and mindfulness. Through guided movement practices, rhythmic fitness, and breath control, learners develop body awareness, mental clarity, and emotional regulation. These modules promote healthy habits and confidence, supporting lifelong physical and mental well-being.",
-        image: "/assets/sports/pe-wellness-modules.jpg",
+          "The Fitness and Well-being Programme focuses on strength and conditioning, mobility, flexibility, balance, and mindfulness. Through functional fitness, guided movement, breathwork, and recovery practices, students build stamina, body awareness, mental clarity, and emotional regulation for lifelong well-being.",
+          image: "/assets/sports/pe-wellness-modules.jpg",
       },
     ],
   },
@@ -1029,22 +1052,15 @@ export const PROGRAMS: Program[] = [
   },
   {
     // Placeholder page — real content and photos pending from the school.
-    slug: "inclusion",
-    title: "Inclusion",
-    tagline: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    slug: "inclusion-every-child-belongs",
+    title: "Inclusion- Every Child Belongs ",
+    tagline: "Inclusion- Every Child Belongs  ",
     cardDescription:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    intro:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-    sections: [
-      {
-        heading: "Lorem ipsum dolor sit amet",
-        body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      },
-      {
-        heading: "Consectetur adipiscing elit",
-        body: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      },
+      "We celebrate every learner for who they are, creating a space where every child feels seen, heard, supported and empowered to thrive.",
+      intro:
+      "We celebrate every learner for who they are, creating a space where every child feels seen, heard, supported and empowered to thrive.",
+       sections: [
+  
     ],
     highlights: [],
     heroImage: "/assets/academics/inclusion.jpg",

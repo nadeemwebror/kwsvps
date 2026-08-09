@@ -115,9 +115,12 @@ export default function SplitSlideshow({ slides }: { slides: Slide[] }) {
 
         {/* Caption panel — right third */}
         <div className="relative w-full md:w-[35%] min-w-0 bg-taupe-400 flex flex-col px-5 py-6 sm:px-8 md:px-12 md:py-8 lg:px-14 lg:py-9 min-h-[240px] sm:min-h-[260px] md:min-h-0">
+          {/* text-left opts out of the site-wide justified body copy: at this
+              size in a third-column measure there are only a few words per
+              line, so justification stretches the gaps into rivers. */}
           <p
             key={index}
-            className="text-white font-serif font-medium text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-snug md:leading-snug lg:leading-snug animate-[captionIn_0.6s_ease-out]"
+            className="text-left text-balance text-white font-serif font-medium text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-snug md:leading-snug lg:leading-snug animate-[captionIn_0.6s_ease-out]"
           >
             {slides[index].caption}
           </p>
