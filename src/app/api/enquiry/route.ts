@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 export const runtime = "nodejs";
+
 const ZOHO_FUNCTION_URL =
   "https://www.zohoapis.in/crm/v2/functions/enquiry_creation_api/actions/execute";
 const enquirySchema = z.object({
