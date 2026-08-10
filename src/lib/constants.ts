@@ -506,7 +506,7 @@ export const SOCIAL_LINKS = {
   twitter: "https://x.com/khaitanworld",
   instagram: "https://instagram.com/khaitanworldschool",
   linkedin: "https://linkedin.com/company/khaitanworldschool",
-  youtube: "https://youtube.com/khaitanworldschool",
+  youtube: "https://www.youtube.com/channel/UCVSUNs4gamYT0sBhkCudX0g",
 };
 
 /**

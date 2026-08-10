@@ -24,7 +24,6 @@ const YoutubeIcon = () => (
 /* Brentwood order: Facebook, X, Instagram, LinkedIn, YouTube */
 const socialIcons = [
   { Icon: FacebookIcon, href: SOCIAL_LINKS.facebook, label: "Facebook" },
-  { Icon: XIcon, href: SOCIAL_LINKS.twitter, label: "X" },
   { Icon: InstagramIcon, href: SOCIAL_LINKS.instagram, label: "Instagram" },
   { Icon: LinkedinIcon, href: SOCIAL_LINKS.linkedin, label: "LinkedIn" },
   { Icon: YoutubeIcon, href: SOCIAL_LINKS.youtube, label: "YouTube" },
@@ -177,11 +176,6 @@ export default function Footer() {
                   </a>
                 </div>
                 <div>
-                  <Link href={`mailto:${SCHOOL_EMAIL}`} className="inline-flex items-center min-h-11 text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors">
-                    EMAIL
-                  </Link>
-                </div>
-                <div>
                   <Link href="/admissions/guidelines" className="inline-flex items-center min-h-11 text-white/60 text-base hover:text-white transition-colors">
                     Admissions Guidelines
                   </Link>
@@ -191,14 +185,29 @@ export default function Footer() {
                     Fee Structure
                   </Link>
                 </div>
-                <a
-                  href={REGISTRATION_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-11 text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors mt-2"
-                >
-                  APPLY NOW
-                </a>
+                {/* The two calls to action close the column, Apply above
+                    Enquire, sharing the styling the Email link used to carry.
+                    Each sits in its own div like the rows above: the links are
+                    inline-flex, so side by side they would share a line rather
+                    than stack. */}
+                <div className="mt-2">
+                  <a
+                    href={REGISTRATION_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center min-h-11 text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors"
+                  >
+                    APPLY NOW
+                  </a>
+                </div>
+                <div>
+                  <Link
+                    href="/admissions/enquiry"
+                    className="inline-flex items-center min-h-11 text-base font-bold tracking-[0.15em] uppercase text-white/80 hover:text-white transition-colors"
+                  >
+                    ENQUIRE NOW
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
