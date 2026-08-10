@@ -741,7 +741,7 @@ export const PROGRAMS: Program[] = [
       },
   
       {
-        title: "Kathak",
+        title: "Classical Dance",
         description:
           "Swift footwork, graceful spins, and expressive storytelling bring this classical tradition alive.",
         image: "/assets/performing-arts/kathak.jpg",
@@ -889,6 +889,12 @@ export const PROGRAMS: Program[] = [
       },
     ],
     mediaCards: [
+      {
+        title: "Early Years PE",
+        description:
+          "Football, basketball, and cricket offer students the thrill of team play while building coordination, strategy, and physical fitness. These sports strengthen teamwork, leadership, and confidence through practice, communication, and competitive spirit.",
+        image: "/assets/sports/pe-early-years.jpg",
+      },
       {
         title: "Team Sports",
         description:

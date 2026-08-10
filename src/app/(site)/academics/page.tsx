@@ -134,17 +134,36 @@ export default function AcademicsPage() {
                       }}
                       className="group lg:flex-1 lg:hover:flex-[2.5] transition-all duration-500 ease-out min-w-0"
                     >
-                      {/* Below lg the card is image + a readable body; from lg
-                          it collapses back to the bare image the hover state
-                          acts on, so every hover-driven class here is lg-gated
-                          (touch browsers latch :hover on tap and would
-                          otherwise leave the title strip faded out). */}
+                      {/* Touch screens have no hover, so below lg the reveal is
+                          simply always on: the copy sits over the image
+                          exactly as the hover state shows it, rather than in a
+                          block underneath that doubles the card's height. From
+                          lg it goes back to being hover-driven, so every hover
+                          class here is lg-gated (touch browsers latch :hover
+                          on tap and would otherwise strand the card
+                          mid-transition). */}
+                      {/* Below lg the card is a 4:3 box rather than a height
+                          the copy pushes around: the image fills it, so a card
+                          that grew with its description would crop the photo
+                          tighter than its neighbours and no two cards in the
+                          column would frame alike.
+                          The spacer and the copy share one grid cell, which
+                          makes 4:3 a floor rather than a hard cap. That matters
+                          most here: these cards sit inside a px-8 panel, so on
+                          a 360px phone they are only ~248px wide and a strict
+                          4:3 box would clip the checkpoints outright. */}
                       <Link
                         href={`/academics/${card.slug}`}
-                        className="relative flex h-full flex-col rounded-2xl overflow-hidden shadow-lg lg:group-hover:shadow-2xl transition-shadow duration-300 bg-white border border-charcoal/10 lg:bg-transparent lg:border-0"
+                        className="relative grid rounded-2xl overflow-hidden shadow-lg lg:block lg:h-full lg:group-hover:shadow-2xl transition-shadow duration-300"
                         aria-label={`View ${card.title} details`}
                       >
-                        <div className="relative h-52 sm:h-60 lg:h-72">
+                        <div aria-hidden className="col-start-1 row-start-1 aspect-4/3 lg:hidden" />
+
+                        {/* Image area. Below lg it is pulled out of the flow so
+                            the copy laid over it is what sets the card's
+                            height; at lg the image is back in the flow and its
+                            own height is the card. */}
+                        <div className="absolute inset-0 lg:relative lg:inset-auto lg:h-72">
                           <Image
                             src={card.heroImage}
                             alt={card.title}
@@ -152,80 +171,54 @@ export default function AcademicsPage() {
                             sizes="(max-width: 1023px) 100vw, 33vw"
                             className="object-cover"
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-opacity duration-500 lg:group-hover:opacity-0" />
-                          <div className="absolute bottom-0 left-0 right-0 px-5 py-4 text-center transition-opacity duration-300 lg:group-hover:opacity-0">
+                          {/* Resting state at lg only — below lg the overlay is
+                              always up and carries the title itself, so this
+                              would just repeat it. */}
+                          <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-opacity duration-500 lg:group-hover:opacity-0" />
+                          <div className="hidden lg:block absolute bottom-0 left-0 right-0 px-5 py-4 text-center transition-opacity duration-300 lg:group-hover:opacity-0">
                             <h3 className="font-heading text-white text-lg font-semibold drop-shadow-lg">
                               {card.title}
                             </h3>
                           </div>
                         </div>
 
-                        {/* Touch/small-screen body — the hover copy, always
-                            visible */}
-                        <div className="flex flex-1 flex-col px-5 py-4 lg:hidden">
-                          <p className="text-warm-gray text-[0.95rem] leading-[1.6]">
-                            {WING_HOVER_CONTENT[card.slug]?.description ??
-                              card.cardDescription}
-                          </p>
-                          {WING_HOVER_CONTENT[card.slug] && (
-                            <ul className="mt-3 space-y-1.5">
-                              {WING_HOVER_CONTENT[card.slug].points.map((point) => (
-                                <li
-                                  key={point}
-                                  className="flex items-center gap-2 text-charcoal/80 text-[0.9rem]"
-                                >
-                                  <CheckIcon className="text-maroon" />
-                                  {point}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                          {/* mt-auto keeps the link on the card's baseline so
-                              it lines up across a row of uneven descriptions */}
-                          <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-maroon text-[0.9rem] font-semibold">
-                            Explore {card.title}
-                            <svg
-                              width="14"
-                              height="14"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.4"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden="true"
-                            >
-                              <path d="M5 12h14" />
-                              <path d="m12 5 7 7-7 7" />
-                            </svg>
-                          </span>
-                        </div>
+                        {/* Darkened image — permanent below lg, faded in on
+                            hover from lg */}
+                        <div className="absolute inset-0 bg-black/60 lg:opacity-0 lg:transition-opacity lg:duration-500 lg:group-hover:opacity-100" />
 
-                        {/* Hover state (lg and up) — same reveal as the home
-                            page cards */}
-                        <div className="hidden lg:block absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                        <div className="hidden lg:flex absolute inset-0 flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                          <h3 className="font-heading text-white text-2xl font-bold drop-shadow-lg -translate-y-6 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                            {card.title}
-                          </h3>
-                          <div className="translate-y-6 opacity-0 transition-all duration-500 delay-100 group-hover:translate-y-0 group-hover:opacity-100">
-                            <p className="text-white/90 text-sm leading-relaxed drop-shadow mt-3">
-                              {WING_HOVER_CONTENT[card.slug]?.description ??
-                                card.cardDescription}
-                            </p>
-                            {WING_HOVER_CONTENT[card.slug] && (
-                              <ul className="mt-3 space-y-1.5 inline-block text-left">
-                                {WING_HOVER_CONTENT[card.slug].points.map((point) => (
-                                  <li
-                                    key={point}
-                                    className="flex items-center gap-2 text-white/90 text-sm drop-shadow"
-                                  >
-                                    <CheckIcon className="text-[#f87171]" />
-                                    {point}
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
+                        {/* `my-auto` rather than `justify-center` does the
+                            centring, because a centred flex child that outgrows
+                            its scroll container puts its own top out of
+                            reach. */}
+                        <div className="col-start-1 row-start-1 flex flex-col px-5 py-4 text-center sm:px-6 sm:py-5 lg:absolute lg:inset-0 lg:py-0 lg:opacity-0 lg:transition-opacity lg:duration-300 lg:group-hover:opacity-100">
+                          <div className="my-auto">
+                            <h3 className="font-heading text-white text-xl lg:text-2xl font-bold drop-shadow-lg lg:-translate-y-6 lg:opacity-0 lg:transition-all lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                              {card.title}
+                            </h3>
+                            <div className="lg:translate-y-6 lg:opacity-0 lg:transition-all lg:duration-500 lg:delay-100 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                              {/* Tighter on the narrowest phones so the copy
+                                  still clears the 4:3 frame without scrolling
+                                  inside it: at 360px the description, the three
+                                  checkpoints and the old spacing ran 22px past
+                                  the frame. */}
+                              <p className="text-white/90 text-sm leading-normal sm:leading-relaxed drop-shadow mt-2 sm:mt-3">
+                                {WING_HOVER_CONTENT[card.slug]?.description ??
+                                  card.cardDescription}
+                              </p>
+                              {WING_HOVER_CONTENT[card.slug] && (
+                                <ul className="mt-2 space-y-1 sm:mt-3 sm:space-y-1.5 inline-block text-left">
+                                  {WING_HOVER_CONTENT[card.slug].points.map((point) => (
+                                    <li
+                                      key={point}
+                                      className="flex items-center gap-2 text-white/90 text-sm drop-shadow"
+                                    >
+                                      <CheckIcon className="text-[#f87171]" />
+                                      {point}
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
                           </div>
                         </div>
                       </Link>

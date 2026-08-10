@@ -1,9 +1,18 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, MapPin, Clock, Phone } from "lucide-react";
+import VideoSoundToggle from "@/components/ui/VideoSoundToggle";
+
+/* The same campus film that runs on the homepage, reused as the hero backdrop.
+   The poster is the film's own opening frame, so there is no jump from still
+   to video once the first frame decodes — and it stays put as the backdrop if
+   the video never loads at all. */
+const HERO_VIDEO = "/videos/walkthrough-desktop.mp4";
+const HERO_POSTER = "/videos/walkthrough-poster.jpg";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -13,25 +22,112 @@ const fadeUp = {
 };
 
 export default function CampusTourPage() {
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+  /* Set when the visitor silences the film by hand. Nothing below re-arms
+     sound over an explicit choice to mute. */
+  const mutedByVisitorRef = useRef(false);
+
+  /*
+   * The film runs with sound, and is paused and silenced the moment the hero
+   * leaves the screen — so its audio never follows the visitor down the page,
+   * and a film nobody is looking at stops costing bandwidth.
+   *
+   * Audible playback is not ours to grant, though: browsers only allow it once
+   * the visitor has interacted with the page, and until then the unmuted
+   * play() below rejects — some browsers pause the element merely for unmuting
+   * it. Muted playback is the fallback so the picture runs either way, and the
+   * first real interaction anywhere on the page is the gesture the browser was
+   * holding out for, so sound is retried then.
+   */
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    let onScreen = true;
+    const playWithSound = () => {
+      if (!onScreen) return;
+      video.muted = mutedByVisitorRef.current;
+      void video.play().catch(() => {
+        video.muted = true;
+        void video.play().catch(() => {});
+      });
+    };
+    playWithSound();
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (!onScreen) {
+          video.muted = true;
+          video.pause();
+          return;
+        }
+        playWithSound();
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(video);
+
+    const retrySound = () => {
+      if (video.muted && !mutedByVisitorRef.current) playWithSound();
+    };
+    /* Scrolling does not count as the interaction browsers are waiting for —
+       only a pointer or key press does. */
+    const gestures = ["pointerdown", "keydown", "touchstart"] as const;
+    gestures.forEach((type) =>
+      window.addEventListener(type, retrySound, { once: true, passive: true })
+    );
+
+    return () => {
+      observer.disconnect();
+      gestures.forEach((type) => window.removeEventListener(type, retrySound));
+    };
+  }, []);
+
   return (
     <>
-      {/* ══════ HERO — Full-width image with overlay ══════ */}
+      {/* ══════ HERO — Full-width walkthrough video with overlay ══════ */}
       <section className="relative w-full h-hero flex items-end overflow-hidden">
+        {/* `muted` and `playsInline` are what make autoplay permitted at all —
+            without them the browser refuses to start, and iOS takes the film
+            fullscreen instead of leaving it in the page. */}
+        <video
+          ref={heroVideoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={HERO_POSTER}
+          aria-label="A walk through the Khaitan World School campus"
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src={HERO_VIDEO} type="video/mp4" />
+        </video>
+        {/* Much deeper than the scrim the still image needed. The copy now sits
+            over a moving picture, so it has to survive every shot rather than
+            one chosen frame — and the film's brightest are whiteboards and
+            sunlit walls, against which white text at the old 0.38 disappeared
+            outright. Weighted to the bottom third, where the copy actually
+            sits, so the top of the frame stays open. */}
         <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url(/assets/campus-tour-hero.jpg)",
-          }}
-          role="img"
-          aria-label="A bright, bunting-lined corridor inside Khaitan World School"
-        />
-        <div
+          aria-hidden
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0.38) 100%)",
+              "linear-gradient(to bottom, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.42) 45%, rgba(0,0,0,0.72) 80%, rgba(0,0,0,0.85) 100%)",
           }}
+        />
+        {/* Top-right on phones: the bottom-right corner there already belongs
+            to the floating WhatsApp button and the hero copy runs the full
+            width. From lg both are clear, so it returns to the usual corner. */}
+        <VideoSoundToggle
+          videoRef={heroVideoRef}
+          label="campus walkthrough"
+          onToggle={(muted) => {
+            mutedByVisitorRef.current = muted;
+          }}
+          className="absolute top-4 right-4 lg:top-auto lg:bottom-8 lg:right-8"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
           <motion.p
@@ -62,37 +158,6 @@ export default function CampusTourPage() {
         </div>
       </section>
 
-      {/* ══════ VIRTUAL TOUR — Video walkthrough ══════ */}
-      <section className="py-12 bg-light-gray">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div {...fadeUp} className="text-center mb-8">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
-              Virtual <span className="text-maroon">Walkthrough</span>
-            </h2>
-            <p className="text-warm-gray text-lg max-w-2xl mx-auto">
-              Can&apos;t visit in person? Take a virtual tour of our campus from
-              wherever you are.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: "easeOut" as const }}
-            className="rounded-2xl overflow-hidden shadow-xl"
-          >
-            <iframe
-              src="https://www.youtube.com/embed/5IrjLq04KFM"
-              title="Khaitan World School Campus Tour"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-              className="w-full aspect-video"
-              style={{ border: 0 }}
-            />
-          </motion.div>
-        </div>
-      </section>
 
       {/* ══════ INTRO — Why visit KWS ══════ */}
       <section className="py-12 bg-[#faf7f2]">

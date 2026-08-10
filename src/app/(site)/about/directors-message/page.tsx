@@ -18,7 +18,7 @@ const directors = [
       "Every child enters school with a unique story, voice, strength and possibility. Our responsibility as educators is not to make children fit into predetermined moulds, but to create environments in which they feel known, valued and empowered to grow.",
       "I believe deeply in academic rigour, but academic achievement alone cannot be the final purpose of education. The world our children will inherit will require them to think independently, communicate with confidence, make responsible choices and respond to uncertainty with courage and adaptability. They will need knowledge, but they will also need empathy, resilience, curiosity, integrity and a strong sense of self.",
       "This is why student agency and social-emotional well-being remain pivotal. Children must have opportunities to ask questions, exercise choice, take ownership of their learning, learn from failure and discover that their voice matters. When children feel emotionally secure, intellectually challenged and genuinely trusted, meaningful learning becomes possible.",
-      "As an educator, school leader and mother, I remain convinced that the true measure of education is not simply how well children perform while they are in school, but who they become because of it.",
+      // "As an educator, school leader and mother, I remain convinced that the true measure of education is not simply how well children perform while they are in school, but who they become because of it.",
       "Our greatest responsibility is to prepare them not only to be exam-ready, but to be life-ready and future-ready, confident in their abilities, compassionate in their choices and prepared to contribute meaningfully to the world they will inherit.",
     ],
   },

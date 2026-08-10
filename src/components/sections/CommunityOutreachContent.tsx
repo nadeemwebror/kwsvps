@@ -130,7 +130,7 @@ export default function CommunityOutreachContent({
           {...fadeUp}
           className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight text-center mb-8"
         >
-          Outreach in <span className="text-maroon">pictures</span>
+          Outreach in <span className="text-maroon">action</span>
         </motion.h2>
         <ImageSlideshow slides={slides} />
       </section>
