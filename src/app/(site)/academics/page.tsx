@@ -133,36 +133,28 @@ export default function AcademicsPage() {
                       }}
                       className="group lg:flex-1 lg:hover:flex-[2.5] transition-all duration-500 ease-out min-w-0"
                     >
-                      {/* Touch screens have no hover, so below lg the reveal is
-                          simply always on: the copy sits over the image
-                          exactly as the hover state shows it, rather than in a
-                          block underneath that doubles the card's height. From
-                          lg it goes back to being hover-driven, so every hover
-                          class here is lg-gated (touch browsers latch :hover
-                          on tap and would otherwise strand the card
+                      {/* Touch screens have no hover, so below lg there is no
+                          reveal to drive: the photo keeps a clean 4:3 frame
+                          and the copy reads as a solid block after it. Laid
+                          over the image instead, the two fought each other —
+                          the copy needed a scrim dark enough to read against,
+                          which buried the picture — and the description plus
+                          three checkpoints had to be squeezed to clear the
+                          frame at 360px, where these cards sit inside a px-8
+                          panel and are only ~248px wide. Stacked, both are
+                          fully legible and the copy is never clipped.
+                          From lg it goes back to being hover-driven, so every
+                          hover class here is lg-gated (touch browsers latch
+                          :hover on tap and would otherwise strand the card
                           mid-transition). */}
-                      {/* Below lg the card is a 4:3 box rather than a height
-                          the copy pushes around: the image fills it, so a card
-                          that grew with its description would crop the photo
-                          tighter than its neighbours and no two cards in the
-                          column would frame alike.
-                          The spacer and the copy share one grid cell, which
-                          makes 4:3 a floor rather than a hard cap. That matters
-                          most here: these cards sit inside a px-8 panel, so on
-                          a 360px phone they are only ~248px wide and a strict
-                          4:3 box would clip the checkpoints outright. */}
                       <Link
                         href={`/academics/${card.slug}`}
-                        className="relative grid rounded-2xl overflow-hidden shadow-lg lg:block lg:h-full lg:group-hover:shadow-2xl transition-shadow duration-300"
+                        className="relative flex flex-col rounded-2xl overflow-hidden shadow-lg lg:block lg:h-full lg:group-hover:shadow-2xl transition-shadow duration-300"
                         aria-label={`View ${card.title} details`}
                       >
-                        <div aria-hidden className="col-start-1 row-start-1 aspect-4/3 lg:hidden" />
-
-                        {/* Image area. Below lg it is pulled out of the flow so
-                            the copy laid over it is what sets the card's
-                            height; at lg the image is back in the flow and its
-                            own height is the card. */}
-                        <div className="absolute inset-0 lg:relative lg:inset-auto lg:h-72">
+                        {/* Image area — a 4:3 block below lg, its own fixed
+                            height from lg, in the flow at both. */}
+                        <div className="relative aspect-4/3 w-full shrink-0 lg:aspect-auto lg:h-72">
                           <Image
                             src={card.heroImage}
                             alt={card.title}
@@ -170,8 +162,8 @@ export default function AcademicsPage() {
                             sizes="(max-width: 1023px) 100vw, 33vw"
                             className="object-cover"
                           />
-                          {/* Resting state at lg only — below lg the overlay is
-                              always up and carries the title itself, so this
+                          {/* Resting state at lg only — below lg the block
+                              underneath carries the title itself, so this
                               would just repeat it. */}
                           <div className="hidden lg:block absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-opacity duration-500 lg:group-hover:opacity-0" />
                           <div className="hidden lg:block absolute bottom-0 left-0 right-0 px-5 py-4 text-center transition-opacity duration-300 lg:group-hover:opacity-0">
@@ -181,37 +173,44 @@ export default function AcademicsPage() {
                           </div>
                         </div>
 
-                        {/* Darkened image — permanent below lg, faded in on
-                            hover from lg */}
-                        <div className="absolute inset-0 bg-black/60 lg:opacity-0 lg:transition-opacity lg:duration-500 lg:group-hover:opacity-100" />
+                        {/* Darkened image behind the hover copy — from lg only,
+                            since below lg nothing is laid over the photo. */}
+                        <div className="hidden lg:block absolute inset-0 bg-black/60 lg:opacity-0 lg:transition-opacity lg:duration-500 lg:group-hover:opacity-100" />
 
-                        {/* `my-auto` rather than `justify-center` does the
+                        {/* Copy. Below lg it is the block after the photo —
+                            taupe, the Enquire Now grey, matching the tiles
+                            HoverMediaCard renders on the programme pages so
+                            the two card patterns read as one system; flex-1 so
+                            cards in a row still end level. From lg it covers
+                            the tile again.
+                            `my-auto` rather than `justify-center` does the
                             centring, because a centred flex child that outgrows
                             its scroll container puts its own top out of
                             reach. */}
-                        <div className="col-start-1 row-start-1 flex flex-col px-5 py-4 text-center sm:px-6 sm:py-5 lg:absolute lg:inset-0 lg:py-0 lg:opacity-0 lg:transition-opacity lg:duration-300 lg:group-hover:opacity-100">
+                        <div className="relative flex flex-1 flex-col bg-taupe px-5 py-4 text-center sm:px-6 sm:py-5 lg:absolute lg:inset-0 lg:flex-none lg:bg-transparent lg:py-0 lg:opacity-0 lg:transition-opacity lg:duration-300 lg:group-hover:opacity-100">
                           <div className="my-auto">
-                            <h3 className="font-heading text-white text-xl lg:text-2xl font-bold drop-shadow-lg lg:-translate-y-6 lg:opacity-0 lg:transition-all lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                            <h3 className="font-heading text-white text-xl lg:text-2xl font-bold lg:drop-shadow-lg lg:-translate-y-6 lg:opacity-0 lg:transition-all lg:duration-500 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                               {card.title}
                             </h3>
                             <div className="lg:translate-y-6 lg:opacity-0 lg:transition-all lg:duration-500 lg:delay-100 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-                              {/* Tighter on the narrowest phones so the copy
-                                  still clears the 4:3 frame without scrolling
-                                  inside it: at 360px the description, the three
-                                  checkpoints and the old spacing ran 22px past
-                                  the frame. */}
-                              <p className="text-white/90 text-sm leading-normal sm:leading-relaxed drop-shadow mt-2 sm:mt-3">
+                              {/* Full white below lg — at /90 this 14px copy
+                                  is under 4.5:1 against taupe. Over the
+                                  black/60 scrim at lg it has the headroom. */}
+                              <p className="text-white lg:text-white/90 text-sm leading-relaxed lg:drop-shadow mt-2 sm:mt-3">
                                 {WING_HOVER_CONTENT[card.slug]?.description ??
                                   card.cardDescription}
                               </p>
                               {WING_HOVER_CONTENT[card.slug] && (
-                                <ul className="mt-2 space-y-1 sm:mt-3 sm:space-y-1.5 inline-block text-left">
+                                <ul className="mt-3 space-y-1.5 inline-block text-left">
                                   {WING_HOVER_CONTENT[card.slug].points.map((point) => (
                                     <li
                                       key={point}
-                                      className="flex items-center gap-2 text-white/90 text-sm drop-shadow"
+                                      className="flex items-center gap-2 text-white lg:text-white/90 text-sm lg:drop-shadow"
                                     >
-                                      <CheckIcon className="text-[#f87171]" />
+                                      {/* The red tick is for the dark scrim it
+                                          sits on at lg; on taupe it goes muddy,
+                                          so below lg it takes the text colour. */}
+                                      <CheckIcon className="text-white lg:text-[#f87171]" />
                                       {point}
                                     </li>
                                   ))}
