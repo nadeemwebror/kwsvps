@@ -31,17 +31,25 @@ const to = (
 /* Blog posts that were migrated into the CMS keep their own article. Only one
    changed slug on the way across. */
 const MIGRATED_POSTS: LegacyRedirect[] = [
-  {
-    // Slug gained a suffix during migration.
-    source: "/how-i-went-from-lazy-student-to-a-success",
-    destination: "/news/how-i-went-from-lazy-student-to-a-success-the-ultimate-guide",
-    permanent: true,
-  },
-  {
-    source: "/can-i-score-95-above-in-10th-boards",
-    destination: "/news/can-i-score-95-above-in-10th-boards",
-    permanent: true,
-  },
+  /* These two did not survive the migration. Both the old root-level slug and
+     the /news/ article are redirected, and they point straight at the
+     destination rather than hopping through /news/… first. */
+  ...to(
+    [
+      "/how-i-went-from-lazy-student-to-a-success",
+      "/news/how-i-went-from-lazy-student-to-a-success-the-ultimate-guide",
+    ],
+    "/",
+  ),
+  /* A board-results piece, so it lands on the wing that sits those exams
+     rather than the home page. */
+  ...to(
+    [
+      "/can-i-score-95-above-in-10th-boards",
+      "/news/can-i-score-95-above-in-10th-boards",
+    ],
+    "/academics/senior-school",
+  ),
   {
     source: "/how-much-screen-time-is-too-much-for-kids",
     destination: "/news/how-much-screen-time-is-too-much-for-kids",
