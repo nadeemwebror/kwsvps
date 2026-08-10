@@ -76,10 +76,13 @@ export default function Hero() {
           but a 320px screen wraps the headline onto a third line and the chips
           onto a fourth row, and a hard square would crop the headline off the
           top. There the hero simply grows instead. */}
-      <div className="relative z-10 min-h-[100vw] md:min-h-0 md:h-full max-w-7xl mx-auto px-5 sm:pl-14 sm:pr-6 md:pl-20 flex flex-col justify-end pb-16 sm:pb-20 md:pb-24">
+      <div className="relative z-10 min-h-[100vw] md:min-h-0 md:h-full max-w-7xl mx-auto px-5 sm:pl-14 sm:pr-6 md:pl-20 flex flex-col justify-end pb-10 sm:pb-20 md:pb-24">
+        {/* Everything below sm is a step down from the sm sizes: the copy is
+            what sets the square's height on a phone, so the smaller it is the
+            more of the film shows above it. Nothing from sm up changes. */}
         <motion.h1
           {...fadeUp(0.35)}
-          className="text-[#faf7f2] font-extrabold text-[2rem] min-[380px]:text-[2.35rem] sm:text-[3.2rem] md:text-[3.8rem] lg:text-[4.4rem] leading-[1.06] sm:leading-[1.02] tracking-[-0.02em] max-w-[12em]"
+          className="text-[#faf7f2] font-extrabold text-[1.55rem] min-[380px]:text-[1.8rem] sm:text-[3.2rem] md:text-[3.8rem] lg:text-[4.4rem] leading-[1.12] sm:leading-[1.02] tracking-[-0.02em] max-w-[12em]"
           style={{ fontFamily: "var(--font-fraunces), serif" }}
         >
           Ghaziabad&apos;s first{" "}
@@ -102,7 +105,7 @@ export default function Hero() {
 
         <motion.p
           {...fadeUp(0.5)}
-          className="mt-4 sm:mt-6 max-w-[34rem] text-[0.98rem] sm:text-[1.05rem] md:text-[1.2rem] leading-[1.6] text-[#faf6f2]/92"
+          className="mt-2.5 sm:mt-6 max-w-[34rem] text-[0.85rem] sm:text-[1.05rem] md:text-[1.2rem] leading-[1.5] sm:leading-[1.6] text-[#faf6f2]/92"
         >
           At Khaitan World School we follow a flexible,
           dynamic and outcome-driven approach, so every child learns with joy
@@ -110,11 +113,11 @@ export default function Hero() {
         </motion.p>
 
         {/* Credential chips */}
-        <motion.ul {...fadeUp(0.65)} className="mt-5 sm:mt-8 flex flex-wrap gap-2">
+        <motion.ul {...fadeUp(0.65)} className="mt-3 sm:mt-8 flex flex-wrap gap-1.5 sm:gap-2">
           {CHIPS.map((chip) => (
             <li
               key={chip}
-              className="rounded-full border border-white/25 bg-maroon px-[11px] py-[5px] text-[0.8rem] font-semibold leading-[1.5] text-[#faf7f2]"
+              className="rounded-full border border-white/25 bg-maroon px-2 py-[3px] text-[0.68rem] sm:px-[11px] sm:py-[5px] sm:text-[0.8rem] font-semibold leading-[1.5] text-[#faf7f2]"
             >
               {chip}
             </li>
