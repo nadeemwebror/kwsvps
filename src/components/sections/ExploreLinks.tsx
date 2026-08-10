@@ -118,7 +118,7 @@ const SECTIONS: ExploreSection[] = [
     id: "life",
     segments: [
       "newsletters",
-      "gallery",
+      // "gallery" is gone — the route was removed and now redirects to /awards.
       "enrichment-clubs",
       "wellbeing",
       "house-system",
@@ -132,9 +132,7 @@ const SECTIONS: ExploreSection[] = [
       { label: "House System", href: "/house-system" },
       { label: "Student Leadership", href: "/student-leadership" },
       { label: "Outbound Adventures", href: "/outbound-adventures" },
-      { label: "News", href: "/news" },
       { label: "Newsletters", href: "/newsletters" },
-      { label: "Gallery", href: "/gallery" },
       { label: "Kautukam", href: "/enrichment-clubs" },
       { label: "Community Outreach", href: "/community-outreach" },
       { label: "Well-being & Counselling", href: "/wellbeing" },
