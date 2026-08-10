@@ -241,8 +241,6 @@ export default function AdmissionEnquiryPage() {
                 <option>Class VIII</option>
                 <option>Class IX</option>
                 <option>Class X</option>
-                <option>Class XI</option>
-                <option>Class XII</option>
               </select>
             </div>
             <div>
