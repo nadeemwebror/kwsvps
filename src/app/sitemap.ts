@@ -18,7 +18,6 @@ const STATIC_ROUTES = [
   "/admissions/fee-structure",
   "/admissions/guidelines",
   "/about/faqs",
-  "/gallery",
   "/campus-tour",
   "/contact",
   "/news",

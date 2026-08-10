@@ -26,6 +26,19 @@ const nextConfig: NextConfig = {
       { source: "/blog/:slug", destination: "/news/:slug", permanent: true },
       // Spotlight has been folded into Achievements.
       { source: "/spotlight", destination: "/achievements", permanent: false },
+      // Gallery now lives inside Awards. Left temporary like the other
+      // consolidations above: a 308 is cached by browsers indefinitely, so
+      // reversing this would strand anyone who had already followed it.
+      { source: "/gallery", destination: "/awards", permanent: false },
+      // Statutory documents were /docs/<slug> on WordPress. The slugs carried
+      // over unchanged, so every old link lands on its own document page; a
+      // slug we do not hold falls through to the index rather than a 404.
+      {
+        source: "/docs/:slug",
+        destination: "/about/statutory-compliances/:slug",
+        permanent: true,
+      },
+      { source: "/docs", destination: "/about/statutory-compliances", permanent: true },
       // News now surfaces as "PR News" under Life@KWS.
       { source: "/pr-news", destination: "/news", permanent: false },
       { source: "/pr-news/:slug", destination: "/news/:slug", permanent: false },

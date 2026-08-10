@@ -13,9 +13,11 @@ import AdmissionPopup from "@/components/ui/AdmissionPopup";
 export default function Home() {
   return (
     <>
-      {/* Home page only — the creative greets arrivals, it does not follow
+      {/* Open House popup — hidden for now. The component and its styles are
+          untouched; drop the comment markers to bring it back.
+          Home page only — the creative greets arrivals, it does not follow
           them around the site. */}
-      <AdmissionPopup />
+      {/* <AdmissionPopup /> */}
       <Hero />
       {/* <Legacy /> */}
       <LearningPrograms />
