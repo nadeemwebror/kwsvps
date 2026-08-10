@@ -120,7 +120,7 @@ const complianceItems: {
   {
     no: 15,
     label: "Student Strength",
-    value: "500+",
+    value: "650+",
   },
   {
     no: 16,
@@ -139,9 +139,9 @@ const facilityItems = [
   { label: "Dance Rooms", available: true },
   { label: "Music Rooms", available: true },
   { label: "Health & Medical Check-up", available: true },
-  { label: "Swimming Pool", available: false },
-  { label: "Gymnasium", available: false },
-  { label: "Hostels", available: false },
+  // { label: "Swimming Pool", available: false },
+  // { label: "Gymnasium", available: false },
+  // { label: "Hostels", available: false },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -328,9 +328,20 @@ export default function StatutoryCompliancesPage() {
                     CBSE mandatory public disclosure. Scroll the table sideways
                     to read the Details column.
                   </caption>
+                  {/* The number column is sized here rather than on the cells.
+                      It carried `w-10` on the header alone — 40px, less than
+                      the 32px of its own padding plus a two-digit number — so
+                      the browser ignored it and let the content decide the
+                      width, which is why the numbers did not line up with the
+                      indent of the sub-rows below them. */}
+                  <colgroup>
+                    <col className="w-14" />
+                    <col className="w-[38%]" />
+                    <col />
+                  </colgroup>
                   <thead>
                     <tr className="bg-maroon text-white">
-                      <th className="px-4 py-4 font-semibold text-xs uppercase tracking-wider w-10 text-center">
+                      <th className="px-2 py-4 font-semibold text-xs uppercase tracking-wider text-center">
                         #
                       </th>
                       <th className="px-4 py-4 font-semibold text-xs uppercase tracking-wider">
@@ -349,7 +360,7 @@ export default function StatutoryCompliancesPage() {
                         <tr
                           className={i % 2 === 0 ? "bg-[#faf7f2]" : "bg-[#f2ece2]"}
                         >
-                          <td className="px-4 py-3.5 text-maroon font-bold text-sm text-center align-top">
+                          <td className="px-2 py-3.5 text-maroon font-bold text-sm text-center align-top tabular-nums">
                             {item.no}
                           </td>
                           <td className="px-4 py-3.5 text-charcoal font-medium text-sm align-top">
@@ -366,8 +377,8 @@ export default function StatutoryCompliancesPage() {
                               i % 2 === 0 ? "bg-[#faf7f2]" : "bg-[#f2ece2]"
                             }
                           >
-                            <td className="px-4 py-2" />
-                            <td className="px-4 py-2 pl-10 text-warm-gray text-sm italic">
+                            <td className="px-2 py-2" />
+                            <td className="px-4 py-2 pl-8 text-warm-gray text-sm italic">
                               {s.label}
                             </td>
                             <td className="px-4 py-2 text-charcoal text-sm font-medium">
@@ -381,45 +392,7 @@ export default function StatutoryCompliancesPage() {
                 </table>
               </motion.div>
 
-              {/* ── Section 2 — Campus Facilities ── */}
-              <motion.h2
-                {...fadeUp}
-                className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mt-16 mb-3"
-              >
-                Campus <span className="text-maroon">Facilities</span>
-              </motion.h2>
-              <motion.p
-                {...fadeUp}
-                className="text-warm-gray leading-relaxed mb-8 max-w-3xl"
-              >
-                Overview of infrastructure and amenities available on campus.
-              </motion.p>
-
-              <motion.div
-                {...fadeUp}
-                className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10"
-              >
-                {facilityItems.map((f) => (
-                  <div
-                    key={f.label}
-                    className={`flex items-center gap-3 rounded-xl border px-5 py-4 ${
-                      f.available
-                        ? "border-green-100 bg-green-50/40"
-                        : "border-gray-100 bg-gray-50/40"
-                    }`}
-                  >
-                    {f.available ? <CheckIcon /> : <CrossIcon />}
-                    <span
-                      className={`text-sm font-medium ${
-                        f.available ? "text-charcoal" : "text-warm-gray/60"
-                      }`}
-                    >
-                      {f.label}
-                    </span>
-                  </div>
-                ))}
-              </motion.div>
-
+       
               {/* ── Section 3 — View Documents ── */}
               <motion.h2
                 {...fadeUp}
