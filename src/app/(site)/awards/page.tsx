@@ -17,6 +17,7 @@ import {
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 import PhotoLightbox from "@/components/ui/PhotoLightbox";
 import { medalMomentCount } from "@/lib/medal-moments";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 /* ── How the school is recognised ──
    `image` is the photo/creative for the card; entries without one fall back
@@ -172,12 +173,10 @@ export default function AwardsPage() {
   return (
     <>
       {/* ══════ HERO ══════ */}
-      <section className="relative w-full h-hero flex items-end overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/awards/hero.jpg)" }}
-          role="img"
-          aria-label="KWS receiving the Education World India School Grand Jury Rankings 2025-26 award on stage"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero overflow-hidden">
+        <HeroBackground
+          src="/awards/hero.jpg"
+          alt="KWS receiving the Education World India School Grand Jury Rankings 2025-26 award on stage"
         />
         <div
           className="absolute inset-0"
@@ -186,7 +185,7 @@ export default function AwardsPage() {
               "linear-gradient(to bottom, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0.38) 100%)",
           }}
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

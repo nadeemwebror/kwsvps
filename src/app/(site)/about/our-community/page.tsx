@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { COMMUNITY_SECTIONS } from "@/lib/community";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -16,15 +17,13 @@ export default function OurCommunityPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative w-full h-hero flex items-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/directorup.jpg)" }}
-          role="img"
-          aria-label="Our Community — Khaitan World School"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
+        <HeroBackground
+          src="/assets/directorup.jpg"
+          alt="Our Community — Khaitan World School"
         />
         <div className="absolute inset-0 bg-black/8" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

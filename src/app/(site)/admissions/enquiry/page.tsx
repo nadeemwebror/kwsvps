@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Phone, Mail, ArrowRight, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -137,15 +138,10 @@ export default function AdmissionEnquiryPage() {
   return (
     <>
       {/* ── Hero with Title Overlay — gives the transparent navbar a dark backdrop ── */}
-      <section className="relative w-full h-hero flex items-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url('/assets/enquiry-hero.jpg')",
-          }}
-          role="img"
-          aria-label="Families meeting the admissions team in the Khaitan World School reception lounge"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
+        <HeroBackground
+          src="/assets/enquiry-hero.jpg"
+          alt="Families meeting the admissions team in the Khaitan World School reception lounge"
         />
         {/* The photo is a bright, white-walled room and the title sits over a
             pale wooden floor, so white type needs a wash under it to read.

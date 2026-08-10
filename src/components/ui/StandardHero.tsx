@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ImagePlus } from "lucide-react";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 interface StandardHeroProps {
   title: string;
@@ -24,14 +25,9 @@ export default function StandardHero({
   scrim = "flat",
 }: StandardHeroProps) {
   return (
-    <section className="relative w-full h-hero flex items-end">
+    <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
       {image ? (
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url('${image}')` }}
-          role="img"
-          aria-label={`${title} — Khaitan World School`}
-        />
+        <HeroBackground src={image} alt={`${title} — Khaitan World School`} />
       ) : (
         <div className="absolute inset-0 bg-charcoal flex flex-col items-center justify-center gap-2 text-white/50">
           <ImagePlus size={40} className="opacity-70" />
@@ -49,7 +45,7 @@ export default function StandardHero({
       ) : (
         <div className="absolute inset-0 bg-black/8" />
       )}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

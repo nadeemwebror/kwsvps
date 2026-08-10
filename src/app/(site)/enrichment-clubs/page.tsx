@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 /* ── The clubs on offer, split by the grades they run for ──
    `image` is optional: a club without a photograph yet falls back to the
@@ -201,12 +202,10 @@ export default function KautukamPage() {
   return (
     <>
       {/* ══════ HERO ══════ */}
-      <section className="relative w-full h-hero flex items-end overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/enrichment-clubs-hero.jpg)" }}
-          role="img"
-          aria-label="Students gathered around a camera on a tripod for an outdoor photography club session"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero overflow-hidden">
+        <HeroBackground
+          src="/assets/enrichment-clubs-hero.jpg"
+          alt="Students gathered around a camera on a tripod for an outdoor photography club session"
         />
         <div
           className="absolute inset-0"
@@ -215,7 +214,7 @@ export default function KautukamPage() {
               "linear-gradient(to bottom, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0.38) 100%)",
           }}
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

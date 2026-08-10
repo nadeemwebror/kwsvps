@@ -74,7 +74,7 @@ export default function WingDetail({
   return (
     <>
       {/* ── Hero with Title Overlay — swap in program.heroVideo when ready ── */}
-      <section className="relative w-full h-hero flex items-end">
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
         {program.heroVideo ? (
           <video
             className="absolute inset-0 w-full h-full object-cover"

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { HeartHandshake, Sparkles, Wind, Users } from "lucide-react";
 import ImageSlideshow, { type Slide } from "@/components/ui/ImageSlideshow";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
@@ -69,12 +70,10 @@ export default function WellbeingPage() {
   return (
     <>
       {/* ══════ HERO ══════ */}
-      <section className="relative w-full h-hero flex items-end overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/wellbeing-hero.jpg)" }}
-          role="img"
-          aria-label="Students sitting in a circle for a mindfulness session at Khaitan World School"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero overflow-hidden">
+        <HeroBackground
+          src="/assets/wellbeing-hero.jpg"
+          alt="Students sitting in a circle for a mindfulness session at Khaitan World School"
         />
         {/* The photo is evenly lit mid-grey carpet, with nothing dark under the
             title, so the light wash the darker heroes use left it barely
@@ -86,7 +85,7 @@ export default function WellbeingPage() {
               "linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.44) 60%, rgba(0,0,0,0.72) 100%)",
           }}
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

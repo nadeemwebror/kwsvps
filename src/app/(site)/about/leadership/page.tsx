@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import LeadershipGrid from "@/components/leadership/LeadershipGrid";
 import { people } from "@/lib/leadership";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -15,17 +16,13 @@ export default function LeadershipPage() {
   return (
     <>
       {/* Hero — matches the other About Us pages */}
-      <section className="relative w-full h-hero flex items-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url(/images/leadership/our_leadership_banner.jpg)",
-          }}
-          role="img"
-          aria-label="Our Leadership — Khaitan World School"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
+        <HeroBackground
+          src="/images/leadership/our_leadership_banner.jpg"
+          alt="Our Leadership — Khaitan World School"
         />
         <div className="absolute inset-0 bg-black/8" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

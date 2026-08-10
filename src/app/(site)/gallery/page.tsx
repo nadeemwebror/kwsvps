@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 /* ── Gallery photos (public/images/gallery) ── */
 const galleryItems = [
@@ -54,16 +55,13 @@ export default function GalleryPage() {
   return (
     <>
       {/* ── Hero with Title Overlay ── */}
-      <section className="relative w-full h-hero flex items-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url('/assets/inaugurationceremony6.jpg')",
-          }}
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
+        <HeroBackground
+          src="/assets/inaugurationceremony6.jpg"
+          alt="The Khaitan World School inauguration ceremony"
         />
         <div className="absolute inset-0 bg-black/8" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

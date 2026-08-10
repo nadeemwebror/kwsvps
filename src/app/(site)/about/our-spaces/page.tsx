@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
@@ -105,18 +106,13 @@ export default function OurSpacesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative w-full h-hero flex items-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url(/assets/our-spaces-hero.jpg)",
-          }}
-          role="img"
-          aria-label="Children playing in the outdoor play area at Khaitan World School, with the pirate-ship climbing frame and climbing structures"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
+        <HeroBackground
+          src="/assets/our-spaces-hero.jpg"
+          alt="Children playing in the outdoor play area at Khaitan World School, with the pirate-ship climbing frame and climbing structures"
         />
         <div className="absolute inset-0 bg-black/8" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-28 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-28 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

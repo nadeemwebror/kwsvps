@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -28,11 +29,10 @@ export default function EventsContent({
           artwork's near-white background — and the scrim exists only to keep
           such a title legible. The heading stays in the markup for screen
           readers and search engines, which cannot read type baked into a JPEG. */}
-      <section className="relative w-full h-hero overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          aria-hidden="true"
-          style={{ backgroundImage: "url(/assets/events-hero.jpg)" }}
+      <section className="relative w-full aspect-square overflow-hidden md:aspect-auto md:h-hero">
+        <HeroBackground
+          src="/assets/events-hero.jpg"
+          alt=""
         />
         <h1 className="sr-only">Upcoming Events</h1>
       </section>

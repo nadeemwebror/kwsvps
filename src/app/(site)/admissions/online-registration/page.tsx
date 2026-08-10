@@ -9,6 +9,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { REGISTRATION_URL } from "@/lib/constants";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 const requiredDocuments = [
   "Recent photograph of the child and both parents (JPEG/JPG format)",
@@ -47,14 +48,10 @@ export default function OnlineRegistrationPage() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="relative w-full h-hero flex items-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url('/assets/online-registration-hero.jpg')",
-          }}
-          role="img"
-          aria-label="Parents walking their children up the red carpet to the Khaitan World School entrance"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
+        <HeroBackground
+          src="/assets/online-registration-hero.jpg"
+          alt="Parents walking their children up the red carpet to the Khaitan World School entrance"
         />
         {/* Bright daylight photo, so the flat 8% wash the darker heroes use left
             the white title barely legible. Weighted to the bottom, where the
@@ -66,7 +63,7 @@ export default function OnlineRegistrationPage() {
               "linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.44) 60%, rgba(0,0,0,0.72) 100%)",
           }}
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

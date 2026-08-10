@@ -6,6 +6,7 @@ import { Plus, Minus } from "lucide-react";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
 import SplitSlideshow from "@/components/ui/SplitSlideshow";
 import type { CommunitySection } from "@/lib/community";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -35,18 +36,16 @@ export default function CommunityDetail({
   return (
     <>
       {/* Hero */}
-      <section className="relative w-full h-hero flex items-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${section.heroImage})` }}
-          role="img"
-          aria-label={`${section.title} — Khaitan World School`}
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
+        <HeroBackground
+          src={section.heroImage}
+          alt={`${section.title} — Khaitan World School`}
         />
         <div className="absolute inset-0 bg-black/8" />
         {/* Bottom scrim — the hero titles sit on the photo, and the brighter
             banners washed the white text out without it */}
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black/65 to-transparent" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}

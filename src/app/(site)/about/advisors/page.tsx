@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
@@ -56,21 +57,16 @@ export default function AdvisorsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative w-full h-hero flex items-end">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url(/assets/advisors-hero.jpg)",
-          }}
-          role="img"
-          aria-label="Our Advisors — Khaitan World School"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
+        <HeroBackground
+          src="/assets/advisors-hero.jpg"
+          alt="Our Advisors — Khaitan World School"
         />
         <div className="absolute inset-0 bg-black/8" />
         {/* The atrium floor under the title is bright enough to swallow white
             text, so this hero adds a bottom scrim to the shared /8 wash. */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/45 via-45% to-transparent" />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

@@ -8,6 +8,7 @@ import type { Program } from "@/lib/programs";
 import HoverMediaCard from "@/components/ui/HoverMediaCard";
 import ImageSlideshow from "@/components/ui/ImageSlideshow";
 import Testimonials from "@/components/sections/Testimonials";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -59,7 +60,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
   return (
     <>
       {/* Hero with Title Overlay — swap in program.heroVideo when ready */}
-      <section className="relative w-full h-hero flex items-end">
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero">
         {program.heroVideo ? (
           <video
             className="absolute inset-0 w-full h-full object-cover"
@@ -72,11 +73,9 @@ export default function ProgramDetail({ program }: { program: Program }) {
           />
         ) : program.heroBanner ? (
           /* no film yet — this programme has a banner photo to stand in */
-          <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url('${program.heroBanner}')` }}
-            role="img"
-            aria-label={`${program.title} — Khaitan World School`}
+          <HeroBackground
+            src={program.heroBanner}
+            alt={`${program.title} — Khaitan World School`}
           />
         ) : (
           <div className="absolute inset-0 bg-charcoal flex flex-col items-center justify-center gap-2 text-white/50">
@@ -95,7 +94,7 @@ export default function ProgramDetail({ program }: { program: Program }) {
         ) : (
           <div className="absolute inset-0 bg-black/8" />
         )}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

@@ -87,7 +87,7 @@ export default function CampusTourPage() {
   return (
     <>
       {/* ══════ HERO — Full-width walkthrough video with overlay ══════ */}
-      <section className="relative w-full h-hero flex items-end overflow-hidden">
+      <section className="relative w-full aspect-square flex items-end overflow-hidden md:aspect-auto md:h-hero">
         {/* `muted` and `playsInline` are what make autoplay permitted at all —
             without them the browser refuses to start, and iOS takes the film
             fullscreen instead of leaving it in the page. */}

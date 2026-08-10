@@ -7,6 +7,7 @@ import Link from "next/link";
 import AdmissionCTA from "@/components/sections/AdmissionCTA";
 import PdfThumbnail from "@/components/ui/PdfThumbnail";
 import PdfFlipbook from "@/components/ui/PdfFlipbook";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 /* ── Buzz@KWS editions ──
    `pdf` is the file dropped into public/newsletters/ — the card thumbnail is
@@ -60,12 +61,10 @@ export default function NewslettersPage() {
   return (
     <>
       {/* ══════ HERO ══════ */}
-      <section className="relative w-full h-hero flex items-end overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/newsletters-hero.jpg)" }}
-          role="img"
-          aria-label="Buzz@KWS — the Khaitan World School newsletter banner"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero overflow-hidden">
+        <HeroBackground
+          src="/assets/newsletters-hero.jpg"
+          alt="Buzz@KWS — the Khaitan World School newsletter banner"
         />
         <div
           className="absolute inset-0"
@@ -74,7 +73,7 @@ export default function NewslettersPage() {
               "linear-gradient(to bottom, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.22) 70%, rgba(0,0,0,0.38) 100%)",
           }}
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

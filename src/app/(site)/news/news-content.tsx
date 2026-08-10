@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
@@ -18,12 +19,10 @@ export default function NewsContent({
   return (
     <>
       {/* ══════ HERO ══════ */}
-      <section className="relative w-full h-hero flex items-end overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/assets/news-hero.jpg)" }}
-          role="img"
-          aria-label="Khaitan World School students speaking at a lectern during a school assembly"
+      <section className="relative w-full aspect-square flex items-end md:aspect-auto md:h-hero overflow-hidden">
+        <HeroBackground
+          src="/assets/news-hero.jpg"
+          alt="Khaitan World School students speaking at a lectern during a school assembly"
         />
         {/* Brightly lit room with a white lectern under the title, so the light
             house wash left the white type barely legible. Weighted to the
@@ -35,7 +34,7 @@ export default function NewsContent({
               "linear-gradient(to bottom, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.44) 60%, rgba(0,0,0,0.72) 100%)",
           }}
         />
-        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-20 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 pb-10 md:pb-20 w-full">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
