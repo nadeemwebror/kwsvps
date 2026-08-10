@@ -18,7 +18,26 @@ const fadeUp = {
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
+/**
+ * Carries the tail of a heading in maroon.
+ *
+ * A trailing parenthetical is taken whole — "Upper Foundation Programme
+ * (Grades 1 to 2)" reads as a name plus its class range, and accenting only the
+ * last space-delimited token left a stray "2)" in red. Otherwise it is the last
+ * word, as before.
+ */
 function accentLastWord(text: string) {
+  const parenthetical = text.match(/^(.*?)(\([^()]*\))\s*$/);
+  if (parenthetical) {
+    const [, before, bracket] = parenthetical;
+    return (
+      <>
+        {before}
+        <span className="text-maroon">{bracket}</span>
+      </>
+    );
+  }
+
   const words = text.split(" ");
   return (
     <>

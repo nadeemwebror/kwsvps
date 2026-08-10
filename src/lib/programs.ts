@@ -170,16 +170,17 @@ export const PROGRAMS: Program[] = [
           {
             title: "Core learning areas",
             items: [
-              "Personal and Socio-Emotional Development",
-              "Language and Communication",
-              "Physical Health and Skills",
-              "Critical Thinking",
-              "Exploration",
+              "Social Emotional Development",
+              "Physical Development",
+              "Experiential Learning",
+              "Music and Movement",
+              "Creative Arts",
+              "Positive Habits",
             ],
           },
           {
             title: "Specialized areas",
-            items: ["Literacy", "Numeracy", "World Awareness", "Arts and Design"],
+            items: ["Literacy", "Numeracy", "Unit of Inquiry", "Arts and Design"],
           },
         ],
       },
@@ -212,7 +213,7 @@ export const PROGRAMS: Program[] = [
       {
         heading: "Upper Foundation Programme (Grades 1 to 2)",
         paragraphs: [
-          "KWS's Upper Foundation fosters an immersive learning experience through hands-on exploration. The curriculum centers on holistic language development, covering listening, speaking, reading and writing. Our mathematics module uses the CPA method, ensuring comprehensive understanding.",
+          "The Upper Foundation in KWS fosters an immersive learning experience through hands-on exploration. The curriculum centers on holistic language development, covering listening, speaking, reading and writing. Our mathematics module uses the CPA method, ensuring comprehensive understanding.",
           "Additionally, we emphasize arts and physical education, honing learners' creativity and physical capabilities, equipping them for their future learning journey.",
         ],
       },
@@ -509,6 +510,11 @@ export const PROGRAMS: Program[] = [
       {
         caption: "Model United Nations: where students learn diplomacy, debate, and informed perspectives.",
         image: "/assets/senior/slide-model-united-nations-final.jpeg",
+      },
+      {
+        caption:
+          "Workshop on Cyber Bullying by Dr Rakshit Tandon — Cyber Security Evangelist.",
+        image: "/assets/senior/slide-cyber-safety-workshop.jpg",
       },
     ],
     learningHeading: "Learning Designed for Purpose",

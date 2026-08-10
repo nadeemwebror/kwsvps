@@ -8,10 +8,14 @@ import FamiliesWhoChoseKhaitan from "@/components/sections/FamiliesWhoChoseKhait
 import PeopleBehindSchool from "@/components/sections/PeopleBehindSchool";
 import Recognitions from "@/components/sections/Recognitions";
 import AdmissionEnquiry from "@/components/sections/AdmissionEnquiry";
+import AdmissionPopup from "@/components/ui/AdmissionPopup";
 
 export default function Home() {
   return (
     <>
+      {/* Home page only — the creative greets arrivals, it does not follow
+          them around the site. */}
+      <AdmissionPopup />
       <Hero />
       {/* <Legacy /> */}
       <LearningPrograms />

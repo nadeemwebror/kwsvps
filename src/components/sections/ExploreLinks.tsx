@@ -70,7 +70,12 @@ const SECTIONS: ExploreSection[] = [
   },
   {
     id: "academics",
-    segments: ["academics"],
+    // News sits at its own top-level route rather than under /academics, and
+    // its listing is filtered by wing — a story belongs to Foundation, Junior
+    // or Senior — so the strip a reader wants next is the programmes, not the
+    // rest of school life. Covers the article pages under /news/… too, since
+    // this matches on the first URL segment.
+    segments: ["academics", "news"],
     title: "Explore our academics",
     // SEWA sits at /sewa rather than under /academics, so it isn't part of
     // PROGRAMS and is appended by hand. Well-being and SEEL are folded into
@@ -112,7 +117,6 @@ const SECTIONS: ExploreSection[] = [
   {
     id: "life",
     segments: [
-      "news",
       "newsletters",
       "gallery",
       "enrichment-clubs",
