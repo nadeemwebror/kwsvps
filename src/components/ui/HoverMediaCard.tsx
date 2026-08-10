@@ -11,10 +11,12 @@ import { ChevronDown, ImagePlus } from "lucide-react";
  *
  * Below lg there is no hover to reveal that description — and on pages like
  * the wing details or PE's "Learning in Action" it is most of the section's
- * content — so the panel is simply always up there. It sits over the image
- * rather than in a block underneath, sized to its own copy and anchored to the
- * bottom of the tile, which keeps the photo visible above it and costs the
- * card no height beyond the tile itself.
+ * content — so the card stops being an overlay altogether: the photo keeps a
+ * clean 4:3 frame and the title and copy read as a solid block underneath it.
+ * Laying the panel over the photo meant the two fought each other — the copy
+ * needed a scrim dark enough to read against, which buried the picture the
+ * tile had just downloaded. Stacked, both are fully legible and the copy is
+ * never clipped by the frame however long it runs.
  *
  * From lg the panel goes back to sliding up on hover over a fixed-height
  * image, so every hover-driven class is lg-gated. The tap/keyboard toggle
@@ -50,20 +52,17 @@ export default function HoverMediaCard({
       role="button"
       tabIndex={0}
       aria-expanded={open}
-      className={`group relative grid overflow-hidden rounded-2xl lg:block lg:h-64 ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl lg:block lg:h-64 ${
         image
           ? "shadow-md"
           : "border-2 border-dashed border-warm-gray/40 bg-white/70"
       }`}
     >
-      {/* Ratio floor. This and the panel share one grid cell, so below lg the
-          tile is 4:3 wherever the copy fits inside it and gives way only where
-          it genuinely cannot — the photo is cropped the same on every tile
-          instead of by however long each description happens to be. */}
-      <div aria-hidden className="col-start-1 row-start-1 aspect-4/3 lg:hidden" />
-
-      {/* Image area — fills the whole tile at every size */}
-      <div className="absolute inset-0">
+      {/* Image area. Below lg it is a 4:3 block in the flow, so the photo is
+          cropped the same on every tile instead of by however long each
+          description happens to be. From lg it is pulled out of the flow again
+          and fills the whole tile, which the panel then covers on hover. */}
+      <div className="relative aspect-4/3 w-full shrink-0 lg:absolute lg:inset-0 lg:aspect-auto lg:w-auto">
         {image ? (
           /* Real photo */
           // eslint-disable-next-line @next/next/no-img-element
@@ -75,18 +74,19 @@ export default function HoverMediaCard({
             className="absolute inset-0 w-full h-full object-cover"
           />
         ) : (
-          /* Placeholder body */
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-warm-gray/80 pb-10">
+          /* Placeholder body — the lg padding clears the title bar, which only
+             sits over the image at that range */
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-warm-gray/80 lg:pb-10">
             <ImagePlus size={28} className="opacity-60" />
             <span className="text-xs font-medium">Image Placeholder</span>
           </div>
         )}
 
-        {/* Title bar — the resting state at lg. Below lg the panel is always up
-            and carries the title itself, so this would just repeat it. The
-            chevron is the only cue that the panel opens, so it shows just
-            where the panel is the reveal: at lg, on a coarse pointer. The
-            matching pr keeps the centred title from running under it. */}
+        {/* Title bar — the resting state at lg. Below lg the block underneath
+            carries the title itself, so this would just repeat it. The chevron
+            is the only cue that the panel opens, so it shows just where the
+            panel is the reveal: at lg, on a coarse pointer. The matching pr
+            keeps the centred title from running under it. */}
         <div className="hidden lg:block absolute bottom-0 inset-x-0 bg-charcoal/85 text-white px-4 py-3">
           <h4 className="font-serif text-sm md:text-base font-bold leading-snug text-center lg:pointer-coarse:pr-6">
             {title}
@@ -101,19 +101,17 @@ export default function HoverMediaCard({
         </div>
       </div>
 
-      {/* Description panel. Below lg it sits at the foot of the tile, as tall
-          as its own copy. It is translucent there rather than the solid maroon
-          of the hover state: the panel is permanent on a phone, and at /95 a
-          description of this length covered the photo outright — the tile
-          downloaded an image nobody ever saw. At /80 the photo reads through
-          and white text still clears AA against it, even over the brightest
-          frames.
-          From lg it covers the tile and slides up from the bottom on hover, so
-          it can go solid; long content scrolls inside it, and once it reaches
-          the end the scroll chains to the page (no overscroll-contain, so the
-          wheel is never trapped). */}
+      {/* Description. Below lg it is the block after the photo — taupe, the
+          Enquire Now grey, so a column of these tiles reads as photos with
+          captions rather than a stack of red panels; flex-1 lets it take the
+          slack when a grid row is taller than this card's own copy, so tiles
+          in a row still end level.
+          From lg it covers the tile and slides up from the bottom on hover;
+          long content scrolls inside it, and once it reaches the end the
+          scroll chains to the page (no overscroll-contain, so the wheel is
+          never trapped). */}
       <div
-        className={`col-start-1 row-start-1 self-end flex flex-col bg-maroon/80 text-white px-5 py-4 md:px-6 md:py-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-full lg:overflow-y-auto lg:bg-maroon/95 lg:transition-transform lg:duration-500 lg:ease-out ${
+        className={`flex flex-1 flex-col bg-taupe text-white px-5 py-4 md:px-6 md:py-5 lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-full lg:flex-none lg:overflow-y-auto lg:bg-maroon/95 lg:py-4 lg:transition-transform lg:duration-500 lg:ease-out ${
           open
             ? "lg:translate-y-0"
             : "lg:translate-y-full lg:group-hover:translate-y-0"
@@ -121,8 +119,12 @@ export default function HoverMediaCard({
       >
         {/* my-auto centers short content and still lets long content scroll from the top */}
         <div className="lg:my-auto">
-          <h4 className="font-serif text-lg font-bold mb-3">{title}</h4>
-          <p className="text-white/85 text-sm leading-relaxed">{description}</p>
+          <h4 className="font-serif text-lg font-bold mb-2 md:mb-3">{title}</h4>
+          {/* Full white below lg: at /85 this 14px copy is only 3.9:1 against
+              taupe. It clears AA at /85 over the darker maroon panel. */}
+          <p className="text-white lg:text-white/85 text-sm leading-relaxed">
+            {description}
+          </p>
         </div>
       </div>
     </motion.div>
