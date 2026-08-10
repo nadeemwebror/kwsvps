@@ -4,6 +4,7 @@ import { Geist, Playfair_Display, Josefin_Sans, Caveat, Lobster, Fraunces, Instr
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
+
 /** Google Tag Manager container — everything else (GA4, Ads, pixels) is
     configured inside GTM rather than added to the site. */
 const GTM_ID = "GTM-W5M9V93J";
