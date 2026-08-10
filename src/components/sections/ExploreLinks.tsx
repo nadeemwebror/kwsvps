@@ -151,6 +151,12 @@ const SECTIONS: ExploreSection[] = [
 const PATH_SECTION_OVERRIDES: Record<string, string[]> = {
   // Lives under /about, but belongs with the campus pages
   "/about/our-spaces": ["campus"],
+  // Also under /about by URL, but the questions are admissions questions — the
+  // menu lists FAQs under ADMISSION, and so does the Admissions strip.
+  "/about/faqs": ["admissions"],
+  // A top-level route with no section of its own. Most people who reach it are
+  // partway through enquiring, so the Admissions strip is what they want next.
+  "/contact": ["admissions"],
   // Top-level route, but reached from the menu under Academics > Spirit
   "/sewa": ["academics"],
   // Both are listed under Academics *and* Life @KWS in the menu, so either
