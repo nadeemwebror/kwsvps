@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -21,18 +21,24 @@ import HeroBackground from "@/components/ui/HeroBackground";
 
 /* ── How the school is recognised ──
    `image` is the photo/creative for the card; entries without one fall back
-   to a branded panel with the icon. */
+   to a branded panel with the icon. `emphasis` and `italic` are the parts of
+   the label to carry in bold and italic — each has to appear in `label`
+   verbatim, and the two must not overlap. */
 const schoolRecognition = [
   {
-    value: "#1",
+    value: "Ranked #1",
     label: "Times School Survey, Ghaziabad Innovators Category, 2024 and 2025",
+    italic: "Times School Survey",
+    emphasis: "Ghaziabad Innovators Category",
     image: "/awards/recognition/times-survey.jpg",
     alt: "Khaitan World School ranked #1 in the Times School Survey, Innovators Category",
     icon: Trophy,
   },
   {
-    value: "2024-25",
-    label: "Ranked in the Education world India Rankings",
+    value: "Among Top 10 Schools",
+    emphasis: "Co-ed Day Schools category",
+    italic: "Among Top 10",
+    label: "Among Top 10 in the Co-ed Day Schools category in the EducationWorld India School Rankings 2024–25.",
     image: "/awards/recognition/recycling-champion-v4.jpg",
     alt: "KWS student making recycled handmade paper from pulp in the school's Unit for Nature workshop",
     icon: Recycle,
@@ -51,7 +57,13 @@ const schoolRecognition = [
     alt: "Microsoft Elevate certificate recognising Khaitan World School as a Microsoft Showcase School for 2025-26",
     icon: Star,
   },
- 
+  {
+    value: "2026-27",
+    label: "Advancing Global Standards with Council of British International Schools (COBIS)",
+    image: "/awards/recognition/cobis-affiliate-school.jpg",
+    alt: "COBIS certificate awarding Khaitan World School completion of the COBIS Affiliate School Programme, August 2026",
+    icon: Award,
+  },
 ];
 
 /* ── Honours our students have earned ──
@@ -167,6 +179,54 @@ const fadeUp = {
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
+/** A recognition label, with its `italic` and `emphasis` phrases marked up.
+    Labels stay plain strings in the data above so they read as copy rather than
+    markup; a phrase that isn't found in its label is simply skipped, so a typo
+    loses the styling rather than the words. */
+function RecognitionLabel({
+  label,
+  emphasis,
+  italic,
+}: {
+  label: string;
+  emphasis?: string;
+  italic?: string;
+}) {
+  const marks: { text: string; tag: "em" | "strong" }[] = [];
+  if (italic) marks.push({ text: italic, tag: "em" });
+  if (emphasis) marks.push({ text: emphasis, tag: "strong" });
+
+  const found = marks
+    .map((mark) => ({ ...mark, at: label.indexOf(mark.text) }))
+    .filter((mark) => mark.at !== -1)
+    .sort((a, b) => a.at - b.at);
+
+  if (!found.length) return <>{label}</>;
+
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  found.forEach((mark, i) => {
+    // Two phrases that overlap would nest badly — the later one is dropped.
+    if (mark.at < cursor) return;
+    if (mark.at > cursor) parts.push(label.slice(cursor, mark.at));
+    parts.push(
+      mark.tag === "em" ? (
+        <em key={i} className="italic">
+          {mark.text}
+        </em>
+      ) : (
+        <strong key={i} className="font-bold text-charcoal">
+          {mark.text}
+        </strong>
+      )
+    );
+    cursor = mark.at + mark.text.length;
+  });
+  if (cursor < label.length) parts.push(label.slice(cursor));
+
+  return <>{parts}</>;
+}
+
 export default function AwardsPage() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -227,15 +287,19 @@ export default function AwardsPage() {
 
       {/* ══════ HOW THE SCHOOL IS RECOGNISED ══════ */}
       <section className="py-12 bg-[#faf7f2]">
-        <div className="max-w-7xl mx-auto px-6">
+        {/* Wider than the max-w-7xl the rest of the page runs at. Five cards at
+            the width they already have need ~1550px of row, and squeezing them
+            into 1280 would have shrunk every card to fit the container instead
+            of the other way round. */}
+        <div className="max-w-[1600px] mx-auto px-6">
           <motion.div {...fadeUp} className="text-center mb-10">
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-4">
               How the school is <span className="text-maroon">recognised</span>
             </h2>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {schoolRecognition.map(({ value, label, image, alt, icon: Icon }) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8">
+            {schoolRecognition.map(({ value, label, emphasis, italic, image, alt, icon: Icon }) => (
               <motion.div
                 key={label}
                 {...fadeUp}
@@ -262,7 +326,11 @@ export default function AwardsPage() {
                   </div>
                   <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mx-auto mb-4" />
                   <p className="text-warm-gray text-[15px] leading-relaxed">
-                    {label}
+                    <RecognitionLabel
+                      label={label}
+                      emphasis={emphasis}
+                      italic={italic}
+                    />
                   </p>
                 </div>
               </motion.div>

@@ -498,7 +498,7 @@ export default function AdmissionEnquiryPage() {
             </div>
           </a>
           <a
-            href="mailto:admission@khaitanworld.com"
+            href="mailto:admissions@khaitanworld.com"
             className="flex min-w-0 items-center gap-4 bg-[#faf7f2] rounded-2xl px-4 sm:px-6 py-4 shadow-sm hover:shadow-md transition-shadow"
           >
             <div className="w-12 h-12 bg-maroon/10 rounded-xl flex items-center justify-center shrink-0">
@@ -507,7 +507,7 @@ export default function AdmissionEnquiryPage() {
             <div className="min-w-0">
               <p className="text-sm text-warm-gray">Email Us</p>
               <p className="font-semibold text-charcoal">
-                admission@khaitanworld.com
+                admissions@khaitanworld.com
               </p>
             </div>
           </a>

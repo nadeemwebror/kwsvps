@@ -492,7 +492,7 @@ export const PROGRAMS: Program[] = [
     slideshow: [
       {
         caption: "Exploring technology through practice and real skills.",
-        image: "/assets/senior/slide-technology-in-practice_final.jpeg",
+        image: "/assets/senior/slide-technology-in-practice_final_v1.jpeg",
       },
       {
         caption: "One-minute JAM: confident thoughts on the spot",
@@ -887,13 +887,18 @@ export const PROGRAMS: Program[] = [
           "Building skill, coordination, and teamwork through Basketball.",
         image: "/assets/sports/pe-basketball.jpg",
       },
+      {
+        caption:
+          "Building balance, coordination, and confidence through skating.",
+        image: "/assets/sports/pe-skating.jpg",
+      },
     ],
     mediaCards: [
       {
         title: "Early Years PE",
         description:
-          "Football, basketball, and cricket offer students the thrill of team play while building coordination, strategy, and physical fitness. These sports strengthen teamwork, leadership, and confidence through practice, communication, and competitive spirit.",
-        image: "/assets/sports/pe-early-years.jpg",
+          "Strong Bodies. Confident Minds. PE in Early Years  nurtures movement, confidence and teamwork, helping every child discover what their body can do. Through joyful movement and purposeful play, our youngest learners build confidence, coordination and a lifelong love for being active.",
+             image: "/assets/sports/pe-early-years.jpg",
       },
       {
         title: "Team Sports",
@@ -1003,6 +1008,10 @@ export const PROGRAMS: Program[] = [
       {
         caption: "Design workstations where imagination becomes visual.",
         image: "/assets/digital-literacy/design-workstations-final.jpg",
+      },
+      {
+        caption: "Bringing Ideas to Life, Frame by Frame.",
+        image: "/assets/digital-literacy/animation-frame-by-frame.jpg",
       },
     ],
     mediaCards: [

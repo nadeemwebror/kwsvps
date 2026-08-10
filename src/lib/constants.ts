@@ -2,7 +2,7 @@ export const SCHOOL_NAME = "Khaitan World School";
 export const SCHOOL_TAGLINE = "Nurturing Minds, Shaping Futures";
 export const SCHOOL_ADDRESS = "At 05Km Stone, NH 58, Meerut Rd, opp. ITC Delhi, Ghaziabad, Uttar Pradesh 201017";
 export const SCHOOL_PHONE = ["+91-9289121401", "+91-9289121402"];
-export const SCHOOL_EMAIL = "admission@khaitanworld.com";
+export const SCHOOL_EMAIL = "admissions@khaitanworld.com";
 export const SCHOOL_AFFILIATION = "CBSE Affiliated";
 
 
@@ -113,21 +113,21 @@ export const PARENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
   /* All three are real Foundation parents, quoted with their own photos. */
   Foundation: [
     {
-      name: "Parents of Grade Nursery",
-      role: "",
+      name: "Ms. Ankita Khandelwal",
+      role: "Parent of Grade Nursery",
       text: "We are very happy with our experience at Khaitan World School. Since joining Nursery, Dhruv has become more social, curious, and eager to participate. Through stories, music, games, and hands-on activities, he enjoys learning in a warm and encouraging environment that is building a strong foundation.",
        image: "/assets/testimonials/parent-nursery.jpg",
     },
     {
-      name: "Parent of Grade 1",
-      role: "",
+      name: "Ms. Priti Sharma",
+      role: "Parent of Grade 1",
       text: "Our experience at Khaitan World School has been wonderful. The teachers understand that every child learns differently and use stories, games, and interactive activities to make learning engaging. Their patience and encouragement have helped our child feel confident, express ideas freely, and develop a genuine love for learning.",
           image: "/assets/testimonials/parent-grade-1-final.jpg",
     },
  
     {
-      name: "Parent of Grade 2",
-      role: "",
+      name: "Ms. Vithi Sharma",
+      role: "Parent of Grade 2",
       text: "We are very happy with our decision to enrol both our children in Grade 2 at Khaitan World School. The caring teachers, enjoyable learning, and warm environment have helped them settle in comfortably and look forward to school each day. We also appreciate the regular communication and support provided to parents.",
       image: "/assets/testimonials/parent-grade-2.jpg",
     },
@@ -135,19 +135,25 @@ export const PARENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
   Junior: [
     {
       name: "Ms. Narita Arora",
-      role: "Parent of Grade 5 Student",
+      role: "Parent of Grade 5",
       text: "What sets KWS apart is their genuine commitment to every child. The blend of academic rigor with creative expression and sports has helped my daughter discover talents she never knew she had.",
       image: `/assets/narita.jpg`,
     },
     {
-      name: "Parent of Aarna Wadhwa",
-      role: "Grade 3",
+      name: "Ms. Kiran",
+      role: "Parent of Grade 6",
+      text: "Khaitan World School has been a transformative experience for my child. The teachers are deeply invested in each student's growth, and the holistic approach to education is truly remarkable.",
+      image: `/assets/kirannew.jpg`,
+    },
+    {
+      name: "Ms. Nupur Wadhwa",
+      role: "Parent of Grade 3",
       text: "We are incredibly grateful to Khaitan World School for nurturing our child's confidence and overall personality. From a shy learner to a confident communicator, her transformation has been remarkable. The dedication and encouragement of the teachers have made a lasting impact on her growth and development.",
       image: "/assets/testimonials/parent-aarna-wadhwa.jpg",
     },
     {
-      name: "Parent of Revansh Mittan",
-      role: "Grade 4",
+      name: "Ms. Ekta Mittal & Dr. Priyank Mittal",
+      role: "Parents of Grade 4",
       text: "Being part of Khaitan World School since its early years has been wonderful. We've witnessed growth in the school's infrastructure, academics, and learning environment. Watching our child grow alongside the school has been rewarding, and we look forward to many more years ahead.",
        image: "/assets/testimonials/parent-revansh-mittan.jpg",
     },
@@ -156,23 +162,30 @@ export const PARENT_TESTIMONIALS: Record<ParentGroup, Testimonial[]> = {
   ],
   Senior: [
     {
-      name: "Ms. Kiran",
-      role: "Parent of Grade 8 Student",
-      text: "Khaitan World School has been a transformative experience for my child. The teachers are deeply invested in each student's growth, and the holistic approach to education is truly remarkable.",
-      image: `/assets/kirannew.jpg`,
+      name: "Mr. Ankush Jain",
+      role: "Parent of Grade 8",
+      text: "Four years into our journey, the growth in both our children continues to amaze us. Our 8th grader has become responsible and confident, standing up for others, while our 4th grader is curious, independent, and always eager to discover more. We value how deeply the teachers know and understand each child. We feel fortunate to be part of this school community.",
+      image: "/assets/testimonials/parent-ankush-jain.jpg",
     },
     {
-      name: "Parent of Grade 9",
-      role: "",
+      name: "Ms. Sarika Sharma",
+      role: "Parent of Grade 8",
+      text: "Khaitan World School has nurtured my child’s curiosity, confidence, and critical thinking through hands-on learning. He has become more expressive, independent, and enthusiastic about learning, while the school’s supportive environment has contributed meaningfully to his overall personality development.",
+      image: "/assets/testimonials/parent-sarika-sharma.jpg",
+    },
+    {
+      name: "Ms. Archana Shahi",
+      role: "Parent of Grade 9",
       text: "Our journey with Khaitan World School has been truly rewarding. The caring and supportive teachers make our children feel happy, valued, and excited to come to school every day. Seeing them return home with smiles is the greatest satisfaction for us.",
       image: "/assets/testimonials/parent-grade-9.jpg",
     },
     {
       name: "Mr. Bhupinder Singh",
-      role: "Parent of Grade 10 Student",
+      role: "Parent of Grade 10",
       text: "At KWS, learning goes beyond academics. The school’s holistic approach thoughtfully combines strong academics with sports, extracurricular activities, industry exposure, and real-world experiences, preparing students for life beyond the classroom. We are very happy and privileged to be part of the KWS family.",
       image: "/assets/testimonials/parent-sanchit-parmar.jpg",
     },
+
   ],
 };
 

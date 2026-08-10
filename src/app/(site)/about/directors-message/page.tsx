@@ -16,7 +16,7 @@ const directors = [
       "/assets/mamta_director.jpeg",
     paragraphs: [
       "Education, for me, has always been more than a profession; it is a lifelong commitment to helping children discover who they are and what they can become.",
-      "Every child enters school with a unique story, voice, strength and possibility. Our responsibility as educators is not to make children fit into predetermined moulds, but to create environments in which they feel known, valued and empowered to grow.",
+      // "Every child enters school with a unique story, voice, strength and possibility. Our responsibility as educators is not to make children fit into predetermined moulds, but to create environments in which they feel known, valued and empowered to grow.",
       "I believe deeply in academic rigour, but academic achievement alone cannot be the final purpose of education. The world our children will inherit will require them to think independently, communicate with confidence, make responsible choices and respond to uncertainty with courage and adaptability. They will need knowledge, but they will also need empathy, resilience, curiosity, integrity and a strong sense of self.",
       "This is why student agency and social-emotional well-being remain pivotal. Children must have opportunities to ask questions, exercise choice, take ownership of their learning, learn from failure and discover that their voice matters. When children feel emotionally secure, intellectually challenged and genuinely trusted, meaningful learning becomes possible.",
       // "As an educator, school leader and mother, I remain convinced that the true measure of education is not simply how well children perform while they are in school, but who they become because of it.",

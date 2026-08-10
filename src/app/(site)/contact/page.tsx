@@ -21,7 +21,7 @@ const contactInfo = [
   {
     icon: Mail,
     title: "Email Us",
-    lines: ["admission@khaitanworld.com", "info@khaitanworld.com"],
+    lines: ["admissions@khaitanworld.com", "info@khaitanworld.com"],
   },
   {
     icon: Clock,

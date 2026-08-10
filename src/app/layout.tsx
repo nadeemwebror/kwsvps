@@ -1,7 +1,23 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Playfair_Display, Josefin_Sans, Caveat, Lobster, Fraunces, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
+
+/** Google Tag Manager container — everything else (GA4, Ads, pixels) is
+    configured inside GTM rather than added to the site. */
+const GTM_ID = "GTM-W5M9V93J";
+
+/*
+ * Production only. Development traffic is a handful of people reloading the
+ * same pages all day, and none of it belongs in the numbers the container
+ * feeds. NODE_ENV is substituted at build time, so in a dev build the tags
+ * below compile away rather than being fetched and ignored.
+ *
+ * `next build && next start` counts as production — that is where to check the
+ * tag before a deploy, since `npm run dev` will not load it.
+ */
+const GTM_ENABLED = process.env.NODE_ENV === "production";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -79,7 +95,40 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${geist.variable} ${playfair.variable} ${josefin.variable} ${caveat.variable} ${lobster.variable} ${fraunces.variable} ${instrumentSans.variable} h-full antialiased`}>
-      <body className="min-h-full" suppressHydrationWarning>{children}</body>
+      <body className="min-h-full" suppressHydrationWarning>
+        {/* GTM's no-JavaScript fallback. It has to be the first thing in the
+            body, which is why it sits here rather than beside the script. */}
+        {GTM_ENABLED && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        )}
+        {children}
+        {/*
+         * GTM's loader, verbatim apart from the container id. The App Router
+         * has no hand-written <head>, so this goes through next/script:
+         * `afterInteractive` injects it into the head once the page is
+         * interactive, which is what Next recommends for tag managers and what
+         * @next/third-parties does internally. Loading it `beforeInteractive`
+         * would block first paint on a third-party request for no gain — GTM
+         * queues into dataLayer either way.
+         */}
+        {GTM_ENABLED && (
+          <Script id="google-tag-manager" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${GTM_ID}');`}
+          </Script>
+        )}
+      </body>
     </html>
   );
 }

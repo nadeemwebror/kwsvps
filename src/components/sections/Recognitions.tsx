@@ -22,8 +22,13 @@ const recognitions = [
     fit: "contain" as const,
   },
   {
+    title: "Among Top 10 Schools",
+    body: "Among Top 10 in the Co-ed Day Schools category in the EducationWorld India School Rankings 2024–25.",
+    image: "/assets/recognitions/education-world-top-10.jpg",
+  },
+  {
     title: "Education World India",
-    body: "Ranked in the 2025-26 India School Rankings",
+    body: "Ranked #2 in Ghaziabad and #6 in India for Learning Assessment & Outcomes Excellence — EducationWorld 2025–26",
     image: "/assets/recognitions/education-world-india.jpg",
   },
   {
@@ -36,6 +41,12 @@ const recognitions = [
     title: "Recycling Champion",
     body: "Unit for Nature pledge and sustainability recognition",
     image: "/assets/recognitions/recycling-champion.jpeg",
+  },
+  {
+    title: "COBIS Certified School",
+    body: "Completed the COBIS Affiliate School Programme (2026-27)",
+    image: "/assets/recognitions/cobis-affiliate-school.jpg",
+    fit: "contain" as const,
   },
 ];
 
@@ -92,8 +103,10 @@ export default function Recognitions() {
           </p>
         </motion.div>
 
-        {/* Four to a row at lg, and the hovered card widens while its
-            neighbours give up the space — same row as the sections above */}
+        {/* All six to a row at lg, and the hovered card widens while its
+            neighbours give up the space — same row as the sections above.
+            The basis has to leave room for the 24px gaps between them, so it
+            steps down as cards are added: 21% fitted four, 17% five, 14% six. */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -105,23 +118,29 @@ export default function Recognitions() {
             <motion.div
               key={recognition.title}
               variants={itemVariants}
-              className="min-w-0 [flex:1_1_100%] sm:[flex:1_1_45%] lg:[flex:1_1_21%] lg:hover:[flex:3.2_1_21%] transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
+              className="min-w-0 [flex:1_1_100%] sm:[flex:1_1_45%] lg:[flex:1_1_14%] lg:hover:[flex:3.2_1_14%] transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
             >
               <div className="group relative rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
-                {/* Image area. Award creatives and certificates carry their own
-                    typography, so those are set `fit: "contain"` and sit whole
-                    on the card's paper; photographs fill the frame. */}
+                {/* Image area, square. Award creatives and certificates carry
+                    their own typography, so those are set `fit: "contain"` and
+                    sit whole on white — the certificates are white-backed
+                    themselves, so anything tinted showed as a visible border
+                    around them; photographs fill the frame.
+                    A square is what lets a contained certificate show at full
+                    width — the old fixed 288px height was taller than a card is
+                    wide once five share the row, so landscape certificates were
+                    shrunk to fit the height and stranded in empty bands. */}
                 {recognition.image ? (
                   <div
-                    className={`h-72 bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-105 ${
+                    className={`aspect-square bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-105 ${
                       recognition.fit === "contain"
-                        ? "bg-contain bg-[#faf7f2]"
+                        ? "bg-contain bg-white"
                         : "bg-cover"
                     }`}
                     style={{ backgroundImage: `url(${recognition.image})` }}
                   />
                 ) : (
-                  <div className="h-72 bg-[#dcd7cd] flex flex-col items-center justify-center gap-2 text-[#221d22]/45">
+                  <div className="aspect-square bg-[#dcd7cd] flex flex-col items-center justify-center gap-2 text-[#221d22]/45">
                     <ImagePlus size={40} className="opacity-70" />
                     <span className="text-sm font-medium">
                       Image Placeholder

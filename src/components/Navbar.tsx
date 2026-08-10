@@ -543,6 +543,20 @@ export default function Navbar() {
             ))}
           </div>
 
+          {/* COBIS mark — sits between the contact block and the centred Khaitan
+              logo, so it reads on the left of the bar. Kept to lg like the
+              contact details it follows: below that the bar is already the
+              Khaitan logo plus three 44px touch targets and the Microsoft mark,
+              with nothing to spare on a 320px screen. */}
+          {/* <Image
+            src="/cobis_logo.png"
+            alt="COBIS Affiliate School"
+            width={833}
+            height={300}
+            priority
+            className="hidden lg:block object-contain brightness-0 invert shrink-0 h-10 w-auto ml-4 xl:ml-6"
+          /> */}
+
           {/* Center — Khaitan logo */}
           <Link
             href="/"
@@ -648,8 +662,8 @@ export default function Navbar() {
             <Image
               src="/microsoft_logo.png"
               alt="Microsoft Showcase School"
-              width={120}
-              height={120}
+              width={150}
+              height={150}
               priority
               className="object-contain brightness-0 invert shrink-0 h-9 min-[380px]:h-12 md:h-14 w-auto ml-1 sm:ml-2 md:ml-3"
             />

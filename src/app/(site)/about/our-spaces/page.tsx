@@ -9,11 +9,6 @@ import HeroBackground from "@/components/ui/HeroBackground";
 
 const spaces = [
   {
-    name: "School Building",
-    desc: "A smart learning environment blending traditional and modern architecture.",
-    image: "/assets/our-spaces-school-building.jpg",
-  },
-  {
     name: "Learning Studios",
     desc: "Physical space as the third teacher, carefully designed for academic mastery.",
     image: "/assets/our-spaces-learning-studios.jpg",
@@ -21,47 +16,17 @@ const spaces = [
   {
     name: "Corridors & Central Atrium",
     desc: "Wide, spacious corridors with meaningful learning resources.",
-    image: "/assets/technology_thumbnail.jpg",
+    image: "/assets/our-spaces-central-atrium.jpg",
   },
   {
-    name: "Creative Arts Studio",
-    desc: "Aesthetically designed space with materials for exploring art in different mediums.",
-    image: "/assets/our-spaces-creative-arts-studio.jpg",
+    name: "Innovation Hub",
+    desc: "Where curiosity meets technology, and ideas turn into innovation.",
+    image: "/assets/our-spaces-innovation-hub.jpg",
   },
   {
-    name: "Multi-purpose Hall",
-    desc: "A collaborative open space for dynamic learning and activities.",
-    image: "/assets/our-spaces-multi-purpose-hall.jpg",
-  },
-  {
-    name: "Music Studio",
-    desc: "Equipped with interactive whiteboard, sound system, and a variety of instruments.",
-    image: "/assets/our-spaces-music-studio.jpg",
-  },
-  {
-    name: "Dance Studio",
-    desc: "Spacious, well-lit room with mirror wall for different dance techniques.",
-    image: "/assets/our-spaces-dance-studio.jpg",
-  },
-  {
-    name: "School Infirmary",
-    desc: "Fully equipped 2-bed infirmary with experienced nurse and hospital tie-up.",
-    image: "/assets/our-spaces-infirmary.jpg",
-  },
-  {
-    name: "Surveillance Room",
-    desc: "Centralized Surveillance Room for continuous campus monitoring, safety, and security.",
-    image: "/assets/our-spaces-surveillance-room.jpg",
-  },
-  {
-    name: "Sports Arena",
-    desc: "A dynamic Sports Arena that builds fitness, teamwork, discipline, and sporting excellence.",
-    image: "/assets/our-spaces-sports-arena.jpg",
-  },
-  {
-    name: "Sensory Play Garden",
-    desc: "A thoughtfully designed Sensory Play Garden that encourages exploration, movement, creativity, and joyful discovery.",
-    image: "/assets/our-spaces-sensory-play-garden.jpg",
+    name: "Science Lab",
+    desc: "Science Lab designed for exploration, experimentation, and discovery.",
+    image: "/assets/our-spaces-science-lab.jpg",
   },
   {
     name: "Amphitheatre",
@@ -74,10 +39,103 @@ const spaces = [
     image: "/assets/our-spaces-auditorium.jpg",
   },
   {
-    name: "Innovation Hub",
-    desc: "Where curiosity meets technology, and ideas turn into innovation.",
-    image: "/assets/our-spaces-innovation-hub.jpg",
+    name: "Multi-purpose Hall",
+    desc: "A collaborative open space for dynamic learning and activities.",
+    image: "/assets/our-spaces-multi-purpose-hall.jpg",
   },
+  {
+    name: "Khelo Room",
+    desc: "A vibrant early-years space where purposeful play builds creativity, curiosity, and social skills.",
+    image: "/assets/our-spaces-khelo-room.jpg",
+  },
+  {
+    name: "Music Studio",
+    desc: "Equipped with interactive whiteboard, sound system, and a variety of instruments.",
+    image: "/assets/our-spaces-music-studio.jpg",
+  },
+  {
+    name: "Visual Arts Studio",
+    desc: "Aesthetically designed space with materials for exploring art in different mediums.",
+    image: "/assets/our-spaces-creative-arts-studio.jpg",
+  },
+  {
+    name: "Dance Studio",
+    desc: "Spacious, well-lit room with mirror wall for different dance techniques.",
+    image: "/assets/our-spaces-dance-studio.jpg",
+  },
+
+  {
+    name: "Library",
+    desc: "A welcoming library that inspires reading, reflection, and independent learning.",
+    image: "/assets/our-spaces-library.jpg",
+  },
+
+ 
+
+  {
+    name: "Cafeteria",
+    desc: "A welcoming cafeteria offering nutritious meals in a clean and comfortable setting.",
+    image: "/assets/our-spaces-cafeteria.jpg",
+  },
+  {
+    name: "School Infirmary",
+    desc: "Fully equipped 2-bed infirmary with experienced nurse and hospital tie-up.",
+    image: "/assets/our-spaces-infirmary.jpg",
+  },
+  {
+    name: "Surveillance Room",
+    desc: "Centralized Surveillance Room for continuous campus monitoring, safety, and security.",
+    image: "/assets/our-spaces-surveillance-room.jpg",
+  },
+  {
+    name: "Covered Sports Arena",
+    desc: "A versatile, all-weather space for active play, skill development, and team sports.",
+    image: "/assets/our-spaces-sports-arena.jpg",
+  },
+  {
+    name: "Sensory Play Garden",
+    desc: "A thoughtfully designed Sensory Play Garden that encourages exploration, movement, creativity, and joyful discovery.",
+    image: "/assets/our-spaces-sensory-play-garden.jpg",
+  },
+  {
+    name: "Futsal Court",
+    desc: "A dynamic futsal arena that builds teamwork, coordination, and sporting confidence.",
+    image: "/assets/our-spaces-futsal-court.jpg",
+  },
+  {
+    name: "Basketball Court",
+    desc: "A vibrant outdoor court that builds coordination, teamwork, and sporting confidence.",
+    image: "/assets/our-spaces-basketball-court.jpg",
+  },
+  {
+    name: "Badminton Court",
+    desc: "A purpose-built space for focused practice, energetic play, and competitive spirit.",
+    image: "/assets/our-spaces-badminton-court.jpg",
+  },
+  {
+    name: "Cricket Pitch",
+    desc: "A dedicated space for developing batting, bowling, and fielding skills.",
+    image: "/assets/our-spaces-cricket-pitch.jpg",
+  },
+  {
+    name: "Table Tennis Arena",
+    desc: "A dynamic space for developing precision, coordination, and quick decision-making.",
+    image: "/assets/our-spaces-table-tennis-arena.jpg",
+  },
+  {
+    name: "Shooting Range",
+    desc: "A purpose-built space for developing focus, precision, control, and discipline.",
+    image: "/assets/our-spaces-shooting-range.jpg",
+  },
+  {
+    name: "Skating Rink",
+    desc: "A dedicated Skating Rink where students build balance, coordination, and confidence.",
+    image: "/assets/our-spaces-skating-rink.jpg",
+  },
+
+
+
+
 ];
 
 /* ------------------------------------------------------------------ */
