@@ -36,23 +36,27 @@ const schoolRecognition = [
   },
   {
     value: "Among Top 10 Schools",
+    italic: "Education World India School Rankings",
     emphasis: "Co-ed Day Schools category",
-    italic: "Among Top 10",
-    label: "Among Top 10 in the Co-ed Day Schools category in the EducationWorld India School Rankings 2024–25.",
+    label: "Education World India School Rankings, Co-ed Day Schools category, 2024–25.",
     image: "/awards/recognition/recycling-champion-v4.jpg",
     alt: "KWS student making recycled handmade paper from pulp in the school's Unit for Nature workshop",
     icon: Recycle,
   },
   {
     value: "Ranked #2 in Ghaziabad & #6 in India",
-    label: "Ranked #2 in Ghaziabad and #6 in India for Learning Assessment & Outcomes Excellence — EducationWorld 2025–26",
+    italic: "Education World India School Rankings, ",
+    label: "Education World India School Rankings, Learning Assessment & Outcomes Excellence, 2025–26.",
+    emphasis: "Learning Assessment & Outcomes Excellence",
     image: "/awards/recognition/education-world-2025.jpg",
     alt: "KWS leadership with the Education World India School Rankings 2025-26 award",
     icon: Award,
   },
   {
     value: "Microsoft Showcase School",
-    label: "Selected as Microsoft Showcase School for 2025–26",
+    label: "Microsoft, Selected for 2025–26.",
+    italic: "Microsoft",
+    emphasis: "Microsoft Showcase School",
     image: "/awards/recognition/microsoft-showcase-school.jpg",
     alt: "Microsoft Elevate certificate recognising Khaitan World School as a Microsoft Showcase School for 2025-26",
     icon: Star,
@@ -60,6 +64,7 @@ const schoolRecognition = [
   {
     value: "Global Standards with COBIS",
     label: "Completed the Council of British International Schools (COBIS) Affiliate School Programme in August 2026.",
+    emphasis: "Council of British International Schools (COBIS) Affiliate School Programme",
     image: "/awards/recognition/cobis-affiliate-school.jpg",
     alt: "COBIS certificate awarding Khaitan World School completion of the COBIS Affiliate School Programme, August 2026",
     icon: Award,
@@ -321,7 +326,12 @@ export default function AwardsPage() {
                   )}
                 </div>
                 <div className="px-8 py-6 flex flex-col flex-1">
-                  <div className="font-heading text-2xl md:text-3xl font-bold text-maroon mb-3">
+                  {/* Sized for a phrase, not a number. These began as short
+                      values like "#1" and "2025-26", where 30px read as a
+                      headline figure; now that several are full phrases, the
+                      same size wrapped them over three lines in a card that is
+                      only a fifth of the row. */}
+                  <div className="font-heading text-lg md:text-xl font-bold text-maroon mb-3 text-balance">
                     {value}
                   </div>
                   <div className="w-12 h-[3px] bg-gradient-to-r from-maroon to-gold mx-auto mb-4" />

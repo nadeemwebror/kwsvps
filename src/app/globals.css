@@ -153,6 +153,29 @@
   box-shadow: 0 6px 28px rgba(157, 24, 31, 0.5);
 }
 
+/* Arrow that keeps nudging toward its label — used on the Open House call to
+   action. Small travel on purpose: it should read as an invitation to click,
+   not as something sliding off the button. */
+@keyframes nudge-right {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+.animate-nudge-right {
+  animation: nudge-right 1.3s ease-in-out infinite;
+}
+/* Visitors who ask for less motion get a still arrow rather than none — the
+   arrow is part of the label, not decoration. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-nudge-right {
+    animation: none;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

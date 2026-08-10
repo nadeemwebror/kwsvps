@@ -16,24 +16,24 @@ import MarkerWord from "@/components/ui/MarkerWord";
 
 const recognitions = [
   {
-    title: "Times School Survey",
-    body: "#1 in Ghaziabad, Innovators Category (2024 and 2025)",
+    title: "Ranked #1",
+    body: "Times School Survey, Ghaziabad Innovators Category, 2024 and 2025",
     image: "/assets/recognitions/times-school-survey.jpg",
     fit: "contain" as const,
   },
   {
     title: "Among Top 10 Schools",
-    body: "Among Top 10 in the Co-ed Day Schools category in the EducationWorld India School Rankings 2024–25.",
+    body: "Education World India School Rankings, Co-ed Day Schools category, 2024–25.",
     image: "/assets/recognitions/education-world-top-10.jpg",
   },
   {
-    title: "Education World India",
-    body: "Ranked #2 in Ghaziabad and #6 in India for Learning Assessment & Outcomes Excellence — EducationWorld 2025–26",
+    title: "Ranked #2 in Ghaziabad & #6 in India",
+    body: "Education World India School Rankings, Learning Assessment & Outcomes Excellence, 2025–26.",
     image: "/assets/recognitions/education-world-india.jpg",
   },
   {
     title: "Microsoft Showcase School",
-    body: "Recognised for 2025-26",
+    body: "Microsoft, Selected for 2025–26.",
     image: "/assets/recognitions/microsoft-showcase-school.jpg",
     fit: "contain" as const,
   },
@@ -43,8 +43,8 @@ const recognitions = [
     image: "/assets/recognitions/recycling-champion.jpeg",
   },
   {
-    title: "COBIS Certified School",
-    body: "Completed the COBIS Affiliate School Programme (2026-27)",
+    title: "Global Standards with COBIS",
+    body: "Completed the Council of British International Schools (COBIS) Affiliate School Programme in August 2026.",
     image: "/assets/recognitions/cobis-affiliate-school.jpg",
     fit: "contain" as const,
   },
@@ -103,10 +103,12 @@ export default function Recognitions() {
           </p>
         </motion.div>
 
-        {/* All six to a row at lg, and the hovered card widens while its
-            neighbours give up the space — same row as the sections above.
-            The basis has to leave room for the 24px gaps between them, so it
-            steps down as cards are added: 21% fitted four, 17% five, 14% six. */}
+        {/* Three to a row at lg, so six fill two rows and each card is wide
+            enough to read — squeezed onto one line they were down to ~185px,
+            which left the contained certificates too small to make out. A 30%
+            basis is what fits exactly three once the 24px gaps are counted; a
+            fourth cannot fit and wraps. The hovered card still widens while its
+            neighbours give up the space, as in the sections above. */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -118,7 +120,7 @@ export default function Recognitions() {
             <motion.div
               key={recognition.title}
               variants={itemVariants}
-              className="min-w-0 [flex:1_1_100%] sm:[flex:1_1_45%] lg:[flex:1_1_14%] lg:hover:[flex:3.2_1_14%] transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
+              className="min-w-0 [flex:1_1_100%] sm:[flex:1_1_45%] lg:[flex:1_1_30%] lg:hover:[flex:3.2_1_30%] transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
             >
               <div className="group relative rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
                 {/* Image area, square. Award creatives and certificates carry

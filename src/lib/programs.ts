@@ -496,7 +496,7 @@ export const PROGRAMS: Program[] = [
         image: "/assets/senior/slide-technology-in-practice_final_v1.jpeg",
       },
       {
-        caption: "One-minute JAM: confident thoughts on the spot",
+        caption: "One-minute JAM: confident thoughts on the spot.",
         image: "/assets/senior/slide-one-minute-jam-final.jpeg",
       },
       {
@@ -515,6 +515,33 @@ export const PROGRAMS: Program[] = [
         caption:
           "Workshop on Cyber Bullying by Dr Rakshit Tandon — Cyber Security Evangelist.",
         image: "/assets/senior/slide-cyber-safety-workshop.jpg",
+      },
+      {
+        caption:
+          "Strengthening resilience, self-awareness, and teamwork through an immersive mindset trip.",
+        image: "/assets/senior/slide-mindset-trip.jpg",
+      },
+      {
+        caption:
+          "Turning ideas into meaningful outcomes through Project-Based Learning.",
+        image: "/assets/senior/slide-project-based-learning.jpg",
+      },
+      {
+        // TODO: caption written from the photograph alone — swap in the actual
+        // speaker and session once known.
+        caption:
+          "A guest session in the library, where stories and ideas come alive for our readers.",
+        image: "/assets/senior/slide-library-guest-session.jpg",
+      },
+      {
+        caption:
+          "Building Awareness Through a Life Skills Sensitisation Workshop.",
+        image: "/assets/senior/slide-life-skills-workshop.jpg",
+      },
+      {
+        caption:
+          "Inspiring young changemakers to turn awareness into meaningful community action.",
+        image: "/assets/senior/slide-outreach-talk.jpg",
       },
     ],
     learningHeading: "Learning Designed for Purpose",
