@@ -8,7 +8,8 @@ import MarkerWord from "@/components/ui/MarkerWord";
  * "Our commitment — Six pillars of excellence." Built on the same card as the
  * Academics grid above: an image with a slim title strip, which darkens on
  * hover to bring the title and the pillar's description forward. No checklist
- * here — the description carries the card on its own.
+ * here — the description carries the card on its own. Below lg there is no
+ * hover to reveal that description, so the card renders it inline instead.
  *
  * `image` is empty on every pillar for now, so each card shows the shared
  * "Image Placeholder" panel; point it at a file in public/assets/ to fill one
@@ -119,36 +120,51 @@ export default function OurCommitment() {
               variants={itemVariants}
               className="min-w-0 [flex:1_1_100%] md:[flex:1_1_40%] lg:[flex:1_1_28%] lg:hover:[flex:3.2_1_28%] transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
             >
-              <div className="group relative rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+              {/* Below lg the card is image + a readable body; from lg it
+                  collapses back to the bare image the hover state acts on, so
+                  every hover-driven class here is lg-gated (touch browsers
+                  latch :hover on tap and would otherwise leave the title strip
+                  faded out). */}
+              <div className="group relative flex h-full flex-col rounded-xl overflow-hidden shadow-lg lg:hover:shadow-2xl transition-shadow duration-300 bg-white border border-[#211921]/10 lg:bg-transparent lg:border-0">
                 {/* Image area */}
-                {pillar.image ? (
-                  <div
-                    className="h-72 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                    style={{ backgroundImage: `url(${pillar.image})` }}
-                  />
-                ) : (
-                  <div className="h-72 bg-[#dcd7cd] flex flex-col items-center justify-center gap-2 text-[#221d22]/45">
-                    <ImagePlus size={40} className="opacity-70" />
-                    <span className="text-sm font-medium">
-                      Image Placeholder
-                    </span>
-                  </div>
-                )}
+                <div className="relative">
+                  {pillar.image ? (
+                    <div
+                      className="h-52 sm:h-60 lg:h-72 bg-cover bg-center transition-transform duration-700 lg:group-hover:scale-105"
+                      style={{ backgroundImage: `url(${pillar.image})` }}
+                    />
+                  ) : (
+                    <div className="h-52 sm:h-60 lg:h-72 bg-[#dcd7cd] flex flex-col items-center justify-center gap-2 text-[#221d22]/45">
+                      <ImagePlus size={40} className="opacity-70" />
+                      <span className="text-sm font-medium">
+                        Image Placeholder
+                      </span>
+                    </div>
+                  )}
 
-                {/* Slim strip — pillar name, hidden while the card is hovered */}
-                <div className="absolute inset-x-0 bottom-0 bg-charcoal/40 backdrop-blur-[2px] px-5 py-1.5 text-center transition-opacity duration-300 group-hover:opacity-0">
-                  <h3
-                    className="text-base font-bold text-white drop-shadow-lg"
-                    style={{ fontFamily: "var(--font-fraunces), serif" }}
-                  >
-                    {pillar.title}
-                  </h3>
+                  {/* Slim strip — pillar name, hidden while the card is hovered */}
+                  <div className="absolute inset-x-0 bottom-0 bg-charcoal/40 backdrop-blur-[2px] px-5 py-1.5 text-center transition-opacity duration-300 lg:group-hover:opacity-0">
+                    <h3
+                      className="text-base font-bold text-white drop-shadow-lg"
+                      style={{ fontFamily: "var(--font-fraunces), serif" }}
+                    >
+                      {pillar.title}
+                    </h3>
+                  </div>
                 </div>
 
-                {/* Hover state — darkened image with the title dropping in from
-                    the top and the description rising in from the bottom */}
-                <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                {/* Touch/small-screen body — the hover copy, always visible */}
+                <div className="px-5 py-4 lg:hidden">
+                  <p className="text-[#221d22]/70 text-[0.95rem] leading-[1.6]">
+                    {pillar.body}
+                  </p>
+                </div>
+
+                {/* Hover state (lg and up) — darkened image with the title
+                    dropping in from the top and the description rising in from
+                    the bottom */}
+                <div className="hidden lg:block absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="hidden lg:flex absolute inset-0 flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <h3
                     className="text-white text-2xl font-bold drop-shadow-lg -translate-y-6 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
                     style={{ fontFamily: "var(--font-fraunces), serif" }}

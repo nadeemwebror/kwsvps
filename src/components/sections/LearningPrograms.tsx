@@ -41,6 +41,25 @@ const itemVariants = {
   },
 };
 
+function CheckIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    >
+      <path d="m5 13 4 4L19 7" />
+    </svg>
+  );
+}
+
 export default function LearningPrograms() {
   return (
     <section
@@ -82,51 +101,104 @@ export default function LearningPrograms() {
           viewport={{ once: true, margin: "-50px" }}
           className="flex flex-wrap gap-6"
         >
-          {programs.filter((value)=> value.isHomeVisible != false).map((program) => (
+          {programs.filter((value)=> value.isHomeVisible != false).map((program) => {
+            /* Same copy the desktop hover overlay shows — rendered inline
+               below lg, where there is no hover to reveal it. */
+            const description =
+              hoverContent[program.slug]?.description ?? program.cardDescription;
+            const points = hoverContent[program.slug]?.points ?? [];
+
+            return (
             <motion.div
               key={program.slug}
               variants={itemVariants}
               className="min-w-0 [flex:1_1_100%] md:[flex:1_1_40%] lg:[flex:1_1_28%] lg:hover:[flex:3.2_1_28%] transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
             >
               <Link href={`/academics/${program.slug}`} className="block h-full">
-                <div className="group relative rounded-xl overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                {/* Below lg the card is image + a readable body; from lg it
+                    collapses back to the bare image the hover state acts on,
+                    so every hover-driven class here is lg-gated (touch
+                    browsers latch :hover on tap and would otherwise leave the
+                    title strip faded out). */}
+                <div className="group relative flex h-full flex-col rounded-xl overflow-hidden cursor-pointer shadow-lg lg:hover:shadow-2xl transition-shadow duration-300 bg-white border border-[#211921]/10 lg:bg-transparent lg:border-0">
                   {/* Image area */}
-                  {program.heroImage === PLACEHOLDER_IMAGE ? (
-                    <div className="h-72 bg-[#dcd7cd] flex flex-col items-center justify-center gap-2 text-[#221d22]/45">
-                      <ImagePlus size={40} className="opacity-70" />
-                      <span className="text-sm font-medium">
-                        Image Placeholder
-                      </span>
-                    </div>
-                  ) : (
-                    <div
-                      className="h-72 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                      style={{ backgroundImage: `url(${program.heroImage})` }}
-                    />
-                  )}
-
-                  {/* Slim maroon strip — title + class range (the generic
-                      "All Classes"/"All School" line is skipped) */}
-                  <div className="absolute inset-x-0 bottom-0 bg-charcoal/40 backdrop-blur-[2px] px-5 py-1.5 text-center transition-opacity duration-300 group-hover:opacity-0">
-                    <h3
-                      className="text-base font-bold text-white drop-shadow-lg"
-                      style={{ fontFamily: "var(--font-fraunces), serif" }}
-                    >
-                      {program.title}
-                    </h3>
-                    {hasClassRange(program.classRange) && (
-                      <p className="text-white/90 text-[11px] font-semibold leading-tight">
-                        {program.classRange}
-                      </p>
+                  <div className="relative">
+                    {program.heroImage === PLACEHOLDER_IMAGE ? (
+                      <div className="h-52 sm:h-60 lg:h-72 bg-[#dcd7cd] flex flex-col items-center justify-center gap-2 text-[#221d22]/45">
+                        <ImagePlus size={40} className="opacity-70" />
+                        <span className="text-sm font-medium">
+                          Image Placeholder
+                        </span>
+                      </div>
+                    ) : (
+                      <div
+                        className="h-52 sm:h-60 lg:h-72 bg-cover bg-center transition-transform duration-700 lg:group-hover:scale-105"
+                        style={{ backgroundImage: `url(${program.heroImage})` }}
+                      />
                     )}
+
+                    {/* Slim maroon strip — title + class range (the generic
+                        "All Classes"/"All School" line is skipped) */}
+                    <div className="absolute inset-x-0 bottom-0 bg-charcoal/40 backdrop-blur-[2px] px-5 py-1.5 text-center transition-opacity duration-300 lg:group-hover:opacity-0">
+                      <h3
+                        className="text-base font-bold text-white drop-shadow-lg"
+                        style={{ fontFamily: "var(--font-fraunces), serif" }}
+                      >
+                        {program.title}
+                      </h3>
+                      {hasClassRange(program.classRange) && (
+                        <p className="text-white/90 text-[11px] font-semibold leading-tight">
+                          {program.classRange}
+                        </p>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Hover state — darkened image with centered content:
-                      title drops in from the top, the program's
+                  {/* Touch/small-screen body — the hover copy, always visible */}
+                  <div className="flex flex-1 flex-col px-5 py-4 lg:hidden">
+                    <p className="text-[#221d22]/70 text-[0.95rem] leading-[1.6]">
+                      {description}
+                    </p>
+                    {points.length > 0 && (
+                      <ul className="mt-3 space-y-1.5">
+                        {points.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-center gap-2 text-[#221d22]/80 text-[0.9rem]"
+                          >
+                            <CheckIcon className="text-[#bf1e24]" />
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {/* mt-auto keeps the link on the card's baseline so it
+                        lines up across a row of uneven descriptions */}
+                    <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-[#8f151a] text-[0.9rem] font-semibold">
+                      Explore {program.title}
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </span>
+                  </div>
+
+                  {/* Hover state (lg and up) — darkened image with centered
+                      content: title drops in from the top, the program's
                       cardDescription (same copy as the academics page cards)
                       rises in from the bottom */}
-                  <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div className="hidden lg:block absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  <div className="hidden lg:flex absolute inset-0 flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     <h3
                       className="text-white text-2xl font-bold drop-shadow-lg -translate-y-6 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
                       style={{ fontFamily: "var(--font-fraunces), serif" }}
@@ -135,30 +207,16 @@ export default function LearningPrograms() {
                     </h3>
                     <div className="translate-y-6 opacity-0 transition-all duration-500 delay-100 group-hover:translate-y-0 group-hover:opacity-100">
                       <p className="text-white/90 text-sm leading-relaxed drop-shadow mt-3">
-                        {hoverContent[program.slug]?.description ??
-                          program.cardDescription}
+                        {description}
                       </p>
-                      {hoverContent[program.slug] && (
+                      {points.length > 0 && (
                         <ul className="mt-3 space-y-1.5 inline-block text-left">
-                          {hoverContent[program.slug].points.map((point) => (
+                          {points.map((point) => (
                             <li
                               key={point}
                               className="flex items-center gap-2 text-white/90 text-sm drop-shadow"
                             >
-                              <svg
-                                width="14"
-                                height="14"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="#f87171"
-                                strokeWidth="3"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
-                                className="shrink-0"
-                              >
-                                <path d="m5 13 4 4L19 7" />
-                              </svg>
+                              <CheckIcon className="text-[#f87171]" />
                               {point}
                             </li>
                           ))}
@@ -169,7 +227,8 @@ export default function LearningPrograms() {
                 </div>
               </Link>
             </motion.div>
-          ))}
+            );
+          })}
           {/* Invisible spacer — keeps the two cards in the last lg row at
               one-third width so they match the grid above */}
           <div aria-hidden className="hidden lg:block min-w-0 [flex:1_1_28%]" />

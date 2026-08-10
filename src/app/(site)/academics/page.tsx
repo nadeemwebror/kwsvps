@@ -31,6 +31,25 @@ const fadeUp = {
   transition: { duration: 0.6, ease: "easeOut" as const },
 };
 
+function CheckIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    >
+      <path d="m5 13 4 4L19 7" />
+    </svg>
+  );
+}
+
 function accentLastWord(text: string) {
   const words = text.split(" ");
   return (
@@ -115,28 +134,77 @@ export default function AcademicsPage() {
                       }}
                       className="group lg:flex-1 lg:hover:flex-[2.5] transition-all duration-500 ease-out min-w-0"
                     >
+                      {/* Below lg the card is image + a readable body; from lg
+                          it collapses back to the bare image the hover state
+                          acts on, so every hover-driven class here is lg-gated
+                          (touch browsers latch :hover on tap and would
+                          otherwise leave the title strip faded out). */}
                       <Link
                         href={`/academics/${card.slug}`}
-                        className="block relative rounded-2xl overflow-hidden h-72 shadow-lg group-hover:shadow-2xl transition-shadow duration-300"
+                        className="relative flex h-full flex-col rounded-2xl overflow-hidden shadow-lg lg:group-hover:shadow-2xl transition-shadow duration-300 bg-white border border-charcoal/10 lg:bg-transparent lg:border-0"
                         aria-label={`View ${card.title} details`}
                       >
-                        <Image
-                          src={card.heroImage}
-                          alt={card.title}
-                          fill
-                          sizes="(max-width: 1023px) 100vw, 33vw"
-                          className="object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-opacity duration-500 group-hover:opacity-0" />
-                        <div className="absolute bottom-0 left-0 right-0 px-5 py-4 text-center transition-opacity duration-300 group-hover:opacity-0">
-                          <h3 className="font-heading text-white text-lg font-semibold drop-shadow-lg">
-                            {card.title}
-                          </h3>
+                        <div className="relative h-52 sm:h-60 lg:h-72">
+                          <Image
+                            src={card.heroImage}
+                            alt={card.title}
+                            fill
+                            sizes="(max-width: 1023px) 100vw, 33vw"
+                            className="object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-opacity duration-500 lg:group-hover:opacity-0" />
+                          <div className="absolute bottom-0 left-0 right-0 px-5 py-4 text-center transition-opacity duration-300 lg:group-hover:opacity-0">
+                            <h3 className="font-heading text-white text-lg font-semibold drop-shadow-lg">
+                              {card.title}
+                            </h3>
+                          </div>
                         </div>
 
-                        {/* Hover state — same reveal as the home page cards */}
-                        <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                        {/* Touch/small-screen body — the hover copy, always
+                            visible */}
+                        <div className="flex flex-1 flex-col px-5 py-4 lg:hidden">
+                          <p className="text-warm-gray text-[0.95rem] leading-[1.6]">
+                            {WING_HOVER_CONTENT[card.slug]?.description ??
+                              card.cardDescription}
+                          </p>
+                          {WING_HOVER_CONTENT[card.slug] && (
+                            <ul className="mt-3 space-y-1.5">
+                              {WING_HOVER_CONTENT[card.slug].points.map((point) => (
+                                <li
+                                  key={point}
+                                  className="flex items-center gap-2 text-charcoal/80 text-[0.9rem]"
+                                >
+                                  <CheckIcon className="text-maroon" />
+                                  {point}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          {/* mt-auto keeps the link on the card's baseline so
+                              it lines up across a row of uneven descriptions */}
+                          <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-maroon text-[0.9rem] font-semibold">
+                            Explore {card.title}
+                            <svg
+                              width="14"
+                              height="14"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.4"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M5 12h14" />
+                              <path d="m12 5 7 7-7 7" />
+                            </svg>
+                          </span>
+                        </div>
+
+                        {/* Hover state (lg and up) — same reveal as the home
+                            page cards */}
+                        <div className="hidden lg:block absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                        <div className="hidden lg:flex absolute inset-0 flex-col items-center justify-center px-6 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                           <h3 className="font-heading text-white text-2xl font-bold drop-shadow-lg -translate-y-6 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                             {card.title}
                           </h3>
@@ -152,20 +220,7 @@ export default function AcademicsPage() {
                                     key={point}
                                     className="flex items-center gap-2 text-white/90 text-sm drop-shadow"
                                   >
-                                    <svg
-                                      width="14"
-                                      height="14"
-                                      viewBox="0 0 24 24"
-                                      fill="none"
-                                      stroke="#f87171"
-                                      strokeWidth="3"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      aria-hidden="true"
-                                      className="shrink-0"
-                                    >
-                                      <path d="m5 13 4 4L19 7" />
-                                    </svg>
+                                    <CheckIcon className="text-[#f87171]" />
                                     {point}
                                   </li>
                                 ))}
