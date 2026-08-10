@@ -53,6 +53,11 @@ export type Program = {
   gallery: string[];
   /** Grouping used on the academics overview page */
   group: "wings" | "program";
+  /**
+   * Where this programme's card links. Defaults to /academics/<slug>; set it
+   * when the programme is written up on its own top-level route instead.
+   */
+  href?: string;
   /** Class range shown as a pill on program cards (e.g. "Nursery to Class II") */
   classRange?: string;
   /** Heading for the intro section on wing pages (e.g. "What Makes Our Junior Years Special?") */
@@ -1117,13 +1122,18 @@ export const PROGRAMS: Program[] = [
     ],
     highlights: [],
     heroImage: "/assets/academics/inclusion.jpg",
+    // Same photograph in the hero. `heroImage` alone is only the card image and
+    // the video poster, so without this the banner stayed a video placeholder.
+    heroBanner: "/assets/academics/inclusion.jpg",
     gallery: [],
     group: "program",
     classRange: "All Classes",
   },
   {
     slug: "special-education",
-    title: "Well-being",
+    title: "Well-being & Counselling",
+    // Written up at /wellbeing rather than under /academics.
+    href: "/wellbeing",
     tagline: "",
     cardDescription:
       "Nurturing, individualized support for students with diverse learning needs in an inclusive environment.",

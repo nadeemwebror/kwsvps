@@ -114,7 +114,10 @@ export default function LearningPrograms() {
               variants={itemVariants}
               className="min-w-0 [flex:1_1_100%] md:[flex:1_1_40%] lg:[flex:1_1_28%] lg:hover:[flex:3.2_1_28%] transition-all duration-700 ease-[cubic-bezier(0.25,0.8,0.25,1)]"
             >
-              <Link href={`/academics/${program.slug}`} className="block h-full">
+              <Link
+                href={program.href ?? `/academics/${program.slug}`}
+                className="block h-full"
+              >
                 {/* Touch screens have no hover, so below lg the reveal is
                     simply always on: the copy sits over the image exactly as
                     the hover state shows it, rather than in a block underneath

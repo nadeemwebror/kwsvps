@@ -39,6 +39,19 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/docs", destination: "/about/statutory-compliances", permanent: true },
+      // Everything WordPress served out of /wp-content — uploaded PDFs, images,
+      // theme and plugin assets. None of it exists on this site, and the files
+      // worth keeping have been copied into public/. A catch-all so none of it
+      // 404s; nothing here references wp-content, so nothing legitimate is
+      // caught by it.
+      { source: "/wp-content/:path*", destination: "/", permanent: true },
+      // Well-being & Counselling is written up at /wellbeing, not under
+      // /academics — this catches links made before it moved.
+      {
+        source: "/academics/special-education",
+        destination: "/wellbeing",
+        permanent: false,
+      },
       // News now surfaces as "PR News" under Life@KWS.
       { source: "/pr-news", destination: "/news", permanent: false },
       { source: "/pr-news/:slug", destination: "/news/:slug", permanent: false },
