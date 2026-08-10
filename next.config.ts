@@ -45,6 +45,9 @@ const nextConfig: NextConfig = {
       // 404s; nothing here references wp-content, so nothing legitimate is
       // caught by it.
       { source: "/wp-content/:path*", destination: "/", permanent: true },
+      // /rank1 held loose files uploaded outside the media library — the food
+      // menu among them. None of it came across.
+      { source: "/rank1/:path*", destination: "/", permanent: true },
       // Well-being & Counselling is written up at /wellbeing, not under
       // /academics — this catches links made before it moved.
       {

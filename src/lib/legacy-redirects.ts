@@ -189,7 +189,14 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
   ...MIGRATED_POSTS,
   ...to(UNMIGRATED_POSTS, "/news"),
   // 79 PR-news articles lived under the "wbrcpt" custom post type.
-  ...to(["/school", "/school/:slug", "/category/:slug"], "/news"),
+  ...to(["/school", "/school/:slug"], "/news"),
+  /* Category archives go home rather than to /news. A wildcard, because these
+     paginate — /category/<term>/page/2 — and a single-segment rule left every
+     page but the first 404ing. */
+  ...to(["/category", "/category/:path*"], "/"),
+  /* The brochure was published through a flip-book plugin that has no
+     equivalent here. */
+  ...to(["/3d-flip-book", "/3d-flip-book/:path*"], "/"),
   ...to(["/student-led-conference-2023", "/guru-purab-wisdom-and-joy"], "/news"),
 
   /* ── Local-SEO landing pages ──────────────────────────────────────────
