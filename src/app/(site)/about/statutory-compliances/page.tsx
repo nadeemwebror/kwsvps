@@ -1,8 +1,10 @@
 "use client";
 
 import { Fragment, useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import HeroBackground from "@/components/ui/HeroBackground";
+import { STATUTORY_DOCUMENTS } from "@/lib/statutory-documents";
 
 /* ------------------------------------------------------------------ */
 /*  Compliance Data — numbered as per CBSE mandatory disclosure        */
@@ -146,118 +148,23 @@ const facilityItems = [
 /*  Document links — real KWS document URLs                           */
 /* ------------------------------------------------------------------ */
 
+/* The scans themselves live in src/lib/statutory-documents.ts and are served
+   from public/docs/. Fee Structure is the one entry that is a page on this
+   site rather than a scanned document. */
 const documentLinks: {
   title: string;
   url: string;
   category: "legal" | "academic" | "committee";
 }[] = [
-  // Legal & Infrastructure
-  {
-    title: "Affiliation / Upgradation Letter",
-    url: "https://khaitanworld.com/docs/affiliation-letter/",
-    category: "legal",
-  },
-  {
-    title: "State NOC",
-    url: "https://khaitanworld.com/docs/state-noc/",
-    category: "legal",
-  },
-  {
-    title: "BSA / RTE Recognition",
-    url: "https://khaitanworld.com/docs/bsa-noc/",
-    category: "legal",
-  },
-  {
-    title: "Building Safety Certificate",
-    url: "https://khaitanworld.com/docs/building-safety/",
-    category: "legal",
-  },
-  {
-    title: "Fire Safety Certificate",
-    url: "https://khaitanworld.com/docs/fire-khaitan-noc/",
-    category: "legal",
-  },
-  {
-    title: "Land Certificate",
-    url: "https://khaitanworld.com/docs/land-certificate/",
-    category: "legal",
-  },
-  {
-    title: "Water & Sanitation Certificate",
-    url: "https://khaitanworld.com/docs/safe-drinking-water-health-hygiene-certificate/",
-    category: "legal",
-  },
-  {
-    title: "Water Test Report",
-    url: "https://khaitanworld.com/docs/water-test-report/",
-    category: "legal",
-  },
-  {
-    title: "Mandatory Public Disclosure",
-    url: "https://khaitanworld.com/docs/mandatory-public-disclosure/",
-    category: "legal",
-  },
-  {
-    title: "ICC Members (POSH)",
-    url: "https://khaitanworld.com/docs/protection-of-women-from-sexual-harassment/",
-    category: "legal",
-  },
-  // Academic
+  ...STATUTORY_DOCUMENTS.map((doc) => ({
+    title: doc.title,
+    url: `/about/statutory-compliances/${doc.slug}`,
+    category: doc.category,
+  })),
   {
     title: "Fee Structure",
-    url: "https://khaitanworld.com/fee-structure/",
-    category: "academic",
-  },
-  {
-    title: "Annual Academic Calendar",
-    url: "https://khaitanworld.com/docs/academic-calendar-cbse/",
-    category: "academic",
-  },
-  // Committees
-  {
-    title: "School Management Committee (SMC)",
-    url: "https://khaitanworld.com/docs/school-management-committee/",
-    category: "committee",
-  },
-  {
-    title: "Parents Teachers Association (PTA)",
-    url: "https://khaitanworld.com/docs/parents-teachers-association/",
-    category: "committee",
-  },
-  {
-    title: "School Transport Committee",
-    url: "https://khaitanworld.com/docs/school-transport-committee/",
-    category: "committee",
-  },
-  {
-    title: "POCSO Committee",
-    url: "https://khaitanworld.com/docs/pocso-committee/",
-    category: "committee",
-  },
-  {
-    title: "POSH Committee",
-    url: "https://khaitanworld.com/docs/protection-of-women-from-sexual-harassment-committee/",
-    category: "committee",
-  },
-  {
-    title: "Grievance Redressal Committee",
-    url: "https://khaitanworld.com/docs/grievance-redressal-committee/",
-    category: "committee",
-  },
-  {
-    title: "Canteen & Food Safety Committee",
-    url: "https://khaitanworld.com/docs/canteen-management-and-food-safety-committee/",
-    category: "committee",
-  },
-  {
-    title: "School Academics Committee",
-    url: "https://khaitanworld.com/docs/school-academics-committee/",
-    category: "committee",
-  },
-  {
-    title: "Examination Committee",
-    url: "https://khaitanworld.com/docs/examination-committee/",
-    category: "committee",
+    url: "/admissions/fee-structure",
+    category: "academic" as const,
   },
 ];
 
@@ -282,7 +189,9 @@ const FileIcon = () => (
   </svg>
 );
 
-const ExternalIcon = () => (
+/* These links now go to pages on this site, so the arrow points along rather
+   than out of the box. */
+const ArrowIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     className="h-4 w-4"
@@ -291,11 +200,7 @@ const ExternalIcon = () => (
     stroke="currentColor"
     strokeWidth={2}
   >
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-    />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
   </svg>
 );
 
@@ -563,11 +468,9 @@ export default function StatutoryCompliancesPage() {
                   className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"
                 >
                   {filteredDocs.map((doc) => (
-                    <a
+                    <Link
                       key={doc.title}
                       href={doc.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="flex items-start gap-3 rounded-xl border border-gray-100 bg-[#faf7f2] px-5 py-4 shadow-sm hover:shadow-md hover:border-maroon/30 transition-all group"
                     >
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-light-gray text-maroon mt-0.5">
@@ -578,10 +481,10 @@ export default function StatutoryCompliancesPage() {
                           {doc.title}
                         </span>
                         <span className="text-xs text-warm-gray/60 mt-1 flex items-center gap-1">
-                          View document <ExternalIcon />
+                          View document <ArrowIcon />
                         </span>
                       </div>
-                    </a>
+                    </Link>
                   ))}
                 </motion.div>
               </AnimatePresence>

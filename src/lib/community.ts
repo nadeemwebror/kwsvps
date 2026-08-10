@@ -13,6 +13,7 @@ export type CommunitySection = {
 
   /** Film shown mid-page — falls back to a placeholder block when unset */
   video?: string;
+  
   /** Still shown before the film plays */
   videoPoster?: string;
 

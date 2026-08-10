@@ -370,6 +370,11 @@ export const PROGRAMS: Program[] = [
         caption: "Fireless Cooking: Hands-on culinary",
         image: "/assets/junior/slide-fireless-cooking-kid.jpg",
       },
+      {
+        caption:
+          "Bringing stories to life through an engaging read-aloud session.",
+        image: "/assets/junior/slide-read-aloud-v1.jpg",
+      },
     ],
     learningHeading: "Learning Designed for Deeper Understanding",
     learningSubtitle:
@@ -530,7 +535,7 @@ export const PROGRAMS: Program[] = [
         // TODO: caption written from the photograph alone — swap in the actual
         // speaker and session once known.
         caption:
-          "A guest session in the library, where stories and ideas come alive for our readers.",
+          "Liberation: Promoting Reading as Thinking—an interactive student workshop.",
         image: "/assets/senior/slide-library-guest-session.jpg",
       },
       {

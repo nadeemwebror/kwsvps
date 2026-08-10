@@ -119,7 +119,11 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
     "/academics/foundation-school",
   ),
   ...to(["/preparatory-school", "/middle-school"], "/academics/junior-school"),
-  ...to(["/sports-at-kws"], "/academics/sports"),
+  ...to(["/sports-at-kws", "/testimonial/sportsachievements"], "/academics/sports"),
+  // WordPress filed these under a "testimonial" post type; they were listing
+  // pages rather than testimonials, so they land on the sections that carry
+  // that content now.
+  ...to(["/testimonial/latest-updates"], "/achievements"),
   ...to(["/dance-music", "/drama-theatre"], "/academics/performing-arts"),
   ...to(["/innovation"], "/academics/digital-literacy"),
   ...to(["/hobby-clubs"], "/enrichment-clubs"),
@@ -150,6 +154,8 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
       "/certificate-of-school-recognition",
       "/board-result",
       "/kws-calendar-2024-2025",
+      // /docs/<slug> is handled by a wildcard in next.config.ts, which sends
+      // each one to its own document page rather than this index.
     ],
     "/about/statutory-compliances",
   ),
@@ -161,8 +167,14 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
       "/gallery2/sports",
       "/gallery2/parent-walk-in",
       "/gallery2/infrastructure",
+      // Not in any sitemap — it 404s on WordPress today, but the URL is still
+      // in circulation, so it is worth catching rather than leaving to 404
+      // twice over.
+      "/wbr/gallery",
     ],
-    "/gallery",
+    // Straight to /awards: /gallery is itself redirected there now, and
+    // pointing here would send these through two hops.
+    "/awards",
   ),
 
   /* ── News: PR articles, blog and category archives ────────────────── */

@@ -468,14 +468,15 @@ function SearchContent() {
 
   return (
     <>
-      {/* Hero — dark maroon search bar */}
-      <section className="bg-maroon pt-40 pb-10">
+      {/* Hero — the search bar, on the same gray the results sit on. The type
+          was white for the old maroon panel, so it all turns dark here. */}
+      <section className="bg-light-gray pt-40 pb-10">
         <div className="max-w-4xl mx-auto px-6">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: "easeOut" as const }}
-            className="text-white font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight mb-8"
+            className="text-charcoal font-bold text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight mb-8"
           >
             Search
           </motion.h1>
@@ -487,12 +488,12 @@ function SearchContent() {
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="What are you looking for?"
               autoFocus
-              className="w-full bg-transparent text-white text-2xl md:text-3xl font-light placeholder-white/30 pb-4 pr-14 outline-none"
-              style={{ borderBottom: "2px solid rgba(255,255,255,0.4)" }}
+              className="w-full bg-transparent text-charcoal text-2xl md:text-3xl font-light placeholder-charcoal/35 pb-4 pr-14 outline-none"
+              style={{ borderBottom: "2px solid rgba(45,45,45,0.25)" }}
             />
             <button
               type="submit"
-              className="absolute right-0 bottom-1 grid place-items-center w-11 h-11 text-white/60 hover:text-white transition-colors"
+              className="absolute right-0 bottom-1 grid place-items-center w-11 h-11 text-charcoal/50 hover:text-maroon transition-colors"
             >
               <Search size={28} />
             </button>
@@ -502,7 +503,7 @@ function SearchContent() {
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-white/50 text-sm mt-4"
+              className="text-charcoal/60 text-sm mt-4"
             >
               {results.length} result{results.length !== 1 ? "s" : ""} for
               &ldquo;{query}&rdquo;
