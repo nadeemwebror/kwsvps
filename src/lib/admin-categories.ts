@@ -11,7 +11,6 @@ import { WING_CATEGORY_SLUGS } from "@/lib/wing-categories";
  * silently reset its category on save.
  */
 export async function getAssignableCategories(currentId?: string | null) {
-
   const categories = await prisma.category.findMany({
     where: { slug: { in: WING_CATEGORY_SLUGS } },
     orderBy: { name: "asc" },
