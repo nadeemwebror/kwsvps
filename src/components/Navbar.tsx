@@ -201,7 +201,6 @@ const YoutubeIcon = () => (
 
 const socialIcons = [
   { Icon: FacebookIcon, href: SOCIAL_LINKS.facebook, label: "Facebook" },
-  { Icon: XTwitterIcon, href: SOCIAL_LINKS.twitter, label: "X" },
   { Icon: InstagramIcon, href: SOCIAL_LINKS.instagram, label: "Instagram" },
   { Icon: LinkedinIcon, href: SOCIAL_LINKS.linkedin, label: "LinkedIn" },
   { Icon: YoutubeIcon, href: SOCIAL_LINKS.youtube, label: "YouTube" },

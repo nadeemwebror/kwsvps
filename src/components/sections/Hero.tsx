@@ -27,17 +27,20 @@ export default function Hero() {
   return (
     <section
       id="content"
-      className="relative w-full overflow-hidden bg-[#faf7f2] md:bg-[#221d22] md:h-hero md:min-h-[600px]"
+      className="relative w-full overflow-hidden bg-[#221d22] flex flex-col justify-end min-h-[100vw] md:min-h-[600px] md:h-hero"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
-      {/* On a phone the film is a banner in the flow — a 2:1 letterbox with the
-          copy stacked underneath it. From md up it goes back to being the
-          background of the whole section, with the copy laid over it. */}
+      {/* The film is the background of the section at every size, with the copy
+          laid over it. On a phone the section is a square — `min-h-[100vw]`
+          rather than a fixed aspect ratio, so that on a narrow screen where the
+          copy is taller than the square the section grows to fit it instead of
+          clipping the chips off the bottom. The video is object-cover, so it
+          just crops a little more when that happens. */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
-        className="relative aspect-2/1 w-full bg-[#221d22] md:absolute md:inset-0 md:aspect-auto"
+        className="absolute inset-0 bg-[#221d22]"
       >
         {/* Phones get the 8.4MB encode instead of the 17MB desktop one — the
             mobile file already existed but nothing referenced it, so every
@@ -60,13 +63,21 @@ export default function Hero() {
         </video>
 
         {/* Light scrim — darkest at the bottom-left where the copy sits, so the
-            headline stays legible over any frame of the video. It lives inside
-            the video block rather than beside it: below md the copy has moved
-            out from over the film, and a scrim spanning the whole section would
-            then be tinting the cream panel as well. */}
+            headline stays legible over any frame of the video. */}
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-tr from-black/35 via-black/12 to-black/0"
+        />
+
+        {/* A second, stronger scrim for phones only. The diagonal one above
+            fades to nothing towards the right, which is fine on a wide screen
+            where the copy stops around the halfway mark — but in a square the
+            paragraph and the chips run the full width, and the chip row in
+            particular ends up over the bright right-hand side of the frame.
+            This lifts the bottom band on its own without touching desktop. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-transparent md:hidden"
         />
       </motion.div>
 
@@ -75,18 +86,24 @@ export default function Hero() {
           nearly a fifth of the width, so the copy only starts stepping in from
           sm upward.
 
-          Below md this sits under the video on the cream page background, so
-          the copy flips to charcoal; the marker swipe on "boutique" is drawn
-          for a light ground and only reads there. From md up it is overlaid on
-          the film again and goes back to near-white. `justify-end` only bites
-          on desktop, where the block is given the section's full height. */}
-      <div className="relative z-10 md:h-full max-w-7xl mx-auto px-5 sm:pl-14 sm:pr-6 md:pl-20 flex flex-col justify-end pt-8 pb-10 sm:pt-10 sm:pb-20 md:pt-0 md:pb-24">
+          The copy is overlaid on the film at every size now, so it is near-white
+          throughout. The section itself is the flex column that pins this block
+          to the bottom — it is the only child in the flow, since the video is
+          absolutely positioned behind it.
+
+          `shrink-0` is what makes the square soft rather than hard. A flex item
+          under a container with a definite min-height will happily compress and
+          spill its own content out past its padding; without this the chips got
+          squeezed against the bottom edge on a narrow screen while the section
+          stayed stubbornly square. Refusing to shrink pushes the section past
+          100vw instead, which is the behaviour the min-height was chosen for. */}
+      <div className="relative z-10 shrink-0 max-w-7xl mx-auto w-full px-5 sm:pl-14 sm:pr-6 md:pl-20 flex flex-col justify-end pt-8 pb-10 sm:pt-10 sm:pb-20 md:pt-0 md:pb-24">
         {/* Everything below sm is a step down from the sm sizes, so the copy
-            block stays short enough to keep the video and the headline on one
-            screen together. Nothing from sm up changes. */}
+            block stays short enough to sit inside the square without pushing it
+            taller. Nothing from sm up changes. */}
         <motion.h1
           {...fadeUp(0.35)}
-          className="text-charcoal md:text-[#faf7f2] font-extrabold text-[1.55rem] min-[380px]:text-[1.8rem] sm:text-[3.2rem] md:text-[3.8rem] lg:text-[4.4rem] leading-[1.12] sm:leading-[1.02] tracking-[-0.02em] max-w-[12em]"
+          className="text-[#faf7f2] font-extrabold text-[1.55rem] min-[380px]:text-[1.8rem] sm:text-[3.2rem] md:text-[3.8rem] lg:text-[4.4rem] leading-[1.12] sm:leading-[1.02] tracking-[-0.02em] max-w-[12em]"
           style={{ fontFamily: "var(--font-fraunces), serif" }}
         >
           Ghaziabad&apos;s first{" "}
@@ -109,7 +126,7 @@ export default function Hero() {
 
         <motion.p
           {...fadeUp(0.5)}
-          className="mt-2.5 sm:mt-6 max-w-[34rem] text-[0.85rem] sm:text-[1.05rem] md:text-[1.2rem] leading-[1.5] sm:leading-[1.6] text-charcoal/85 md:text-[#faf6f2]/92"
+          className="mt-2.5 sm:mt-6 max-w-[34rem] text-[0.85rem] sm:text-[1.05rem] md:text-[1.2rem] leading-[1.5] sm:leading-[1.6] text-[#faf6f2]/92"
         >
           At Khaitan World School we follow a flexible,
           dynamic and outcome-driven approach, so every child learns with joy

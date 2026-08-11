@@ -95,7 +95,7 @@ export default function OnlineRegistrationPage() {
               >
                 <h2 className="font-heading text-charcoal text-3xl md:text-4xl font-bold tracking-tight mb-4">
                   Registration for Academic Session{" "}
-                  <span className="text-maroon">2026-27</span>
+                  <span className="text-maroon">2027-28</span>
                 </h2>
                 <p className="text-warm-gray leading-relaxed max-w-2xl mx-auto mb-8">
                   Complete your child&apos;s registration through our secure
