@@ -150,10 +150,17 @@ export default function ChairmanMessagePage() {
                 className="mt-12"
               >
                 <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-lg">
+                  {/* referrerPolicy is load-bearing: the host serves the site
+                      behind an nginx that injects `Referrer-Policy: same-origin`,
+                      which strips the Referer from the embed request. YouTube
+                      cannot then verify the embedding domain and the player dies
+                      with "Error 153 — Video player configuration error". The
+                      attribute overrides the document policy for this request. */}
                   <iframe
                     src="https://www.youtube.com/embed/I1l1sEdt9Ws"
                     title="Anirudh Khaitan Introduction — Chairman, Khaitan World School"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                     className="w-full h-full border-0"
                   />

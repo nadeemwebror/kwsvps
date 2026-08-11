@@ -28,10 +28,14 @@ export default function CampusTour() {
           transition={{ duration: 0.6, ease: "easeOut" as const }}
           className="rounded-2xl overflow-hidden shadow-lg mb-10"
         >
+          {/* referrerPolicy is load-bearing — see the note on the chairman's
+              message embed. Without it the host's `Referrer-Policy: same-origin`
+              strips the Referer and YouTube fails with Error 153. */}
           <iframe
             src="https://www.youtube.com/embed/5IrjLq04KFM"
             title="Khaitan World School Campus Tour"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
             className="w-full aspect-video"
           />
