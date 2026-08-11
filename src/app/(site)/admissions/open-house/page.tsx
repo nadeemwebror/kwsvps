@@ -403,7 +403,7 @@ export default function OpenHouseRegistrationPage() {
               style={{ fontFamily: "var(--font-serif)" }}
             >
               <p>
-              Thank you for registering for the Khaitan World School Open House for the academic session 2027–28. 
+              Thank you for registering for the Open House for the academic session 2027–28. 
               We are delighted to have you join us! 
               </p>
               <p>
