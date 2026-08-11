@@ -27,15 +27,17 @@ export default function Hero() {
   return (
     <section
       id="content"
-      className="relative w-full overflow-hidden bg-[#221d22] md:h-hero md:min-h-[600px]"
+      className="relative w-full overflow-hidden bg-[#faf7f2] md:bg-[#221d22] md:h-hero md:min-h-[600px]"
       style={{ fontFamily: "var(--font-instrument), sans-serif" }}
     >
-      {/* Video background */}
+      {/* On a phone the film is a banner in the flow — a 2:1 letterbox with the
+          copy stacked underneath it. From md up it goes back to being the
+          background of the whole section, with the copy laid over it. */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
-        className="absolute inset-0"
+        className="relative aspect-2/1 w-full bg-[#221d22] md:absolute md:inset-0 md:aspect-auto"
       >
         {/* Phones get the 8.4MB encode instead of the 17MB desktop one — the
             mobile file already existed but nothing referenced it, so every
@@ -56,33 +58,35 @@ export default function Hero() {
           />
           <source src={HERO_VIDEO_DESKTOP} type="video/mp4" />
         </video>
-      </motion.div>
 
-      {/* Light scrim — darkest at the bottom-left where the copy sits, so the
-          headline and buttons stay legible over any frame of the video */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-tr from-black/35 via-black/12 to-black/0"
-      />
+        {/* Light scrim — darkest at the bottom-left where the copy sits, so the
+            headline stays legible over any frame of the video. It lives inside
+            the video block rather than beside it: below md the copy has moved
+            out from over the film, and a scrim spanning the whole section would
+            then be tinting the cream panel as well. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-tr from-black/35 via-black/12 to-black/0"
+        />
+      </motion.div>
 
       {/* Content — left-aligned, nudged up toward center with slight left padding.
           The 56px indent is a desktop flourish; on a 320px screen it was eating
           nearly a fifth of the width, so the copy only starts stepping in from
           sm upward.
 
-          Below md this block is what gives the hero its height, and `min-h`
-          equal to the viewport width makes that a square. A floor rather than a
-          fixed ratio, though: at 390px the copy clears it with 24px to spare,
-          but a 320px screen wraps the headline onto a third line and the chips
-          onto a fourth row, and a hard square would crop the headline off the
-          top. There the hero simply grows instead. */}
-      <div className="relative z-10 min-h-[100vw] md:min-h-0 md:h-full max-w-7xl mx-auto px-5 sm:pl-14 sm:pr-6 md:pl-20 flex flex-col justify-end pb-10 sm:pb-20 md:pb-24">
-        {/* Everything below sm is a step down from the sm sizes: the copy is
-            what sets the square's height on a phone, so the smaller it is the
-            more of the film shows above it. Nothing from sm up changes. */}
+          Below md this sits under the video on the cream page background, so
+          the copy flips to charcoal; the marker swipe on "boutique" is drawn
+          for a light ground and only reads there. From md up it is overlaid on
+          the film again and goes back to near-white. `justify-end` only bites
+          on desktop, where the block is given the section's full height. */}
+      <div className="relative z-10 md:h-full max-w-7xl mx-auto px-5 sm:pl-14 sm:pr-6 md:pl-20 flex flex-col justify-end pt-8 pb-10 sm:pt-10 sm:pb-20 md:pt-0 md:pb-24">
+        {/* Everything below sm is a step down from the sm sizes, so the copy
+            block stays short enough to keep the video and the headline on one
+            screen together. Nothing from sm up changes. */}
         <motion.h1
           {...fadeUp(0.35)}
-          className="text-[#faf7f2] font-extrabold text-[1.55rem] min-[380px]:text-[1.8rem] sm:text-[3.2rem] md:text-[3.8rem] lg:text-[4.4rem] leading-[1.12] sm:leading-[1.02] tracking-[-0.02em] max-w-[12em]"
+          className="text-charcoal md:text-[#faf7f2] font-extrabold text-[1.55rem] min-[380px]:text-[1.8rem] sm:text-[3.2rem] md:text-[3.8rem] lg:text-[4.4rem] leading-[1.12] sm:leading-[1.02] tracking-[-0.02em] max-w-[12em]"
           style={{ fontFamily: "var(--font-fraunces), serif" }}
         >
           Ghaziabad&apos;s first{" "}
@@ -105,7 +109,7 @@ export default function Hero() {
 
         <motion.p
           {...fadeUp(0.5)}
-          className="mt-2.5 sm:mt-6 max-w-[34rem] text-[0.85rem] sm:text-[1.05rem] md:text-[1.2rem] leading-[1.5] sm:leading-[1.6] text-[#faf6f2]/92"
+          className="mt-2.5 sm:mt-6 max-w-[34rem] text-[0.85rem] sm:text-[1.05rem] md:text-[1.2rem] leading-[1.5] sm:leading-[1.6] text-charcoal/85 md:text-[#faf6f2]/92"
         >
           At Khaitan World School we follow a flexible,
           dynamic and outcome-driven approach, so every child learns with joy

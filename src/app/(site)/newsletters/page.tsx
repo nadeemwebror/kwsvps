@@ -14,7 +14,13 @@ import HeroBackground from "@/components/ui/HeroBackground";
    page 1 of that file and clicking it opens the reader. Until the PDF is in
    place the card shows a "coming soon" placeholder and stays un-clickable, so
    publishing an edition is just a matter of copying the PDF in under the name
-   below. */
+   below.
+
+   Keep spaces out of the filename. A path holding both a literal `@` and an
+   encoded space 404s on the production host — it served
+   `Buzz-@KWS-AUG%202025.pdf` as a 404 while the same file answered fine at
+   `Buzz-%40KWS-AUG%202025.pdf`. `next dev` serves either, so this only ever
+   shows up once deployed, as an edition stuck on "coming soon". */
 const recentCovers = [
   {
     title: "Buzz@KWS, June 2024",
@@ -22,10 +28,10 @@ const recentCovers = [
     alt: "Cover of the Buzz@KWS June 2024 edition",
   },
   {
-  title: "Buzz@KWS, August 2025",
-  pdf: "/newsletters/Buzz-@KWS-AUG 2025.pdf",
-  alt: "Cover of the Buzz@KWS August 2025 edition",
-},
+    title: "Buzz@KWS, August 2025",
+    pdf: "/newsletters/Buzz-@KWS-Aug2025.pdf",
+    alt: "Cover of the Buzz@KWS August 2025 edition",
+  },
   // {
   //   title: "Buzz@KWS, April 2024",
   //   pdf: "/newsletters/2024_04_kws_buzz.pdf",
