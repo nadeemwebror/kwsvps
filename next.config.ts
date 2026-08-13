@@ -39,6 +39,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/docs", destination: "/about/statutory-compliances", permanent: true },
+      {
+      source: "/board-result",
+      destination: "/about/statutory-compliances/board-result",
+      permanent: true,
+      },
       // Everything WordPress served out of /wp-content — uploaded PDFs, images,
       // theme and plugin assets. None of it exists on this site, and the files
       // worth keeping have been copied into public/. A catch-all so none of it
@@ -63,7 +68,17 @@ const nextConfig: NextConfig = {
         source: "/fee-structure",
         destination: "/admissions/fee-structure",
         permanent: true,
+      },  
+      {
+        source: "/board-result",
+        destination: "/about/statutory-compliances/board-result",
+         permanent: true,
       },
+      {
+        source: "/deo-certificate",
+        destination: "/about/statutory-compliances/deo-certificate",
+        permanent: true,
+      },    
       // Everything carried over from the old WordPress site. Previously three
       // rules here pointed at /about/our-purpose and siblings — paths that
       // never existed on WordPress, so they never once matched. The real

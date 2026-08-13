@@ -158,9 +158,7 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
       "/deo-certificate",
       "/noc-by-cbse-2005",
       "/smc-of-kws",
-      "/certificate-of-registration-of-societies",
       "/certificate-of-school-recognition",
-      "/board-result",
       "/kws-calendar-2024-2025",
       // /docs/<slug> is handled by a wildcard in next.config.ts, which sends
       // each one to its own document page rather than this index.
@@ -242,5 +240,5 @@ export const LEGACY_REDIRECTS: LegacyRedirect[] = [
   ...to(["/career"], "/contact", false),
   ...to(["/privacy-policy"], "/", false),
   ...to(["/safety-security-kws"], "/about/who-we-are", false),
-  ...to(["/khaitan-world-school-parent-mobile-app"], "/", false),
+  ...to(["/khaitan-world-school-parent-mobile-app"], "/", false),  
 ];

@@ -66,7 +66,9 @@ const leftSections: MenuSection[] = [
           },
         ],
       },
-      { label: "Disclosure", href: "/about/statutory-compliances" },
+      { label: "Mandatory Public Disclosure", href: "/about/statutory-compliances/mandatory-public-disclosure" },
+      { label: "Statutory Compliances", href: "/about/statutory-compliances" },
+   
     ],
   },
   {

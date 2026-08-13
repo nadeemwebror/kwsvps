@@ -65,7 +65,8 @@ const SECTIONS: ExploreSection[] = [
         label: s.title,
         href: `/about/our-community/${s.slug}`,
       })),
-      { label: "Disclosure", href: "/about/statutory-compliances" },
+      { label: "Mandatory Public Disclosure", href: "/about/statutory-compliances/mandatory-public-disclosure" },
+      { label: "Statutory Compliances", href: "/about/statutory-compliances" },
     ],
   },
   {

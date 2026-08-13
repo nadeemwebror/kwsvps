@@ -101,6 +101,24 @@ export const STATUTORY_DOCUMENTS: StatutoryDocument[] = [
     ],
   },
   {
+    slug: "certificate-of-registration-of-societies",
+    title: "Certificate of Registration of Societies",
+    category: "legal",
+    files: [
+      "/docs/certificate-of-registration-of-societies/certificate-of-registration-of-societies.jpg",      
+    ],
+  },
+  {
+    slug: "deo-certificate",
+    title: "DEO Certificate",
+    category: "legal",
+    files: [
+      "/docs/deo-certificate/deo-certificate1.jpg",      
+      "/docs/deo-certificate/deo-certificate2.jpg",      
+      "/docs/deo-certificate/deo-certificate3.jpg",      
+    ],
+  },
+  {
     slug: "state-noc",
     title: "State NOC",
     category: "legal",
@@ -238,7 +256,16 @@ export const STATUTORY_DOCUMENTS: StatutoryDocument[] = [
     files: [
       "/docs/sqaaf-committee/sqaafcmm.jpg",
     ],
-  },];
+  },
+  {
+    slug: "board-result",
+    title: "Board Result",
+    category: "academic",
+    files: [
+      "/docs/board-result/board-result.jpg",   
+    ],
+  },
+];
 
 export function getStatutoryDocument(slug: string) {
   return STATUTORY_DOCUMENTS.find((doc) => doc.slug === slug);
